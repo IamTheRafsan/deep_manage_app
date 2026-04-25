@@ -1,0 +1,430 @@
+import 'package:deep_manage_app/Component/SafeArea/DetailScreenSafeArea.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import '../../Bloc/Sale/SaleBloc.dart';
+import '../../Bloc/Sale/SaleEvent.dart';
+import '../../Bloc/Sale/SaleState.dart';
+import '../../Component/Buttons/PrimaryButton.dart';
+import '../../Component/Buttons/RedButton.dart';
+import '../../Component/GlobalScaffold/GlobalScaffold.dart';
+import '../../Component/SnackBar/SuccessSnackBar.dart';
+import '../../Component/SnackBar/WarningSnackBar.dart';
+import '../../Model/Sale/SaleModel.dart';
+import '../../Styles/AppText.dart';
+import '../../Component/Cards/InfoCard.dart';
+import '../../Styles/Color.dart';
+import 'UpdateSaleScreen.dart';
+
+class SaleDetailScreen extends StatefulWidget {
+  final String saleId;
+
+  const SaleDetailScreen({super.key, required this.saleId});
+
+  @override
+  State<SaleDetailScreen> createState() => _SaleDetailScreenState();
+}
+
+class _SaleDetailScreenState extends State<SaleDetailScreen> {
+  @override
+  void initState() {
+    super.initState();
+    context.read<SaleBloc>().add(LoadSaleById(widget.saleId));
+  }
+
+  void _restoreSale(SaleModel sale) {
+    context.read<SaleBloc>().add(RestoreSale(sale.id));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return GlobalScaffold(
+      title: "Sale Details",
+      onBackPressed: () {
+        final saleBloc = context.read<SaleBloc>();
+        Navigator.of(context).pop();
+        saleBloc.add(LoadSales());
+      },
+      body: BlocConsumer<SaleBloc, SaleState>(
+        listener: (context, state) {
+          if (state is SaleDeleted) {
+            SuccessSnackBar.show(context, message: "Sale Deleted Successfully!");
+            context.read<SaleBloc>().add(LoadSales());
+            Navigator.pop(context);
+          }
+
+          if (state is SaleRestored) {
+            SuccessSnackBar.show(context, message: "Sale Restored Successfully!");
+            context.read<SaleBloc>().add(LoadSaleById(widget.saleId));
+          }
+
+          if (state is SaleUpdated) {
+            SuccessSnackBar.show(context, message: "Sale Updated Successfully");
+            context.read<SaleBloc>().add(LoadSaleById(widget.saleId));
+          }
+
+          if (state is SaleError) {
+            WarningSnackBar.show(context, message: state.message);
+          }
+        },
+        builder: (context, state) {
+          if (state is SaleLoading) {
+            return const Center(
+              child: CircularProgressIndicator(),
+            );
+          }
+
+          if (state is SaleLoadedSingle) {
+            final sale = state.sale;
+
+            return Column(
+              children: [
+                Expanded(
+                    child: SingleChildScrollView(
+                      padding: const EdgeInsets.all(20),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          // Sale Header Card with Deleted Status
+                          Container(
+                            width: double.infinity,
+                            padding: const EdgeInsets.all(20),
+                            decoration: BoxDecoration(
+                              color: sale.deleted ? Colors.red.shade50 : color.cardBackgroundColor,
+                              borderRadius: BorderRadius.circular(8),
+                              border: Border.all(
+                                color: sale.deleted ? Colors.red : color.primaryColor,
+                              ),
+                            ),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Row(
+                                  children: [
+                                    Container(
+                                      padding: const EdgeInsets.all(12),
+                                      decoration: BoxDecoration(
+                                        color: sale.deleted ? Colors.red : color.primaryColor,
+                                        shape: BoxShape.circle,
+                                      ),
+                                      child: const Icon(
+                                        Icons.shopping_bag_outlined,
+                                        color: Colors.white,
+                                        size: 24,
+                                      ),
+                                    ),
+                                    const SizedBox(width: 16),
+                                    Expanded(
+                                      child: Column(
+                                        crossAxisAlignment: CrossAxisAlignment.start,
+                                        children: [
+                                          Text(
+                                            sale.reference,
+                                            style: AppText.HeadingText(),
+                                          ),
+                                          const SizedBox(height: 4),
+                                        ],
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ],
+                            ),
+                          ),
+
+                          const SizedBox(height: 28),
+
+                          // Summary Card
+                          Card(
+                            elevation: 2,
+                            color: color.cardBackgroundColor,
+                            child: Padding(
+                              padding: const EdgeInsets.all(16),
+                              child: Row(
+                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Column(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        "Total Items",
+                                        style: TextStyle(
+                                          color: Colors.grey.shade600,
+                                          fontSize: 14,
+                                        ),
+                                      ),
+                                      const SizedBox(height: 4),
+                                      Text(
+                                        sale.saleItems.length.toString(),
+                                        style: const TextStyle(
+                                          fontSize: 20,
+                                          fontWeight: FontWeight.bold,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                  Column(
+                                    crossAxisAlignment: CrossAxisAlignment.center,
+                                    children: [
+                                      Text(
+                                        "Total Quantity",
+                                        style: TextStyle(
+                                          color: Colors.grey.shade600,
+                                          fontSize: 14,
+                                        ),
+                                      ),
+                                      const SizedBox(height: 4),
+                                    ],
+                                  ),
+                                  Column(
+                                    crossAxisAlignment: CrossAxisAlignment.end,
+                                    children: [
+                                      Text(
+                                        "Total Amount",
+                                        style: TextStyle(
+                                          color: Colors.grey.shade600,
+                                          fontSize: 14,
+                                        ),
+                                      ),
+                                      const SizedBox(height: 4),
+                                    ],
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+
+                          const SizedBox(height: 28),
+
+                          // Sale Information
+                          Text(
+                            "Sale Information",
+                            style: AppText.SubHeadingText(),
+                          ),
+                          const SizedBox(height: 16),
+
+                          InfoCard(
+                            icon: Icons.store,
+                            title: "Outlet",
+                            value: sale.outletName ?? "Outlet Name",
+                          ),
+                          const SizedBox(height: 12),
+
+                          InfoCard(
+                            icon: Icons.account_circle,
+                            title: "Customer",
+                            value: sale.customerName ?? "Customer Name",
+                          ),
+                          const SizedBox(height: 12),
+
+                          InfoCard(
+                            icon: Icons.account_circle,
+                            title: "Sold By",
+                            value: sale.soldByName ?? "Sold By Name",
+                          ),
+                          const SizedBox(height: 12),
+
+
+                          if (sale.paymentTypeName != null && sale.paymentTypeName!.isNotEmpty)
+                            Column(
+                              children: [
+                                InfoCard(
+                                  icon: Icons.payment_outlined,
+                                  title: "Payment Type",
+                                  value: sale.paymentTypeName!,
+                                ),
+                              ],
+                            ),
+                          const SizedBox(height: 12),
+
+                          InfoCard(
+                            icon: Icons.calendar_today_outlined,
+                            title: "Sale Date",
+                            value: sale.saleDate ?? 'N/A',
+                          ),
+
+                          const SizedBox(height: 28),
+
+                          // Sale Items
+                          Text(
+                            "Sale Items",
+                            style: AppText.SubHeadingText(),
+                          ),
+                          const SizedBox(height: 16),
+
+                          if (sale.saleItems.isEmpty)
+                            Container(
+                              padding: const EdgeInsets.all(20),
+                              decoration: BoxDecoration(
+                                border: Border.all(color: Colors.grey.shade300),
+                                borderRadius: BorderRadius.circular(8),
+                              ),
+                              child: Center(
+                                child: Text(
+                                  "No items found",
+                                  style: TextStyle(color: Colors.grey.shade600),
+                                ),
+                              ),
+                            )
+                          else
+                            ListView.builder(
+                              shrinkWrap: true,
+                              physics: const NeverScrollableScrollPhysics(),
+                              itemCount: sale.saleItems.length,
+                              itemBuilder: (context, index) {
+                                final item = sale.saleItems[index];
+                                final quantity = item['quantity'] ?? 0.0;
+                                final salePrice = item['salePrice'] ?? 0.0;
+                                final totalPrice = quantity * salePrice;
+                                final productName = item['productName']?.toString() ?? 'Unknown Product';
+
+                                return Card(
+                                  color: color.cardBackgroundColor,
+                                  margin: const EdgeInsets.only(bottom: 12),
+                                  child: Padding(
+                                    padding: const EdgeInsets.all(12),
+                                    child: Column(
+                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      children: [
+                                        Text(
+                                          productName,
+                                          style: const TextStyle(
+                                            fontWeight: FontWeight.bold,
+                                            fontSize: 16,
+                                          ),
+                                        ),
+                                        const SizedBox(height: 8),
+                                        Row(
+                                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                          children: [
+                                            Text(
+                                              'Quantity: $quantity',
+                                              style: TextStyle(color: Colors.grey.shade600),
+                                            ),
+                                            Text(
+                                              'Price: \$$salePrice',
+                                              style: TextStyle(color: Colors.grey.shade600),
+                                            ),
+                                            Text(
+                                              'Total: \$$totalPrice',
+                                              style: const TextStyle(
+                                                fontWeight: FontWeight.bold,
+                                                color: Colors.green,
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                );
+                              },
+                            ),
+
+                          const SizedBox(height: 28),
+
+                          // Audit Information
+                          Text(
+                            "Audit Information",
+                            style: AppText.SubHeadingText(),
+                          ),
+                          const SizedBox(height: 16),
+
+                          InfoCard(
+                            icon: Icons.calendar_today_outlined,
+                            title: "Created Date",
+                            value: "${sale.createdDate ?? 'N/A'} ${sale.createdTime != null ? 'at ${sale.createdTime}' : ''}",
+                          ),
+
+                          if (sale.updatedDate != null && sale.updatedDate!.isNotEmpty)
+                            Column(
+                              children: [
+                                const SizedBox(height: 12),
+                                InfoCard(
+                                  icon: Icons.update_outlined,
+                                  title: "Last Updated",
+                                  value: "${sale.updatedDate} ${sale.updatedTime != null ? 'at ${sale.updatedTime}' : ''}",
+                                ),
+                              ],
+                            ),
+
+                          const SizedBox(height: 40),
+                        ],
+                      ),
+                    )
+                ),
+                CustomSafeArea(
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: RedButton(
+                            text: 'Delete Sale',
+                            onPressed: () => context
+                                .read<SaleBloc>()
+                                .add(DeleteSale(sale.id)),
+                          ),
+                        ),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: PrimaryButton(
+                            text: 'Update Sale',
+                            onPressed: () {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (context) => UpdateSaleScreen(
+                                      saleId: sale.id),
+                                ),
+                              );
+                            },
+                          ),
+                        ),
+                      ],
+                    ),
+                )
+              ],
+            );
+          }
+
+          if (state is SaleError) {
+            return Center(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(
+                    Icons.error_outline,
+                    size: 64,
+                    color: Colors.red.shade300,
+                  ),
+                  const SizedBox(height: 16),
+                  Text(
+                    "Error Loading Sale",
+                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    state.message,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(color: Colors.grey[600]),
+                  ),
+                  const SizedBox(height: 24),
+                  ElevatedButton(
+                    onPressed: () {
+                      context.read<SaleBloc>().add(LoadSaleById(widget.saleId));
+                    },
+                    child: const Text("Retry"),
+                  ),
+                ],
+              ),
+            );
+          }
+
+          return const Center(
+            child: Text("No sale information available"),
+          );
+        },
+      ),
+    );
+  }
+}

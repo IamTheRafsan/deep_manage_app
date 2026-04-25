@@ -26,7 +26,7 @@ class _ViewUserScreenState extends State<ViewUserScreen> {
   @override
   Widget build(BuildContext context) {
     return GlobalScaffold(
-      title: "Users",
+      title: "Users", 
       body: BlocBuilder<UserBloc, UserState>(
         builder: (context, state) {
           if (state is UserLoading) {
