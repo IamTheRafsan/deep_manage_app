@@ -12,14 +12,14 @@ class _OutletApi implements OutletApi {
   _OutletApi(
     this._dio, {
     this.baseUrl,
-    //this.errorLogger,
+    // this.errorLogger,
   });
 
   final Dio _dio;
 
   String? baseUrl;
 
-  //final ParseErrorLogger? errorLogger;
+  // final ParseErrorLogger? errorLogger;
 
   @override
   Future<void> addOutlet(Map<String, dynamic> data) async {
@@ -76,7 +76,7 @@ class _OutletApi implements OutletApi {
           .map((dynamic i) => OutletModel.fromJson(i as Map<String, dynamic>))
           .toList();
     } on Object catch (e, s) {
-      //errorLogger?.logError(e, s, _options);
+      // errorLogger?.logError(e, s, _options);
       rethrow;
     }
     return _value;
@@ -109,7 +109,7 @@ class _OutletApi implements OutletApi {
     try {
       _value = OutletModel.fromJson(_result.data!);
     } on Object catch (e, s) {
-      //errorLogger?.logError(e, s, _options);
+      // errorLogger?.logError(e, s, _options);
       rethrow;
     }
     return _value;

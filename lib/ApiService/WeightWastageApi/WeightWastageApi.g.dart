@@ -12,14 +12,14 @@ class _WeightWastageApi implements WeightWastageApi {
   _WeightWastageApi(
     this._dio, {
     this.baseUrl,
-    //this.errorLogger,
+    // this.errorLogger,
   });
 
   final Dio _dio;
 
   String? baseUrl;
 
-  //final ParseErrorLogger? errorLogger;
+  // final ParseErrorLogger? errorLogger;
 
   @override
   Future<void> addWeightWastage(Map<String, dynamic> data) async {
@@ -77,7 +77,7 @@ class _WeightWastageApi implements WeightWastageApi {
               WeightWastageModel.fromJson(i as Map<String, dynamic>))
           .toList();
     } on Object catch (e, s) {
-      //errorLogger?.logError(e, s, _options);
+      // errorLogger?.logError(e, s, _options);
       rethrow;
     }
     return _value;
@@ -110,7 +110,7 @@ class _WeightWastageApi implements WeightWastageApi {
     try {
       _value = WeightWastageModel.fromJson(_result.data!);
     } on Object catch (e, s) {
-      //errorLogger?.logError(e, s, _options);
+      // errorLogger?.logError(e, s, _options);
       rethrow;
     }
     return _value;
