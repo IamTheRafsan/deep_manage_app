@@ -12,14 +12,14 @@ class _UserApi implements UserApi {
   _UserApi(
     this._dio, {
     this.baseUrl,
-    //this.errorLogger,
+    // this.errorLogger,
   });
 
   final Dio _dio;
 
   String? baseUrl;
 
-  //final ParseErrorLogger? errorLogger;
+  // final ParseErrorLogger? errorLogger;
 
   @override
   Future<void> addUser(Map<String, dynamic> data) async {
@@ -76,7 +76,7 @@ class _UserApi implements UserApi {
           .map((dynamic i) => UserModel.fromJson(i as Map<String, dynamic>))
           .toList();
     } on Object catch (e, s) {
-      //errorLogger?.logError(e, s, _options);
+      // errorLogger?.logError(e, s, _options);
       rethrow;
     }
     return _value;
@@ -109,7 +109,7 @@ class _UserApi implements UserApi {
     try {
       _value = UserModel.fromJson(_result.data!);
     } on Object catch (e, s) {
-      //errorLogger?.logError(e, s, _options);
+      // errorLogger?.logError(e, s, _options);
       rethrow;
     }
     return _value;

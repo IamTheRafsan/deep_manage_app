@@ -12,14 +12,14 @@ class _WarehouseApi implements WarehouseApi {
   _WarehouseApi(
     this._dio, {
     this.baseUrl,
-    //this.errorLogger,
+    // this.errorLogger,
   });
 
   final Dio _dio;
 
   String? baseUrl;
 
-  //final ParseErrorLogger? errorLogger;
+  // final ParseErrorLogger? errorLogger;
 
   @override
   Future<void> addWarehouse(Map<String, dynamic> data) async {
@@ -77,7 +77,7 @@ class _WarehouseApi implements WarehouseApi {
               (dynamic i) => WarehouseModel.fromJson(i as Map<String, dynamic>))
           .toList();
     } on Object catch (e, s) {
-      //errorLogger?.logError(e, s, _options);
+      // errorLogger?.logError(e, s, _options);
       rethrow;
     }
     return _value;
@@ -110,7 +110,7 @@ class _WarehouseApi implements WarehouseApi {
     try {
       _value = WarehouseModel.fromJson(_result.data!);
     } on Object catch (e, s) {
-      //errorLogger?.logError(e, s, _options);
+      // errorLogger?.logError(e, s, _options);
       rethrow;
     }
     return _value;

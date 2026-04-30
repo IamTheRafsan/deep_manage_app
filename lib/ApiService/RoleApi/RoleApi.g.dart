@@ -12,14 +12,14 @@ class _RoleApi implements RoleApi {
   _RoleApi(
     this._dio, {
     this.baseUrl,
-    this.errorLogger,
+    // this.errorLogger,
   });
 
   final Dio _dio;
 
   String? baseUrl;
 
-  final ParseErrorLogger? errorLogger;
+  // final ParseErrorLogger? errorLogger;
 
   @override
   Future<void> createRole(Map<String, dynamic> data) async {
@@ -76,7 +76,7 @@ class _RoleApi implements RoleApi {
           .map((dynamic i) => RoleModel.fromJson(i as Map<String, dynamic>))
           .toList();
     } on Object catch (e, s) {
-      //errorLogger?.logError(e, s, _options);
+      // errorLogger?.logError(e, s, _options);
       rethrow;
     }
     return _value;
@@ -109,7 +109,7 @@ class _RoleApi implements RoleApi {
     try {
       _value = RoleModel.fromJson(_result.data!);
     } on Object catch (e, s) {
-      //errorLogger?.logError(e, s, _options);
+      // errorLogger?.logError(e, s, _options);
       rethrow;
     }
     return _value;
