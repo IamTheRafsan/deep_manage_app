@@ -17,6 +17,11 @@ import 'package:deep_manage_app/View/Product/ViewProductScreen.dart';
 import 'package:deep_manage_app/View/ProductCategory/AddProductCategoryScreen.dart';
 import 'package:deep_manage_app/View/ProductCategory/ViewProductCategoryScreen.dart';
 import 'package:deep_manage_app/View/Purchase/AddPurchaseScreen.dart';
+import 'package:deep_manage_app/View/Report/PurchaseReport.dart';
+import 'package:deep_manage_app/View/Report/SaleReport.dart';
+import 'package:deep_manage_app/View/Report/SupplierReport.dart';
+import 'package:deep_manage_app/View/Report/CustomerReport.dart';
+import 'package:deep_manage_app/View/Report/ExpenseReport.dart';
 import 'package:deep_manage_app/View/Role/ViewRoleScreen.dart';
 import 'package:deep_manage_app/View/Sale/AddSaleScreen.dart';
 import 'package:deep_manage_app/View/Sale/ViewSaleScreen.dart';
@@ -81,6 +86,74 @@ class GlobalScaffold extends StatelessWidget{
                 style: AppText.HeadingTextWhite(),
               ),
             ),
+            // Report
+            DrawerExpansionTile(
+              icon: Icons.bar_chart_rounded,
+              title: 'Report',
+              children: [
+                DrawerSubMenuItem(
+                    icon: Icons.remove_red_eye_outlined,
+                    title: "Purchase Report",
+                    onTap: (){
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => const PurchaseReport(),
+                        ),
+                      );
+                    }
+                ),
+                DrawerSubMenuItem(
+                    icon: Icons.remove_red_eye_outlined,
+                    title: "Sale Report",
+                    onTap: (){
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => const SaleReport(),
+                        ),
+                      );
+                    }
+                ),
+                DrawerSubMenuItem(
+                    icon: Icons.remove_red_eye_outlined,
+                    title: "Supplier Report",
+                    onTap: (){
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => const SupplierReport(),
+                        ),
+                      );
+                    }
+                ),
+                DrawerSubMenuItem(
+                    icon: Icons.remove_red_eye_outlined,
+                    title: "Customer Report",
+                    onTap: (){
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => const CustomerReport(),
+                        ),
+                      );
+                    }
+                ),
+                DrawerSubMenuItem(
+                    icon: Icons.remove_red_eye_outlined,
+                    title: "Expense Report",
+                    onTap: (){
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => const ExpenseReport(),
+                        ),
+                      );
+                    }
+                ),
+              ],
+            ),
+
 
             //Role
             DrawerExpansionTile(

@@ -12,14 +12,14 @@ class _ProductApi implements ProductApi {
   _ProductApi(
     this._dio, {
     this.baseUrl,
-    //this.errorLogger,
+    // this.errorLogger,
   });
 
   final Dio _dio;
 
   String? baseUrl;
 
-  //final ParseErrorLogger? errorLogger;
+  // final ParseErrorLogger? errorLogger;
 
   @override
   Future<void> addProduct(Map<String, dynamic> data) async {
@@ -76,7 +76,7 @@ class _ProductApi implements ProductApi {
           .map((dynamic i) => ProductModel.fromJson(i as Map<String, dynamic>))
           .toList();
     } on Object catch (e, s) {
-      //errorLogger?.logError(e, s, _options);
+      // errorLogger?.logError(e, s, _options);
       rethrow;
     }
     return _value;
@@ -109,7 +109,7 @@ class _ProductApi implements ProductApi {
     try {
       _value = ProductModel.fromJson(_result.data!);
     } on Object catch (e, s) {
-      //errorLogger?.logError(e, s, _options);
+      // errorLogger?.logError(e, s, _options);
       rethrow;
     }
     return _value;

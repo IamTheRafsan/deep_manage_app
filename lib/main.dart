@@ -7,6 +7,7 @@ import 'package:deep_manage_app/ApiService/OutletApi/OutletApi.dart';
 import 'package:deep_manage_app/ApiService/PaymentTypeApi/PaymentTypeApi.dart';
 import 'package:deep_manage_app/ApiService/ProductCategoryApi/ProductCategoryApi.dart';
 import 'package:deep_manage_app/ApiService/PurchaseApi/PurchaseApi.dart';
+import 'package:deep_manage_app/ApiService/PurchaseReport/PurchaseReportApi.dart';
 import 'package:deep_manage_app/ApiService/UserApi/UserApi.dart';
 import 'package:deep_manage_app/ApiService/WarehouseApi/WarehouseApi.dart';
 import 'package:deep_manage_app/ApiService/WeightLessApi/WeightLessApi.dart';
@@ -20,6 +21,11 @@ import 'package:deep_manage_app/Bloc/Outlet/OutletBloc.dart';
 import 'package:deep_manage_app/Bloc/PaymentType/PaymentTypeBloc.dart';
 import 'package:deep_manage_app/Bloc/Product/ProductBloc.dart';
 import 'package:deep_manage_app/Bloc/ProductCategory/ProductCategoryBloc.dart';
+import 'package:deep_manage_app/Bloc/PurchaseReport/PurchaseReportBloc.dart';
+import 'package:deep_manage_app/Bloc/SaleReport/SaleReportBloc.dart';
+import 'package:deep_manage_app/Bloc/SupplierReport/SupplierReportBloc.dart';
+import 'package:deep_manage_app/Bloc/CustomerReport/CustomerReportBloc.dart';
+import 'package:deep_manage_app/Bloc/ExpenseReport/ExpenseReportBloc.dart';
 import 'package:deep_manage_app/Bloc/Role/RoleBloc.dart';
 import 'package:deep_manage_app/Bloc/Warehouse/WarehouseBloc.dart';
 import 'package:deep_manage_app/Bloc/WeightLess/WeightLessBloc.dart';
@@ -33,7 +39,12 @@ import 'package:deep_manage_app/Repository/OutletRepository.dart';
 import 'package:deep_manage_app/Repository/PaymentTypeRepository.dart';
 import 'package:deep_manage_app/Repository/ProductCategoryRepository.dart';
 import 'package:deep_manage_app/Repository/ProductRepository.dart';
+import 'package:deep_manage_app/Repository/PurchaseReportRepository.dart';
 import 'package:deep_manage_app/Repository/PurchaseRepository.dart';
+import 'package:deep_manage_app/Repository/SaleReportRepository.dart';
+import 'package:deep_manage_app/Repository/SupplierReportRepository.dart';
+import 'package:deep_manage_app/Repository/CustomerReportRepository.dart';
+import 'package:deep_manage_app/Repository/ExpenseReportRepository.dart';
 import 'package:deep_manage_app/Repository/SaleRepository.dart';
 import 'package:deep_manage_app/Repository/UserRepository.dart';
 import 'package:deep_manage_app/Repository/WarehouseRepository.dart';
@@ -50,6 +61,10 @@ import '../Repository/AuthRepository.dart';
 import 'ApiService/ProductApi/ProductApi.dart';
 import 'ApiService/RoleApi/RoleApi.dart';
 import 'ApiService/SaleApi/SaleApi.dart';
+import 'ApiService/SaleReport/SaleReportApi.dart';
+import 'ApiService/SupplierReport/SupplierReportApi.dart';
+import 'ApiService/CustomerReport/CustomerReportApi.dart';
+import 'ApiService/ExpenseReport/ExpenseReportApi.dart';
 import 'ApiService/WeightWastageApi/WeightWastageApi.dart';
 import 'Bloc/Authentication/AuthEvent.dart';
 import 'Bloc/Purchase/PurchaseBloc.dart';
@@ -91,6 +106,11 @@ class MyApp extends StatelessWidget {
     final saleApi = SaleApi(dio);
     final weightLessApi = WeightLessApi(dio);
     final weightWastageApi = WeightWastageApi(dio);
+    final purchaseReportApi = PurchaseReportApi(dio);
+    final saleReportApi = SaleReportApi(dio);
+    final supplierReportApi = SupplierReportApi(dio);
+    final customerReportApi = CustomerReportApi(dio);
+    final expenseReportApi = ExpenseReportApi(dio);
 
     final authRepository = AuthRepository(authApi);
     final roleRepository = RoleRepository(roleApi);
@@ -109,6 +129,12 @@ class MyApp extends StatelessWidget {
     final saleRepository = SaleRepository(saleApi: saleApi);
     final weightLessRepository = WeightLessRepository(weightLessApi: weightLessApi);
     final weightWastageRepository = WeightWastageRepository(weightWastageApi: weightWastageApi);
+    final purchaseReportRepository = PurchaseReportRepository(purchaseReportApi: purchaseReportApi);
+    final saleReportRepository = SaleReportRepository(saleReportApi: saleReportApi);
+    final supplierReportRepository = SupplierReportRepository(supplierReportApi: supplierReportApi);
+    final customerReportRepository = CustomerReportRepository(customerReportApi: customerReportApi);
+    final expenseReportRepository = ExpenseReportRepository(expenseReportApi: expenseReportApi);
+
 
     return MultiBlocProvider(
       providers: [
@@ -121,9 +147,23 @@ class MyApp extends StatelessWidget {
               return bloc;
           }
         ),
-
         BlocProvider(
           create: (context) => NavigationBloc(),
+        ),
+        BlocProvider(
+          create: (context) => PurchaseReportBloc(purchaseReportRepository: purchaseReportRepository),
+        ),
+        BlocProvider(
+          create: (context) => SaleReportBloc(saleReportRepository: saleReportRepository),
+        ),
+        BlocProvider(
+          create: (context) => SupplierReportBloc(supplierReportRepository: supplierReportRepository),
+        ),
+        BlocProvider(
+          create: (context) => CustomerReportBloc(customerReportRepository: customerReportRepository),
+        ),
+        BlocProvider(
+          create: (context) => ExpenseReportBloc(expenseReportRepository: expenseReportRepository),
         ),
         BlocProvider(
           create: (context) => RoleBloc(roleRepository: roleRepository),
