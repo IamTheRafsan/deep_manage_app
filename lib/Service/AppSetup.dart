@@ -13,7 +13,8 @@ class AppSetup{
 
     final String baseUrl = kIsWeb
         ? 'http://localhost:8083'   // Web
-        : 'http://10.0.2.2:8083';
+        //: 'http://192.168.240.1:8083';
+        : 'http://192.168.0.113:8083'; //Physical device
 
     final dio = Dio(
       BaseOptions(

@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:retrofit/http.dart';
+import 'package:retrofit/error_logger.dart';
 import 'package:deep_manage_app/Model/Sale/SaleModel.dart';
 
 part 'SaleApi.g.dart';
