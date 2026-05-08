@@ -26,7 +26,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   Widget build(BuildContext context) {
     return AppBar(
       title: Padding(
-        padding: const EdgeInsets.all(8.0),
+        padding: const EdgeInsets.all(0.0),
         child: Text(title, style: AppText.AppBarHeading(),),
       ),
       backgroundColor: color.primaryColor,
@@ -40,6 +40,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
             padding: const EdgeInsets.all(8.0),
             child: IconButton(
               icon: const Icon(Icons.grid_view_outlined, color: Colors.white),
+              iconSize: 22.0,
               onPressed: () => Scaffold.of(context).openEndDrawer(),
             ),
           ),
@@ -54,7 +55,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
     if (showBackButton) {
       return IconButton(
         icon: const Icon(Icons.arrow_back_ios_new, color: color.buttonTextPrimaryColor,),
-        iconSize: 25.0,
+        iconSize: 20.0,
         onPressed: onBackPressed ?? () => Navigator.of(context).pop(),
         tooltip: 'Back',
       );

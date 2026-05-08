@@ -70,6 +70,7 @@ import 'Bloc/Authentication/AuthEvent.dart';
 import 'Bloc/Purchase/PurchaseBloc.dart';
 import 'Bloc/Sale/SaleBloc.dart';
 import 'Bloc/User/UserBloc.dart';
+import 'Component/NavigationBar/CustomBottomNavigationBar.dart';
 import 'Repository/RoleRepository.dart';
 import 'Service/AuthGate.dart';
 import 'Service/GlobalBloc.dart';
@@ -223,6 +224,10 @@ class MyApp extends StatelessWidget {
         ),
           home: AuthGate(),
 
+          routes: {
+            '/home': (context) => const CustomBottomNavigationBar(),
+            '/login': (context) => LoginScreen(),
+          },
         ),
     );
   }

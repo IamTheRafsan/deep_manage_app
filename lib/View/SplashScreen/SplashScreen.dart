@@ -12,6 +12,7 @@ class _SplashScreenState extends State<SplashScreen> {
     super.initState();
     // Navigate after 2 seconds
     Future.delayed(Duration(seconds: 2), () {
+      if (!mounted) return;
       Navigator.pushReplacementNamed(context, '/home');
     });
   }
