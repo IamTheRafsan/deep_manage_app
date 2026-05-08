@@ -26,7 +26,7 @@ class CustomBottomNavigationBar extends StatelessWidget {
         return Scaffold(
           body: _pages[state.currentTab],
           bottomNavigationBar: Container(
-            height: 120,
+            height: 70,
             width: double.infinity,
             decoration: BoxDecoration(
               boxShadow: [

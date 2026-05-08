@@ -6,9 +6,9 @@ class AppText{
 
     static TextStyle AppBarHeading(){
       return TextStyle(
-        fontSize: 22,
+        fontSize: 18,
         color: color.buttonTextPrimaryColor,
-        fontWeight: FontWeight.w500
+        fontWeight: FontWeight.w400
       );
     }
 
@@ -38,15 +38,15 @@ class AppText{
       return TextStyle(
         fontSize: 24,
         color: Colors.white,
-        fontWeight: FontWeight.w700,
+        fontWeight: FontWeight.w500,
       );
     }
 
     static TextStyle SubHeadingText(){
       return TextStyle(
-        fontSize: 16,
+        fontSize: 14,
         color: color.primaryColor,
-        fontWeight: FontWeight.w600,
+        fontWeight: FontWeight.w500,
       );
     }
 

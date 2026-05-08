@@ -79,8 +79,13 @@ class GlobalScaffold extends StatelessWidget{
         child: ListView(
           padding: EdgeInsets.zero,
           children: [
-            DrawerHeader(
-              decoration: BoxDecoration(color: color.primaryColor),
+            Container(
+              height: 150,
+              padding: const EdgeInsets.only(left: 16, bottom: 14),
+              alignment: Alignment.bottomLeft,
+              decoration: BoxDecoration(
+                color: color.primaryColor,
+              ),
               child: Text(
                 "Menu",
                 style: AppText.HeadingTextWhite(),
