@@ -17,6 +17,7 @@ import 'package:deep_manage_app/View/Product/ViewProductScreen.dart';
 import 'package:deep_manage_app/View/ProductCategory/AddProductCategoryScreen.dart';
 import 'package:deep_manage_app/View/ProductCategory/ViewProductCategoryScreen.dart';
 import 'package:deep_manage_app/View/Purchase/AddPurchaseScreen.dart';
+import 'package:deep_manage_app/View/Report/ProfitLossReportScreen.dart';
 import 'package:deep_manage_app/View/Report/PurchaseReport.dart';
 import 'package:deep_manage_app/View/Report/SaleReport.dart';
 import 'package:deep_manage_app/View/Report/SupplierReport.dart';
@@ -152,6 +153,18 @@ class GlobalScaffold extends StatelessWidget{
                         context,
                         MaterialPageRoute(
                           builder: (_) => const ExpenseReport(),
+                        ),
+                      );
+                    }
+                ),
+                DrawerSubMenuItem(
+                    icon: Icons.remove_red_eye_outlined,
+                    title: "Profit Loss Report",
+                    onTap: (){
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => const ProfitLossReportScreen(),
                         ),
                       );
                     }

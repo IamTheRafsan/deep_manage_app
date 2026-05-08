@@ -2,6 +2,7 @@ import 'package:deep_manage_app/Model/LoginModel/LoginRequest.dart';
 import 'package:deep_manage_app/Model/LoginModel/LoginResponse.dart';
 import 'package:dio/dio.dart';
 import 'package:retrofit/http.dart';
+import 'package:retrofit/error_logger.dart';
 
 part 'AuthApi.g.dart';
 

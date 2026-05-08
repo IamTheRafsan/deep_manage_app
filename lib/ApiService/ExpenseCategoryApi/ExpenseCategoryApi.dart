@@ -1,6 +1,7 @@
 // lib/ApiService/ExpenseCategoryApi/ExpenseCategoryApi.dart
 import 'package:dio/dio.dart';
 import 'package:retrofit/http.dart';
+import 'package:retrofit/error_logger.dart';
 import 'package:deep_manage_app/Model/ExpenseCategory/ExpenseCategoryModel.dart';
 
 part 'ExpenseCategoryApi.g.dart';

@@ -6,6 +6,7 @@ import 'package:deep_manage_app/ApiService/ExpenseCategoryApi/ExpenseCategoryApi
 import 'package:deep_manage_app/ApiService/OutletApi/OutletApi.dart';
 import 'package:deep_manage_app/ApiService/PaymentTypeApi/PaymentTypeApi.dart';
 import 'package:deep_manage_app/ApiService/ProductCategoryApi/ProductCategoryApi.dart';
+import 'package:deep_manage_app/ApiService/ProfitLossReportApi/ProfitLossReportApi.dart';
 import 'package:deep_manage_app/ApiService/PurchaseApi/PurchaseApi.dart';
 import 'package:deep_manage_app/ApiService/PurchaseReport/PurchaseReportApi.dart';
 import 'package:deep_manage_app/ApiService/UserApi/UserApi.dart';
@@ -21,6 +22,7 @@ import 'package:deep_manage_app/Bloc/Outlet/OutletBloc.dart';
 import 'package:deep_manage_app/Bloc/PaymentType/PaymentTypeBloc.dart';
 import 'package:deep_manage_app/Bloc/Product/ProductBloc.dart';
 import 'package:deep_manage_app/Bloc/ProductCategory/ProductCategoryBloc.dart';
+import 'package:deep_manage_app/Bloc/ProfitLossReport/ProfitLossReportBloc.dart';
 import 'package:deep_manage_app/Bloc/PurchaseReport/PurchaseReportBloc.dart';
 import 'package:deep_manage_app/Bloc/SaleReport/SaleReportBloc.dart';
 import 'package:deep_manage_app/Bloc/SupplierReport/SupplierReportBloc.dart';
@@ -71,6 +73,7 @@ import 'Bloc/Purchase/PurchaseBloc.dart';
 import 'Bloc/Sale/SaleBloc.dart';
 import 'Bloc/User/UserBloc.dart';
 import 'Component/NavigationBar/CustomBottomNavigationBar.dart';
+import 'Repository/ProfitLossReportRepository.dart';
 import 'Repository/RoleRepository.dart';
 import 'Service/AuthGate.dart';
 import 'Service/GlobalBloc.dart';
@@ -112,6 +115,7 @@ class MyApp extends StatelessWidget {
     final supplierReportApi = SupplierReportApi(dio);
     final customerReportApi = CustomerReportApi(dio);
     final expenseReportApi = ExpenseReportApi(dio);
+    final profitLossReportApi = ProfitLossReportApi(dio);
 
     final authRepository = AuthRepository(authApi);
     final roleRepository = RoleRepository(roleApi);
@@ -135,6 +139,7 @@ class MyApp extends StatelessWidget {
     final supplierReportRepository = SupplierReportRepository(supplierReportApi: supplierReportApi);
     final customerReportRepository = CustomerReportRepository(customerReportApi: customerReportApi);
     final expenseReportRepository = ExpenseReportRepository(expenseReportApi: expenseReportApi);
+    final profitLossReportRepository = ProfitLossReportRepository(profitLossReportApi: profitLossReportApi);
 
 
     return MultiBlocProvider(
@@ -213,6 +218,9 @@ class MyApp extends StatelessWidget {
         ),
         BlocProvider(
           create: (context) => WeightWastageBloc(weightWastageRepository: weightWastageRepository),
+        ),
+        BlocProvider(
+          create: (context) => ProfitLossReportBloc(repository: profitLossReportRepository,),
         ),
       ],
         child: MaterialApp(

@@ -1,6 +1,7 @@
 // lib/ApiService/DepositCategoryApi/DepositCategoryApi.dart
 import 'package:dio/dio.dart';
 import 'package:retrofit/http.dart';
+import 'package:retrofit/error_logger.dart';
 import 'package:deep_manage_app/Model/DepositCategory/DepositCategoryModel.dart';
 
 part 'DepositCategoryApi.g.dart';
