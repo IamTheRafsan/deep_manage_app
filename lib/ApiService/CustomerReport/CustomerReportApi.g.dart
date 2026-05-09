@@ -20,9 +20,18 @@ class _CustomerReportApi implements CustomerReportApi {
   final ParseErrorLogger? errorLogger;
 
   @override
-  Future<List<CustomerReportModel>> getCustomerReport() async {
+  Future<List<CustomerReportModel>> getCustomerReport({
+    String? customerId,
+    String? startDate,
+    String? endDate,
+  }) async {
     final _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{
+      r'customerId': customerId,
+      r'startDate': startDate,
+      r'endDate': endDate,
+    };
+    queryParameters.removeWhere((k, v) => v == null);
     final _headers = <String, dynamic>{};
     const Map<String, dynamic>? _data = null;
     final _options = _setStreamType<List<CustomerReportModel>>(
@@ -42,6 +51,45 @@ class _CustomerReportApi implements CustomerReportApi {
           .map(
             (dynamic i) =>
                 CustomerReportModel.fromJson(i as Map<String, dynamic>),
+          )
+          .toList();
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options, response: _result);
+      rethrow;
+    }
+    return _value;
+  }
+
+  @override
+  Future<List<CustomerSummaryModel>> getCustomerSummaryReport({
+    String? startDate,
+    String? endDate,
+  }) async {
+    final _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{
+      r'startDate': startDate,
+      r'endDate': endDate,
+    };
+    queryParameters.removeWhere((k, v) => v == null);
+    final _headers = <String, dynamic>{};
+    const Map<String, dynamic>? _data = null;
+    final _options = _setStreamType<List<CustomerSummaryModel>>(
+      Options(method: 'GET', headers: _headers, extra: _extra)
+          .compose(
+            _dio.options,
+            '/customer-report/summary',
+            queryParameters: queryParameters,
+            data: _data,
+          )
+          .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
+    );
+    final _result = await _dio.fetch<List<dynamic>>(_options);
+    late List<CustomerSummaryModel> _value;
+    try {
+      _value = _result.data!
+          .map(
+            (dynamic i) =>
+                CustomerSummaryModel.fromJson(i as Map<String, dynamic>),
           )
           .toList();
     } on Object catch (e, s) {
