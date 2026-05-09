@@ -1,4 +1,4 @@
-import 'package:deep_manage_app/Model/Report/CustomerReportModel.dart';
+import 'package:deep_manage_app/Model/customerReport/CustomerReportModel.dart';
 
 abstract class CustomerReportState {}
 

@@ -1,7 +1,9 @@
 import 'package:deep_manage_app/Component/GlobalScaffold/GlobalScaffold.dart';
 import 'package:deep_manage_app/Component/Cards/InfoCard.dart';
+import 'package:deep_manage_app/Component/Report/ReportHeaderCard.dart';
+import 'package:deep_manage_app/Component/Report/ReportSectionTitle.dart';
 import 'package:deep_manage_app/Styles/AppText.dart';
-import 'package:deep_manage_app/Styles/Color.dart';
+// import 'package:deep_manage_app/Styles/Color.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -38,17 +40,12 @@ class _ProfitLossReportScreenState extends State<ProfitLossReportScreen> {
       body: BlocBuilder<ProfitLossReportBloc, ProfitLossReportState>(
         builder: (context, state) {
           if (state is ProfitLossReportLoading) {
-            return const Center(
-              child: CircularProgressIndicator(),
-            );
+            return const Center(child: CircularProgressIndicator());
           }
 
           if (state is ProfitLossReportError) {
             return Center(
-              child: Text(
-                state.message,
-                style: AppText.BodyText(),
-              ),
+              child: Text(state.message, style: AppText.BodyText()),
             );
           }
 
@@ -64,10 +61,7 @@ class _ProfitLossReportScreenState extends State<ProfitLossReportScreen> {
 
                   const SizedBox(height: 28),
 
-                  Text(
-                    "Financial Summary",
-                    style: AppText.SubHeadingText(),
-                  ),
+                  const ReportSectionTitle(title: "Financial Summary"),
                   const SizedBox(height: 16),
 
                   InfoCard(
@@ -113,10 +107,7 @@ class _ProfitLossReportScreenState extends State<ProfitLossReportScreen> {
 
                   const SizedBox(height: 28),
 
-                  Text(
-                    "Profit Details",
-                    style: AppText.SubHeadingText(),
-                  ),
+                  const ReportSectionTitle(title: "Profit Details"),
                   const SizedBox(height: 16),
 
                   InfoCard(
@@ -170,9 +161,7 @@ class _ProfitLossReportScreenState extends State<ProfitLossReportScreen> {
             );
           }
 
-          return const Center(
-            child: Text("No profit loss report available"),
-          );
+          return const Center(child: Text("No profit loss report available"));
         },
       ),
     );
@@ -180,54 +169,16 @@ class _ProfitLossReportScreenState extends State<ProfitLossReportScreen> {
 
   Widget _headerCard(ProfitLossReportModel report) {
     final bool isProfit = report.netProfit >= 0;
+    final Color statusColor = isProfit ? Colors.green : Colors.red;
 
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
-        color: color.cardBackgroundColor,
-        borderRadius: BorderRadius.circular(8),
-        border: Border.all(
-          color: isProfit ? Colors.green : Colors.red,
-        ),
-      ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          Container(
-            padding: const EdgeInsets.all(12),
-            decoration: BoxDecoration(
-              color: isProfit ? Colors.green : Colors.red,
-              shape: BoxShape.circle,
-            ),
-            child: Icon(
-              isProfit
-                  ? Icons.trending_up_outlined
-                  : Icons.trending_down_outlined,
-              color: Colors.white,
-              size: 24,
-            ),
-          ),
-          const SizedBox(width: 16),
-
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  isProfit ? "Net Profit" : "Net Loss",
-                  style: AppText.BodyText(),
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  _money(report.netProfit),
-                  style: AppText.HeadingText(),
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
+    return ReportHeaderCard(
+      icon: isProfit
+          ? Icons.trending_up_outlined
+          : Icons.trending_down_outlined,
+      title: isProfit ? "Net Profit" : "Net Loss",
+      value: _money(report.netProfit),
+      borderColor: statusColor,
+      iconBackgroundColor: statusColor,
     );
   }
 
@@ -239,18 +190,11 @@ class _ProfitLossReportScreenState extends State<ProfitLossReportScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          title,
-          style: AppText.SubHeadingText(),
-        ),
+        ReportSectionTitle(title: title),
         const SizedBox(height: 12),
 
         if (items.isEmpty)
-          InfoCard(
-            icon: icon,
-            title: title,
-            value: "No data found",
-          )
+          InfoCard(icon: icon, title: title, value: "No data found")
         else
           Column(
             children: items.map((item) {
@@ -260,7 +204,7 @@ class _ProfitLossReportScreenState extends State<ProfitLossReportScreen> {
                   icon: icon,
                   title: item.categoryName,
                   value:
-                  "${_money(item.totalAmount)} • ${item.count} transactions",
+                      "${_money(item.totalAmount)} • ${item.count} transactions",
                 ),
               );
             }).toList(),
