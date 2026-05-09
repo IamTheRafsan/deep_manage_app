@@ -18,12 +18,12 @@ import 'package:deep_manage_app/View/ProductCategory/AddProductCategoryScreen.da
 import 'package:deep_manage_app/View/ProductCategory/ViewProductCategoryScreen.dart';
 import 'package:deep_manage_app/View/Purchase/AddPurchaseScreen.dart';
 import 'package:deep_manage_app/View/Report/ProfitLossReportScreen.dart';
-import 'package:deep_manage_app/View/Report/PurchaseReport.dart';
-import 'package:deep_manage_app/View/Report/SaleReport.dart';
+import 'package:deep_manage_app/View/Report/PurchaseReportScreen.dart';
+import 'package:deep_manage_app/View/Report/SaleReportScreen.dart';
 import 'package:deep_manage_app/View/Report/StockReportScreen.dart';
 import 'package:deep_manage_app/View/Report/SupplierReport.dart';
-import 'package:deep_manage_app/View/Report/CustomerReport.dart';
-import 'package:deep_manage_app/View/Report/ExpenseReport.dart';
+import 'package:deep_manage_app/View/Report/CustomerReportScreen.dart';
+import 'package:deep_manage_app/View/Report/ExpenseReportScreen.dart';
 import 'package:deep_manage_app/View/Role/ViewRoleScreen.dart';
 import 'package:deep_manage_app/View/Sale/AddSaleScreen.dart';
 import 'package:deep_manage_app/View/Sale/ViewSaleScreen.dart';

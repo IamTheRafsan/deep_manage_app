@@ -1,4 +1,4 @@
-import 'package:deep_manage_app/Model/Report/PurchaseReportModel.dart';
+import 'package:deep_manage_app/Model/PurchaseReport/PurchaseReportModel.dart';
 
 abstract class PurchaseReportState {}
 
