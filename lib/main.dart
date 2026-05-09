@@ -9,6 +9,7 @@ import 'package:deep_manage_app/ApiService/ProductCategoryApi/ProductCategoryApi
 import 'package:deep_manage_app/ApiService/ProfitLossReportApi/ProfitLossReportApi.dart';
 import 'package:deep_manage_app/ApiService/PurchaseApi/PurchaseApi.dart';
 import 'package:deep_manage_app/ApiService/PurchaseReport/PurchaseReportApi.dart';
+import 'package:deep_manage_app/ApiService/StockReportApi/StockReportApi.dart';
 import 'package:deep_manage_app/ApiService/UserApi/UserApi.dart';
 import 'package:deep_manage_app/ApiService/WarehouseApi/WarehouseApi.dart';
 import 'package:deep_manage_app/ApiService/WeightLessApi/WeightLessApi.dart';
@@ -25,6 +26,7 @@ import 'package:deep_manage_app/Bloc/ProductCategory/ProductCategoryBloc.dart';
 import 'package:deep_manage_app/Bloc/ProfitLossReport/ProfitLossReportBloc.dart';
 import 'package:deep_manage_app/Bloc/PurchaseReport/PurchaseReportBloc.dart';
 import 'package:deep_manage_app/Bloc/SaleReport/SaleReportBloc.dart';
+import 'package:deep_manage_app/Bloc/StockReport/StockReportBloc.dart';
 import 'package:deep_manage_app/Bloc/SupplierReport/SupplierReportBloc.dart';
 import 'package:deep_manage_app/Bloc/CustomerReport/CustomerReportBloc.dart';
 import 'package:deep_manage_app/Bloc/ExpenseReport/ExpenseReportBloc.dart';
@@ -75,6 +77,7 @@ import 'Bloc/User/UserBloc.dart';
 import 'Component/NavigationBar/CustomBottomNavigationBar.dart';
 import 'Repository/ProfitLossReportRepository.dart';
 import 'Repository/RoleRepository.dart';
+import 'Repository/StockReportRepository.dart';
 import 'Service/AuthGate.dart';
 import 'Service/GlobalBloc.dart';
 
@@ -116,6 +119,7 @@ class MyApp extends StatelessWidget {
     final customerReportApi = CustomerReportApi(dio);
     final expenseReportApi = ExpenseReportApi(dio);
     final profitLossReportApi = ProfitLossReportApi(dio);
+    final stockReportApi = StockReportApi(dio);
 
     final authRepository = AuthRepository(authApi);
     final roleRepository = RoleRepository(roleApi);
@@ -140,7 +144,7 @@ class MyApp extends StatelessWidget {
     final customerReportRepository = CustomerReportRepository(customerReportApi: customerReportApi);
     final expenseReportRepository = ExpenseReportRepository(expenseReportApi: expenseReportApi);
     final profitLossReportRepository = ProfitLossReportRepository(profitLossReportApi: profitLossReportApi);
-
+    final stockReportRepository = StockReportRepository(stockReportApi: stockReportApi,);
 
     return MultiBlocProvider(
       providers: [
@@ -221,6 +225,9 @@ class MyApp extends StatelessWidget {
         ),
         BlocProvider(
           create: (context) => ProfitLossReportBloc(repository: profitLossReportRepository,),
+        ),
+        BlocProvider(
+          create: (context) => StockReportBloc(stockReportRepository: stockReportRepository,),
         ),
       ],
         child: MaterialApp(
