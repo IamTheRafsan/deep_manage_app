@@ -1,4 +1,4 @@
-import 'package:deep_manage_app/Model/Report/ExpenseReportModel.dart';
+import 'package:deep_manage_app/Model/ExpenseReport/ExpenseReportModel.dart';
 
 abstract class ExpenseReportState {}
 
