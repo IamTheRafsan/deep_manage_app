@@ -44,6 +44,8 @@ import '../../View/Expense/AddExpenseScreen.dart';
 import '../../View/Product/AddProductScreen.dart';
 import '../../View/Purchase/ViewPurchaseScreen.dart';
 import '../../View/Role/AddRoleScreen.dart';
+import '../../View/SaleReturn/AddSaleReturnScreen.dart';
+import '../../View/SaleReturn/ViewSaleReturnScreen.dart';
 import '../../View/User/ViewUserScreen.dart';
 import '../AppBar/CustomAppBar.dart';
 import '../NavigationBar/CustomBottomNavigationBar.dart';
@@ -627,6 +629,38 @@ class GlobalScaffold extends StatelessWidget{
                         context,
                         MaterialPageRoute(
                           builder: (_) => const AddSaleScreen(),
+                        ),
+                      );
+                    }
+                ),
+              ],
+            ),
+
+            //Sale Return
+            DrawerExpansionTile(
+              icon: Icons.attach_money_rounded,
+              title: 'Sale Return',
+              children: [
+                DrawerSubMenuItem(
+                    icon: Icons.remove_red_eye_outlined,
+                    title: "View Sale Return",
+                    onTap: (){
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => const ViewSaleReturnScreen(),
+                        ),
+                      );
+                    }
+                ),
+                DrawerSubMenuItem(
+                    icon: Icons.add_box_outlined,
+                    title: "Add Sale Return",
+                    onTap: (){
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => const AddSaleReturnScreen(),
                         ),
                       );
                     }

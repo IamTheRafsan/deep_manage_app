@@ -56,10 +56,35 @@ class SaleModel {
       items = (json['saleItem'] as List).map((item) {
         final product = item['product'] ?? {};
         return {
+          'id': item['id']?.toString() ?? '',
+          'saleItemId': item['id']?.toString() ?? '',
+
           'productId': product['id']?.toString() ?? '',
-          'productName': product['name']?.toString() ?? 'Unknown Product',
-          'quantity': (item['quantity'] ?? 0).toDouble(),
-          'salePrice': (item['price'] ?? 0).toDouble(),
+
+          'productName':
+          product['name']?.toString() ??
+              'Unknown Product',
+
+          'productCode':
+          product['code']?.toString() ?? '',
+
+          'quantity':
+          double.tryParse(
+            (item['quantity'] ?? 0).toString(),
+          ) ??
+              0.0,
+
+          'salePrice':
+          double.tryParse(
+            (item['price'] ?? 0).toString(),
+          ) ??
+              0.0,
+
+          'price':
+          double.tryParse(
+            (item['price'] ?? 0).toString(),
+          ) ??
+              0.0,
         };
       }).toList().cast<Map<String, dynamic>>();
     }

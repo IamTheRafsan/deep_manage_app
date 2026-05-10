@@ -66,6 +66,7 @@ import 'ApiService/ProductApi/ProductApi.dart';
 import 'ApiService/RoleApi/RoleApi.dart';
 import 'ApiService/SaleApi/SaleApi.dart';
 import 'ApiService/SaleReport/SaleReportApi.dart';
+import 'ApiService/SaleReturnApi/SaleReturnApi.dart';
 import 'ApiService/SupplierReport/SupplierReportApi.dart';
 import 'ApiService/CustomerReport/CustomerReportApi.dart';
 import 'ApiService/ExpenseReport/ExpenseReportApi.dart';
@@ -73,10 +74,12 @@ import 'ApiService/WeightWastageApi/WeightWastageApi.dart';
 import 'Bloc/Authentication/AuthEvent.dart';
 import 'Bloc/Purchase/PurchaseBloc.dart';
 import 'Bloc/Sale/SaleBloc.dart';
+import 'Bloc/SaleReturn/SaleReturnBloc.dart';
 import 'Bloc/User/UserBloc.dart';
 import 'Component/NavigationBar/CustomBottomNavigationBar.dart';
 import 'Repository/ProfitLossReportRepository.dart';
 import 'Repository/RoleRepository.dart';
+import 'Repository/SaleReturnRepository.dart';
 import 'Repository/StockReportRepository.dart';
 import 'Service/AuthGate.dart';
 import 'Service/GlobalBloc.dart';
@@ -111,6 +114,7 @@ class MyApp extends StatelessWidget {
     final paymentTypeApi = PaymentTypeApi(dio);
     final purchaseApi = PurchaseApi(dio);
     final saleApi = SaleApi(dio);
+    final saleReturnApi = SaleReturnApi(dio);
     final weightLessApi = WeightLessApi(dio);
     final weightWastageApi = WeightWastageApi(dio);
     final purchaseReportApi = PurchaseReportApi(dio);
@@ -136,6 +140,7 @@ class MyApp extends StatelessWidget {
     final paymentTypeRepository = PaymentTypeRepository(paymentTypeApi: paymentTypeApi);
     final purchaseRepository = PurchaseRepository(purchaseApi: purchaseApi);
     final saleRepository = SaleRepository(saleApi: saleApi);
+    final saleReturnRepository = SaleReturnRepository(saleReturnApi: saleReturnApi);
     final weightLessRepository = WeightLessRepository(weightLessApi: weightLessApi);
     final weightWastageRepository = WeightWastageRepository(weightWastageApi: weightWastageApi);
     final purchaseReportRepository = PurchaseReportRepository(purchaseReportApi: purchaseReportApi);
@@ -144,7 +149,7 @@ class MyApp extends StatelessWidget {
     final customerReportRepository = CustomerReportRepository(customerReportApi: customerReportApi);
     final expenseReportRepository = ExpenseReportRepository(expenseReportApi: expenseReportApi);
     final profitLossReportRepository = ProfitLossReportRepository(profitLossReportApi: profitLossReportApi);
-    final stockReportRepository = StockReportRepository(stockReportApi: stockReportApi,);
+    final stockReportRepository = StockReportRepository(stockReportApi: stockReportApi);
 
     return MultiBlocProvider(
       providers: [
@@ -216,6 +221,9 @@ class MyApp extends StatelessWidget {
         ),
         BlocProvider(
           create: (context) => SaleBloc(saleRepository: saleRepository),
+        ),
+        BlocProvider(
+          create: (context) => SaleReturnBloc(saleReturnRepository: saleReturnRepository),
         ),
         BlocProvider(
           create: (context) => WeightLessBloc(weightLessRepository: weightLessRepository),

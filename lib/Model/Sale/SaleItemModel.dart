@@ -3,7 +3,9 @@ class SaleItemModel {
   final String saleId;
   final String productId;
   final double quantity;
-  final double? price;
+  final double price;
+  final String? productName;
+  final String? productCode;
 
   SaleItemModel({
     required this.id,
@@ -11,15 +13,36 @@ class SaleItemModel {
     required this.productId,
     required this.quantity,
     required this.price,
+    this.productName,
+    this.productCode,
   });
 
   factory SaleItemModel.fromJson(Map<String, dynamic> json) {
     return SaleItemModel(
-      id: json['id']?.toString() ?? '',
-      saleId: json['saleId']?.toString() ?? '',
-      productId: json['productId']?.toString() ?? '',
-      quantity: json['quantity'] != null ? double.tryParse(json['quantity'].toString()) ?? 0.0 : 0.0,
-      price: json['price'] != null ? double.tryParse(json['price'].toString()) : null,
+      id: (json['id'] ?? json['saleItemId'] ?? json['sale_item_id'] ?? '').toString(),
+
+      saleId: (json['saleId'] ?? json['sale_id'] ?? '').toString(),
+
+      productId: (json['productId'] ?? json['product_id'] ?? '').toString(),
+
+      quantity: double.tryParse(
+        (json['quantity'] ?? 0).toString(),
+      ) ??
+          0.0,
+
+      price: double.tryParse(
+        (json['price'] ?? json['salePrice'] ?? json['sale_price'] ?? 0)
+            .toString(),
+      ) ??
+          0.0,
+
+      productName: json['productName'] ??
+          json['product_name'] ??
+          json['name'],
+
+      productCode: json['productCode'] ??
+          json['product_code'] ??
+          json['code'],
     );
   }
 
@@ -29,7 +52,9 @@ class SaleItemModel {
       'saleId': saleId,
       'productId': productId,
       'quantity': quantity,
-      'salePrice': price,
+      'price': price,
+      'productName': productName,
+      'productCode': productCode,
     };
   }
 }
