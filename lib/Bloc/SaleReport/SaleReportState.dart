@@ -1,19 +1,36 @@
-import 'package:deep_manage_app/Model/Report/SaleReportModel.dart';
+import 'package:equatable/equatable.dart';
 
-abstract class SaleReportState {}
+import '../../Model/SaleReport/SaleReportModel.dart';
 
-class SaleReportInitial extends SaleReportState {}
+abstract class SaleReportState extends Equatable {
+  const SaleReportState();
 
-class SaleReportLoading extends SaleReportState {}
+  @override
+  List<Object?> get props => [];
+}
+
+class SaleReportInitial extends SaleReportState {
+  const SaleReportInitial();
+}
+
+class SaleReportLoading extends SaleReportState {
+  const SaleReportLoading();
+}
 
 class SaleReportLoaded extends SaleReportState {
-  final SaleReportModel report;
+  final SaleReportResponseModel report;
 
-  SaleReportLoaded(this.report);
+  const SaleReportLoaded(this.report);
+
+  @override
+  List<Object?> get props => [report];
 }
 
 class SaleReportError extends SaleReportState {
   final String message;
 
-  SaleReportError(this.message);
+  const SaleReportError(this.message);
+
+  @override
+  List<Object?> get props => [message];
 }

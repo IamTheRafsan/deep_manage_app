@@ -119,7 +119,7 @@ class GlobalScaffold extends StatelessWidget{
                       Navigator.push(
                         context,
                         MaterialPageRoute(
-                          builder: (_) => const SaleReport(),
+                          builder: (_) => const SaleReportScreen(),
                         ),
                       );
                     }
