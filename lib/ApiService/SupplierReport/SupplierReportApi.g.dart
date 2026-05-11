@@ -20,12 +20,23 @@ class _SupplierReportApi implements SupplierReportApi {
   final ParseErrorLogger? errorLogger;
 
   @override
-  Future<List<SupplierReportModel>> getSupplierReport() async {
+  Future<List<SupplierReportDetailsModel>> getSupplierReportDetails({
+    String? supplierId,
+    int? productId,
+    String? startDate,
+    String? endDate,
+  }) async {
     final _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{
+      r'supplierId': supplierId,
+      r'productId': productId,
+      r'startDate': startDate,
+      r'endDate': endDate,
+    };
+    queryParameters.removeWhere((k, v) => v == null);
     final _headers = <String, dynamic>{};
     const Map<String, dynamic>? _data = null;
-    final _options = _setStreamType<List<SupplierReportModel>>(
+    final _options = _setStreamType<List<SupplierReportDetailsModel>>(
       Options(method: 'GET', headers: _headers, extra: _extra)
           .compose(
             _dio.options,
@@ -36,12 +47,55 @@ class _SupplierReportApi implements SupplierReportApi {
           .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
     );
     final _result = await _dio.fetch<List<dynamic>>(_options);
-    late List<SupplierReportModel> _value;
+    late List<SupplierReportDetailsModel> _value;
     try {
       _value = _result.data!
           .map(
             (dynamic i) =>
-                SupplierReportModel.fromJson(i as Map<String, dynamic>),
+                SupplierReportDetailsModel.fromJson(i as Map<String, dynamic>),
+          )
+          .toList();
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options, response: _result);
+      rethrow;
+    }
+    return _value;
+  }
+
+  @override
+  Future<List<SupplierReportSummaryModel>> getSupplierReportSummary({
+    String? supplierId,
+    int? productId,
+    String? startDate,
+    String? endDate,
+  }) async {
+    final _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{
+      r'supplierId': supplierId,
+      r'productId': productId,
+      r'startDate': startDate,
+      r'endDate': endDate,
+    };
+    queryParameters.removeWhere((k, v) => v == null);
+    final _headers = <String, dynamic>{};
+    const Map<String, dynamic>? _data = null;
+    final _options = _setStreamType<List<SupplierReportSummaryModel>>(
+      Options(method: 'GET', headers: _headers, extra: _extra)
+          .compose(
+            _dio.options,
+            '/supplier-report/summary',
+            queryParameters: queryParameters,
+            data: _data,
+          )
+          .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
+    );
+    final _result = await _dio.fetch<List<dynamic>>(_options);
+    late List<SupplierReportSummaryModel> _value;
+    try {
+      _value = _result.data!
+          .map(
+            (dynamic i) =>
+                SupplierReportSummaryModel.fromJson(i as Map<String, dynamic>),
           )
           .toList();
     } on Object catch (e, s) {

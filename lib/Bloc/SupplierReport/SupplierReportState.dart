@@ -1,4 +1,4 @@
-import 'package:deep_manage_app/Model/Report/SupplierReportModel.dart';
+import '../../Model/SupplierReport/SupplierReportModel.dart';
 
 abstract class SupplierReportState {}
 
@@ -6,10 +6,16 @@ class SupplierReportInitial extends SupplierReportState {}
 
 class SupplierReportLoading extends SupplierReportState {}
 
-class SupplierReportLoaded extends SupplierReportState {
-  final List<SupplierReportModel> report;
+class SupplierReportDetailsLoaded extends SupplierReportState {
+  final List<SupplierReportDetailsModel> details;
 
-  SupplierReportLoaded(this.report);
+  SupplierReportDetailsLoaded(this.details);
+}
+
+class SupplierReportSummaryLoaded extends SupplierReportState {
+  final List<SupplierReportSummaryModel> summary;
+
+  SupplierReportSummaryLoaded(this.summary);
 }
 
 class SupplierReportError extends SupplierReportState {
