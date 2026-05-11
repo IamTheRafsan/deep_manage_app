@@ -3,13 +3,14 @@ import 'package:deep_manage_app/Component/Cards/InfoCard.dart';
 import 'package:deep_manage_app/Component/Report/ReportHeaderCard.dart';
 import 'package:deep_manage_app/Component/Report/ReportSectionTitle.dart';
 import 'package:deep_manage_app/Styles/AppText.dart';
-// import 'package:deep_manage_app/Styles/Color.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../Bloc/ProfitLossReport/ProfitLossReportBloc.dart';
 import '../../Bloc/ProfitLossReport/ProfitLossReportState.dart';
 import '../../Bloc/ProfitLossReport/ProfitLossReportEvent.dart';
+import '../../Component/Buttons/PrimaryButton.dart';
+import '../../Component/Inputs/TextInputField.dart';
 import '../../Model/ProfitLossReport/ProfitLossReportModel.dart';
 
 class ProfitLossReportScreen extends StatefulWidget {
@@ -20,6 +21,10 @@ class ProfitLossReportScreen extends StatefulWidget {
 }
 
 class _ProfitLossReportScreenState extends State<ProfitLossReportScreen> {
+  final TextEditingController _startDateController = TextEditingController();
+  final TextEditingController _endDateController = TextEditingController();
+  final TextEditingController _outletIdController = TextEditingController();
+
   @override
   void initState() {
     super.initState();
@@ -28,6 +33,48 @@ class _ProfitLossReportScreenState extends State<ProfitLossReportScreen> {
 
   String _money(double value) {
     return "৳ ${value.toStringAsFixed(2)}";
+  }
+
+  void _loadReport() {
+    final startDate = _startDateController.text.trim();
+    final endDate = _endDateController.text.trim();
+    final outletIdText = _outletIdController.text.trim();
+
+    final hasDate = startDate.isNotEmpty && endDate.isNotEmpty;
+    final hasOutlet = outletIdText.isNotEmpty;
+
+    if (hasDate && hasOutlet) {
+      context.read<ProfitLossReportBloc>().add(
+        LoadProfitLossByDateAndOutlet(
+          startDate: startDate,
+          endDate: endDate,
+          outletId: int.parse(outletIdText),
+        ),
+      );
+    } else if (hasDate) {
+      context.read<ProfitLossReportBloc>().add(
+        LoadProfitLossByDate(
+          startDate: startDate,
+          endDate: endDate,
+        ),
+      );
+    } else if (hasOutlet) {
+      context.read<ProfitLossReportBloc>().add(
+        LoadProfitLossByOutlet(
+          int.parse(outletIdText),
+        ),
+      );
+    } else {
+      context.read<ProfitLossReportBloc>().add(LoadOverallProfitLoss());
+    }
+  }
+
+  void _clearFilter() {
+    _startDateController.clear();
+    _endDateController.clear();
+    _outletIdController.clear();
+
+    context.read<ProfitLossReportBloc>().add(LoadOverallProfitLoss());
   }
 
   @override
@@ -57,6 +104,10 @@ class _ProfitLossReportScreenState extends State<ProfitLossReportScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  _filterCard(),
+
+                  const SizedBox(height: 24),
+
                   _headerCard(report),
 
                   const SizedBox(height: 28),
@@ -167,6 +218,63 @@ class _ProfitLossReportScreenState extends State<ProfitLossReportScreen> {
     );
   }
 
+  Widget _filterCard() {
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        border: Border.all(color: Colors.grey.shade300),
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text("Filter Report", style: AppText.SubHeadingText()),
+          const SizedBox(height: 16),
+
+          TextInputField(
+            controller: _startDateController,
+            label: "Start Date",
+            hintText: "YYYY-MM-DD",
+          ),
+          const SizedBox(height: 12),
+
+          TextInputField(
+            controller: _endDateController,
+            label: "End Date",
+            hintText: "YYYY-MM-DD",
+          ),
+          const SizedBox(height: 12),
+
+          TextInputField(
+            controller: _outletIdController,
+            label: "Outlet ID",
+            hintText: "Enter outlet id",
+            keyboardType: TextInputType.number,
+          ),
+          const SizedBox(height: 16),
+
+          Row(
+            children: [
+              Expanded(
+                child: PrimaryButton(
+                  text: "Apply Filter",
+                  onPressed: _loadReport,
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: OutlinedButton(
+                  onPressed: _clearFilter,
+                  child: const Text("Clear"),
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
   Widget _headerCard(ProfitLossReportModel report) {
     final bool isProfit = report.netProfit >= 0;
     final Color statusColor = isProfit ? Colors.green : Colors.red;
@@ -194,7 +302,11 @@ class _ProfitLossReportScreenState extends State<ProfitLossReportScreen> {
         const SizedBox(height: 12),
 
         if (items.isEmpty)
-          InfoCard(icon: icon, title: title, value: "No data found")
+          InfoCard(
+            icon: icon,
+            title: title,
+            value: "No data found",
+          )
         else
           Column(
             children: items.map((item) {
@@ -204,12 +316,20 @@ class _ProfitLossReportScreenState extends State<ProfitLossReportScreen> {
                   icon: icon,
                   title: item.categoryName,
                   value:
-                      "${_money(item.totalAmount)} • ${item.count} transactions",
+                  "${_money(item.totalAmount)} • ${item.count} transactions",
                 ),
               );
             }).toList(),
           ),
       ],
     );
+  }
+
+  @override
+  void dispose() {
+    _startDateController.dispose();
+    _endDateController.dispose();
+    _outletIdController.dispose();
+    super.dispose();
   }
 }
