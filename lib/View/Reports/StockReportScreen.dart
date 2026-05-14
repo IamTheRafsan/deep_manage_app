@@ -90,7 +90,7 @@ class _StockReportScreenState extends State<StockReportScreen> {
   @override
   Widget build(BuildContext context) {
     return GlobalScaffold(
-      title: "Stock Report",
+      title: "Stock Reports",
       onBackPressed: () {
         Navigator.of(context).pop();
       },
@@ -121,7 +121,7 @@ class _StockReportScreenState extends State<StockReportScreen> {
 
                         const SizedBox(height: 28),
 
-                        const ReportSectionTitle(title: "Filter Report"),
+                        const ReportSectionTitle(title: "Filter Reports"),
                         const SizedBox(height: 12),
 
                         _filterCard(),

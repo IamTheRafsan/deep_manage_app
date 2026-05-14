@@ -237,7 +237,7 @@ class _ExpenseReportState extends State<ExpenseReport> {
   @override
   Widget build(BuildContext context) {
     return GlobalScaffold(
-      title: "Expense Report",
+      title: "Expense Reports",
       onBackPressed: () {
         Navigator.of(context).pop();
       },
@@ -265,7 +265,7 @@ class _ExpenseReportState extends State<ExpenseReport> {
 
                   const SizedBox(height: 28),
 
-                  const ReportSectionTitle(title: "Filter Report"),
+                  const ReportSectionTitle(title: "Filter Reports"),
                   const SizedBox(height: 12),
 
                   _filterCard(),

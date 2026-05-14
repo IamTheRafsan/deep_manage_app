@@ -9,12 +9,12 @@ class ProfitLossReportRepository {
     required this.profitLossReportApi,
   });
 
-  //Overall Report
+  //Overall Reports
   Future<ProfitLossReportModel> getOverallProfitLoss() {
     return profitLossReportApi.getOverallProfitLoss();
   }
 
-  //Date Range Report
+  //Date Range Reports
   Future<ProfitLossReportModel> getProfitLossByDateRange({
     required String startDate,
     required String endDate,
@@ -25,7 +25,7 @@ class ProfitLossReportRepository {
     );
   }
 
-  //Outlet Report
+  //Outlet Reports
   Future<ProfitLossReportModel> getProfitLossByOutlet({
     required int outletId,
   }) {
@@ -34,7 +34,7 @@ class ProfitLossReportRepository {
     );
   }
 
-  //Date + Outlet Report
+  //Date + Outlet Reports
   Future<ProfitLossReportModel> getProfitLossByDateAndOutlet({
     required String startDate,
     required String endDate,

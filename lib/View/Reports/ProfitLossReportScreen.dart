@@ -80,7 +80,7 @@ class _ProfitLossReportScreenState extends State<ProfitLossReportScreen> {
   @override
   Widget build(BuildContext context) {
     return GlobalScaffold(
-      title: "Profit & Loss Report",
+      title: "Profit & Loss Reports",
       onBackPressed: () {
         Navigator.of(context).pop();
       },
@@ -228,7 +228,7 @@ class _ProfitLossReportScreenState extends State<ProfitLossReportScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text("Filter Report", style: AppText.SubHeadingText()),
+          Text("Filter Reports", style: AppText.SubHeadingText()),
           const SizedBox(height: 16),
 
           TextInputField(

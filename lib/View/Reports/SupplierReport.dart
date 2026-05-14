@@ -175,7 +175,7 @@ class _SupplierReportScreenState extends State<SupplierReportScreen> {
   @override
   Widget build(BuildContext context) {
     return GlobalScaffold(
-      title: "Supplier Report",
+      title: "Supplier Reports",
       onBackPressed: () {
         Navigator.of(context).pop();
       },
@@ -378,13 +378,13 @@ class _SupplierReportScreenState extends State<SupplierReportScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text("Filter Report", style: AppText.SubHeadingText()),
+          Text("Filter Reports", style: AppText.SubHeadingText()),
           const SizedBox(height: 16),
 
           DropdownButtonFormField<String>(
             value: _selectedReportType,
             decoration: InputDecoration(
-              labelText: "Report Type",
+              labelText: "Reports Type",
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(12),
               ),

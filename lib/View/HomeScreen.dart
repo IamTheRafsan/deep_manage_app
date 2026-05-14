@@ -664,7 +664,7 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
       QuickAction(
         icon: Icons.assessment,
-        label: 'Generate Report',
+        label: 'Generate Reports',
         color: Colors.orange,
       ),
     ];

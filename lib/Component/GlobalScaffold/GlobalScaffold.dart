@@ -17,13 +17,13 @@ import 'package:deep_manage_app/View/Product/ViewProductScreen.dart';
 import 'package:deep_manage_app/View/ProductCategory/AddProductCategoryScreen.dart';
 import 'package:deep_manage_app/View/ProductCategory/ViewProductCategoryScreen.dart';
 import 'package:deep_manage_app/View/Purchase/AddPurchaseScreen.dart';
-import 'package:deep_manage_app/View/Report/ProfitLossReportScreen.dart';
-import 'package:deep_manage_app/View/Report/PurchaseReportScreen.dart';
-import 'package:deep_manage_app/View/Report/SaleReportScreen.dart';
-import 'package:deep_manage_app/View/Report/StockReportScreen.dart';
-import 'package:deep_manage_app/View/Report/SupplierReport.dart';
-import 'package:deep_manage_app/View/Report/CustomerReportScreen.dart';
-import 'package:deep_manage_app/View/Report/ExpenseReportScreen.dart';
+import 'package:deep_manage_app/View/Reports/ProfitLossReportScreen.dart';
+import 'package:deep_manage_app/View/Reports/PurchaseReportScreen.dart';
+import 'package:deep_manage_app/View/Reports/SaleReportScreen.dart';
+import 'package:deep_manage_app/View/Reports/StockReportScreen.dart';
+import 'package:deep_manage_app/View/Reports/SupplierReport.dart';
+import 'package:deep_manage_app/View/Reports/CustomerReportScreen.dart';
+import 'package:deep_manage_app/View/Reports/ExpenseReportScreen.dart';
 import 'package:deep_manage_app/View/Role/ViewRoleScreen.dart';
 import 'package:deep_manage_app/View/Sale/AddSaleScreen.dart';
 import 'package:deep_manage_app/View/Sale/ViewSaleScreen.dart';
@@ -98,11 +98,11 @@ class GlobalScaffold extends StatelessWidget{
             // Report
             DrawerExpansionTile(
               icon: Icons.bar_chart_rounded,
-              title: 'Report',
+              title: 'Reports',
               children: [
                 DrawerSubMenuItem(
                     icon: Icons.remove_red_eye_outlined,
-                    title: "Purchase Report",
+                    title: "Purchase Reports",
                     onTap: (){
                       Navigator.push(
                         context,
@@ -114,7 +114,7 @@ class GlobalScaffold extends StatelessWidget{
                 ),
                 DrawerSubMenuItem(
                     icon: Icons.remove_red_eye_outlined,
-                    title: "Sale Report",
+                    title: "Sale Reports",
                     onTap: (){
                       Navigator.push(
                         context,
@@ -126,7 +126,7 @@ class GlobalScaffold extends StatelessWidget{
                 ),
                 DrawerSubMenuItem(
                     icon: Icons.remove_red_eye_outlined,
-                    title: "Supplier Report",
+                    title: "Supplier Reports",
                     onTap: (){
                       Navigator.push(
                         context,
@@ -138,7 +138,7 @@ class GlobalScaffold extends StatelessWidget{
                 ),
                 DrawerSubMenuItem(
                     icon: Icons.remove_red_eye_outlined,
-                    title: "Customer Report",
+                    title: "Customer Reports",
                     onTap: (){
                       Navigator.push(
                         context,
@@ -150,7 +150,7 @@ class GlobalScaffold extends StatelessWidget{
                 ),
                 DrawerSubMenuItem(
                     icon: Icons.remove_red_eye_outlined,
-                    title: "Expense Report",
+                    title: "Expense Reports",
                     onTap: (){
                       Navigator.push(
                         context,
@@ -162,7 +162,7 @@ class GlobalScaffold extends StatelessWidget{
                 ),
                 DrawerSubMenuItem(
                     icon: Icons.remove_red_eye_outlined,
-                    title: "Profit Loss Report",
+                    title: "Profit Loss Reports",
                     onTap: (){
                       Navigator.push(
                         context,
@@ -174,7 +174,7 @@ class GlobalScaffold extends StatelessWidget{
                 ),
                 DrawerSubMenuItem(
                     icon: Icons.remove_red_eye_outlined,
-                    title: "Stock Report",
+                    title: "Stock Reports",
                     onTap: (){
                       Navigator.push(
                         context,
