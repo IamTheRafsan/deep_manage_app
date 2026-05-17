@@ -1,26 +1,14 @@
 abstract class SupplierReportEvent {}
 
-class LoadSupplierReportDetails extends SupplierReportEvent {
+class LoadSupplierReport extends SupplierReportEvent {
+  final String reportType;
   final String? supplierId;
   final int? productId;
   final String? startDate;
   final String? endDate;
 
-  LoadSupplierReportDetails({
-    this.supplierId,
-    this.productId,
-    this.startDate,
-    this.endDate,
-  });
-}
-
-class LoadSupplierReportSummary extends SupplierReportEvent {
-  final String? supplierId;
-  final int? productId;
-  final String? startDate;
-  final String? endDate;
-
-  LoadSupplierReportSummary({
+  LoadSupplierReport({
+    this.reportType = "Summary",
     this.supplierId,
     this.productId,
     this.startDate,

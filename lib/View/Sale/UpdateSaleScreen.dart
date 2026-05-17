@@ -98,6 +98,7 @@ class _UpdateSaleScreenState extends State<UpdateSaleScreen> {
                 'productUnit': item['productUnit'] ?? '',
                 'quantity': item['quantity'] ?? 1.0,
                 'salePrice': item['salePrice'] ?? 0.0,
+                'itemTotal': item['itemTotal'] ?? 0.0,
               };
             }).toList();
             _initialDataLoaded = true;
@@ -250,6 +251,38 @@ class _UpdateSaleScreenState extends State<UpdateSaleScreen> {
                     child: Center(child: Text("No items added. Click the + button to add items.", style: TextStyle(color: Colors.grey.shade600))),
                   ),
                 ..._saleItems.asMap().entries.map((e) => _buildSaleItemCard(e.key, e.value)),
+                const SizedBox(height: 16),
+
+                Card(
+                  color: Colors.blue.shade50,
+                  child: Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(
+                          "Total Amount:",
+                          style: TextStyle(
+                            fontWeight: FontWeight.bold,
+                            color: Colors.blue.shade800,
+                          ),
+                        ),
+                        Text(
+                          '\$${_saleItems.fold<double>(
+                            0,
+                                (sum, item) =>
+                            sum + ((item['itemTotal'] ?? 0).toDouble()),
+                          ).toStringAsFixed(2)}',
+                          style: TextStyle(
+                            fontWeight: FontWeight.bold,
+                            fontSize: 18,
+                            color: Colors.blue.shade800,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
                 const SizedBox(height: 24),
                 SizedBox(
                   width: double.infinity,
@@ -272,7 +305,7 @@ class _UpdateSaleScreenState extends State<UpdateSaleScreen> {
     final productCode = item['productCode'] ?? '';
     final quantity = item['quantity'] ?? 0.0;
     final price = item['salePrice'] ?? 0.0;
-    final total = quantity * price;
+    final total = (item['itemTotal'] ?? (quantity * price)).toDouble();
 
     return Card(
       margin: const EdgeInsets.only(bottom: 12),
@@ -475,6 +508,7 @@ class _ProductDialogState extends State<_ProductDialog> {
                     'productUnit': productUnit ?? '',
                     'quantity': quantity,
                     'salePrice': price,
+                    'itemTotal': quantity * price,
                   });
                   Navigator.pop(context);
                 },

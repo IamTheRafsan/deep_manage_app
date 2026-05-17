@@ -98,6 +98,7 @@ class _UpdatePurchaseScreenState extends State<UpdatePurchaseScreen> {
                 'productUnit': item['productUnit'] ?? '',
                 'quantity': item['quantity'] ?? 1.0,
                 'purchasePrice': item['purchasePrice'] ?? 0.0,
+                'itemTotal': item['itemTotal'] ?? 0.0,
               };
             }).toList();
             _initialDataLoaded = true;
@@ -250,6 +251,38 @@ class _UpdatePurchaseScreenState extends State<UpdatePurchaseScreen> {
                     child: Center(child: Text("No items added. Click the + button to add items.", style: TextStyle(color: Colors.grey.shade600))),
                   ),
                 ..._purchaseItems.asMap().entries.map((e) => _buildPurchaseItemCard(e.key, e.value)),
+                const SizedBox(height: 16),
+
+                Card(
+                  color: Colors.blue.shade50,
+                  child: Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(
+                          "Total Amount:",
+                          style: TextStyle(
+                            fontWeight: FontWeight.bold,
+                            color: Colors.blue.shade800,
+                          ),
+                        ),
+                        Text(
+                          '\$${_purchaseItems.fold<double>(
+                            0,
+                                (sum, item) =>
+                            sum + ((item['itemTotal'] ?? 0).toDouble()),
+                          ).toStringAsFixed(2)}',
+                          style: TextStyle(
+                            fontWeight: FontWeight.bold,
+                            fontSize: 18,
+                            color: Colors.blue.shade800,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
                 const SizedBox(height: 24),
                 SizedBox(
                   width: double.infinity,
@@ -272,7 +305,7 @@ class _UpdatePurchaseScreenState extends State<UpdatePurchaseScreen> {
     final productCode = item['productCode'] ?? '';
     final quantity = item['quantity'] ?? 0.0;
     final price = item['purchasePrice'] ?? 0.0;
-    final total = quantity * price;
+    final total = (item['itemTotal'] ?? (quantity * price)).toDouble();
 
     return Card(
       margin: const EdgeInsets.only(bottom: 12),
@@ -358,6 +391,7 @@ class _UpdatePurchaseScreenState extends State<UpdatePurchaseScreen> {
       updatedDate: _formatDate(now),
       updatedTime: "${now.hour.toString().padLeft(2, '0')}:${now.minute.toString().padLeft(2, '0')}:${now.second.toString().padLeft(2, '0')}",
       updatedById: _currentUserId,
+      totalAmount: _purchaseItems.fold<double>(0, (sum, item) => sum + ((item['itemTotal'] ?? 0).toDouble()),),
     );
     context.read<PurchaseBloc>().add(UpdatePurchase(widget.purchaseId, purchase));
   }
@@ -475,6 +509,7 @@ class _ProductDialogState extends State<_ProductDialog> {
                     'productUnit': productUnit ?? '',
                     'quantity': quantity,
                     'purchasePrice': price,
+                    'itemTotal': quantity * price,
                   });
                   Navigator.pop(context);
                 },

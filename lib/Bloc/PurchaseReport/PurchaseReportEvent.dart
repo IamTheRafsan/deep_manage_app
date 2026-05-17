@@ -8,6 +8,7 @@ class LoadPurchaseReport extends PurchaseReportEvent {
   late final String? purchasedById;
   late final int? productId;
   late final int? paymentTypeId;
+  late final String? reference;
 
   LoadPurchaseReport({
     this.startDate,
@@ -17,5 +18,6 @@ class LoadPurchaseReport extends PurchaseReportEvent {
     this.purchasedById,
     this.productId,
     this.paymentTypeId,
+    this.reference
   });
 }

@@ -14,6 +14,7 @@ class PurchaseReportRepository {
     String? purchasedById,
     int? productId,
     int? paymentTypeId,
+    String? reference,
   }) {
     return purchaseReportApi.getPurchaseReport(
       startDate: startDate,
@@ -23,6 +24,7 @@ class PurchaseReportRepository {
       purchasedById: purchasedById,
       productId: productId,
       paymentTypeId: paymentTypeId,
+      reference: reference
     );
   }
 }

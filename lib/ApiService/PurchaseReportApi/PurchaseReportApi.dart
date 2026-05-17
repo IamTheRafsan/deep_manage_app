@@ -18,6 +18,7 @@ abstract class PurchaseReportApi {
     @Query("purchasedById") String? purchasedById,
     @Query("productId") int? productId,
     @Query("paymentTypeId") int? paymentTypeId,
+    @Query("reference") String? reference,
   });
 
 }

@@ -173,6 +173,16 @@ class _SaleDetailScreenState extends State<SaleDetailScreen> {
                                         ),
                                       ),
                                       const SizedBox(height: 4),
+                                      Text(
+                                        sale.saleItems.fold<double>(
+                                          0,
+                                              (sum, item) => sum + ((item['quantity'] ?? 0).toDouble()),
+                                        ).toString(),
+                                        style: const TextStyle(
+                                          fontSize: 20,
+                                          fontWeight: FontWeight.bold,
+                                        ),
+                                      ),
                                     ],
                                   ),
                                   Column(
@@ -186,6 +196,14 @@ class _SaleDetailScreenState extends State<SaleDetailScreen> {
                                         ),
                                       ),
                                       const SizedBox(height: 4),
+                                      Text(
+                                        '\$${(sale.totalAmount ?? 0).toStringAsFixed(2)}',
+                                        style: const TextStyle(
+                                          fontSize: 20,
+                                          fontWeight: FontWeight.bold,
+                                          color: Colors.green,
+                                        ),
+                                      ),
                                     ],
                                   ),
                                 ],
@@ -274,7 +292,7 @@ class _SaleDetailScreenState extends State<SaleDetailScreen> {
                                 final item = sale.saleItems[index];
                                 final quantity = item['quantity'] ?? 0.0;
                                 final salePrice = item['salePrice'] ?? 0.0;
-                                final totalPrice = quantity * salePrice;
+                                final totalPrice = (item['itemTotal'] ?? (quantity * salePrice)).toDouble();
                                 final productName = item['productName']?.toString() ?? 'Unknown Product';
 
                                 return Card(

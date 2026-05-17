@@ -13,6 +13,7 @@ class PurchaseModel {
   final String? paymentTypeId;
   final String? paymentTypeName;
   final List<Map<String, dynamic>> purchaseItems;
+  final double? totalAmount;
   final String? createdDate;
   final String? createdTime;
   final String? createdById;
@@ -37,6 +38,7 @@ class PurchaseModel {
     this.paymentTypeId,
     this.paymentTypeName,
     required this.purchaseItems,
+    this.totalAmount,
     this.createdDate,
     this.createdTime,
     this.createdById,
@@ -61,6 +63,7 @@ class PurchaseModel {
           'productName': product['name']?.toString() ?? 'Unknown Product',
           'quantity': (item['quantity'] ?? 0).toDouble(),
           'purchasePrice': (item['price'] ?? 0).toDouble(),
+          'itemTotal': double.tryParse((item['itemTotal'] ?? 0).toString(),) ?? 0.0,
         };
       }).toList().cast<Map<String, dynamic>>();
     }
@@ -115,6 +118,7 @@ class PurchaseModel {
       paymentTypeId: paymentTypeId,
       paymentTypeName: paymentTypeName,
       purchaseItems: items,
+      totalAmount: double.tryParse((json['totalAmount'] ?? 0).toString(),) ?? 0.0,
       createdDate: json['created_date']?.toString(),
       createdTime: json['created_time']?.toString(),
       createdById: json['created_by_id']?.toString(),
@@ -141,6 +145,7 @@ class PurchaseModel {
       if (purchaseDate != null) 'purchaseDate': purchaseDate,
       if (paymentTypeId != null) 'paymentTypeId': paymentTypeId,
       'purchaseItem': purchaseItems,
+      'totalAmount': totalAmount,
       if (createdDate != null) 'created_date': createdDate,
       if (createdTime != null) 'created_time': createdTime,
       if (createdById != null) 'created_by_id': createdById,
@@ -165,11 +170,15 @@ class PurchaseModel {
       if (paymentTypeId != null) 'paymentType': int.tryParse(paymentTypeId!),
       'purchaseItem': purchaseItems.map((item) {
         return {
+          if (item['id'] != null && item['id'].toString().isNotEmpty)
+            'id': int.tryParse(item['id'].toString()),
+
           'product': {
-            'id': int.tryParse(item['productId'].toString()) ?? 0
+            'id': int.tryParse(item['productId'].toString()) ?? 0,
           },
           'price': item['purchasePrice'] ?? 0.0,
           'quantity': item['quantity'] ?? 0.0,
+          'itemTotal': item['itemTotal'] ?? 0.0,
         };
       }).toList(),
     };

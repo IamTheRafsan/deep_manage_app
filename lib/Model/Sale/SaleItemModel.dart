@@ -6,6 +6,7 @@ class SaleItemModel {
   final double price;
   final String? productName;
   final String? productCode;
+  final double? itemTotal;
 
   SaleItemModel({
     required this.id,
@@ -15,6 +16,7 @@ class SaleItemModel {
     required this.price,
     this.productName,
     this.productCode,
+    this.itemTotal
   });
 
   factory SaleItemModel.fromJson(Map<String, dynamic> json) {
@@ -55,6 +57,7 @@ class SaleItemModel {
       'price': price,
       'productName': productName,
       'productCode': productCode,
+      'itemTotal' : itemTotal
     };
   }
 }

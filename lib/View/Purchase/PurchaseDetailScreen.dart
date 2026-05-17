@@ -196,13 +196,17 @@ class _PurchaseDetailScreenState extends State<PurchaseDetailScreen> {
                                         ),
                                       ),
                                       const SizedBox(height: 4),
-                                      // Text(
-                                      //   totalQuantity.toStringAsFixed(2),
-                                      //   style: const TextStyle(
-                                      //     fontSize: 20,
-                                      //     fontWeight: FontWeight.bold,
-                                      //   ),
-                                      // ),
+                                      Text(
+                                        purchase.purchaseItems.fold<double>(
+                                          0,
+                                              (sum, item) =>
+                                          sum + ((item['quantity'] ?? 0).toDouble()),
+                                        ).toStringAsFixed(2),
+                                        style: const TextStyle(
+                                          fontSize: 20,
+                                          fontWeight: FontWeight.bold,
+                                        ),
+                                      ),
                                     ],
                                   ),
                                   Column(
@@ -216,14 +220,14 @@ class _PurchaseDetailScreenState extends State<PurchaseDetailScreen> {
                                         ),
                                       ),
                                       const SizedBox(height: 4),
-                                      // Text(
-                                      //   "\$${totalAmount.toStringAsFixed(2)}",
-                                      //   style: const TextStyle(
-                                      //     fontSize: 20,
-                                      //     fontWeight: FontWeight.bold,
-                                      //     color: Colors.green,
-                                      //   ),
-                                      // ),
+                                      Text(
+                                        "\$${(purchase.totalAmount ?? 0).toStringAsFixed(2)}",
+                                        style: const TextStyle(
+                                          fontSize: 20,
+                                          fontWeight: FontWeight.bold,
+                                          color: Colors.green,
+                                        ),
+                                      ),
                                     ],
                                   ),
                                 ],
@@ -314,7 +318,7 @@ class _PurchaseDetailScreenState extends State<PurchaseDetailScreen> {
                                 final item = purchase.purchaseItems[index];
                                 final quantity = item['quantity'] ?? 0.0;
                                 final purchasePrice = item['purchasePrice'] ?? 0.0;
-                                final totalPrice = quantity * purchasePrice;
+                                final totalPrice = (item['itemTotal'] ?? (quantity * purchasePrice)).toDouble();
                                 final productName = item['productName']?.toString() ?? 'Unknown Product';
 
                                 return Card(

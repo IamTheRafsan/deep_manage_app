@@ -87,7 +87,8 @@ class _ViewPurchaseScreenState extends State<ViewPurchaseScreen> {
 
                         return ViewCard(
                           title: purchase.reference,
-                          subtitle: "Purchased By: ${purchase.purchasedByName}",
+                          subtitle: "Purchased By: ${purchase.purchasedByName}\n"
+                              "Total: \$${(purchase.totalAmount ?? 0).toStringAsFixed(2)}",
                           icon: Icons.shopping_cart_outlined,
                           dateText: purchase.purchaseDate ?? purchase.createdDate ?? '',
                           //amount: totalAmount,

@@ -27,6 +27,7 @@ class PurchaseReportBloc
         purchasedById: event.purchasedById,
         productId: event.productId,
         paymentTypeId: event.paymentTypeId,
+        reference: event.reference
       );
 
       emit(PurchaseReportLoaded(data));

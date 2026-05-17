@@ -13,6 +13,7 @@ class SaleModel {
   final String? paymentTypeId;
   final String? paymentTypeName;
   final List<Map<String, dynamic>> saleItems;
+  final double? totalAmount;
   final String? createdDate;
   final String? createdTime;
   final String? createdById;
@@ -37,6 +38,7 @@ class SaleModel {
     this.paymentTypeId,
     this.paymentTypeName,
     required this.saleItems,
+    this.totalAmount,
     this.createdDate,
     this.createdTime,
     this.createdById,
@@ -50,11 +52,14 @@ class SaleModel {
   });
 
   factory SaleModel.fromJson(Map<String, dynamic> json) {
-    // Parse sale items safely
+
     List<Map<String, dynamic>> items = [];
+
     if (json['saleItem'] != null && json['saleItem'] is List) {
       items = (json['saleItem'] as List).map((item) {
+
         final product = item['product'] ?? {};
+
         return {
           'id': item['id']?.toString() ?? '',
           'saleItemId': item['id']?.toString() ?? '',
@@ -62,8 +67,7 @@ class SaleModel {
           'productId': product['id']?.toString() ?? '',
 
           'productName':
-          product['name']?.toString() ??
-              'Unknown Product',
+          product['name']?.toString() ?? 'Unknown Product',
 
           'productCode':
           product['code']?.toString() ?? '',
@@ -85,37 +89,51 @@ class SaleModel {
             (item['price'] ?? 0).toString(),
           ) ??
               0.0,
+
+          'itemTotal':
+          double.tryParse(
+            (item['itemTotal'] ?? 0).toString(),
+          ) ??
+              0.0,
         };
       }).toList().cast<Map<String, dynamic>>();
     }
 
     // Customer parsing
     final customer = json['customer'];
+
     final String? customerId =
     customer != null ? customer['user_id']?.toString() : null;
+
     final String? customerName = customer != null
         ? "${customer['firstName'] ?? ''} ${customer['lastName'] ?? ''}".trim()
         : null;
 
     // Sold By parsing
     final soldBy = json['soldBy'];
+
     final String? soldById =
     soldBy != null ? soldBy['user_id']?.toString() : null;
+
     final String? soldByName = soldBy != null
         ? "${soldBy['firstName'] ?? ''} ${soldBy['lastName'] ?? ''}".trim()
         : null;
 
     // Outlet parsing
     final outlet = json['outlet'];
+
     final String outletId =
     outlet != null ? outlet['id']?.toString() ?? '' : '';
+
     final String? outletName =
     outlet != null ? outlet['name']?.toString() : null;
 
-    // Payment type parsing
+    // Payment Type parsing
     final paymentType = json['paymentType'];
+
     final String? paymentTypeId =
     paymentType != null ? paymentType['id']?.toString() : null;
+
     final String? paymentTypeName =
     paymentType != null ? paymentType['name']?.toString() : null;
 
@@ -132,6 +150,13 @@ class SaleModel {
       paymentTypeId: paymentTypeId,
       paymentTypeName: paymentTypeName,
       saleItems: items,
+
+      totalAmount:
+      double.tryParse(
+        (json['totalAmount'] ?? 0).toString(),
+      ) ??
+          0.0,
+
       createdDate: json['created_date']?.toString(),
       createdTime: json['created_time']?.toString(),
       createdById: json['created_by_id']?.toString(),
@@ -148,41 +173,57 @@ class SaleModel {
   Map<String, dynamic> toJson() {
     return {
       if (id.isNotEmpty) 'id': id,
-      if (customerId != null) 'customerId': customerId,
-      if (soldById != null) 'soldById': soldById,
-      'outletId': outletId,
+      if (customerId != null) 'customer': customerId,
+      if (soldById != null) 'soldBy': soldById,
+      'outlet': int.tryParse(outletId) ?? 0,
       'reference': reference,
       if (saleDate != null) 'saleDate': saleDate,
-      if (paymentTypeId != null) 'paymentTypeId': paymentTypeId,
+      if (paymentTypeId != null)
+        'paymentType': int.tryParse(paymentTypeId!),
+
       'saleItem': saleItems,
+
+      'totalAmount': totalAmount,
+
       if (createdDate != null) 'created_date': createdDate,
       if (createdTime != null) 'created_time': createdTime,
       if (createdById != null) 'created_by_id': createdById,
       if (updatedDate != null) 'updated_date': updatedDate,
       if (updatedTime != null) 'updated_time': updatedTime,
       if (updatedById != null) 'updated_by_id': updatedById,
+
       'deleted': deleted,
+
       if (deletedById != null) 'deletedById': deletedById,
       if (deletedDate != null) 'deletedDate': deletedDate,
       if (deletedTime != null) 'deletedTime': deletedTime,
     };
   }
 
-  // Method to create JSON for API requests (without unnecessary fields)
   Map<String, dynamic> toApiJson() {
     return {
       'customer': customerId,
       'soldBy': soldById,
       'outlet': int.tryParse(outletId) ?? 0,
       'reference': reference,
-      if (saleDate != null && saleDate!.isNotEmpty) 'saleDate': saleDate,
-      if (paymentTypeId != null) 'paymentType': int.tryParse(paymentTypeId!),
+
+      if (saleDate != null && saleDate!.isNotEmpty)
+        'saleDate': saleDate,
+
+      if (paymentTypeId != null)
+        'paymentType': int.tryParse(paymentTypeId!),
+
       'saleItem': saleItems.map((item) {
         return {
           'product': {
-            'id': int.tryParse(item['productId'].toString()) ?? 0
+            'id': int.tryParse(
+              item['productId'].toString(),
+            ) ??
+                0,
           },
+
           'price': item['salePrice'] ?? 0.0,
+
           'quantity': item['quantity'] ?? 0.0,
         };
       }).toList(),

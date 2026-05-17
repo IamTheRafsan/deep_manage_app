@@ -4,13 +4,15 @@ class PurchaseItemModel {
   final String productId;
   final double quantity;
   final double? price;
+  final double? itemTotal;
 
   PurchaseItemModel({
     required this.id,
     required this.purchaseId,
     required this.productId,
     required this.quantity,
-    required this.price
+    required this.price,
+    required this.itemTotal
   });
 
   factory PurchaseItemModel.fromJson(Map<String, dynamic> json) {
@@ -20,6 +22,7 @@ class PurchaseItemModel {
       productId: json['productId']?.toString() ?? '',
       quantity: json['quantity'] != null ? double.tryParse(json['quantity'].toString()) ?? 0.0 : 0.0,
       price: json['price'] != null ? double.tryParse(json['price'].toString()) : null,
+      itemTotal: json['itemTotal'] != null ? double.tryParse(json['itemTotal'].toString()) : null,
     );
   }
 
@@ -30,6 +33,7 @@ class PurchaseItemModel {
       'productId': productId,
       'quantity': quantity,
       'purchasePrice': price,
+      'itemTotal': itemTotal,
     };
   }
 }

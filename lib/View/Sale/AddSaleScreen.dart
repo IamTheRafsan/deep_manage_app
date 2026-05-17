@@ -308,7 +308,7 @@ class _AddSaleScreenState extends State<AddSaleScreen> {
     final productCode = item['productCode'] ?? '';
     final quantity = item['quantity'] ?? 0.0;
     final price = item['salePrice'] ?? 0.0;
-    final total = quantity * price;
+    final total = item['itemTotal'] ?? (quantity * price);
     final unit = item['productUnit'] ?? '';
 
     return Card(
@@ -626,6 +626,7 @@ class _ProductDialogState extends State<_ProductDialog> {
                     'productUnit': productUnit,
                     'quantity': quantity,
                     'salePrice': price,
+                    'itemTotal': quantity * price,
                   });
 
                   Navigator.pop(context);

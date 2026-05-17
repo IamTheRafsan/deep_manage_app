@@ -308,7 +308,7 @@ class _AddPurchaseScreenState extends State<AddPurchaseScreen> {
     final productCode = item['productCode'] ?? '';
     final quantity = item['quantity'] ?? 0.0;
     final price = item['purchasePrice'] ?? 0.0;
-    final total = quantity * price;
+    final total = (item['itemTotal'] ?? (quantity * price)).toDouble();
     final unit = item['productUnit'] ?? '';
 
     return Card(
@@ -401,9 +401,7 @@ class _AddPurchaseScreenState extends State<AddPurchaseScreen> {
 
   double _calculateTotalAmount() {
     return purchaseItems.fold(0.0, (sum, item) {
-      final quantity = item['quantity'] ?? 0.0;
-      final price = item['purchasePrice'] ?? 0.0;
-      return sum + (quantity * price);
+      return sum + ((item['itemTotal'] ?? 0).toDouble());
     });
   }
 
@@ -444,6 +442,7 @@ class _AddPurchaseScreenState extends State<AddPurchaseScreen> {
       purchaseDate: "${now.year}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}",
       paymentTypeId: paymentTypeId,
       purchaseItems: purchaseItems,
+      totalAmount: _calculateTotalAmount(),
     );
 
     // Pass PurchaseModel to the event
@@ -626,6 +625,7 @@ class _ProductDialogState extends State<_ProductDialog> {
                     'productUnit': productUnit,
                     'quantity': quantity,
                     'purchasePrice': price,
+                    'itemTotal': quantity * price,
                   });
 
                   Navigator.pop(context);

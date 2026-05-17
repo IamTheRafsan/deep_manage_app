@@ -28,6 +28,7 @@ class _PurchaseReportApi implements PurchaseReportApi {
     String? purchasedById,
     int? productId,
     int? paymentTypeId,
+    String? reference,
   }) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{
@@ -38,6 +39,7 @@ class _PurchaseReportApi implements PurchaseReportApi {
       r'purchasedById': purchasedById,
       r'productId': productId,
       r'paymentTypeId': paymentTypeId,
+      r'reference': reference,
     };
     queryParameters.removeWhere((k, v) => v == null);
     final _headers = <String, dynamic>{};

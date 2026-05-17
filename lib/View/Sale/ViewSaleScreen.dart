@@ -79,7 +79,9 @@ class _ViewSaleScreenState extends State<ViewSaleScreen> {
 
                         return ViewCard(
                           title: sale.reference,
-                          subtitle: "Sold By: ${sale.soldByName}",
+                          subtitle:
+                          "Sold By: ${sale.soldByName}\n"
+                              "Total: \$${(sale.totalAmount ?? 0).toStringAsFixed(2)}",
                           icon: Icons.shopping_bag_outlined,
                           dateText: sale.saleDate ?? sale.createdDate ?? '',
                           onTap: () async {
