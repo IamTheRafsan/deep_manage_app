@@ -12,7 +12,7 @@ abstract class SaleReportApi {
   factory SaleReportApi(Dio dio, {String baseUrl}) = _SaleReportApi;
 
   @GET("/sale-report")
-  Future<SaleReportResponseModel> getSaleReport({
+  Future<SaleReportResponseDto> getSaleReport({
     @Query("startDate") String? startDate,
     @Query("endDate") String? endDate,
     @Query("outletId") int? outletId,

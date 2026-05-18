@@ -8,7 +8,7 @@ class SaleReportRepository {
     required this.saleReportApi,
   });
 
-  Future<SaleReportResponseModel> getReport({
+  Future<SaleReportResponseDto> getReport({
     String? startDate,
     String? endDate,
     int? outletId,

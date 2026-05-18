@@ -28,13 +28,13 @@ import 'package:deep_manage_app/Component/Report/ReportDetailRow.dart';
 import 'package:deep_manage_app/Component/Report/ReportHeaderCard.dart';
 import 'package:deep_manage_app/Component/Report/ReportItemCard.dart';
 import 'package:deep_manage_app/Component/Report/ReportSectionTitle.dart';
-import 'package:deep_manage_app/Model/SaleReport/SaleReportModel.dart';
 import 'package:deep_manage_app/Styles/AppText.dart';
 import 'package:deep_manage_app/Styles/Color.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../Component/CircularIndicator/CustomCircularIndicator.dart';
+import '../../Model/SaleReport/SaleReportModel.dart';
 
 class SaleReportScreen extends StatefulWidget {
   const SaleReportScreen({super.key});
@@ -57,10 +57,9 @@ class _SaleReportScreenState extends State<SaleReportScreen> {
   void initState() {
     super.initState();
 
-    context.read<SaleReportBloc>().add(LoadSaleReport());
+    context.read<SaleReportBloc>().add(const LoadSaleReport());
 
     context.read<OutletBloc>().add(LoadOutlet());
-    context.read<UserBloc>().add(LoadUser());
     context.read<UserBloc>().add(LoadUser());
     context.read<ProductBloc>().add(LoadProduct());
     context.read<PaymentTypeBloc>().add(LoadPaymentTypes());
@@ -108,7 +107,7 @@ class _SaleReportScreenState extends State<SaleReportScreen> {
       selectedPaymentTypeId = null;
     });
 
-    context.read<SaleReportBloc>().add(LoadSaleReport());
+    context.read<SaleReportBloc>().add(const LoadSaleReport());
   }
 
   Future<void> _pickDate(TextEditingController controller) async {
@@ -156,11 +155,12 @@ class _SaleReportScreenState extends State<SaleReportScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  // Header Card showing Net Revenue (actual revenue after returns)
                   ReportHeaderCard(
                     icon: Icons.point_of_sale_outlined,
-                    title: "Total Revenue",
-                    value: _money(report.totalRevenue),
-                    subtitle: "${report.totalSales} sales",
+                    title: "Net Revenue",
+                    value: _money(report.netRevenue),
+                    subtitle: "${report.totalSales} sales • ${report.totalReturns} returns",
                   ),
 
                   const SizedBox(height: 28),
@@ -468,7 +468,7 @@ class _SaleReportScreenState extends State<SaleReportScreen> {
     );
   }
 
-  Widget _summaryCards(SaleReportResponseModel report) {
+  Widget _summaryCards(SaleReportResponseDto report) {
     return Column(
       children: [
         InfoCard(
@@ -478,21 +478,39 @@ class _SaleReportScreenState extends State<SaleReportScreen> {
         ),
         const SizedBox(height: 12),
         InfoCard(
-          icon: Icons.attach_money_outlined,
-          title: "Total Revenue",
-          value: _money(report.totalRevenue),
+          icon: Icons.assignment_return_outlined,
+          title: "Total Returns",
+          value: report.totalReturns.toString(),
         ),
         const SizedBox(height: 12),
         InfoCard(
           icon: Icons.shopping_cart_outlined,
-          title: "Total Quantity",
-          value: report.totalQuantity.toStringAsFixed(2),
+          title: "Net Quantity Sold",
+          value: "${report.netQuantity.toStringAsFixed(2)} units",
+        ),
+        const SizedBox(height: 12),
+        InfoCard(
+          icon: Icons.attach_money_outlined,
+          title: "Gross Revenue",
+          value: _money(report.grossRevenue),
+        ),
+        const SizedBox(height: 12),
+        InfoCard(
+          icon: Icons.assignment_returned_outlined,
+          title: "Returns Value",
+          value: _money(report.returnRevenue),
+        ),
+        const SizedBox(height: 12),
+        InfoCard(
+          icon: Icons.account_balance_wallet_outlined,
+          title: "Net Revenue",
+          value: _money(report.netRevenue),
         ),
       ],
     );
   }
 
-  Widget _saleCard(SaleReportSaleModel sale) {
+  Widget _saleCard(SaleReportSaleDto sale) {
     return ReportItemCard(
       icon: Icons.point_of_sale_outlined,
       title: sale.reference ?? "Sale #${sale.id}",
@@ -524,15 +542,70 @@ class _SaleReportScreenState extends State<SaleReportScreen> {
         const SizedBox(height: 8),
         ReportDetailRow(
           icon: Icons.shopping_cart_outlined,
-          title: "Quantity",
-          value: sale.totalQuantity.toStringAsFixed(2),
+          title: "Gross Quantity",
+          value: sale.grossQuantity.toStringAsFixed(2),
+        ),
+        const SizedBox(height: 8),
+        ReportDetailRow(
+          icon: Icons.assignment_returned_outlined,
+          title: "Returned Quantity",
+          value: sale.returnedQuantity.toStringAsFixed(2),
+        ),
+        const SizedBox(height: 8),
+        ReportDetailRow(
+          icon: Icons.production_quantity_limits_outlined,
+          title: "Net Quantity",
+          value: sale.netQuantity.toStringAsFixed(2),
         ),
         const SizedBox(height: 8),
         ReportDetailRow(
           icon: Icons.attach_money_outlined,
-          title: "Revenue",
-          value: _money(sale.totalRevenue),
+          title: "Gross Revenue",
+          value: _money(sale.grossRevenue),
         ),
+        const SizedBox(height: 8),
+        ReportDetailRow(
+          icon: Icons.assignment_returned_outlined,
+          title: "Return Revenue",
+          value: _money(sale.returnRevenue),
+        ),
+        const SizedBox(height: 8),
+        ReportDetailRow(
+          icon: Icons.account_balance_wallet_outlined,
+          title: "Net Revenue",
+          value: _money(sale.netRevenue),
+        ),
+        const SizedBox(height: 8),
+        if (sale.items.isNotEmpty) ...[
+          const ReportDetailRow(
+            icon: Icons.production_quantity_limits_outlined,
+            title: "Items",
+            value: "",
+          ),
+          const SizedBox(height: 8),
+          ...sale.items.map((item) => Padding(
+            padding: const EdgeInsets.only(left: 24, bottom: 8),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  "${item.productName} (${item.productCode})",
+                  style: AppText.BodyText(),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  "Qty: ${item.netQuantity} x ${_money(item.price)} = ${_money(item.netTotal)}",
+                  style: AppText.BodyText(),
+                ),
+                if (item.returnedQuantity > 0)
+                  Text(
+                    "Returned: ${item.returnedQuantity} units (${_money(item.returnTotal)})",
+                    style: AppText.BodyText()
+                  ),
+              ],
+            ),
+          )),
+        ],
       ],
     );
   }

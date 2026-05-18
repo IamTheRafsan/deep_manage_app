@@ -1,6 +1,11 @@
 import 'package:equatable/equatable.dart';
 
-abstract class SaleReportEvent {}
+abstract class SaleReportEvent extends Equatable {
+  const SaleReportEvent();
+
+  @override
+  List<Object?> get props => [];
+}
 
 class LoadSaleReport extends SaleReportEvent {
   final String? startDate;
@@ -11,7 +16,7 @@ class LoadSaleReport extends SaleReportEvent {
   final int? productId;
   final int? paymentTypeId;
 
-  LoadSaleReport({
+  const LoadSaleReport({
     this.startDate,
     this.endDate,
     this.outletId,
@@ -20,4 +25,15 @@ class LoadSaleReport extends SaleReportEvent {
     this.productId,
     this.paymentTypeId,
   });
+
+  @override
+  List<Object?> get props => [
+    startDate,
+    endDate,
+    outletId,
+    customerId,
+    soldById,
+    productId,
+    paymentTypeId,
+  ];
 }

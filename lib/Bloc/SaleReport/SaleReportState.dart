@@ -18,7 +18,7 @@ class SaleReportLoading extends SaleReportState {
 }
 
 class SaleReportLoaded extends SaleReportState {
-  final SaleReportResponseModel report;
+  final SaleReportResponseDto report;
 
   const SaleReportLoaded(this.report);
 

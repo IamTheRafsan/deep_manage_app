@@ -8,7 +8,7 @@ class SaleReportBloc extends Bloc<SaleReportEvent, SaleReportState> {
   final SaleReportRepository saleReportRepository;
 
   SaleReportBloc({required this.saleReportRepository})
-      : super(SaleReportInitial()) {
+      : super(const SaleReportInitial()) {
     on<LoadSaleReport>(_loadReport);
   }
 
@@ -16,7 +16,7 @@ class SaleReportBloc extends Bloc<SaleReportEvent, SaleReportState> {
       LoadSaleReport event,
       Emitter<SaleReportState> emit,
       ) async {
-    emit(SaleReportLoading());
+    emit(const SaleReportLoading());
 
     try {
       final data = await saleReportRepository.getReport(
@@ -31,7 +31,7 @@ class SaleReportBloc extends Bloc<SaleReportEvent, SaleReportState> {
 
       emit(SaleReportLoaded(data));
     } catch (e) {
-      emit(SaleReportError("Failed to load sale report"));
+      emit(SaleReportError("Failed to load sale report: ${e.toString()}"));
     }
   }
 }

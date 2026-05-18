@@ -20,7 +20,7 @@ class _SaleReportApi implements SaleReportApi {
   final ParseErrorLogger? errorLogger;
 
   @override
-  Future<SaleReportResponseModel> getSaleReport({
+  Future<SaleReportResponseDto> getSaleReport({
     String? startDate,
     String? endDate,
     int? outletId,
@@ -42,7 +42,7 @@ class _SaleReportApi implements SaleReportApi {
     queryParameters.removeWhere((k, v) => v == null);
     final _headers = <String, dynamic>{};
     const Map<String, dynamic>? _data = null;
-    final _options = _setStreamType<SaleReportResponseModel>(
+    final _options = _setStreamType<SaleReportResponseDto>(
       Options(method: 'GET', headers: _headers, extra: _extra)
           .compose(
             _dio.options,
@@ -53,9 +53,9 @@ class _SaleReportApi implements SaleReportApi {
           .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
     );
     final _result = await _dio.fetch<Map<String, dynamic>>(_options);
-    late SaleReportResponseModel _value;
+    late SaleReportResponseDto _value;
     try {
-      _value = SaleReportResponseModel.fromJson(_result.data!);
+      _value = SaleReportResponseDto.fromJson(_result.data!);
     } on Object catch (e, s) {
       errorLogger?.logError(e, s, _options, response: _result);
       rethrow;
