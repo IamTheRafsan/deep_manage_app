@@ -7,12 +7,16 @@ class CustomerReportModel {
   final int saleId;
   final String reference;
   final String saleDate;
+
   final String customerId;
   final String customerName;
-  final int outletId;
+
+  final int? outletId;
   final String outletName;
-  final int paymentTypeId;
+
+  final int? paymentTypeId;
   final String paymentTypeName;
+
   final double totalAmount;
 
   CustomerReportModel({
@@ -21,9 +25,9 @@ class CustomerReportModel {
     required this.saleDate,
     required this.customerId,
     required this.customerName,
-    required this.outletId,
+    this.outletId,
     required this.outletName,
-    required this.paymentTypeId,
+    this.paymentTypeId,
     required this.paymentTypeName,
     required this.totalAmount,
   });
@@ -31,7 +35,8 @@ class CustomerReportModel {
   factory CustomerReportModel.fromJson(Map<String, dynamic> json) =>
       _$CustomerReportModelFromJson(json);
 
-  Map<String, dynamic> toJson() => _$CustomerReportModelToJson(this);
+  Map<String, dynamic> toJson() =>
+      _$CustomerReportModelToJson(this);
 }
 
 @JsonSerializable()

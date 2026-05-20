@@ -1,4 +1,4 @@
-import 'package:deep_manage_app/Model/customerReport/CustomerReportModel.dart';
+import 'package:deep_manage_app/Model/CustomerReport/CustomerReportModel.dart';
 
 abstract class CustomerReportState {}
 
@@ -6,13 +6,24 @@ class CustomerReportInitial extends CustomerReportState {}
 
 class CustomerReportLoading extends CustomerReportState {}
 
-class CustomerReportLoaded extends CustomerReportState {
-  final List<CustomerReportModel> report;
+class CustomerReportSummaryLoaded
+    extends CustomerReportState {
 
-  CustomerReportLoaded(this.report);
+  final List<CustomerSummaryModel> summary;
+
+  CustomerReportSummaryLoaded(this.summary);
+}
+
+class CustomerReportDetailsLoaded
+    extends CustomerReportState {
+
+  final List<CustomerReportModel> details;
+
+  CustomerReportDetailsLoaded(this.details);
 }
 
 class CustomerReportError extends CustomerReportState {
+
   final String message;
 
   CustomerReportError(this.message);

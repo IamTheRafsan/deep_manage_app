@@ -1,42 +1,72 @@
 import 'package:deep_manage_app/Bloc/CustomerReport/CustomerReportBloc.dart';
 import 'package:deep_manage_app/Bloc/CustomerReport/CustomerReportEvent.dart';
 import 'package:deep_manage_app/Bloc/CustomerReport/CustomerReportState.dart';
+
+import 'package:deep_manage_app/Bloc/User/UserBloc.dart';
+import 'package:deep_manage_app/Bloc/User/UserEvent.dart';
+import 'package:deep_manage_app/Bloc/User/UserState.dart';
+
+import 'package:deep_manage_app/Component/Buttons/PrimaryButton.dart';
+import 'package:deep_manage_app/Component/Buttons/SecondaryButton.dart';
 import 'package:deep_manage_app/Component/Cards/InfoCard.dart';
+import 'package:deep_manage_app/Component/CircularIndicator/CustomCircularIndicator.dart';
 import 'package:deep_manage_app/Component/GlobalScaffold/GlobalScaffold.dart';
+import 'package:deep_manage_app/Component/Inputs/DropDownInputField.dart';
+import 'package:deep_manage_app/Component/Inputs/TextInputField.dart';
 import 'package:deep_manage_app/Component/Report/ReportDetailRow.dart';
-import 'package:deep_manage_app/Component/Report/ReportFilterCard.dart';
 import 'package:deep_manage_app/Component/Report/ReportHeaderCard.dart';
 import 'package:deep_manage_app/Component/Report/ReportItemCard.dart';
 import 'package:deep_manage_app/Component/Report/ReportSectionTitle.dart';
-import 'package:deep_manage_app/Model/customerReport/CustomerReportModel.dart';
+
+import 'package:deep_manage_app/Model/CustomerReport/CustomerReportModel.dart';
+
 import 'package:deep_manage_app/Styles/AppText.dart';
-// import 'package:deep_manage_app/Styles/Color.dart';
+import 'package:deep_manage_app/Styles/Color.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-class CustomerReport extends StatefulWidget {
-  const CustomerReport({super.key});
+class CustomerReportScreen extends StatefulWidget {
+  const CustomerReportScreen({super.key});
 
   @override
-  State<CustomerReport> createState() => _CustomerReportState();
+  State<CustomerReportScreen> createState() =>
+      _CustomerReportScreenState();
 }
 
-class _CustomerReportState extends State<CustomerReport> {
-  String selectedFilter = "ALL";
+class _CustomerReportScreenState
+    extends State<CustomerReportScreen> {
 
-  final TextEditingController customerIdController = TextEditingController();
-  final TextEditingController startDateController = TextEditingController();
-  final TextEditingController endDateController = TextEditingController();
+  final TextEditingController startDateController =
+  TextEditingController();
+
+  final TextEditingController endDateController =
+  TextEditingController();
+
+  String selectedReportType = "Summary";
+
+  String? selectedCustomerId;
+
+  final List<String> reportTypes = const [
+    "Summary",
+    "Details",
+  ];
 
   @override
   void initState() {
     super.initState();
-    context.read<CustomerReportBloc>().add(LoadCustomerReport());
+
+    context.read<CustomerReportBloc>().add(
+      LoadCustomerReport(
+        reportType: selectedReportType,
+      ),
+    );
+
+    context.read<UserBloc>().add(LoadUser());
   }
 
   @override
   void dispose() {
-    customerIdController.dispose();
     startDateController.dispose();
     endDateController.dispose();
     super.dispose();
@@ -46,234 +76,542 @@ class _CustomerReportState extends State<CustomerReport> {
     return "৳ ${value.toStringAsFixed(2)}";
   }
 
+  String? _textOrNull(TextEditingController controller) {
+    final value = controller.text.trim();
+
+    return value.isEmpty ? null : value;
+  }
+
   void _loadReport() {
-    if (selectedFilter == "ALL") {
-      context.read<CustomerReportBloc>().add(LoadCustomerReport());
-      return;
+    context.read<CustomerReportBloc>().add(
+      LoadCustomerReport(
+        reportType: selectedReportType,
+        customerId: selectedCustomerId,
+        startDate: _textOrNull(startDateController),
+        endDate: _textOrNull(endDateController),
+      ),
+    );
+  }
+
+  void _clearFilters() {
+    startDateController.clear();
+    endDateController.clear();
+
+    setState(() {
+      selectedReportType = "Summary";
+      selectedCustomerId = null;
+    });
+
+    context.read<CustomerReportBloc>().add(
+      LoadCustomerReport(
+        reportType: selectedReportType,
+      ),
+    );
+  }
+
+  Future<void> _pickDate(
+      TextEditingController controller,
+      ) async {
+
+    final now = DateTime.now();
+
+    final pickedDate = await showDatePicker(
+      context: context,
+      initialDate: now,
+      firstDate: DateTime(2020),
+      lastDate: DateTime(now.year + 5),
+    );
+
+    if (pickedDate == null) return;
+
+    controller.text =
+    "${pickedDate.year.toString().padLeft(4, '0')}-"
+        "${pickedDate.month.toString().padLeft(2, '0')}-"
+        "${pickedDate.day.toString().padLeft(2, '0')}";
+  }
+
+  double _detailsTotalAmount(
+      List<CustomerReportModel> details,
+      ) {
+    double total = 0.0;
+
+    for (final item in details) {
+      total += item.totalAmount;
     }
 
-    if (selectedFilter == "BY_CUSTOMER") {
-      final customerId = customerIdController.text.trim();
-      if (customerId.isEmpty) return;
+    return total;
+  }
 
-      context.read<CustomerReportBloc>().add(
-        LoadCustomerReportByCustomer(customerId: customerId),
-      );
-      return;
+  double _summaryTotalAmount(
+      List<CustomerSummaryModel> summary,
+      ) {
+    double total = 0.0;
+
+    for (final item in summary) {
+      total += item.totalAmount;
     }
 
-    if (selectedFilter == "BY_DATE") {
-      final startDate = startDateController.text.trim();
-      final endDate = endDateController.text.trim();
+    return total;
+  }
 
-      if (startDate.isEmpty || endDate.isEmpty) return;
+  int _summaryTotalSales(
+      List<CustomerSummaryModel> summary,
+      ) {
+    int total = 0;
 
-      context.read<CustomerReportBloc>().add(
-        LoadCustomerReportByDate(startDate: startDate, endDate: endDate),
-      );
-      return;
+    for (final item in summary) {
+      total += item.totalSales;
     }
 
-    if (selectedFilter == "BY_CUSTOMER_DATE") {
-      final customerId = customerIdController.text.trim();
-      final startDate = startDateController.text.trim();
-      final endDate = endDateController.text.trim();
-
-      if (customerId.isEmpty || startDate.isEmpty || endDate.isEmpty) return;
-
-      context.read<CustomerReportBloc>().add(
-        LoadCustomerReportByCustomerAndDate(
-          customerId: customerId,
-          startDate: startDate,
-          endDate: endDate,
-        ),
-      );
-    }
+    return total;
   }
 
   @override
   Widget build(BuildContext context) {
     return GlobalScaffold(
       title: "Customer Reports",
-      onBackPressed: () {
-        Navigator.of(context).pop();
-      },
+      onBackPressed: () => Navigator.of(context).pop(),
+
       body: BlocBuilder<CustomerReportBloc, CustomerReportState>(
         builder: (context, state) {
+
           if (state is CustomerReportLoading) {
-            return const Center(child: CircularProgressIndicator());
+            return const Center(
+              child: CustomCircularIndicator(),
+            );
           }
 
           if (state is CustomerReportError) {
             return Center(
-              child: Text(state.message, style: AppText.BodyText()),
-            );
-          }
-
-          if (state is CustomerReportLoaded) {
-            final reportList = state.report;
-            final totalAmount = reportList.fold(
-              0.0,
-              (sum, item) => sum + item.totalAmount,
-            );
-
-            return SingleChildScrollView(
-              padding: const EdgeInsets.all(20),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  _headerCard(
-                    totalAmount: totalAmount,
-                    totalSales: reportList.length,
-                  ),
-
-                  const SizedBox(height: 28),
-
-                  const ReportSectionTitle(title: "Filter Reports"),
-                  const SizedBox(height: 12),
-
-                  _filterCard(),
-
-                  const SizedBox(height: 28),
-
-                  const ReportSectionTitle(title: "Sales Summary"),
-                  const SizedBox(height: 16),
-
-                  InfoCard(
-                    icon: Icons.receipt_long_outlined,
-                    title: "Total Sales",
-                    value: reportList.length.toString(),
-                  ),
-                  const SizedBox(height: 12),
-
-                  InfoCard(
-                    icon: Icons.account_balance_wallet_outlined,
-                    title: "Total Amount",
-                    value: _money(totalAmount),
-                  ),
-
-                  const SizedBox(height: 28),
-
-                  const ReportSectionTitle(title: "Sales"),
-                  const SizedBox(height: 12),
-
-                  if (reportList.isEmpty)
-                    InfoCard(
-                      icon: Icons.receipt_long_outlined,
-                      title: "Sales",
-                      value: "No customer reports found",
-                    )
-                  else
-                    Column(
-                      children: reportList.map((item) {
-                        return _saleCard(item);
-                      }).toList(),
-                    ),
-
-                  const SizedBox(height: 20),
-                ],
+              child: Padding(
+                padding: const EdgeInsets.all(20),
+                child: Text(
+                  state.message,
+                  style: AppText.BodyText(),
+                  textAlign: TextAlign.center,
+                ),
               ),
             );
           }
 
-          return const Center(child: Text("No customer report available"));
+          if (state is CustomerReportSummaryLoaded) {
+            return _summaryBody(state.summary);
+          }
+
+          if (state is CustomerReportDetailsLoaded) {
+            return _detailsBody(state.details);
+          }
+
+          return Center(
+            child: Text(
+              "No customer report available",
+              style: AppText.BodyText(),
+            ),
+          );
         },
       ),
     );
   }
 
-  Widget _filterCard() {
-    return ReportFilterCard(
-      selectedValue: selectedFilter,
-      items: const [
-        DropdownMenuItem(value: "ALL", child: Text("All Sales")),
-        DropdownMenuItem(value: "BY_CUSTOMER", child: Text("By Customer")),
-        DropdownMenuItem(value: "BY_DATE", child: Text("By Date Range")),
-        DropdownMenuItem(
-          value: "BY_CUSTOMER_DATE",
-          child: Text("By Customer + Date"),
-        ),
-      ],
-      onChanged: (value) {
-        if (value == null) return;
+  Widget _summaryBody(
+      List<CustomerSummaryModel> summary,
+      ) {
 
-        setState(() {
-          selectedFilter = value;
-        });
-      },
-      fields: [
-        if (selectedFilter == "BY_CUSTOMER" ||
-            selectedFilter == "BY_CUSTOMER_DATE")
-          TextFormField(
-            controller: customerIdController,
-            decoration: const InputDecoration(
-              labelText: "Customer ID",
-              border: OutlineInputBorder(),
-            ),
+    final totalAmount = _summaryTotalAmount(summary);
+
+    final totalSales = _summaryTotalSales(summary);
+
+    return SingleChildScrollView(
+      padding: const EdgeInsets.all(20),
+
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+
+          ReportHeaderCard(
+            icon: Icons.people_outline,
+            title: "Customer Summary",
+            value: _money(totalAmount),
+            subtitle: "${summary.length} customers",
           ),
-        if (selectedFilter == "BY_DATE" ||
-            selectedFilter == "BY_CUSTOMER_DATE") ...[
-          if (selectedFilter == "BY_CUSTOMER" ||
-              selectedFilter == "BY_CUSTOMER_DATE")
-            const SizedBox(height: 12),
-          TextFormField(
-            controller: startDateController,
-            decoration: const InputDecoration(
-              labelText: "Start Date",
-              hintText: "YYYY-MM-DD",
-              border: OutlineInputBorder(),
-            ),
+
+          const SizedBox(height: 28),
+
+          const ReportSectionTitle(
+            title: "Filter Reports",
           ),
+
           const SizedBox(height: 12),
-          TextFormField(
-            controller: endDateController,
-            decoration: const InputDecoration(
-              labelText: "End Date",
-              hintText: "YYYY-MM-DD",
-              border: OutlineInputBorder(),
+
+          _filterCard(),
+
+          const SizedBox(height: 28),
+
+          const ReportSectionTitle(
+            title: "Summary",
+          ),
+
+          const SizedBox(height: 16),
+
+          InfoCard(
+            icon: Icons.groups_outlined,
+            title: "Total Customers",
+            value: summary.length.toString(),
+          ),
+
+          const SizedBox(height: 12),
+
+          InfoCard(
+            icon: Icons.receipt_long_outlined,
+            title: "Total Sales",
+            value: totalSales.toString(),
+          ),
+
+          const SizedBox(height: 12),
+
+          InfoCard(
+            icon: Icons.attach_money_outlined,
+            title: "Total Amount",
+            value: _money(totalAmount),
+          ),
+
+          const SizedBox(height: 28),
+
+          const ReportSectionTitle(
+            title: "Customer Summary",
+          ),
+
+          const SizedBox(height: 12),
+
+          if (summary.isEmpty)
+            const InfoCard(
+              icon: Icons.info_outline,
+              title: "Customer Summary",
+              value: "No data found",
+            )
+          else
+            Column(
+              children: summary.map(
+                    (item) => _summaryCard(item),
+              ).toList(),
             ),
+
+          const SizedBox(height: 20),
+        ],
+      ),
+    );
+  }
+
+  Widget _detailsBody(
+      List<CustomerReportModel> details,
+      ) {
+
+    final totalAmount =
+    _detailsTotalAmount(details);
+
+    return SingleChildScrollView(
+      padding: const EdgeInsets.all(20),
+
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+
+          ReportHeaderCard(
+            icon: Icons.receipt_long_outlined,
+            title: "Customer Details",
+            value: _money(totalAmount),
+            subtitle: "${details.length} sales",
+          ),
+
+          const SizedBox(height: 28),
+
+          const ReportSectionTitle(
+            title: "Filter Reports",
+          ),
+
+          const SizedBox(height: 12),
+
+          _filterCard(),
+
+          const SizedBox(height: 28),
+
+          const ReportSectionTitle(
+            title: "Details Summary",
+          ),
+
+          const SizedBox(height: 16),
+
+          InfoCard(
+            icon: Icons.receipt_long_outlined,
+            title: "Total Sales",
+            value: details.length.toString(),
+          ),
+
+          const SizedBox(height: 12),
+
+          InfoCard(
+            icon: Icons.attach_money_outlined,
+            title: "Total Amount",
+            value: _money(totalAmount),
+          ),
+
+          const SizedBox(height: 28),
+
+          const ReportSectionTitle(
+            title: "Sales Details",
+          ),
+
+          const SizedBox(height: 12),
+
+          if (details.isEmpty)
+            const InfoCard(
+              icon: Icons.info_outline,
+              title: "Sales Details",
+              value: "No data found",
+            )
+          else
+            Column(
+              children: details.map(
+                    (item) => _detailsCard(item),
+              ).toList(),
+            ),
+
+          const SizedBox(height: 20),
+        ],
+      ),
+    );
+  }
+
+  Widget _filterCard() {
+    return Container(
+      width: double.infinity,
+
+      padding: const EdgeInsets.all(16),
+
+      decoration: BoxDecoration(
+        color: color.cardBackgroundColor,
+        borderRadius: BorderRadius.circular(8),
+        border: Border.all(
+          color: color.primaryColor.withOpacity(0.3),
+        ),
+      ),
+
+      child: Column(
+        children: [
+
+          DropDownInputField<String>(
+            value: selectedReportType,
+            label: "Report Type",
+            hintText: "Select report type",
+
+            items: reportTypes.map((type) {
+              return DropdownMenuItem<String>(
+                value: type,
+                child: Text(type),
+              );
+            }).toList(),
+
+            onChanged: (value) {
+
+              if (value == null) return;
+
+              setState(() {
+                selectedReportType = value;
+              });
+
+              _loadReport();
+            },
+          ),
+
+          const SizedBox(height: 12),
+
+          _customerDropdown(),
+
+          const SizedBox(height: 12),
+
+          TextInputField(
+            controller: startDateController,
+            label: "Start Date",
+            hintText: "YYYY-MM-DD",
+
+            suffixIcon: const Icon(
+              Icons.calendar_today_outlined,
+            ),
+
+            onSuffixPressed: () =>
+                _pickDate(startDateController),
+          ),
+
+          const SizedBox(height: 12),
+
+          TextInputField(
+            controller: endDateController,
+            label: "End Date",
+            hintText: "YYYY-MM-DD",
+
+            suffixIcon: const Icon(
+              Icons.calendar_today_outlined,
+            ),
+
+            onSuffixPressed: () =>
+                _pickDate(endDateController),
+          ),
+
+          const SizedBox(height: 16),
+
+          Row(
+            children: [
+
+              Expanded(
+                child: SecondaryButton(
+                  text: "Clear",
+                  icon: Icons.clear_outlined,
+                  onPressed: _clearFilters,
+                ),
+              ),
+
+              const SizedBox(width: 12),
+
+              Expanded(
+                child: PrimaryButton(
+                  text: "Apply",
+                  icon: Icons.filter_alt_outlined,
+                  onPressed: _loadReport,
+                ),
+              ),
+            ],
           ),
         ],
-      ],
-      onApply: _loadReport,
+      ),
     );
   }
 
-  Widget _headerCard({required double totalAmount, required int totalSales}) {
-    return ReportHeaderCard(
-      icon: Icons.receipt_long_outlined,
-      title: "Total Sales Amount",
-      value: _money(totalAmount),
-      subtitle: "$totalSales sales",
+  Widget _customerDropdown() {
+    return BlocBuilder<UserBloc, UserState>(
+      builder: (context, state) {
+
+        if (state is UserLoading) {
+          return const CustomCircularIndicator(
+            size: 24,
+          );
+        }
+
+        if (state is UserLoaded) {
+
+          return DropDownInputField<String>(
+            value: selectedCustomerId,
+
+            label: "Customer",
+
+            hintText: "Select customer",
+
+            items: state.users.map<
+                DropdownMenuItem<String>>((customer) {
+
+              return DropdownMenuItem<String>(
+                value: customer.userId,
+
+                child: Text(
+                  "${customer.firstName} ${customer.lastName}",
+                ),
+              );
+
+            }).toList(),
+
+            onChanged: (value) {
+              setState(() {
+                selectedCustomerId = value;
+              });
+            },
+          );
+        }
+
+        return DropDownInputField<String>(
+          value: selectedCustomerId,
+
+          label: "Customer",
+
+          hintText: "No customer found",
+
+          items: const [],
+
+          onChanged: (_) {},
+
+          enabled: false,
+        );
+      },
     );
   }
 
-  Widget _saleCard(CustomerReportModel item) {
+  Widget _summaryCard(
+      CustomerSummaryModel item,
+      ) {
+
     return ReportItemCard(
       icon: Icons.person_outline,
+
       title: item.customerName,
-      subtitle: "Ref: ${item.reference}",
+
+      subtitle: "Customer ID: ${item.customerId}",
+
       detailRows: [
+
+        ReportDetailRow(
+          icon: Icons.receipt_long_outlined,
+          title: "Total Sales",
+          value: item.totalSales.toString(),
+        ),
+
+        const SizedBox(height: 8),
+
+        ReportDetailRow(
+          icon: Icons.attach_money_outlined,
+          title: "Total Amount",
+          value: _money(item.totalAmount),
+        ),
+      ],
+    );
+  }
+
+  Widget _detailsCard(
+      CustomerReportModel item,
+      ) {
+
+    return ReportItemCard(
+      icon: Icons.receipt_long_outlined,
+
+      title: item.customerName,
+
+      subtitle: "Ref: ${item.reference}",
+
+      detailRows: [
+
         ReportDetailRow(
           icon: Icons.event_outlined,
           title: "Sale Date",
           value: item.saleDate,
         ),
+
         const SizedBox(height: 8),
+
         ReportDetailRow(
           icon: Icons.store_outlined,
           title: "Outlet",
           value: item.outletName,
         ),
+
         const SizedBox(height: 8),
+
         ReportDetailRow(
           icon: Icons.credit_card_outlined,
           title: "Payment Type",
           value: item.paymentTypeName,
         ),
+
         const SizedBox(height: 8),
+
         ReportDetailRow(
-          icon: Icons.account_balance_wallet_outlined,
+          icon: Icons.attach_money_outlined,
           title: "Total Amount",
           value: _money(item.totalAmount),
         ),

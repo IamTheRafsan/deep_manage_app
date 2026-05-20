@@ -22,12 +22,16 @@ class _CustomerReportApi implements CustomerReportApi {
   @override
   Future<List<CustomerReportModel>> getCustomerReport({
     String? customerId,
+    int? outletId,
+    int? paymentTypeId,
     String? startDate,
     String? endDate,
   }) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{
       r'customerId': customerId,
+      r'outletId': outletId,
+      r'paymentTypeId': paymentTypeId,
       r'startDate': startDate,
       r'endDate': endDate,
     };
@@ -38,7 +42,7 @@ class _CustomerReportApi implements CustomerReportApi {
       Options(method: 'GET', headers: _headers, extra: _extra)
           .compose(
             _dio.options,
-            '/customer-report/sales',
+            '/customer-report/details',
             queryParameters: queryParameters,
             data: _data,
           )
@@ -62,11 +66,17 @@ class _CustomerReportApi implements CustomerReportApi {
 
   @override
   Future<List<CustomerSummaryModel>> getCustomerSummaryReport({
+    String? customerId,
+    int? outletId,
+    int? paymentTypeId,
     String? startDate,
     String? endDate,
   }) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{
+      r'customerId': customerId,
+      r'outletId': outletId,
+      r'paymentTypeId': paymentTypeId,
       r'startDate': startDate,
       r'endDate': endDate,
     };

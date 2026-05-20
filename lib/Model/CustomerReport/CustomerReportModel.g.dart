@@ -13,9 +13,9 @@ CustomerReportModel _$CustomerReportModelFromJson(Map<String, dynamic> json) =>
       saleDate: json['saleDate'] as String,
       customerId: json['customerId'] as String,
       customerName: json['customerName'] as String,
-      outletId: (json['outletId'] as num).toInt(),
+      outletId: (json['outletId'] as num?)?.toInt(),
       outletName: json['outletName'] as String,
-      paymentTypeId: (json['paymentTypeId'] as num).toInt(),
+      paymentTypeId: (json['paymentTypeId'] as num?)?.toInt(),
       paymentTypeName: json['paymentTypeName'] as String,
       totalAmount: (json['totalAmount'] as num).toDouble(),
     );
