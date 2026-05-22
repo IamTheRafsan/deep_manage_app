@@ -34,23 +34,46 @@ class UserModel {
     this.updated_time,
   });
 
+
   factory UserModel.fromJson(Map<String, dynamic> json) {
     return UserModel(
-      userId: json['userId'],
-      firstName: json['firstName'],
-      lastName: json['lastName'],
-      email: json['email'],
-      gender: json['gender'],
-      mobile: json['mobile'],
-      country: json['country'],
-      city: json['city'],
-      address: json['address'],
-      roles: List<String>.from(json['roles']),
+      userId: json['user_id'] ?? json['userId'] ?? '',
+      firstName: json['firstName'] ?? '',
+      lastName: json['lastName'] ?? '',
+      email: json['email'] ?? '',
+      gender: json['gender'] ?? '',
+      mobile: json['mobile']?.toString() ?? '',
+      country: json['country'] ?? '',
+      city: json['city'] ?? '',
+      address: json['address'] ?? '',
+      roles: json['role'] != null
+          ? List<String>.from(json['role'].map((r) => r['name'] ?? ''))
+          : [],
       deleted: json['deleted'] ?? false,
       created_date: json['created_date'] ?? '',
       created_time: json['created_time'] ?? '',
       updated_date: json['updated_date'] ?? '',
       updated_time: json['updated_time'] ?? '',
     );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'user_id': userId,
+      'firstName': firstName,
+      'lastName': lastName,
+      'email': email,
+      'gender': gender,
+      'mobile': mobile,
+      'country': country,
+      'city': city,
+      'address': address,
+      'role': roles.map((role) => {'name': role}).toList(),
+      'deleted': deleted,
+      'created_date': created_date,
+      'created_time': created_time,
+      'updated_date': updated_date,
+      'updated_time': updated_time,
+    };
   }
 }

@@ -6,7 +6,7 @@ import 'package:deep_manage_app/View/Brand/AddBrandScreen.dart';
 import 'package:deep_manage_app/View/Brand/ViewBrandScreen.dart';
 import 'package:deep_manage_app/View/DepositCategory/AddDepositCategoryScreen.dart';
 import 'package:deep_manage_app/View/DepositCategory/ViewDepositCategoryScreen.dart';
-import 'package:deep_manage_app/View/Expense/ViewExpenseCategory.dart';
+import 'package:deep_manage_app/View/Expense/ViewExpenseScreen.dart';
 import 'package:deep_manage_app/View/ExpenseCategory/AddExpenseCategoryScreen.dart';
 import 'package:deep_manage_app/View/ExpenseCategory/ViewExpenseCategory.dart';
 import 'package:deep_manage_app/View/Outlet/AddOutletScreen.dart';

@@ -6,6 +6,9 @@ import '../../Bloc/Expense/ExpenseState.dart';
 import '../../Bloc/ExpenseCategory/ExpenseCategoryBloc.dart';
 import '../../Bloc/ExpenseCategory/ExpenseCategoryEventBloc.dart';
 import '../../Bloc/ExpenseCategory/ExpenseCategoryStateBloc.dart';
+import '../../Bloc/User/UserBloc.dart';
+import '../../Bloc/User/UserEvent.dart';
+import '../../Bloc/User/UserState.dart';
 import '../../Component/Buttons/PrimaryButton.dart';
 import '../../Component/GlobalScaffold/GlobalScaffold.dart';
 import '../../Component/Inputs/DropDownInputField.dart';
@@ -40,6 +43,7 @@ class _UpdateExpenseScreenState extends State<UpdateExpenseScreen> {
 
   String? _selectedCategoryId;
   String? _selectedCategoryName;
+  String? userId;
 
   late final List<DropdownMenuItem<String>> statusMenuItems = _statusOptions
       .map((String value) => DropdownMenuItem<String>(
@@ -58,6 +62,7 @@ class _UpdateExpenseScreenState extends State<UpdateExpenseScreen> {
       print('Loading expense and categories...');
       context.read<ExpenseBloc>().add(LoadExpenseById(widget.expenseId));
       context.read<ExpenseCategoryBloc>().add(LoadExpenseCategory());
+      context.read<UserBloc>().add(LoadUser());
     });
   }
 
@@ -207,6 +212,39 @@ class _UpdateExpenseScreenState extends State<UpdateExpenseScreen> {
                         return 'Please select status';
                       }
                       return null;
+                    },
+                  ),
+                  const SizedBox(height: 16),
+
+                  //User
+                  BlocBuilder<UserBloc, UserState>(
+                    builder: (context, state) {
+                      if (state is UserLoaded) {
+                        return DropDownInputField<String>(
+                          label: 'Assigned User',
+                          value: userId,
+                          items: state.users
+                              .where((u) => !u.deleted) // Filter out deleted
+                              .map((u) => DropdownMenuItem<String>(
+                            value: u.userId,
+                            child: Text("${u.firstName} ${u.lastName}"),
+                          ))
+                              .toList(),
+                          onChanged: (v) {
+                            if (v != null) {
+                              final selectedUser = state.users
+                                  .firstWhere((u) => u.userId == v);
+                              setState(() {
+                                userId = v;
+                              });
+                            }
+                          },
+                        );
+                      }
+                      if (state is UserLoading) {
+                        return const Center(child: CircularProgressIndicator());
+                      }
+                      return const Text("Error loading suppliers");
                     },
                   ),
                   const SizedBox(height: 16),
@@ -444,12 +482,12 @@ class _UpdateExpenseScreenState extends State<UpdateExpenseScreen> {
 
     final now = DateTime.now();
 
-    // Try different formats to see what works
     final updatedData = {
       "name": _nameController.text.trim(),
       "amount": amount,
       "description": _descriptionController.text.trim(),
       "status": _selectedStatus,
+      "userId": userId,
       "category": {"id": _selectedCategoryId,},
       "updated_date": "${now.year}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}",
       "updated_time": "${now.hour.toString().padLeft(2, '0')}:${now.minute.toString().padLeft(2, '0')}:${now.second.toString().padLeft(2, '0')}",

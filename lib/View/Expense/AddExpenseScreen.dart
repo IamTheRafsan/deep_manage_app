@@ -7,6 +7,9 @@ import '../../Bloc/Expense/ExpenseState.dart';
 import '../../Bloc/ExpenseCategory/ExpenseCategoryBloc.dart';
 import '../../Bloc/ExpenseCategory/ExpenseCategoryEventBloc.dart';
 import '../../Bloc/ExpenseCategory/ExpenseCategoryStateBloc.dart';
+import '../../Bloc/User/UserBloc.dart';
+import '../../Bloc/User/UserEvent.dart';
+import '../../Bloc/User/UserState.dart';
 import '../../Component/Buttons/PrimaryButton.dart';
 import '../../Component/GlobalScaffold/GlobalScaffold.dart';
 import '../../Component/Inputs/DropDownInputField.dart';
@@ -15,7 +18,7 @@ import '../../Component/SnackBar/SuccessSnackBar.dart';
 import '../../Component/SnackBar/WarningSnackBar.dart';
 import '../../Styles/AppText.dart';
 import '../../Model/ExpenseCategory/ExpenseCategoryModel.dart';
-import 'ViewExpenseCategory.dart';
+import 'ViewExpenseScreen.dart';
 
 class AddExpenseScreen extends StatefulWidget {
   const AddExpenseScreen({super.key});
@@ -38,6 +41,7 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
 
   String? _selectedCategoryId;
   String? _selectedCategoryName;
+  String? userId;
 
   late final List<DropdownMenuItem<String>> statusMenuItems = _statusOptions
       .map((String value) => DropdownMenuItem<String>(
@@ -50,6 +54,7 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
   void initState() {
     super.initState();
     context.read<ExpenseCategoryBloc>().add(LoadExpenseCategory());
+    context.read<UserBloc>().add(LoadUser());
   }
 
   @override
@@ -133,6 +138,46 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
                         return 'Please select status';
                       }
                       return null;
+                    },
+                  ),
+                  const SizedBox(height: 16),
+
+                  //User
+                  BlocBuilder<UserBloc, UserState>(
+                    builder: (context, state) {
+                      if (state is UserLoaded) {
+                        final users = state.users.where((u) => !u.deleted).toList();
+
+                        String? validUserId = userId;
+                        if (userId != null && !users.any((u) => u.userId == userId)) {
+                          validUserId = null;
+                        }
+
+                        return DropDownInputField<String>(
+                          label: 'Assigned User (Optional)',
+                          value: validUserId,
+                          // This is correct - using userId as String
+                          items: state.users
+                              .where((u) => !u.deleted)
+                              .map((u) => DropdownMenuItem<String>(
+                            value: u.userId,  // ✅ String value
+                            child: Text("${u.firstName} ${u.lastName}"),
+                          ))
+                              .toList(),
+                          onChanged: (v) {
+                            setState(() {
+                              userId = v;
+                            });
+                          },
+                        );
+                      }
+                      if (state is UserLoading) {
+                        return const Center(child: CircularProgressIndicator());
+                      }
+                      if (state is UserError) {
+                        return Text("Error loading users: ${state.message}");
+                      }
+                      return const Text("Unable to load users");
                     },
                   ),
                   const SizedBox(height: 16),
@@ -231,15 +276,13 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
 
     setState(() => _isLoading = true);
 
-    final now = DateTime.now();
     final expenseData = {
       "name": _nameController.text.trim(),
       "amount": amount,
       "description": _descriptionController.text.trim(),
+      "userId": userId,
       "status": _selectedStatus,
-      "category": {"id": _selectedCategoryId,},
-      "created_date": "${now.year}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}",
-      "created_time": "${now.hour.toString().padLeft(2, '0')}:${now.minute.toString().padLeft(2, '0')}:${now.second.toString().padLeft(2, '0')}",
+      "category": {"id": int.parse(_selectedCategoryId!)},
     };
 
     try {

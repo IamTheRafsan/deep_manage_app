@@ -6,8 +6,12 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../Bloc/Expense/ExpenseBloc.dart';
 import '../../Bloc/Expense/ExpenseState.dart';
 import '../../Bloc/Expense/ExpenseEvent.dart';
+import '../../Bloc/User/UserBloc.dart';
+import '../../Bloc/User/UserEvent.dart';
+import '../../Bloc/User/UserState.dart';
 import '../../Model/Expense/ExpenseModel.dart';
 import '../../Component/GlobalScaffold/GlobalScaffold.dart';
+import '../../Model/User/UserModel.dart';
 import 'ExpenseDetailScreen.dart';
 
 class ViewExpenseScreen extends StatefulWidget {
@@ -29,13 +33,13 @@ class _ViewExpenseScreenState extends State<ViewExpenseScreen> {
     return GlobalScaffold(
       title: "Expenses",
       body: BlocBuilder<ExpenseBloc, ExpenseState>(
-        builder: (context, state) {
-          if (state is ExpenseLoading) {
+        builder: (context, expenseState) {
+          if (expenseState is ExpenseLoading) {
             return const Center(
               child: CustomCircularIndicator(),
             );
-          } else if (state is ExpenseLoaded) {
-            final List<ExpenseModel> expenses = state.expenses;
+          } else if (expenseState is ExpenseLoaded) {
+            final List<ExpenseModel> expenses = expenseState.expenses;
 
             if (expenses.isEmpty) {
               return _buildEmptyState();
@@ -51,29 +55,18 @@ class _ViewExpenseScreenState extends State<ViewExpenseScreen> {
                 itemBuilder: (context, index) {
                   final expense = expenses[index];
 
-                  // Status color
-                  Color statusColor;
-                  switch (expense.status) {
-                    case 'PAID':
-                      statusColor = Colors.green;
-                      break;
-                    case 'PENDING':
-                      statusColor = Colors.orange;
-                      break;
-                    case 'CANCELLED':
-                      statusColor = Colors.red;
-                      break;
-                    default:
-                      statusColor = Colors.grey;
-                  }
+                  // Get user name from the user object
+                  final userName = expense.user != null
+                      ? "${expense.user!.firstName} ${expense.user!.lastName}"
+                      : 'Unassigned';
 
                   return ViewCard(
                     title: expense.name,
-                    subtitle: "${expense.categoryName ?? 'No Category'}\n৳${expense.amount}",
+                    subtitle: "${expense.categoryName ?? 'No Category'}\n"
+                        "By: ${expense.userName}\n"  // Use the getter instead
+                        "৳${expense.amount}",
                     icon: Icons.money_off_outlined,
-                    dateText: "${expense.created_date}",
-                    // status: expense.status,
-                    // statusColor: statusColor,
+                    dateText: expense.created_date ?? '',
                     onTap: () async {
                       await Navigator.push(
                         context,
@@ -87,7 +80,7 @@ class _ViewExpenseScreenState extends State<ViewExpenseScreen> {
                 },
               ),
             );
-          } else if (state is ExpenseError) {
+          } else if (expenseState is ExpenseError) {
             return Center(
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
@@ -106,7 +99,7 @@ class _ViewExpenseScreenState extends State<ViewExpenseScreen> {
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    state.message,
+                    expenseState.message,
                     textAlign: TextAlign.center,
                     style: TextStyle(color: Colors.grey[600]),
                   ),

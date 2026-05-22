@@ -1,3 +1,5 @@
+import '../User/UserModel.dart';
+
 class ExpenseModel {
   final String id;
   final String name;
@@ -12,8 +14,8 @@ class ExpenseModel {
   final String? warehouseName;
   final String? outletId;
   final String? outletName;
-  final String? userId;
-  final String? userName;
+  final UserModel? user;  // Keep this for the full user object
+  final String? userId;   // Add this for the string ID if needed
   final bool deleted;
   final String? created_date;
   final String? created_time;
@@ -40,8 +42,8 @@ class ExpenseModel {
     this.warehouseName,
     this.outletId,
     this.outletName,
+    this.user,
     this.userId,
-    this.userName,
     this.deleted = false,
     this.created_date,
     this.created_time,
@@ -62,16 +64,18 @@ class ExpenseModel {
       amount: (json['amount'] ?? 0.0).toDouble(),
       description: json['description'] ?? '',
       status: json['status'] ?? 'PENDING',
-      categoryId: json['category_id']?.toString(),
-      categoryName: json['category_name'] ?? json['category']?['name'],
-      paymentTypeId: json['payment_type_id']?.toString(),
-      paymentTypeName: json['payment_type_name'] ?? json['paymentType']?['name'],
-      warehouseId: json['warehouse_id']?.toString(),
-      warehouseName: json['warehouse_name'] ?? json['warehouse']?['name'],
-      outletId: json['outlet_id']?.toString(),
-      outletName: json['outlet_name'] ?? json['outlet']?['name'],
-      userId: json['user_id']?.toString(),
-      userName: json['user_name'] ?? json['user']?['name'],
+      categoryId: json['category']?['id']?.toString(),
+      categoryName: json['category']?['name'],
+      paymentTypeId: json['paymentType']?.toString(),
+      paymentTypeName: json['paymentTypeName'],
+      warehouseId: json['warehouseId']?.toString(),
+      warehouseName: json['warehouseName'],
+      outletId: json['outletId']?.toString(),
+      outletName: json['outletName'],
+      user: json['userId'] != null && json['userId'] is Map
+          ? UserModel.fromJson(json['userId'])
+          : null,
+      userId: json['userId'] is String ? json['userId'] : null,
       deleted: json['deleted'] ?? false,
       created_date: json['created_date'] ?? '',
       created_time: json['created_time'] ?? '',
@@ -97,7 +101,7 @@ class ExpenseModel {
       'payment_type_id': paymentTypeId,
       'warehouse_id': warehouseId,
       'outlet_id': outletId,
-      'user_id': userId,
+      'user_id': user?.userId,
       'deleted': deleted,
       'created_date': created_date,
       'created_time': created_time,
@@ -110,5 +114,13 @@ class ExpenseModel {
       'deletedDate': deletedDate,
       'deletedTime': deletedTime,
     };
+  }
+
+  // Helper getter to get user name easily
+  String get userName {
+    if (user != null) {
+      return '${user!.firstName} ${user!.lastName}'.trim();
+    }
+    return 'Unassigned';
   }
 }
