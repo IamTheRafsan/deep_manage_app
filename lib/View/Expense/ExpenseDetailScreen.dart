@@ -195,6 +195,13 @@ class _ExpenseDetailScreenState extends State<ExpenseDetailScreen> {
                         ),
                         const SizedBox(height: 16),
 
+                        InfoCard(
+                          icon: Icons.payment_outlined,
+                          title: "Payment Type",
+                          value: expense.paymentTypeName ?? 'N/A',
+                        ),
+                        const SizedBox(height: 12),
+
                         if (expense.warehouseName != null && expense.warehouseName!.isNotEmpty)
                           InfoCard(
                             icon: Icons.warehouse_outlined,

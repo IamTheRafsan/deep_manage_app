@@ -14,8 +14,8 @@ class ExpenseModel {
   final String? warehouseName;
   final String? outletId;
   final String? outletName;
-  final UserModel? user;  // Keep this for the full user object
-  final String? userId;   // Add this for the string ID if needed
+  final UserModel? user;
+  final String? userId;
   final bool deleted;
   final String? created_date;
   final String? created_time;
@@ -66,12 +66,12 @@ class ExpenseModel {
       status: json['status'] ?? 'PENDING',
       categoryId: json['category']?['id']?.toString(),
       categoryName: json['category']?['name'],
-      paymentTypeId: json['paymentType']?.toString(),
-      paymentTypeName: json['paymentTypeName'],
-      warehouseId: json['warehouseId']?.toString(),
-      warehouseName: json['warehouseName'],
-      outletId: json['outletId']?.toString(),
-      outletName: json['outletName'],
+      paymentTypeId: json['paymentType']?['id']?.toString(),
+      paymentTypeName: json['paymentType']?['name'],
+      warehouseId: json['warehouse']?['id']?.toString(),
+      warehouseName: json['warehouse']?['name'],
+      outletId: json['outlet']?['id']?.toString(),
+      outletName: json['outlet']?['name'],
       user: json['userId'] != null && json['userId'] is Map
           ? UserModel.fromJson(json['userId'])
           : null,

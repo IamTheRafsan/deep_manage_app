@@ -404,7 +404,7 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
       "userId": userId,
       "warehouseId": warehouseId,
       "outletId": outletId,
-      "paymentTypeId": paymentTypeId,
+      "paymentType": paymentTypeId != null ? int.parse(paymentTypeId!) : null,
       "status": _selectedStatus,
       "category": {"id": int.parse(_selectedCategoryId!)},
     };

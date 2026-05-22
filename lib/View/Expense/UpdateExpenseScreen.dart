@@ -52,6 +52,7 @@ class _UpdateExpenseScreenState extends State<UpdateExpenseScreen> {
 
   String? _selectedCategoryId;
   String? _selectedCategoryName;
+  String? _selectedPaymentType;
   String? userId;
   String? warehouseId;
   String? warehouseName;
@@ -611,7 +612,7 @@ class _UpdateExpenseScreenState extends State<UpdateExpenseScreen> {
       "userId": userId,
       "warehouseId": warehouseId,
       "outletId": outletId,
-      "paymentTypeId": paymentTypeId,
+      "paymentType": paymentTypeId != null ? {"id": int.parse(paymentTypeId!)} : null,
       "category": {"id": _selectedCategoryId,},
       "updated_date": "${now.year}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}",
       "updated_time": "${now.hour.toString().padLeft(2, '0')}:${now.minute.toString().padLeft(2, '0')}:${now.second.toString().padLeft(2, '0')}",
