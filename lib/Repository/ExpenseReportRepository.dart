@@ -6,6 +6,31 @@ class ExpenseReportRepository {
 
   ExpenseReportRepository({required this.expenseReportApi});
 
+  Future<ExpenseReportModel> getReportByFilters({
+    String? startDate,
+    String? endDate,
+    int? outletId,
+    int? warehouseId,
+    int? categoryId,
+    int? paymentTypeId,
+    String? status,
+    String? userId,
+    String? reference,
+  }) {
+    return expenseReportApi.getExpenseReportByFilters(
+      startDate: startDate,
+      endDate: endDate,
+      outletId: outletId,
+      warehouseId: warehouseId,
+      categoryId: categoryId,
+      paymentTypeId: paymentTypeId,
+      status: status,
+      userId: userId,
+      reference: reference,
+    );
+  }
+
+
   Future<ExpenseReportModel> getReport() {
     return expenseReportApi.getExpenseReport();
   }

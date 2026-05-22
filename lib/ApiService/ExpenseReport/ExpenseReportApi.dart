@@ -9,6 +9,20 @@ part 'ExpenseReportApi.g.dart';
 abstract class ExpenseReportApi {
   factory ExpenseReportApi(Dio dio, {String baseUrl}) = _ExpenseReportApi;
 
+
+  @GET("/expense-report")
+  Future<ExpenseReportModel> getExpenseReportByFilters({
+    @Query("startDate") String? startDate,
+    @Query("endDate") String? endDate,
+    @Query("outletId") int? outletId,
+    @Query("warehouseId") int? warehouseId,
+    @Query("categoryId") int? categoryId,
+    @Query("paymentTypeId") int? paymentTypeId,
+    @Query("status") String? status,
+    @Query("userId") String? userId,
+    @Query("reference") String? reference,
+  });
+
   @GET("/expense-report/all")
   Future<ExpenseReportModel> getExpenseReport();
 

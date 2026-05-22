@@ -20,6 +20,54 @@ class _ExpenseReportApi implements ExpenseReportApi {
   final ParseErrorLogger? errorLogger;
 
   @override
+  Future<ExpenseReportModel> getExpenseReportByFilters({
+    String? startDate,
+    String? endDate,
+    int? outletId,
+    int? warehouseId,
+    int? categoryId,
+    int? paymentTypeId,
+    String? status,
+    String? userId,
+    String? reference,
+  }) async {
+    final _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{
+      r'startDate': startDate,
+      r'endDate': endDate,
+      r'outletId': outletId,
+      r'warehouseId': warehouseId,
+      r'categoryId': categoryId,
+      r'paymentTypeId': paymentTypeId,
+      r'status': status,
+      r'userId': userId,
+      r'reference': reference,
+    };
+    queryParameters.removeWhere((k, v) => v == null);
+    final _headers = <String, dynamic>{};
+    const Map<String, dynamic>? _data = null;
+    final _options = _setStreamType<ExpenseReportModel>(
+      Options(method: 'GET', headers: _headers, extra: _extra)
+          .compose(
+            _dio.options,
+            '/expense-report',
+            queryParameters: queryParameters,
+            data: _data,
+          )
+          .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
+    );
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late ExpenseReportModel _value;
+    try {
+      _value = ExpenseReportModel.fromJson(_result.data!);
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options, response: _result);
+      rethrow;
+    }
+    return _value;
+  }
+
+  @override
   Future<ExpenseReportModel> getExpenseReport() async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};

@@ -1,4 +1,8 @@
 // lib/Screens/Expense/AddExpenseScreen.dart
+import 'package:deep_manage_app/Bloc/Outlet/OutletBloc.dart';
+import 'package:deep_manage_app/Bloc/Outlet/OutletEvent.dart';
+import 'package:deep_manage_app/Bloc/Warehouse/WarehouseBloc.dart';
+import 'package:deep_manage_app/Bloc/Warehouse/WarehouseEvent.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../Bloc/Expense/ExpenseBloc.dart';
@@ -7,9 +11,14 @@ import '../../Bloc/Expense/ExpenseState.dart';
 import '../../Bloc/ExpenseCategory/ExpenseCategoryBloc.dart';
 import '../../Bloc/ExpenseCategory/ExpenseCategoryEventBloc.dart';
 import '../../Bloc/ExpenseCategory/ExpenseCategoryStateBloc.dart';
+import '../../Bloc/Outlet/OutletState.dart';
+import '../../Bloc/PaymentType/PaymentTypeBloc.dart';
+import '../../Bloc/PaymentType/PaymentTypeEvent.dart';
+import '../../Bloc/PaymentType/PaymentTypeState.dart';
 import '../../Bloc/User/UserBloc.dart';
 import '../../Bloc/User/UserEvent.dart';
 import '../../Bloc/User/UserState.dart';
+import '../../Bloc/Warehouse/WarehouseState.dart';
 import '../../Component/Buttons/PrimaryButton.dart';
 import '../../Component/GlobalScaffold/GlobalScaffold.dart';
 import '../../Component/Inputs/DropDownInputField.dart';
@@ -42,6 +51,12 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
   String? _selectedCategoryId;
   String? _selectedCategoryName;
   String? userId;
+  String? warehouseId;
+  String? warehouseName;
+  String? outletId;
+  String? outletName;
+  String? paymentTypeId;
+  String? paymentTypeName;
 
   late final List<DropdownMenuItem<String>> statusMenuItems = _statusOptions
       .map((String value) => DropdownMenuItem<String>(
@@ -55,6 +70,9 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
     super.initState();
     context.read<ExpenseCategoryBloc>().add(LoadExpenseCategory());
     context.read<UserBloc>().add(LoadUser());
+    context.read<WarehouseBloc>().add(LoadWarehouse(showDeleted: false));
+    context.read<OutletBloc>().add(LoadOutlet(showDeleted: false));
+    context.read<PaymentTypeBloc>().add(LoadPaymentTypes());
   }
 
   @override
@@ -182,6 +200,109 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
                   ),
                   const SizedBox(height: 16),
 
+                  /// Warehouse
+                  BlocBuilder<WarehouseBloc, WarehouseState>(
+                    builder: (context, state) {
+                      if (state is WarehouseLoaded) {
+                        return DropDownInputField<String>(
+                          label: 'Warehouse *',
+                          value: warehouseId,
+                          items: state.warehouses
+                              .where((w) => !w.deleted) // Filter out deleted
+                              .map((w) => DropdownMenuItem<String>(
+                            value: w.id,
+                            child: Text(w.name),
+                          ))
+                              .toList(),
+                          onChanged: (v) {
+                            if (v != null) {
+                              final selectedWarehouse = state.warehouses
+                                  .firstWhere((w) => w.id == v);
+                              setState(() {
+                                warehouseId = v;
+                                warehouseName = selectedWarehouse.name;
+                              });
+                            }
+                          },
+                        );
+                      }
+                      if (state is WarehouseLoading) {
+                        return const Center(child: CircularProgressIndicator());
+                      }
+                      return const Text("Error loading warehouses");
+                    },
+                  ),
+                  const SizedBox(height: 16),
+
+                  /// Outlet
+                  BlocBuilder<OutletBloc, OutletState>(
+                    builder: (context, state) {
+                      if (state is OutletLoaded) {
+                        return DropDownInputField<String>(
+                          label: 'Outlet *',
+                          value: outletId,
+                          items: state.outlets
+                              .where((o) => !o.deleted) // Filter out deleted
+                              .map((o) => DropdownMenuItem<String>(
+                            value: o.id,
+                            child: Text(o.name),
+                          ))
+                              .toList(),
+                          onChanged: (v) {
+                            if (v != null) {
+                              final selectedOutlet = state.outlets
+                                  .firstWhere((o) => o.id == v);
+                              setState(() {
+                                outletId = v;
+                                outletName = selectedOutlet.name;
+                              });
+                            }
+                          },
+                        );
+                      }
+                      if (state is OutletLoading) {
+                        return const Center(child: CircularProgressIndicator());
+                      }
+                      return const Text("Error loading outlets");
+                    },
+                  ),
+                  const SizedBox(height: 16),
+
+                  /// Payment Type
+                  BlocBuilder<PaymentTypeBloc, PaymentTypeState>(
+                    builder: (context, state) {
+                      if (state is PaymentTypeLoaded) {
+                        return DropDownInputField<String>(
+                          label: 'Payment Type',
+                          value: paymentTypeId,
+                          items: state.paymentTypes
+                              .where((p) => !p.deleted) // Filter out deleted
+                              .map((p) => DropdownMenuItem<String>(
+                            value: p.id,
+                            child: Text(p.name),
+                          ))
+                              .toList(),
+                          onChanged: (v) {
+                            if (v != null) {
+                              final selectedPaymentType = state.paymentTypes
+                                  .firstWhere((p) => p.id == v);
+                              setState(() {
+                                paymentTypeId = v;
+                                paymentTypeName = selectedPaymentType.name;
+                              });
+                            }
+                          },
+                        );
+                      }
+                      if (state is PaymentTypeLoading) {
+                        return const Center(child: CircularProgressIndicator());
+                      }
+                      return const Text("Error loading payment types");
+                    },
+                  ),
+
+                  const SizedBox(height: 16),
+
                   TextInputField(
                     controller: _descriptionController,
                     label: 'Description',
@@ -281,6 +402,9 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
       "amount": amount,
       "description": _descriptionController.text.trim(),
       "userId": userId,
+      "warehouseId": warehouseId,
+      "outletId": outletId,
+      "paymentTypeId": paymentTypeId,
       "status": _selectedStatus,
       "category": {"id": int.parse(_selectedCategoryId!)},
     };

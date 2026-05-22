@@ -10,6 +10,12 @@ ExpenseReportModel _$ExpenseReportModelFromJson(Map<String, dynamic> json) =>
     ExpenseReportModel(
       totalExpenses: (json['totalExpenses'] as num).toInt(),
       totalAmount: (json['totalAmount'] as num).toDouble(),
+      averageExpense: (json['averageExpense'] as num).toDouble(),
+      highestExpense: (json['highestExpense'] as num).toDouble(),
+      lowestExpense: (json['lowestExpense'] as num).toDouble(),
+      paidAmount: (json['paidAmount'] as num).toDouble(),
+      unpaidAmount: (json['unpaidAmount'] as num).toDouble(),
+      dueAmount: (json['dueAmount'] as num).toDouble(),
       expenses: (json['expenses'] as List<dynamic>)
           .map((e) => ExpenseReportItem.fromJson(e as Map<String, dynamic>))
           .toList(),
@@ -19,6 +25,12 @@ Map<String, dynamic> _$ExpenseReportModelToJson(ExpenseReportModel instance) =>
     <String, dynamic>{
       'totalExpenses': instance.totalExpenses,
       'totalAmount': instance.totalAmount,
+      'averageExpense': instance.averageExpense,
+      'highestExpense': instance.highestExpense,
+      'lowestExpense': instance.lowestExpense,
+      'paidAmount': instance.paidAmount,
+      'unpaidAmount': instance.unpaidAmount,
+      'dueAmount': instance.dueAmount,
       'expenses': instance.expenses,
     };
 

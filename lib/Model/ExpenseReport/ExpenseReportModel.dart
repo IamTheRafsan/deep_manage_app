@@ -6,11 +6,23 @@ part 'ExpenseReportModel.g.dart';
 class ExpenseReportModel {
   final int totalExpenses;
   final double totalAmount;
+  final double averageExpense;
+  final double highestExpense;
+  final double lowestExpense;
+  final double paidAmount;
+  final double unpaidAmount;
+  final double dueAmount;
   final List<ExpenseReportItem> expenses;
 
   ExpenseReportModel({
     required this.totalExpenses,
     required this.totalAmount,
+    required this.averageExpense,
+    required this.highestExpense,
+    required this.lowestExpense,
+    required this.paidAmount,
+    required this.unpaidAmount,
+    required this.dueAmount,
     required this.expenses,
   });
 

@@ -1,6 +1,48 @@
-abstract class ExpenseReportEvent {}
+import 'package:equatable/equatable.dart';
 
-class LoadExpenseReport extends ExpenseReportEvent {}
+abstract class ExpenseReportEvent extends Equatable {
+  const ExpenseReportEvent();
+
+  @override
+  List<Object?> get props => [];
+}
+
+class LoadExpenseReport extends ExpenseReportEvent {
+  final String? startDate;
+  final String? endDate;
+  final int? outletId;
+  final int? warehouseId;
+  final int? categoryId;
+  final int? paymentTypeId;
+  final String? status;
+  final String? userId;
+  final String? reference;
+
+  const LoadExpenseReport({
+    this.startDate,
+    this.endDate,
+    this.outletId,
+    this.warehouseId,
+    this.categoryId,
+    this.paymentTypeId,
+    this.status,
+    this.userId,
+    this.reference,
+  });
+
+  @override
+  List<Object?> get props => [
+    startDate,
+    endDate,
+    outletId,
+    warehouseId,
+    categoryId,
+    paymentTypeId,
+    status,
+    userId,
+    reference,
+  ];
+}
 
 class LoadExpenseReportByDate extends ExpenseReportEvent {
   final String startDate;
