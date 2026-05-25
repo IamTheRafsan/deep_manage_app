@@ -1,47 +1,39 @@
-abstract class StockReportEvent {}
+import 'package:equatable/equatable.dart';
 
-class LoadAllProductsStockReport extends StockReportEvent {}
+abstract class StockReportEvent extends Equatable {
+  const StockReportEvent();
 
-class LoadStockByBrand extends StockReportEvent {
-  final int brandId;
-
-  LoadStockByBrand({
-    required this.brandId,
-  });
+  @override
+  List<Object?> get props => [];
 }
 
-class LoadStockByCategory extends StockReportEvent {
-  final int categoryId;
+class LoadStockReport extends StockReportEvent {
+  final int? warehouseId;
+  final int? outletId;
+  final int? categoryId;
+  final String? status;
+  final int? page;
+  final int? size;
+  final bool isLoadingMore;
 
-  LoadStockByCategory({
-    required this.categoryId,
+  const LoadStockReport({
+    this.warehouseId,
+    this.outletId,
+    this.categoryId,
+    this.status,
+    this.page,
+    this.size,
+    this.isLoadingMore = false,
   });
+
+  @override
+  List<Object?> get props => [
+    warehouseId,
+    outletId,
+    categoryId,
+    status,
+    page,
+    size,
+    isLoadingMore,
+  ];
 }
-
-class LoadStockByStatus extends StockReportEvent {
-  final String status;
-
-  LoadStockByStatus({
-    required this.status,
-  });
-}
-
-class LoadStockByBrandAndCategory extends StockReportEvent {
-  final int brandId;
-  final int categoryId;
-
-  LoadStockByBrandAndCategory({
-    required this.brandId,
-    required this.categoryId,
-  });
-}
-
-class LoadLowStockReport extends StockReportEvent {
-  final double threshold;
-
-  LoadLowStockReport({
-    this.threshold = 10,
-  });
-}
-
-class LoadOutOfStockReport extends StockReportEvent {}

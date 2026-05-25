@@ -1,19 +1,47 @@
+import 'package:equatable/equatable.dart';
+
 import '../../Model/StockReport/StockReportModel.dart';
 
-abstract class StockReportState {}
+abstract class StockReportState extends Equatable {
+  const StockReportState();
 
-class StockReportInitial extends StockReportState {}
+  @override
+  List<Object?> get props => [];
+}
 
-class StockReportLoading extends StockReportState {}
+class StockReportInitial extends StockReportState {
+  const StockReportInitial();
+}
+
+class StockReportLoading extends StockReportState {
+  final bool isLoadingMore;
+
+  const StockReportLoading({this.isLoadingMore = false});
+
+  @override
+  List<Object?> get props => [isLoadingMore];
+}
 
 class StockReportLoaded extends StockReportState {
   final StockReportModel report;
+  final bool hasMore;
+  final bool isLoadingMore;
 
-  StockReportLoaded(this.report);
+  const StockReportLoaded({
+    required this.report,
+    this.hasMore = false,
+    this.isLoadingMore = false,
+  });
+
+  @override
+  List<Object?> get props => [report, hasMore, isLoadingMore];
 }
 
 class StockReportError extends StockReportState {
   final String message;
 
-  StockReportError(this.message);
+  const StockReportError(this.message);
+
+  @override
+  List<Object?> get props => [message];
 }

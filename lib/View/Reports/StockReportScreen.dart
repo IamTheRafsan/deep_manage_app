@@ -1,19 +1,29 @@
+// lib/screens/stock_report/stock_report_screen.dart
+import 'package:deep_manage_app/Bloc/ProductCategory/ProductCategoryBloc.dart';
+import 'package:deep_manage_app/Bloc/ProductCategory/ProductCategoryEvent.dart';
+import 'package:deep_manage_app/Bloc/ProductCategory/ProductCategoryState.dart';
+import 'package:deep_manage_app/Bloc/Outlet/OutletBloc.dart';
+import 'package:deep_manage_app/Bloc/Outlet/OutletEvent.dart';
+import 'package:deep_manage_app/Bloc/Outlet/OutletState.dart';
+import 'package:deep_manage_app/Bloc/Warehouse/WarehouseBloc.dart';
+import 'package:deep_manage_app/Bloc/Warehouse/WarehouseEvent.dart';
+import 'package:deep_manage_app/Bloc/Warehouse/WarehouseState.dart';
+import 'package:deep_manage_app/Component/Buttons/PrimaryButton.dart';
+import 'package:deep_manage_app/Component/Buttons/SecondaryButton.dart';
 import 'package:deep_manage_app/Component/Cards/InfoCard.dart';
 import 'package:deep_manage_app/Component/GlobalScaffold/GlobalScaffold.dart';
+import 'package:deep_manage_app/Component/Inputs/DropDownInputField.dart';
 import 'package:deep_manage_app/Component/Report/ReportDetailRow.dart';
-import 'package:deep_manage_app/Component/Report/ReportFilterCard.dart';
-import 'package:deep_manage_app/Component/Report/ReportHeaderCard.dart';
 import 'package:deep_manage_app/Component/Report/ReportItemCard.dart';
-import 'package:deep_manage_app/Component/Report/ReportSectionTitle.dart';
 import 'package:deep_manage_app/Styles/AppText.dart';
 import 'package:deep_manage_app/Styles/Color.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-
 import '../../Bloc/StockReport/StockReportBloc.dart';
 import '../../Bloc/StockReport/StockReportEvent.dart';
 import '../../Bloc/StockReport/StockReportState.dart';
-import '../../Model/StockReport/StockReportModel.dart';
+import '../../Component/CircularIndicator/CustomCircularIndicator.dart';
+import '../../Model/StockReport/ProductStockModel.dart';
 
 class StockReportScreen extends StatefulWidget {
   const StockReportScreen({super.key});
@@ -23,159 +33,170 @@ class StockReportScreen extends StatefulWidget {
 }
 
 class _StockReportScreenState extends State<StockReportScreen> {
-  String selectedFilter = "ALL";
+  int? selectedWarehouseId;
+  int? selectedOutletId;
+  int? selectedCategoryId;
+  String? selectedStatus;
 
-  final TextEditingController brandIdController = TextEditingController();
-  final TextEditingController categoryIdController = TextEditingController();
-  final TextEditingController thresholdController = TextEditingController();
+  int _currentPage = 0;
+  final int _pageSize = 20;
+  final ScrollController _scrollController = ScrollController();
+  bool _isLoadingMore = false;
+  List<ProductStockModel> _allProducts = [];
+  bool _hasMore = true;
+
+  final List<String> _statusOptions = ['IN_STOCK', 'LOW_STOCK', 'OUT_OF_STOCK'];
 
   @override
   void initState() {
     super.initState();
-    context.read<StockReportBloc>().add(LoadAllProductsStockReport());
+    _loadReport();
+    _scrollController.addListener(_onScroll);
+
+    context.read<WarehouseBloc>().add(LoadWarehouse(showDeleted: false));
+    context.read<OutletBloc>().add(LoadOutlet(showDeleted: false));
+    context.read<ProductCategoryBloc>().add(LoadProductCategory(showDeleted: false));
   }
 
   @override
   void dispose() {
-    brandIdController.dispose();
-    categoryIdController.dispose();
-    thresholdController.dispose();
+    _scrollController.dispose();
     super.dispose();
+  }
+
+  void _onScroll() {
+    if (_scrollController.position.pixels >=
+        _scrollController.position.maxScrollExtent - 200) {
+      if (!_isLoadingMore && _hasMore) {
+        _loadMore();
+      }
+    }
+  }
+
+  void _loadReport() {
+    _currentPage = 0;
+    _allProducts = [];
+    _hasMore = true;
+    _isLoadingMore = false;
+
+    context.read<StockReportBloc>().add(
+      LoadStockReport(
+        warehouseId: selectedWarehouseId,
+        outletId: selectedOutletId,
+        categoryId: selectedCategoryId,
+        status: selectedStatus,
+        page: 0,
+        size: _pageSize,
+      ),
+    );
+  }
+
+  void _loadMore() {
+    if (_isLoadingMore || !_hasMore) return;
+
+    _isLoadingMore = true;
+    _currentPage++;
+
+    context.read<StockReportBloc>().add(
+      LoadStockReport(
+        warehouseId: selectedWarehouseId,
+        outletId: selectedOutletId,
+        categoryId: selectedCategoryId,
+        status: selectedStatus,
+        page: _currentPage,
+        size: _pageSize,
+        isLoadingMore: true,
+      ),
+    );
+  }
+
+  void _clearFilters() {
+    setState(() {
+      selectedWarehouseId = null;
+      selectedOutletId = null;
+      selectedCategoryId = null;
+      selectedStatus = null;
+      _allProducts = [];
+      _currentPage = 0;
+      _hasMore = true;
+    });
+    _loadReport();
   }
 
   String _money(double value) {
     return "৳ ${value.toStringAsFixed(2)}";
   }
 
-  void _loadReport() {
-    if (selectedFilter == "ALL") {
-      context.read<StockReportBloc>().add(LoadAllProductsStockReport());
-    } else if (selectedFilter == "LOW_STOCK") {
-      final threshold = double.tryParse(thresholdController.text.trim()) ?? 10;
-      context.read<StockReportBloc>().add(
-        LoadLowStockReport(threshold: threshold),
-      );
-    } else if (selectedFilter == "OUT_OF_STOCK") {
-      context.read<StockReportBloc>().add(LoadOutOfStockReport());
-    } else if (selectedFilter == "AVAILABLE") {
-      context.read<StockReportBloc>().add(
-        LoadStockByStatus(status: "AVAILABLE"),
-      );
-    } else if (selectedFilter == "BY_BRAND") {
-      final brandId = int.tryParse(brandIdController.text.trim());
-
-      if (brandId == null) return;
-
-      context.read<StockReportBloc>().add(LoadStockByBrand(brandId: brandId));
-    } else if (selectedFilter == "BY_CATEGORY") {
-      final categoryId = int.tryParse(categoryIdController.text.trim());
-
-      if (categoryId == null) return;
-
-      context.read<StockReportBloc>().add(
-        LoadStockByCategory(categoryId: categoryId),
-      );
-    } else if (selectedFilter == "BY_BRAND_CATEGORY") {
-      final brandId = int.tryParse(brandIdController.text.trim());
-      final categoryId = int.tryParse(categoryIdController.text.trim());
-
-      if (brandId == null || categoryId == null) return;
-
-      context.read<StockReportBloc>().add(
-        LoadStockByBrandAndCategory(brandId: brandId, categoryId: categoryId),
-      );
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
     return GlobalScaffold(
-      title: "Stock Reports",
-      onBackPressed: () {
-        Navigator.of(context).pop();
-      },
+      title: "Stock Report",
+      onBackPressed: () => Navigator.of(context).pop(),
       body: Column(
         children: [
+          _buildFilterCard(),
           Expanded(
-            child: BlocBuilder<StockReportBloc, StockReportState>(
-              builder: (context, state) {
-                if (state is StockReportLoading) {
-                  return const Center(child: CircularProgressIndicator());
+            child: BlocConsumer<StockReportBloc, StockReportState>(
+              listener: (context, state) {
+                if (state is StockReportLoaded) {
+                  setState(() {
+                    if (state.isLoadingMore) {
+                      // Append products
+                      _allProducts.addAll(state.report.products);
+                    } else {
+                      // Replace products
+                      _allProducts = state.report.products;
+                    }
+                    _hasMore = state.hasMore;
+                    _isLoadingMore = false;
+                  });
                 }
-
                 if (state is StockReportError) {
-                  return Center(
-                    child: Text(state.message, style: AppText.BodyText()),
+                  setState(() {
+                    _isLoadingMore = false;
+                  });
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(content: Text(state.message), backgroundColor: Colors.red),
                   );
                 }
+              },
+              builder: (context, state) {
+                if (state is StockReportLoading && !state.isLoadingMore && _allProducts.isEmpty) {
+                  return const Center(child: CustomCircularIndicator());
+                }
 
-                if (state is StockReportLoaded) {
-                  final report = state.report;
-
-                  return SingleChildScrollView(
-                    padding: const EdgeInsets.all(20),
+                if (_allProducts.isEmpty && state is! StockReportLoading) {
+                  return Center(
                     child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        _headerCard(report),
-
-                        const SizedBox(height: 28),
-
-                        const ReportSectionTitle(title: "Filter Reports"),
-                        const SizedBox(height: 12),
-
-                        _filterCard(),
-
-                        const SizedBox(height: 28),
-
-                        const ReportSectionTitle(title: "Stock Summary"),
+                        Icon(Icons.inventory_2_outlined, size: 64, color: Colors.grey),
                         const SizedBox(height: 16),
-
-                        InfoCard(
-                          icon: Icons.inventory_2_outlined,
-                          title: "Total Products",
-                          value: report.totalProducts.toString(),
-                        ),
-                        const SizedBox(height: 12),
-
-                        InfoCard(
-                          icon: Icons.warehouse_outlined,
-                          title: "Total Stock Quantity",
-                          value: report.totalStockQuantity.toStringAsFixed(2),
-                        ),
-                        const SizedBox(height: 12),
-
-                        InfoCard(
-                          icon: Icons.account_balance_wallet_outlined,
-                          title: "Total Stock Value",
-                          value: _money(report.totalStockValue),
-                        ),
-
-                        const SizedBox(height: 28),
-
-                        const ReportSectionTitle(title: "Products"),
-                        const SizedBox(height: 12),
-
-                        if (report.products.isEmpty)
-                          InfoCard(
-                            icon: Icons.inventory_outlined,
-                            title: "Products",
-                            value: "No product found",
-                          )
-                        else
-                          Column(
-                            children: report.products.map((product) {
-                              return _productCard(product);
-                            }).toList(),
-                          ),
-
-                        const SizedBox(height: 20),
+                        Text("No stock data available", style: AppText.BodyText()),
                       ],
                     ),
                   );
                 }
 
-                return const Center(child: Text("No stock report available"));
+                return RefreshIndicator(
+                  onRefresh: () async {
+                    _loadReport();
+                  },
+                  child: ListView.builder(
+                    controller: _scrollController,
+                    padding: const EdgeInsets.all(16),
+                    itemCount: _allProducts.length + (_hasMore ? 1 : 0),
+                    itemBuilder: (context, index) {
+                      if (index == _allProducts.length) {
+                        return const Padding(
+                          padding: EdgeInsets.all(16),
+                          child: Center(child: CustomCircularIndicator()),
+                        );
+                      }
+                      return _buildProductCard(_allProducts[index]);
+                    },
+                  ),
+                );
               },
             ),
           ),
@@ -184,146 +205,263 @@ class _StockReportScreenState extends State<StockReportScreen> {
     );
   }
 
-  Widget _filterCard() {
-    return ReportFilterCard(
-      selectedValue: selectedFilter,
-      items: const [
-        DropdownMenuItem(value: "ALL", child: Text("All Products")),
-        DropdownMenuItem(value: "LOW_STOCK", child: Text("Low Stock")),
-        DropdownMenuItem(value: "OUT_OF_STOCK", child: Text("Out Of Stock")),
-        DropdownMenuItem(value: "AVAILABLE", child: Text("Available")),
-        DropdownMenuItem(value: "BY_BRAND", child: Text("By Brand")),
-        DropdownMenuItem(value: "BY_CATEGORY", child: Text("By Category")),
-        DropdownMenuItem(
-          value: "BY_BRAND_CATEGORY",
-          child: Text("By Brand + Category"),
+  Widget _buildFilterCard() {
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: color.cardBackgroundColor,
+        border: Border(
+          bottom: BorderSide(color: color.primaryColor.withOpacity(0.3)),
         ),
+      ),
+      child: Column(
+        children: [
+          _buildWarehouseDropdown(),
+          const SizedBox(height: 12),
+          _buildOutletDropdown(),
+          const SizedBox(height: 12),
+          _buildCategoryDropdown(),
+          const SizedBox(height: 12),
+          _buildStatusDropdown(),
+          const SizedBox(height: 16),
+          Row(
+            children: [
+              Expanded(
+                child: SecondaryButton(
+                  text: "Clear",
+                  icon: Icons.clear_outlined,
+                  onPressed: _clearFilters,
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: PrimaryButton(
+                  text: "Apply",
+                  icon: Icons.filter_alt_outlined,
+                  onPressed: _loadReport,
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildWarehouseDropdown() {
+    return BlocBuilder<WarehouseBloc, WarehouseState>(
+      builder: (context, state) {
+        if (state is WarehouseLoading) {
+          return const CustomCircularIndicator(size: 24);
+        }
+        if (state is WarehouseLoaded) {
+          return DropDownInputField<int>(
+            value: selectedWarehouseId,
+            label: "Warehouse",
+            hintText: "All Warehouses",
+            items: [
+              const DropdownMenuItem(value: null, child: Text("All Warehouses")),
+              ...state.warehouses
+                  .where((w) => !w.deleted)
+                  .map((warehouse) => DropdownMenuItem<int>(
+                value: int.parse(warehouse.id),
+                child: Text(warehouse.name),
+              ))
+            ],
+            onChanged: (value) {
+              setState(() => selectedWarehouseId = value);
+            },
+          );
+        }
+        return DropDownInputField<int>(
+          value: selectedWarehouseId,
+          label: "Warehouse",
+          hintText: "No warehouses found",
+          items: const [],
+          onChanged: (_) {},
+          enabled: false,
+        );
+      },
+    );
+  }
+
+  Widget _buildOutletDropdown() {
+    return BlocBuilder<OutletBloc, OutletState>(
+      builder: (context, state) {
+        if (state is OutletLoading) {
+          return const CustomCircularIndicator(size: 24);
+        }
+        if (state is OutletLoaded) {
+          return DropDownInputField<int>(
+            value: selectedOutletId,
+            label: "Outlet",
+            hintText: "All Outlets",
+            items: [
+              const DropdownMenuItem(value: null, child: Text("All Outlets")),
+              ...state.outlets
+                  .where((o) => !o.deleted)
+                  .map((outlet) => DropdownMenuItem<int>(
+                value: int.parse(outlet.id.toString()),
+                child: Text(outlet.name),
+              ))
+            ],
+            onChanged: (value) {
+              setState(() => selectedOutletId = value);
+            },
+          );
+        }
+        return DropDownInputField<int>(
+          value: selectedOutletId,
+          label: "Outlet",
+          hintText: "No outlets found",
+          items: const [],
+          onChanged: (_) {},
+          enabled: false,
+        );
+      },
+    );
+  }
+
+  Widget _buildCategoryDropdown() {
+    return BlocBuilder<ProductCategoryBloc, ProductCategoryState>(
+      builder: (context, state) {
+        if (state is ProductCategoryLoading) {
+          return const CustomCircularIndicator(size: 24);
+        }
+        if (state is ProductCategoryLoaded) {
+          return DropDownInputField<int>(
+            value: selectedCategoryId,
+            label: "Category",
+            hintText: "All Categories",
+            items: [
+              const DropdownMenuItem(value: null, child: Text("All Categories")),
+              ...state.productCategories
+                  .where((c) => !c.deleted)
+                  .map((category) => DropdownMenuItem<int>(
+                value: int.parse(category.id),
+                child: Text(category.name),
+              ))
+            ],
+            onChanged: (value) {
+              setState(() => selectedCategoryId = value);
+            },
+          );
+        }
+        return DropDownInputField<int>(
+          value: selectedCategoryId,
+          label: "Category",
+          hintText: "No categories found",
+          items: const [],
+          onChanged: (_) {},
+          enabled: false,
+        );
+      },
+    );
+  }
+
+  Widget _buildStatusDropdown() {
+    return DropDownInputField<String>(
+      value: selectedStatus,
+      label: "Stock Status",
+      hintText: "All Status",
+      items: [
+        const DropdownMenuItem(value: null, child: Text("All Status")),
+        ..._statusOptions.map((status) => DropdownMenuItem<String>(
+          value: status,
+          child: Text(status.replaceAll('_', ' ')),
+        ))
       ],
       onChanged: (value) {
-        if (value == null) return;
-
-        setState(() {
-          selectedFilter = value;
-        });
+        setState(() => selectedStatus = value);
       },
-      fields: [
-        if (selectedFilter == "LOW_STOCK")
-          TextFormField(
-            controller: thresholdController,
-            keyboardType: TextInputType.number,
-            decoration: const InputDecoration(
-              labelText: "Threshold",
-              hintText: "Default 10",
-              border: OutlineInputBorder(),
-            ),
-          ),
-        if (selectedFilter == "BY_BRAND" ||
-            selectedFilter == "BY_BRAND_CATEGORY") ...[
-          if (selectedFilter == "LOW_STOCK") const SizedBox(height: 12),
-          TextFormField(
-            controller: brandIdController,
-            keyboardType: TextInputType.number,
-            decoration: const InputDecoration(
-              labelText: "Brand ID",
-              border: OutlineInputBorder(),
-            ),
-          ),
-        ],
-        if (selectedFilter == "BY_CATEGORY" ||
-            selectedFilter == "BY_BRAND_CATEGORY") ...[
-          if (selectedFilter == "LOW_STOCK" ||
-              selectedFilter == "BY_BRAND" ||
-              selectedFilter == "BY_BRAND_CATEGORY")
-            const SizedBox(height: 12),
-          TextFormField(
-            controller: categoryIdController,
-            keyboardType: TextInputType.number,
-            decoration: const InputDecoration(
-              labelText: "Category ID",
-              border: OutlineInputBorder(),
-            ),
-          ),
-        ],
-      ],
-      onApply: _loadReport,
     );
   }
 
-  Widget _headerCard(StockReportModel report) {
-    return ReportHeaderCard(
-      icon: Icons.inventory_2_outlined,
-      title: "Current Stock Value",
-      value: _money(report.totalStockValue),
-    );
-  }
-
-  Widget _productCard(StockProductModel product) {
-    final bool isLowStock = product.status == "LOW_STOCK";
-    final bool isOutOfStock = product.status == "OUT_OF_STOCK";
-
-    Color statusColor = color.primaryColor;
-    IconData statusIcon = Icons.check_circle_outline;
-
-    if (isLowStock) {
-      statusColor = Colors.orange;
-      statusIcon = Icons.warning_amber_outlined;
-    }
-
-    if (isOutOfStock) {
-      statusColor = Colors.red;
-      statusIcon = Icons.cancel_outlined;
-    }
-
-    final List<Widget> detailRows = [
-      ReportDetailRow(
-        icon: Icons.business_outlined,
-        title: "Brand",
-        value: product.brand?.name ?? "N/A",
-      ),
-      const SizedBox(height: 8),
-      ReportDetailRow(
-        icon: Icons.category_outlined,
-        title: "Category",
-        value: product.category?.name ?? "N/A",
-      ),
-      const SizedBox(height: 8),
-      ReportDetailRow(
-        icon: Icons.info_outline,
-        title: "Status",
-        value: product.status,
-      ),
-      const SizedBox(height: 8),
-      ReportDetailRow(
-        icon: Icons.price_change_outlined,
-        title: "Price",
-        value: _money(product.price),
-      ),
-      const SizedBox(height: 8),
-      ReportDetailRow(
-        icon: Icons.warehouse_outlined,
-        title: "Stock",
-        value: product.stock.toStringAsFixed(2),
-      ),
-    ];
-
-    if (product.description != null && product.description!.isNotEmpty) {
-      detailRows.add(const SizedBox(height: 8));
-      detailRows.add(
-        ReportDetailRow(
-          icon: Icons.description_outlined,
-          title: "Description",
-          value: product.description!,
-        ),
-      );
-    }
-
+  Widget _buildProductCard(ProductStockModel product) {
     return ReportItemCard(
-      icon: statusIcon,
-      iconBackgroundColor: statusColor,
-      borderColor: statusColor,
-      title: product.name,
-      subtitle: "Code: ${product.code}",
-      detailRows: detailRows,
+      icon: Icons.inventory_2_outlined,
+      title: product.productName,
+      subtitle: "Code: ${product.productCode} | ${product.categoryName ?? 'No Category'}",
+      detailRows: [
+        ReportDetailRow(
+          icon: Icons.category_outlined,
+          title: "Category",
+          value: product.categoryName ?? 'N/A',
+        ),
+        const SizedBox(height: 8),
+        ReportDetailRow(
+          icon: Icons.branding_watermark_outlined,
+          title: "Brand",
+          value: product.brandName ?? 'N/A',
+        ),
+        const SizedBox(height: 8),
+        ReportDetailRow(
+          icon: Icons.attach_money_outlined,
+          title: "Unit Price",
+          value: _money(product.price),
+        ),
+        const SizedBox(height: 8),
+        ReportDetailRow(
+          icon: Icons.inventory_2_outlined,
+          title: "Current Stock",
+          value: product.currentStock.toStringAsFixed(3),
+        ),
+        const SizedBox(height: 8),
+        ReportDetailRow(
+          icon: Icons.attach_money_outlined,
+          title: "Stock Value",
+          value: _money(product.stockValue),
+        ),
+        const SizedBox(height: 12),
+        Container(
+          padding: const EdgeInsets.all(12),
+          decoration: BoxDecoration(
+            color: Colors.grey.shade50,
+            borderRadius: BorderRadius.circular(8),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                "Stock Movement Summary",
+                style: AppText.BodyText(),
+              ),
+              const SizedBox(height: 8),
+              _buildMovementRow(Icons.shopping_cart_outlined, "Purchased", product.totalPurchased),
+              _buildMovementRow(Icons.sell_outlined, "Sold", product.totalSold),
+              _buildMovementRow(Icons.assignment_return_outlined, "Returned", product.totalReturned),
+              _buildMovementRow(Icons.swap_horiz_outlined, "Transferred In", product.stockTransferredIn),
+              _buildMovementRow(Icons.swap_horiz_outlined, "Transferred Out", product.stockTransferredOut),
+              _buildMovementRow(Icons.fitness_center_outlined, "Weight Less", product.totalWeightLess),
+              _buildMovementRow(Icons.delete_outline, "Weight Wastage", product.totalWeightWastage),
+              _buildMovementRow(Icons.add_circle_outline, "Positive Adjustment", product.positiveAdjustment, Colors.green),
+              _buildMovementRow(Icons.remove_circle_outline, "Negative Adjustment", product.negativeAdjustment, Colors.red),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildMovementRow(IconData icon, String title, double value, [Color? color]) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 4),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Row(
+            children: [
+              Icon(icon, size: 16, color: Colors.grey),
+              const SizedBox(width: 8),
+              Text(title, style: AppText.BodyText()),
+            ],
+          ),
+          Text(
+            value.toStringAsFixed(3),
+            style: AppText.BodyText(),
+          ),
+        ],
+      ),
     );
   }
 }
