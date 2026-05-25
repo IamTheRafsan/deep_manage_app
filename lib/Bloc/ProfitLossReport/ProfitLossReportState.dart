@@ -1,20 +1,35 @@
-
+import 'package:equatable/equatable.dart';
 import '../../Model/ProfitLossReport/ProfitLossReportModel.dart';
 
-abstract class ProfitLossReportState {}
+abstract class ProfitLossReportState extends Equatable {
+  const ProfitLossReportState();
 
-class ProfitLossReportInitial extends ProfitLossReportState {}
+  @override
+  List<Object?> get props => [];
+}
 
-class ProfitLossReportLoading extends ProfitLossReportState {}
+class ProfitLossReportInitial extends ProfitLossReportState {
+  const ProfitLossReportInitial();
+}
+
+class ProfitLossReportLoading extends ProfitLossReportState {
+  const ProfitLossReportLoading();
+}
 
 class ProfitLossReportLoaded extends ProfitLossReportState {
   final ProfitLossReportModel report;
 
-  ProfitLossReportLoaded(this.report);
+  const ProfitLossReportLoaded(this.report);
+
+  @override
+  List<Object?> get props => [report];
 }
 
 class ProfitLossReportError extends ProfitLossReportState {
   final String message;
 
-  ProfitLossReportError(this.message);
+  const ProfitLossReportError(this.message);
+
+  @override
+  List<Object?> get props => [message];
 }

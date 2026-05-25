@@ -9,24 +9,13 @@ part 'ProfitLossReportApi.g.dart';
 abstract class ProfitLossReportApi {
   factory ProfitLossReportApi(Dio dio, {String baseUrl}) = _ProfitLossReportApi;
 
-  @GET('/profit-loss-report/all')
-  Future<ProfitLossReportModel> getOverallProfitLoss();
-
-  @GET('/profit-loss-report/by-date')
-  Future<ProfitLossReportModel> getProfitLossByDateRange(
-      @Query('startDate') String startDate,
-      @Query('endDate') String endDate,
-      );
-
-  @GET('/profit-loss-report/by-outlet/{outletId}')
-  Future<ProfitLossReportModel> getProfitLossByOutlet(
-      @Path('outletId') int outletId,
-      );
-
-  @GET('/profit-loss-report/by-date-outlet')
-  Future<ProfitLossReportModel> getProfitLossByDateAndOutlet(
-      @Query('startDate') String startDate,
-      @Query('endDate') String endDate,
-      @Query('outletId') int outletId,
-      );
+  @GET("/profit-loss-report")
+  Future<ProfitLossReportModel> getProfitLossReport({
+    @Query("startDate") String? startDate,
+    @Query("endDate") String? endDate,
+    @Query("outletId") int? outletId,
+    @Query("warehouseId") int? warehouseId,
+    @Query("expenseCategoryId") int? expenseCategoryId,
+    @Query("depositCategoryId") int? depositCategoryId,
+  });
 }

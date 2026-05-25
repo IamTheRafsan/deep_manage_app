@@ -11,17 +11,22 @@ class InfoCard extends StatelessWidget {
   final Color? iconColor;
   final TextStyle? titleStyle;
   final TextStyle? valueStyle;
+  final String? subTitle;
+  final Color? valueColor;
+
 
   const InfoCard({
     super.key,
     required this.icon,
     required this.title,
     required this.value,
+    this.subTitle,
     this.backgroundColor,
     this.borderColor,
     this.iconColor,
     this.titleStyle,
     this.valueStyle,
+    this.valueColor,
   });
 
   @override
@@ -60,8 +65,18 @@ class InfoCard extends StatelessWidget {
                 const SizedBox(height: 4),
                 Text(
                   value,
-                  style: valueStyle ?? AppText.BodyTextBold(),
+                  style: valueStyle ?? AppText.BodyTextBold().copyWith(color: valueColor,),
                 ),
+                if (subTitle != null) ...[
+                  const SizedBox(height: 4),
+                  Text(
+                    subTitle!,
+                    style: TextStyle(
+                      color: Colors.grey.shade500,
+                      fontSize: 11,
+                    ),
+                  ),
+                ],
               ],
             ),
           ),

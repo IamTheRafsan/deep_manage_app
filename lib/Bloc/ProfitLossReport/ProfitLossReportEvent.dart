@@ -1,31 +1,36 @@
-abstract class ProfitLossReportEvent {}
+import 'package:equatable/equatable.dart';
 
-class LoadOverallProfitLoss extends ProfitLossReportEvent {}
+abstract class ProfitLossReportEvent extends Equatable {
+  const ProfitLossReportEvent();
 
-class LoadProfitLossByDate extends ProfitLossReportEvent {
-  final String startDate;
-  final String endDate;
-
-  LoadProfitLossByDate({
-    required this.startDate,
-    required this.endDate,
-  });
+  @override
+  List<Object?> get props => [];
 }
 
-class LoadProfitLossByOutlet extends ProfitLossReportEvent {
-  final int outletId;
+class LoadProfitLossReport extends ProfitLossReportEvent {
+  final String? startDate;
+  final String? endDate;
+  final int? outletId;
+  final int? warehouseId;
+  final int? expenseCategoryId;
+  final int? depositCategoryId;
 
-  LoadProfitLossByOutlet(this.outletId);
-}
-
-class LoadProfitLossByDateAndOutlet extends ProfitLossReportEvent {
-  final String startDate;
-  final String endDate;
-  final int outletId;
-
-  LoadProfitLossByDateAndOutlet({
-    required this.startDate,
-    required this.endDate,
-    required this.outletId,
+  const LoadProfitLossReport({
+    this.startDate,
+    this.endDate,
+    this.outletId,
+    this.warehouseId,
+    this.expenseCategoryId,
+    this.depositCategoryId,
   });
+
+  @override
+  List<Object?> get props => [
+    startDate,
+    endDate,
+    outletId,
+    warehouseId,
+    expenseCategoryId,
+    depositCategoryId,
+  ];
 }

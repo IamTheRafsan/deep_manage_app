@@ -20,111 +20,31 @@ class _ProfitLossReportApi implements ProfitLossReportApi {
   final ParseErrorLogger? errorLogger;
 
   @override
-  Future<ProfitLossReportModel> getOverallProfitLoss() async {
-    final _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{};
-    final _headers = <String, dynamic>{};
-    const Map<String, dynamic>? _data = null;
-    final _options = _setStreamType<ProfitLossReportModel>(
-      Options(method: 'GET', headers: _headers, extra: _extra)
-          .compose(
-            _dio.options,
-            '/profit-loss-report/all',
-            queryParameters: queryParameters,
-            data: _data,
-          )
-          .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
-    );
-    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
-    late ProfitLossReportModel _value;
-    try {
-      _value = ProfitLossReportModel.fromJson(_result.data!);
-    } on Object catch (e, s) {
-      errorLogger?.logError(e, s, _options, response: _result);
-      rethrow;
-    }
-    return _value;
-  }
-
-  @override
-  Future<ProfitLossReportModel> getProfitLossByDateRange(
-    String startDate,
-    String endDate,
-  ) async {
-    final _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{
-      r'startDate': startDate,
-      r'endDate': endDate,
-    };
-    final _headers = <String, dynamic>{};
-    const Map<String, dynamic>? _data = null;
-    final _options = _setStreamType<ProfitLossReportModel>(
-      Options(method: 'GET', headers: _headers, extra: _extra)
-          .compose(
-            _dio.options,
-            '/profit-loss-report/by-date',
-            queryParameters: queryParameters,
-            data: _data,
-          )
-          .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
-    );
-    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
-    late ProfitLossReportModel _value;
-    try {
-      _value = ProfitLossReportModel.fromJson(_result.data!);
-    } on Object catch (e, s) {
-      errorLogger?.logError(e, s, _options, response: _result);
-      rethrow;
-    }
-    return _value;
-  }
-
-  @override
-  Future<ProfitLossReportModel> getProfitLossByOutlet(int outletId) async {
-    final _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{};
-    final _headers = <String, dynamic>{};
-    const Map<String, dynamic>? _data = null;
-    final _options = _setStreamType<ProfitLossReportModel>(
-      Options(method: 'GET', headers: _headers, extra: _extra)
-          .compose(
-            _dio.options,
-            '/profit-loss-report/by-outlet/${outletId}',
-            queryParameters: queryParameters,
-            data: _data,
-          )
-          .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
-    );
-    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
-    late ProfitLossReportModel _value;
-    try {
-      _value = ProfitLossReportModel.fromJson(_result.data!);
-    } on Object catch (e, s) {
-      errorLogger?.logError(e, s, _options, response: _result);
-      rethrow;
-    }
-    return _value;
-  }
-
-  @override
-  Future<ProfitLossReportModel> getProfitLossByDateAndOutlet(
-    String startDate,
-    String endDate,
-    int outletId,
-  ) async {
+  Future<ProfitLossReportModel> getProfitLossReport({
+    String? startDate,
+    String? endDate,
+    int? outletId,
+    int? warehouseId,
+    int? expenseCategoryId,
+    int? depositCategoryId,
+  }) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{
       r'startDate': startDate,
       r'endDate': endDate,
       r'outletId': outletId,
+      r'warehouseId': warehouseId,
+      r'expenseCategoryId': expenseCategoryId,
+      r'depositCategoryId': depositCategoryId,
     };
+    queryParameters.removeWhere((k, v) => v == null);
     final _headers = <String, dynamic>{};
     const Map<String, dynamic>? _data = null;
     final _options = _setStreamType<ProfitLossReportModel>(
       Options(method: 'GET', headers: _headers, extra: _extra)
           .compose(
             _dio.options,
-            '/profit-loss-report/by-date-outlet',
+            '/profit-loss-report',
             queryParameters: queryParameters,
             data: _data,
           )

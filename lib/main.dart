@@ -232,7 +232,7 @@ class MyApp extends StatelessWidget {
           create: (context) => WeightWastageBloc(weightWastageRepository: weightWastageRepository),
         ),
         BlocProvider(
-          create: (context) => ProfitLossReportBloc(repository: profitLossReportRepository,),
+          create: (context) => ProfitLossReportBloc(profitLossReportRepository: profitLossReportRepository,),
         ),
         BlocProvider(
           create: (context) => StockReportBloc(stockReportRepository: stockReportRepository,),
