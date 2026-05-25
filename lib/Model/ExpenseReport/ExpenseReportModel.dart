@@ -40,20 +40,23 @@ class ExpenseReportItem {
   final String description;
   final String status;
 
-  @JsonKey(fromJson: _categoryNameFromJson)
-  final String categoryName;
-
-  @JsonKey(fromJson: _paymentTypeNameFromJson)
-  final String paymentTypeName;
-
-  @JsonKey(fromJson: _warehouseNameFromJson)
-  final String warehouseName;
-
-  @JsonKey(fromJson: _outletNameFromJson)
-  final String outletName;
-
   @JsonKey(name: 'created_date')
   final String createdDate;
+
+  @JsonKey(name: 'category')
+  final Map<String, dynamic>? category;
+
+  @JsonKey(name: 'paymentType')
+  final Map<String, dynamic>? paymentType;
+
+  @JsonKey(name: 'warehouse')
+  final Map<String, dynamic>? warehouse;
+
+  @JsonKey(name: 'outlet')
+  final Map<String, dynamic>? outlet;
+
+  @JsonKey(name: 'userId')
+  final Map<String, dynamic>? userId;
 
   ExpenseReportItem({
     required this.id,
@@ -61,43 +64,28 @@ class ExpenseReportItem {
     required this.amount,
     required this.description,
     required this.status,
-    required this.categoryName,
-    required this.paymentTypeName,
-    required this.warehouseName,
-    required this.outletName,
     required this.createdDate,
+    this.category,
+    this.paymentType,
+    this.warehouse,
+    this.outlet,
+    this.userId,
   });
+
+  String get categoryName => category?['name']?.toString() ?? 'N/A';
+  String get paymentTypeName => paymentType?['name']?.toString() ?? 'N/A';
+  String get warehouseName => warehouse?['name']?.toString() ?? 'N/A';
+  String get outletName => outlet?['name']?.toString() ?? 'N/A';
+  String get userName {
+    if (userId == null) return 'Unassigned';
+    final firstName = userId?['firstName']?.toString() ?? '';
+    final lastName = userId?['lastName']?.toString() ?? '';
+    if (firstName.isEmpty && lastName.isEmpty) return 'Unassigned';
+    return '$firstName $lastName'.trim();
+  }
 
   factory ExpenseReportItem.fromJson(Map<String, dynamic> json) =>
       _$ExpenseReportItemFromJson(json);
 
   Map<String, dynamic> toJson() => _$ExpenseReportItemToJson(this);
-
-  static String _categoryNameFromJson(dynamic value) {
-    if (value is Map<String, dynamic>) {
-      return value['name']?.toString() ?? 'N/A';
-    }
-    return 'N/A';
-  }
-
-  static String _paymentTypeNameFromJson(dynamic value) {
-    if (value is Map<String, dynamic>) {
-      return value['name']?.toString() ?? 'N/A';
-    }
-    return 'N/A';
-  }
-
-  static String _warehouseNameFromJson(dynamic value) {
-    if (value is Map<String, dynamic>) {
-      return value['name']?.toString() ?? 'N/A';
-    }
-    return 'N/A';
-  }
-
-  static String _outletNameFromJson(dynamic value) {
-    if (value is Map<String, dynamic>) {
-      return value['name']?.toString() ?? 'N/A';
-    }
-    return 'N/A';
-  }
 }

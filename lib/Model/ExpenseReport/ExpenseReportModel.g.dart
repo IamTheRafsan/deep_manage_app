@@ -41,17 +41,12 @@ ExpenseReportItem _$ExpenseReportItemFromJson(Map<String, dynamic> json) =>
       amount: (json['amount'] as num).toDouble(),
       description: json['description'] as String,
       status: json['status'] as String,
-      categoryName: ExpenseReportItem._categoryNameFromJson(
-        json['categoryName'],
-      ),
-      paymentTypeName: ExpenseReportItem._paymentTypeNameFromJson(
-        json['paymentTypeName'],
-      ),
-      warehouseName: ExpenseReportItem._warehouseNameFromJson(
-        json['warehouseName'],
-      ),
-      outletName: ExpenseReportItem._outletNameFromJson(json['outletName']),
       createdDate: json['created_date'] as String,
+      category: json['category'] as Map<String, dynamic>?,
+      paymentType: json['paymentType'] as Map<String, dynamic>?,
+      warehouse: json['warehouse'] as Map<String, dynamic>?,
+      outlet: json['outlet'] as Map<String, dynamic>?,
+      userId: json['userId'] as Map<String, dynamic>?,
     );
 
 Map<String, dynamic> _$ExpenseReportItemToJson(ExpenseReportItem instance) =>
@@ -61,9 +56,10 @@ Map<String, dynamic> _$ExpenseReportItemToJson(ExpenseReportItem instance) =>
       'amount': instance.amount,
       'description': instance.description,
       'status': instance.status,
-      'categoryName': instance.categoryName,
-      'paymentTypeName': instance.paymentTypeName,
-      'warehouseName': instance.warehouseName,
-      'outletName': instance.outletName,
       'created_date': instance.createdDate,
+      'category': instance.category,
+      'paymentType': instance.paymentType,
+      'warehouse': instance.warehouse,
+      'outlet': instance.outlet,
+      'userId': instance.userId,
     };

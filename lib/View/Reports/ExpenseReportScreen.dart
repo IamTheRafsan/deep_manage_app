@@ -646,7 +646,6 @@ class _ExpenseReportState extends State<ExpenseReport> {
   }
 
   Widget _expenseCard(ExpenseReportItem item) {
-    // Status color
     Color statusColor;
     switch (item.status) {
       case 'PAID':
@@ -701,6 +700,12 @@ class _ExpenseReportState extends State<ExpenseReport> {
           icon: Icons.store_outlined,
           title: "Outlet",
           value: item.outletName,
+        ),
+        const SizedBox(height: 8),
+        ReportDetailRow(
+          icon: Icons.person_outline,
+          title: "Created By",
+          value: item.userName,
         ),
         if (item.description.isNotEmpty) ...[
           const SizedBox(height: 8),
