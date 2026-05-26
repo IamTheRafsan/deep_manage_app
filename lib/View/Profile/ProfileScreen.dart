@@ -98,14 +98,19 @@ Widget _buildProfileScreen(BuildContext context, UserModel user){
             SizedBox(height: 30,),
             Center(
               child: CircleAvatar(
-                radius: 70,
-                backgroundImage: AssetImage('assets/images/user_icon.png'),
+                radius: 55,
+                backgroundColor: Colors.grey.shade100,
+                child: CircleAvatar(
+                  radius: 52,
+                  backgroundImage: const AssetImage('assets/images/user_icon.png'),
+                  backgroundColor: Colors.grey.shade100,
+                ),
               ),
             ),
-            SizedBox(height: 30,),
+            SizedBox(height: 16,),
             Text(user.firstName, style: AppText.SubHeadingText(),),
             Text(user.roles.join(', '), style: AppText.BodyText(),),
-            SizedBox(height: 70,),
+            SizedBox(height: 16,),
             ProfileScreenCard(icon: Icons.edit, header: "Edit Profile", onTap: (){
               Navigator.push(
                   context,
@@ -127,7 +132,7 @@ Widget _buildProfileScreen(BuildContext context, UserModel user){
             ProfileScreenCard(icon: Icons.logout, header: "Logout", iconColor: Colors.red, onTap: (){
               _handleLogout(context);
             }),
-            SizedBox(height: 70,)
+            SizedBox(height: 30,)
           ],
         ),
       )

@@ -39,16 +39,17 @@ class ProfileScreenCard extends StatelessWidget {
           children: [
             Padding(
               padding: const EdgeInsets.all(5.0),
-              child: Icon(icon, color: iconColor,),
+              child: Icon(icon, color: iconColor, size: 20,),
             ),
+            const SizedBox(width: 16,),
             Expanded(
               child:
                 Text(
                   header,
                   style: TextStyle(
-                    fontSize: 16,
+                    fontSize: 14,
                     color: iconColor,
-                    fontWeight: FontWeight.w600,
+                    fontWeight: FontWeight.w500,
                   ),
                 ),
             ),

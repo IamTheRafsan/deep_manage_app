@@ -55,6 +55,7 @@ import 'package:deep_manage_app/Repository/WarehouseRepository.dart';
 import 'package:deep_manage_app/Repository/WeightLessRepository.dart';
 import 'package:deep_manage_app/Repository/WeightWastageRepository.dart';
 import 'package:deep_manage_app/Service/AppSetup.dart';
+import 'package:deep_manage_app/View/HomeScreen/HomeScreen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -72,6 +73,8 @@ import 'ApiService/CustomerReport/CustomerReportApi.dart';
 import 'ApiService/ExpenseReport/ExpenseReportApi.dart';
 import 'ApiService/WeightWastageApi/WeightWastageApi.dart';
 import 'Bloc/Authentication/AuthEvent.dart';
+import 'Bloc/HomeScreen/HomeScreenBloc.dart';
+import 'Bloc/ProductOverview/ProductOverviewBloc.dart';
 import 'Bloc/Purchase/PurchaseBloc.dart';
 import 'Bloc/Sale/SaleBloc.dart';
 import 'Bloc/SaleReturn/SaleReturnBloc.dart';
@@ -237,6 +240,13 @@ class MyApp extends StatelessWidget {
         BlocProvider(
           create: (context) => StockReportBloc(stockReportRepository: stockReportRepository,),
         ),
+        BlocProvider(
+          create: (context) => ProductOverviewBloc(stockReportRepository: stockReportRepository,),
+        ),
+        BlocProvider(
+            create: (context) => HomeScreenBloc()
+        ),
+
       ],
         child: MaterialApp(
           debugShowCheckedModeBanner: false,

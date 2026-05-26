@@ -1,8 +1,9 @@
 import 'package:deep_manage_app/Styles/Color.dart';
-import 'package:deep_manage_app/View/HomeScreen.dart';
+import 'package:deep_manage_app/View/HomeScreen/HomeScreen.dart';
+import 'package:deep_manage_app/View/Notifications/NotificationsScreen.dart';
 import 'package:deep_manage_app/View/Profile/ProfileScreen.dart';
 import 'package:deep_manage_app/View/PurchaseScreen.dart';
-import 'package:deep_manage_app/View/SaleScreen.dart';
+import 'package:deep_manage_app/View/ProductOverview/ProductOverviewScreen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../Bloc/Navigation/NavigationBloc.dart';
@@ -16,8 +17,8 @@ class CustomBottomNavigationBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final List<Widget> _pages = [
       const HomeScreen(),
-      const SaleScreen(),
-      const PurchaseScreen(),
+      const ProductOverviewScreen(),
+      const NotificationsScreen(),
       const ProfileScreen()
     ];
 
@@ -56,11 +57,11 @@ class CustomBottomNavigationBar extends StatelessWidget {
                   ),
                   BottomNavigationBarItem(
                     icon: Icon(Icons.shopping_bag_rounded, size: state.currentTab == 1 ? 30 : 25),
-                    label: 'Sale',
+                    label: 'Overview',
                   ),
                   BottomNavigationBarItem(
-                    icon: Icon(Icons.shopping_cart, size: state.currentTab == 2 ? 30 : 25),
-                    label: 'Purchase',
+                    icon: Icon(Icons.notifications_active, size: state.currentTab == 2 ? 30 : 25),
+                    label: 'Notifications',
                   ),
                   BottomNavigationBarItem(
                     icon: Icon(Icons.person, size: state.currentTab == 3 ? 30 : 25),

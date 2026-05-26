@@ -3,7 +3,7 @@ import 'package:deep_manage_app/Component/Inputs/TextInputField.dart';
 import 'package:deep_manage_app/Component/NavigationBar/CustomBottomNavigationBar.dart';
 import 'package:deep_manage_app/Component/SnackBar/WarningSnackBar.dart';
 import 'package:deep_manage_app/Styles/Color.dart';
-import 'package:deep_manage_app/View/HomeScreen.dart';
+import 'package:deep_manage_app/View/HomeScreen/HomeScreen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lottie/lottie.dart';
