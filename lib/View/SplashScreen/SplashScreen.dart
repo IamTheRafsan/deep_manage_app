@@ -53,7 +53,7 @@ Widget _buildAppLogo() {
     width: 120,
     height: 120,
     child: Image.asset(
-      "assets/images/logo_with_no_bg.png",
+      "assets/images/logo_aloq.png",
       fit: BoxFit.contain,
       // If image fails to load, show a placeholder
       errorBuilder: (context, error, stackTrace) {

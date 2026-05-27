@@ -38,12 +38,13 @@ class _UpdateUserScreenState extends State<UpdateUserScreen> {
   final List<String> _selectedRoleIds = [];
   final List<String> _selectedRoleNames = [];
   bool _isLoading = false;
-  bool _initialDataLoaded = false;
+  bool _isUserLoaded = false;
+  bool _isRolesLoaded = false;
+  bool _hasMappedRoles = false;
 
   List<RoleModel> _availableRoles = [];
   bool _loadingRoles = true;
-  List<String> _pendingUserRoles = [];
-  bool _rolesLoaded = false;
+  List<String> _userRoleIds = [];
   Map<String, String> _roleNameToIdMap = {};
 
   final List<String> _genderOptions = ['MALE', 'FEMALE'];
@@ -55,9 +56,7 @@ class _UpdateUserScreenState extends State<UpdateUserScreen> {
   ))
       .toList();
 
-  final List<String> _countryOptions = [
-    'Bangladesh'
-  ];
+  final List<String> _countryOptions = ['Bangladesh'];
   String _selectedCountry = 'Bangladesh';
 
   late final List<DropdownMenuItem<String>> countryItems = _countryOptions
@@ -78,86 +77,87 @@ class _UpdateUserScreenState extends State<UpdateUserScreen> {
   Widget build(BuildContext context) {
     return GlobalScaffold(
       title: "Update User",
-      body: BlocConsumer<UserBloc, UserState>(
-        listener: (context, state) {
-          if (state is UserLoadedSingle && !_initialDataLoaded) {
-            final user = state.user;
-            _firstNameController.text = user.firstName;
-            _lastNameController.text = user.lastName;
-            _emailController.text = user.email;
-            _mobileController.text = user.mobile;
-            _genderController.text = user.gender;
-            _countryController.text = user.country;
-            _cityController.text = user.city;
-            _addressController.text = user.address;
+      body: MultiBlocListener(
+        listeners: [
+          BlocListener<UserBloc, UserState>(
+            listener: (context, state) {
+              if (state is UserLoadedSingle && !_isUserLoaded) {
+                final user = state.user;
+                _firstNameController.text = user.firstName;
+                _lastNameController.text = user.lastName;
+                _emailController.text = user.email;
+                _mobileController.text = user.mobile;
+                _genderController.text = user.gender;
+                _countryController.text = user.country;
+                _cityController.text = user.city;
+                _addressController.text = user.address;
 
-            _selectedGender = user.gender;
-            _selectedCountry = user.country;
+                _selectedGender = user.gender;
+                _selectedCountry = user.country;
+                _userRoleIds = List<String>.from(user.roles);
+                _isUserLoaded = true;
 
-            _pendingUserRoles = List<String>.from(user.roles);
-            if (_rolesLoaded) {
-              _mapPendingRoles();
-            }
+                _tryMapRoles();
+              }
 
-            _initialDataLoaded = true;
-          }
+              if (state is UserUpdated) {
+                SuccessSnackBar.show(context, message: "User Updated Successfully!");
+                Navigator.pop(context);
+              }
 
-          if (state is UserUpdated) {
-            SuccessSnackBar.show(context, message: "User Updated Successfully!");
-            Navigator.pop(context);
-          }
-
-          if (state is UserError) {
-            WarningSnackBar.show(context, message: state.message);
-            setState(() => _isLoading = false);
-          }
-        },
-        builder: (context, state) {
-          if (state is UserLoading && !_initialDataLoaded) {
-            return const Center(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  CircularProgressIndicator(),
-                  SizedBox(height: 16),
-                  Text(
-                    "Loading user data...",
-                    style: TextStyle(
-                      fontSize: 16,
-                      color: Colors.grey,
-                    ),
-                  ),
-                ],
-              ),
-            );
-          }
-
-          return BlocListener<RoleBloc, RoleState>(
-            listener: (context, roleState) {
-              if (roleState is RoleLoaded) {
+              if (state is UserError) {
+                WarningSnackBar.show(context, message: state.message);
+                setState(() => _isLoading = false);
+              }
+            },
+          ),
+          BlocListener<RoleBloc, RoleState>(
+            listener: (context, state) {
+              if (state is RoleLoaded && !_isRolesLoaded) {
                 setState(() {
-                  _availableRoles = roleState.roles;
+                  _availableRoles = state.roles;
                   _loadingRoles = false;
-                  _rolesLoaded = true;
+                  _isRolesLoaded = true;
 
                   _roleNameToIdMap = {};
-                  for (var role in roleState.roles) {
+                  for (var role in state.roles) {
                     _roleNameToIdMap[role.name] = role.role_id;
                   }
                 });
 
-                if (_pendingUserRoles.isNotEmpty) {
-                  _mapPendingRoles();
-                }
+                _tryMapRoles();
               }
-              if (roleState is RoleError) {
+              if (state is RoleError) {
                 setState(() {
                   _loadingRoles = false;
                 });
                 WarningSnackBar.show(context, message: "Failed to load roles");
               }
             },
-            child: SingleChildScrollView(
+          ),
+        ],
+        child: Builder(
+          builder: (context) {
+            if (!_isUserLoaded || _loadingRoles) {
+              return const Center(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    CircularProgressIndicator(),
+                    SizedBox(height: 16),
+                    Text(
+                      "Loading user data...",
+                      style: TextStyle(
+                        fontSize: 16,
+                        color: Colors.grey,
+                      ),
+                    ),
+                  ],
+                ),
+              );
+            }
+
+            return SingleChildScrollView(
               padding: const EdgeInsets.all(20.0),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -296,11 +296,62 @@ class _UpdateUserScreenState extends State<UpdateUserScreen> {
                   const SizedBox(height: 20),
                 ],
               ),
-            ),
-          );
-        },
+            );
+          },
+        ),
       ),
     );
+  }
+
+  void _tryMapRoles() {
+    if (_isUserLoaded && _isRolesLoaded && !_hasMappedRoles) {
+      _mapUserRoles();
+    }
+  }
+
+  void _mapUserRoles() {
+    if (_hasMappedRoles) return;
+    if (_userRoleIds.isEmpty) return;
+    if (_availableRoles.isEmpty) return;
+
+    _selectedRoleIds.clear();
+    _selectedRoleNames.clear();
+
+    for (var roleIdentifier in _userRoleIds) {
+      if (roleIdentifier.startsWith('DeepManageRole')) {
+        final role = _availableRoles.firstWhere(
+              (r) => r.role_id == roleIdentifier,
+          orElse: () => RoleModel(
+            role_id: roleIdentifier,
+            name: 'Unknown Role',
+            created_by_id: null,
+            created_by_name: null,
+            updated_by_id: null,
+            updated_by_name: null,
+            permission: [],
+            created_date: null,
+            created_time: null,
+            updated_date: null,
+            updated_time: null,
+            deleted: false,
+            deletedById: null,
+            deletedByName: null,
+            deletedDate: null,
+            deletedTime: null,
+          ),
+        );
+        _selectedRoleIds.add(roleIdentifier);
+        _selectedRoleNames.add(role.name);
+      }
+      else if (_roleNameToIdMap.containsKey(roleIdentifier)) {
+        final roleId = _roleNameToIdMap[roleIdentifier]!;
+        _selectedRoleIds.add(roleId);
+        _selectedRoleNames.add(roleIdentifier);
+      }
+    }
+
+    _hasMappedRoles = true;
+    setState(() {});
   }
 
   Widget _buildRoleSelection() {
@@ -354,34 +405,34 @@ class _UpdateUserScreenState extends State<UpdateUserScreen> {
             ],
           ),
         DropDownInputField<String>(
-            value: null,
-            label: "Select Role",
-            items: _availableRoles.map((role) {
+          value: null,
+          label: "Select Role",
+          items: _availableRoles.map((role) {
             return DropdownMenuItem<String>(
-            value: role.role_id,
-            child: Text(role.name),
+              value: role.role_id,
+              child: Text(role.name),
             );
-            }).toList(),
-            onChanged: (String? selectedRoleId) {
+          }).toList(),
+          onChanged: (String? selectedRoleId) {
             if (selectedRoleId != null) {
               final selectedRole = _availableRoles.firstWhere(
-              (role) => role.role_id == selectedRoleId,
-            );
+                    (role) => role.role_id == selectedRoleId,
+              );
 
-            if (!_selectedRoleIds.contains(selectedRoleId)) {
-              setState(() {
-              _selectedRoleIds.add(selectedRoleId);
-              _selectedRoleNames.add(selectedRole.name);
-            });
+              if (!_selectedRoleIds.contains(selectedRoleId)) {
+                setState(() {
+                  _selectedRoleIds.add(selectedRoleId);
+                  _selectedRoleNames.add(selectedRole.name);
+                });
+              }
             }
-            }
-            },
-            validator: (value) {
+          },
+          validator: (value) {
             if (_selectedRoleIds.isEmpty) {
-            return 'Please select at least one role';
+              return 'Please select at least one role';
             }
             return null;
-            },
+          },
         ),
         const SizedBox(height: 8),
         Text(
@@ -450,61 +501,6 @@ class _UpdateUserScreenState extends State<UpdateUserScreen> {
       WarningSnackBar.show(context, message: "Error: $e");
       setState(() => _isLoading = false);
     }
-  }
-
-  void _mapPendingRoles() {
-    if (_pendingUserRoles.isEmpty) return;
-
-    _selectedRoleIds.clear();
-    _selectedRoleNames.clear();
-
-    for (var roleIdentifier in _pendingUserRoles) {
-      if (roleIdentifier.startsWith('DeepManageRole')) {
-        final role = _availableRoles.firstWhere(
-              (r) => r.role_id == roleIdentifier,
-          orElse: () => _createPlaceholderRole(
-            roleId: roleIdentifier,
-            name: 'Unknown Role',
-            deleted: false,
-          ),
-        );
-        _selectedRoleIds.add(roleIdentifier);
-        _selectedRoleNames.add(role.name);
-      }
-      else if (_roleNameToIdMap.containsKey(roleIdentifier)) {
-        final roleId = _roleNameToIdMap[roleIdentifier]!;
-        _selectedRoleIds.add(roleId);
-        _selectedRoleNames.add(roleIdentifier);
-      }
-    }
-
-    _pendingUserRoles.clear();
-    setState(() {});
-  }
-
-  RoleModel _createPlaceholderRole({
-    String roleId = '',
-    String name = '',
-    bool deleted = false,
-  }) {
-    return RoleModel(
-      role_id: roleId,
-      name: name,
-      created_by_id: null,
-      created_by_name: null,
-      updated_by_id: null,
-      updated_by_name: null,
-      permission: [],
-      created_date: null,
-      created_time: null,
-      updated_date: null,
-      updated_time: null,
-      deleted: deleted,
-      deletedById: null,
-      deletedByName: null,
-      deletedDate: null,
-      deletedTime: null,
-    );
   }
 
   @override

@@ -5,7 +5,8 @@ import 'package:deep_manage_app/Component/GlobalScaffold/GlobalScaffold.dart';
 import 'package:deep_manage_app/Component/SnackBar/WarningSnackBar.dart';
 import 'package:deep_manage_app/Model/User/UserModel.dart';
 import 'package:deep_manage_app/Styles/AppText.dart';
-import 'package:deep_manage_app/View/SettingScreen.dart';
+import 'package:deep_manage_app/View/Profile/RolePermissionsScreen.dart';
+import 'package:deep_manage_app/View/Profile/SettingScreen.dart';
 import 'package:deep_manage_app/View/User/UpdateUserScreen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -109,7 +110,10 @@ Widget _buildProfileScreen(BuildContext context, UserModel user){
             ),
             SizedBox(height: 16,),
             Text(user.firstName, style: AppText.SubHeadingText(),),
-            Text(user.roles.join(', '), style: AppText.BodyText(),),
+            Text(
+              user.roles.isNotEmpty ? user.roles.join(', ') : 'No roles assigned',
+              style: AppText.BodyText(),
+            ),
             SizedBox(height: 16,),
             ProfileScreenCard(icon: Icons.edit, header: "Edit Profile", onTap: (){
               Navigator.push(
@@ -118,7 +122,10 @@ Widget _buildProfileScreen(BuildContext context, UserModel user){
               );
             },),
             ProfileScreenCard(icon: Icons.lock_clock_rounded, header: "Permissions", onTap: (){
-              WarningSnackBar.show(context, message: "Sorry! Page not yet built.");
+              Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => RolePermissionsScreen())
+              );
             },),
             ProfileScreenCard(icon: Icons.password, header: "Change Password", onTap: (){
               WarningSnackBar.show(context, message: "Sorry! Page not yet built.");

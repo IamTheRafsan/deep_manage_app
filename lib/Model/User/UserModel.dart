@@ -36,6 +36,20 @@ class UserModel {
 
 
   factory UserModel.fromJson(Map<String, dynamic> json) {
+
+    List<String> roleList = [];
+
+    // Handle login response format: "roles": ["MANAGER"]
+    if (json['roles'] != null && json['roles'] is List) {
+      roleList = List<String>.from(json['roles']);
+    }
+    // Handle full user response format: "role": [{"name": "MANAGER"}]
+    else if (json['role'] != null && json['role'] is List) {
+      roleList = List<String>.from(
+          json['role'].map((r) => r['name'] ?? '')
+      );
+    }
+
     return UserModel(
       userId: json['user_id'] ?? json['userId'] ?? '',
       firstName: json['firstName'] ?? '',
@@ -46,9 +60,7 @@ class UserModel {
       country: json['country'] ?? '',
       city: json['city'] ?? '',
       address: json['address'] ?? '',
-      roles: json['role'] != null
-          ? List<String>.from(json['role'].map((r) => r['name'] ?? ''))
-          : [],
+      roles: roleList,
       deleted: json['deleted'] ?? false,
       created_date: json['created_date'] ?? '',
       created_time: json['created_time'] ?? '',
