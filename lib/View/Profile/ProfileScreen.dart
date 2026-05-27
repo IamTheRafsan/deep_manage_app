@@ -5,6 +5,7 @@ import 'package:deep_manage_app/Component/GlobalScaffold/GlobalScaffold.dart';
 import 'package:deep_manage_app/Component/SnackBar/WarningSnackBar.dart';
 import 'package:deep_manage_app/Model/User/UserModel.dart';
 import 'package:deep_manage_app/Styles/AppText.dart';
+import 'package:deep_manage_app/View/Profile/ChangePasswordScreen.dart';
 import 'package:deep_manage_app/View/Profile/RolePermissionsScreen.dart';
 import 'package:deep_manage_app/View/Profile/SettingScreen.dart';
 import 'package:deep_manage_app/View/User/UpdateUserScreen.dart';
@@ -128,7 +129,10 @@ Widget _buildProfileScreen(BuildContext context, UserModel user){
               );
             },),
             ProfileScreenCard(icon: Icons.password, header: "Change Password", onTap: (){
-              WarningSnackBar.show(context, message: "Sorry! Page not yet built.");
+              Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => ChangePasswordScreen())
+              );
             },),
             ProfileScreenCard(icon: Icons.settings, header: "Settings", onTap: (){
               Navigator.push(

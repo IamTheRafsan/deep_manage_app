@@ -24,3 +24,8 @@ class UpdateUser extends UserEvent {
   final Map<String, dynamic> updatedData;
   UpdateUser(this.userId, this.updatedData);
 }
+
+class ChangeUserPassword extends UserEvent {
+  final Map<String, dynamic> passwordData;
+  ChangeUserPassword(this.passwordData);
+}

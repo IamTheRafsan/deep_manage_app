@@ -27,3 +27,4 @@ class UserError extends UserState{
   UserError(this.message);
 }
 
+class UserPasswordChanged extends UserState {}

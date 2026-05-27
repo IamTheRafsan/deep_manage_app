@@ -60,5 +60,15 @@ class UserBloc extends Bloc<UserEvent, UserState>{
         emit(UserError(e.toString()));
       }
     });
+
+    on<ChangeUserPassword>((event, emit) async {
+      emit(UserLoading());
+      try {
+        await userRepository.changePassword(event.passwordData);
+        emit(UserPasswordChanged());
+      } catch (e) {
+        emit(UserError(e.toString()));
+      }
+    });
 }
 }

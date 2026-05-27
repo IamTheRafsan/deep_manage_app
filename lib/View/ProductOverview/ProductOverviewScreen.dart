@@ -139,6 +139,7 @@ class _ProductOverviewScreenState
   Widget build(BuildContext context) {
     return GlobalScaffold(
       title: "Product Overview",
+      showBackButton: false,
       body: BlocConsumer<
           ProductOverviewBloc,
           ProductOverviewState>(

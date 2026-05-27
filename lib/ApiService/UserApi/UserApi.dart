@@ -24,4 +24,7 @@ abstract class UserApi{
   @PUT("/user/update/{id}")
   Future<void> updateUser(@Path("id") String id, @Body() Map<String, dynamic> data);
 
+  @PUT("/user/change-password")
+  Future<void> changePassword(@Body() Map<String, dynamic> data);
+
 }

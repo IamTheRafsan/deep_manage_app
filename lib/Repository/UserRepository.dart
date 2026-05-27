@@ -59,4 +59,9 @@ class UserRepository{
   Future<void> updateUser(String id, Map<String, dynamic> data){
     return userApi.updateUser(id, data);
   }
+
+  //Change password for logged-in user
+  Future<void> changePassword(Map<String, dynamic> passwordData) async {
+    await userApi.changePassword(passwordData);
+  }
 }

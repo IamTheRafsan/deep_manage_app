@@ -10,6 +10,7 @@ class NotificationsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return GlobalScaffold(
       title: "Notifications",
+      showBackButton: false,
       body: Center(
         child: Padding(
           padding: const EdgeInsets.all(24),
