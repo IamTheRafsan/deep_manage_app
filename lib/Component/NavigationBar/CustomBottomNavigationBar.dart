@@ -48,7 +48,7 @@ class CustomBottomNavigationBar extends StatelessWidget {
                 type: BottomNavigationBarType.fixed,
                 backgroundColor: color.primaryColor,
                 selectedItemColor: color.secondaryColor,
-                unselectedItemColor: Colors.grey,
+                unselectedItemColor: Colors.white70,
                 showUnselectedLabels: true,
                 items: [
                   BottomNavigationBarItem(
