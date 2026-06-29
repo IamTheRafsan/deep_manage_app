@@ -12,9 +12,8 @@ class AppSetup{
   static Dio createDio(){
 
     final String baseUrl = kIsWeb
-        ? 'http://localhost:8083'   // Web
-        //: 'http://192.168.240.1:8083';
-        : 'http://192.168.0.113:8083'; //Physical device
+        ? "http://127.0.0.1:8085"
+        : 'http://151.158.159.18:8085';  // For mobile testing
 
     final dio = Dio(
       BaseOptions(
@@ -63,11 +62,7 @@ class AppSetup{
           }
 
           if (error.response?.statusCode == 403) {
-            final prefs = await SharedPreferences.getInstance();
-            await prefs.remove('token');
-            print("⚠️ Token expired. Removed locally.");
-
-            GlobalBloc.authBloc?.add(LogoutEvent());
+            print("?? Access forbidden - User doesn't have permission for ${error.requestOptions.path}");
           }
 
           return handler.next(error);
