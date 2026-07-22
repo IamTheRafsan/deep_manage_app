@@ -1,3 +1,4 @@
+import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:deep_manage_app/Component/Inputs/TextInputField.dart';
 
@@ -38,7 +39,7 @@ class DateInputField extends StatelessWidget {
     return TextInputField(
       controller: controller,
       label: label,
-      hintText: "YYYY-MM-DD",
+      hintText: AppLocalizations.of(context).yyyyMmDd,
       enabled: true,
       suffixIcon: const Icon(Icons.calendar_today_outlined),
       onSuffixPressed: () => _pickDate(context),

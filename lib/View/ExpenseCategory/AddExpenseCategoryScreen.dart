@@ -1,4 +1,5 @@
 // lib/Screens/ExpenseCategory/AddExpenseCategoryScreen.dart
+import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../Bloc/ExpenseCategory/ExpenseCategoryBloc.dart';
@@ -26,11 +27,11 @@ class _AddExpenseCategoryScreenState extends State<AddExpenseCategoryScreen> {
   @override
   Widget build(BuildContext context) {
     return GlobalScaffold(
-      title: "Add Expense Category",
+      title: AppLocalizations.of(context).addExpenseCategory,
       body: BlocConsumer<ExpenseCategoryBloc, ExpenseCategoryState>(
         listener: (context, state) {
           if (state is ExpenseCategoryCreated) {
-            SuccessSnackBar.show(context, message: "Expense Category Created Successfully!");
+            SuccessSnackBar.show(context, message: AppLocalizations.of(context).expenseCategoryCreatedSuccessfully);
             WidgetsBinding.instance.addPostFrameCallback((_) {
               Navigator.pushAndRemoveUntil(
                 context,
@@ -53,15 +54,14 @@ class _AddExpenseCategoryScreenState extends State<AddExpenseCategoryScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  "Expense Category Information",
+                Text(AppLocalizations.of(context).expenseCategoryInformation,
                   style: AppText.SubHeadingText(),
                 ),
                 const SizedBox(height: 16),
 
                 TextInputField(
                   controller: _nameController,
-                  label: 'Category Name *',
+                  label: AppLocalizations.of(context).categoryName,
                 ),
                 const SizedBox(height: 40),
 
@@ -84,7 +84,7 @@ class _AddExpenseCategoryScreenState extends State<AddExpenseCategoryScreen> {
 
   Future<void> _createExpenseCategory() async {
     if (_nameController.text.isEmpty) {
-      WarningSnackBar.show(context, message: "Please enter category name");
+      WarningSnackBar.show(context, message: AppLocalizations.of(context).pleaseEnterCategoryName);
       return;
     }
 

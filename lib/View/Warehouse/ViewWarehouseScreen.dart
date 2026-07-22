@@ -1,3 +1,4 @@
+import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:deep_manage_app/Component/Cards/ViewCard.dart';
 import 'package:deep_manage_app/Component/CircularIndicator/CustomCircularIndicator.dart';
 import 'package:flutter/material.dart';
@@ -6,6 +7,7 @@ import '../../Bloc/Warehouse/WarehouseBloc.dart';
 import '../../Bloc/Warehouse/WarehouseState.dart';
 import '../../Bloc/Warehouse/WarehouseEvent.dart';
 import '../../Component/GlobalScaffold/GlobalScaffold.dart';
+import '../../Component/Responsive/ResponsiveLayout.dart';
 import 'WarehouseDetailScreen.dart';
 
 class ViewWarehouseScreen extends StatefulWidget {
@@ -27,7 +29,7 @@ class _ViewWarehouseScreenState extends State<ViewWarehouseScreen> {
   @override
   Widget build(BuildContext context) {
     return GlobalScaffold(
-      title: "Warehouses",
+      title: AppLocalizations.of(context).warehouses,
       body: BlocBuilder<WarehouseBloc, WarehouseState>(
         builder: (context, state) {
           if (state is WarehouseLoading) {
@@ -52,8 +54,7 @@ class _ViewWarehouseScreenState extends State<ViewWarehouseScreen> {
                         Icon(Icons.info, size: 16, color: Colors.orange),
                         const SizedBox(width: 8),
                         Expanded(
-                          child: Text(
-                            "Showing deleted warehouses",
+                          child: Text(AppLocalizations.of(context).showingDeletedWarehouses,
                             style: TextStyle(
                               color: Colors.orange.shade800,
                               fontSize: 12,
@@ -68,32 +69,65 @@ class _ViewWarehouseScreenState extends State<ViewWarehouseScreen> {
                     onRefresh: () async {
                       context.read<WarehouseBloc>().add(LoadWarehouse(showDeleted: _showDeleted));
                     },
-                    child: ListView.builder(
-                      padding: const EdgeInsets.all(16),
-                      itemCount: warehouses.length,
-                      itemBuilder: (context, index) {
-                        final warehouse = warehouses[index];
+                    child: ResponsiveLayout.isMobile(context)
+                        ? ListView.builder(
+                            padding: const EdgeInsets.all(16),
+                            itemCount: warehouses.length,
+                            itemBuilder: (context, index) {
+                              final warehouse = warehouses[index];
 
-                        return ViewCard(
-                          title: warehouse.name,
-                          subtitle: "${warehouse.city}, ${warehouse.area}\n${warehouse.email}",
-                          icon: Icons.warehouse_outlined,
-                          dateText: warehouse.created_date ?? '',
-                          // status: warehouse.status,
-                          // isDeleted: warehouse.deleted,
-                          onTap: () async {
-                            await Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (_) => WarehouseDetailScreen(
-                                   warehouseId: warehouse.id),
-                              ),
-                            );
-                            context.read<WarehouseBloc>().add(LoadWarehouse(showDeleted: _showDeleted));
-                          },
-                        );
-                      },
-                    ),
+                              return ViewCard(
+                                title: warehouse.name,
+                                subtitle: "${warehouse.city}, ${warehouse.area}\n${warehouse.email}",
+                                icon: Icons.warehouse_outlined,
+                                dateText: warehouse.created_date ?? '',
+                                // status: warehouse.status,
+                                // isDeleted: warehouse.deleted,
+                                onTap: () async {
+                                  await Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (_) => WarehouseDetailScreen(
+                                         warehouseId: warehouse.id),
+                                    ),
+                                  );
+                                  context.read<WarehouseBloc>().add(LoadWarehouse(showDeleted: _showDeleted));
+                                },
+                              );
+                            },
+                          )
+                        : GridView.builder(
+                            padding: const EdgeInsets.all(16),
+                            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                              crossAxisCount: ResponsiveLayout.isDesktop(context) ? 3 : 2,
+                              childAspectRatio: 2.5,
+                              crossAxisSpacing: 16,
+                              mainAxisSpacing: 16,
+                            ),
+                            itemCount: warehouses.length,
+                            itemBuilder: (context, index) {
+                              final warehouse = warehouses[index];
+
+                              return ViewCard(
+                                title: warehouse.name,
+                                subtitle: "${warehouse.city}, ${warehouse.area}\n${warehouse.email}",
+                                icon: Icons.warehouse_outlined,
+                                dateText: warehouse.created_date ?? '',
+                                // status: warehouse.status,
+                                // isDeleted: warehouse.deleted,
+                                onTap: () async {
+                                  await Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (_) => WarehouseDetailScreen(
+                                         warehouseId: warehouse.id),
+                                    ),
+                                  );
+                                  context.read<WarehouseBloc>().add(LoadWarehouse(showDeleted: _showDeleted));
+                                },
+                              );
+                            },
+                          ),
                   ),
                 ),
               ],
@@ -109,8 +143,7 @@ class _ViewWarehouseScreenState extends State<ViewWarehouseScreen> {
                     color: Colors.red.shade300,
                   ),
                   const SizedBox(height: 16),
-                  Text(
-                    "Error Loading Warehouses",
+                  Text(AppLocalizations.of(context).errorLoadingWarehouses,
                     style: Theme.of(context).textTheme.titleMedium?.copyWith(
                       fontWeight: FontWeight.w600,
                     ),
@@ -126,15 +159,15 @@ class _ViewWarehouseScreenState extends State<ViewWarehouseScreen> {
                     onPressed: () {
                       context.read<WarehouseBloc>().add(LoadWarehouse(showDeleted: _showDeleted));
                     },
-                    child: const Text("Retry"),
+                    child: Text(AppLocalizations.of(context).retry),
                   ),
                 ],
               ),
             );
           }
 
-          return const Center(
-            child: Text("No warehouses available"),
+          return Center(
+            child: Text(AppLocalizations.of(context).noWarehousesAvailable),
           );
         },
       ),

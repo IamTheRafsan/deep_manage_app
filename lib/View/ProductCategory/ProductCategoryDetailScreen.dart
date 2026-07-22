@@ -1,3 +1,4 @@
+import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../Bloc/ProductCategory/ProductCategoryBloc.dart';
@@ -32,7 +33,7 @@ class _ProductCategoryDetailScreenState extends State<ProductCategoryDetailScree
   @override
   Widget build(BuildContext context) {
     return GlobalScaffold(
-      title: "Product Category Details",
+      title: AppLocalizations.of(context).productCategoryDetails,
       onBackPressed: () {
         final bloc = context.read<ProductCategoryBloc>();
         Navigator.of(context).pop();
@@ -41,13 +42,13 @@ class _ProductCategoryDetailScreenState extends State<ProductCategoryDetailScree
       body: BlocConsumer<ProductCategoryBloc, ProductCategoryState>(
         listener: (context, state) {
           if (state is ProductCategoryDeleted) {
-            SuccessSnackBar.show(context, message: "Product Category Deleted Successfully!");
+            SuccessSnackBar.show(context, message: AppLocalizations.of(context).productCategoryDeletedSuccessfully);
             context.read<ProductCategoryBloc>().add(LoadProductCategory());
             Navigator.pop(context);
           }
 
           if (state is ProductCategoryUpdated) {
-            SuccessSnackBar.show(context, message: "Product Category Updated Successfully");
+            SuccessSnackBar.show(context, message: AppLocalizations.of(context).productCategoryUpdatedSuccessfully);
             context.read<ProductCategoryBloc>().add(LoadProductCategoryById(widget.productCategoryId));
           }
 
@@ -134,8 +135,7 @@ class _ProductCategoryDetailScreenState extends State<ProductCategoryDetailScree
                                             color: Colors.red.shade100,
                                             borderRadius: BorderRadius.circular(20),
                                           ),
-                                          child: Text(
-                                            "DELETED",
+                                          child: Text(AppLocalizations.of(context).deleted,
                                             style: AppText.BodyText().copyWith(
                                               color: Colors.red,
                                               fontWeight: FontWeight.w500,
@@ -157,29 +157,28 @@ class _ProductCategoryDetailScreenState extends State<ProductCategoryDetailScree
                   const SizedBox(height: 28),
 
                   // Category Information Section
-                  Text(
-                    "Category Information",
+                  Text(AppLocalizations.of(context).categoryInformation,
                     style: AppText.SubHeadingText(),
                   ),
                   const SizedBox(height: 16),
 
                   InfoCard(
                     icon: Icons.code_outlined,
-                    title: "Category Code",
+                    title: AppLocalizations.of(context).categoryCode,
                     value: category.code,
                   ),
                   const SizedBox(height: 12),
 
                   InfoCard(
                     icon: Icons.calendar_today_outlined,
-                    title: "Created Date",
+                    title: AppLocalizations.of(context).createdDate,
                     value: "${category.created_date} at ${category.created_time}",
                   ),
                   const SizedBox(height: 12),
 
                   InfoCard(
                     icon: Icons.update_outlined,
-                    title: "Last Updated",
+                    title: AppLocalizations.of(context).lastUpdated,
                     value: "${category.updated_date} at ${category.updated_time}",
                   ),
 
@@ -190,14 +189,13 @@ class _ProductCategoryDetailScreenState extends State<ProductCategoryDetailScree
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
-                          "Audit Information",
+                        Text(AppLocalizations.of(context).auditInformation,
                           style: AppText.SubHeadingText(),
                         ),
                         const SizedBox(height: 16),
                         InfoCard(
                           icon: Icons.person_outlined,
-                          title: "Created By",
+                          title: AppLocalizations.of(context).createdBy,
                           value: category.created_by_id!,
                         ),
                         const SizedBox(height: 12),
@@ -207,7 +205,7 @@ class _ProductCategoryDetailScreenState extends State<ProductCategoryDetailScree
                   if (category.updated_by_id != null && category.updated_by_id!.isNotEmpty)
                     InfoCard(
                       icon: Icons.update_outlined,
-                      title: "Last Updated By",
+                      title: AppLocalizations.of(context).lastUpdatedBy,
                       value: category.updated_by_id!,
                     ),
 
@@ -260,8 +258,7 @@ class _ProductCategoryDetailScreenState extends State<ProductCategoryDetailScree
                     color: Colors.red.shade300,
                   ),
                   const SizedBox(height: 16),
-                  Text(
-                    "Error Loading Category",
+                  Text(AppLocalizations.of(context).errorLoadingCategory,
                     style: Theme.of(context).textTheme.titleMedium?.copyWith(
                       fontWeight: FontWeight.w600,
                     ),
@@ -277,15 +274,15 @@ class _ProductCategoryDetailScreenState extends State<ProductCategoryDetailScree
                     onPressed: () {
                       context.read<ProductCategoryBloc>().add(LoadProductCategoryById(widget.productCategoryId));
                     },
-                    child: const Text("Retry"),
+                    child: Text(AppLocalizations.of(context).retry),
                   ),
                 ],
               ),
             );
           }
 
-          return const Center(
-            child: Text("No category information available"),
+          return Center(
+            child: Text(AppLocalizations.of(context).noCategoryInformationAvailable),
           );
         },
       ),

@@ -1,3 +1,4 @@
+import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:deep_manage_app/Bloc/User/UserState.dart';
 import 'package:deep_manage_app/Component/Cards/ProfileScreenCard.dart';
 import 'package:deep_manage_app/Component/CircularIndicator/CustomCircularIndicator.dart';
@@ -9,8 +10,10 @@ import 'package:deep_manage_app/View/Profile/ChangePasswordScreen.dart';
 import 'package:deep_manage_app/View/Profile/RolePermissionsScreen.dart';
 import 'package:deep_manage_app/View/Profile/SettingScreen.dart';
 import 'package:deep_manage_app/View/User/UpdateUserScreen.dart';
+import 'package:deep_manage_app/View/AuditLog/AuditLogScreen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:deep_manage_app/Bloc/Language/LanguageCubit.dart';
 import 'package:deep_manage_app/Bloc/User/UserBloc.dart';
 import 'package:deep_manage_app/Bloc/User/UserEvent.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -92,7 +95,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
 Widget _buildProfileScreen(BuildContext context, UserModel user){
   return GlobalScaffold(
-      title: "User Profile",
+      title: AppLocalizations.of(context).userProfile,
       showBackButton: false,
       body: SingleChildScrollView(
         child: Column(
@@ -140,6 +143,19 @@ Widget _buildProfileScreen(BuildContext context, UserModel user){
                   MaterialPageRoute(builder: (context) => SettingScreen())
               );
             },),
+            ProfileScreenCard(icon: Icons.history_rounded, header: "Activity Log", onTap: (){
+              Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => const AuditLogScreen())
+              );
+            },),
+            BlocBuilder<LanguageCubit, Locale>(
+              builder: (context, locale) => ProfileScreenCard(
+                icon: Icons.language,
+                header: locale.languageCode == 'en' ? "ভাষা: বাংলা" : "Language: English",
+                onTap: () => context.read<LanguageCubit>().toggle(),
+              ),
+            ),
             ProfileScreenCard(icon: Icons.logout, header: "Logout", iconColor: Colors.red, onTap: (){
               _handleLogout(context);
             }),
@@ -156,17 +172,16 @@ Future<bool> _showLogoutConfirmation(BuildContext context) async {
     context: context,
     barrierDismissible: false,
     builder: (context) => AlertDialog(
-      title: const Text('Logout'),
-      content: const Text('Are you sure you want to logout?'),
+      title: Text(AppLocalizations.of(context).logout),
+      content: Text(AppLocalizations.of(context).areYouSureYouWantToLogout),
       actions: [
         TextButton(
           onPressed: () => Navigator.of(context).pop(false),
-          child: const Text('Cancel'),
+          child: Text(AppLocalizations.of(context).cancel),
         ),
         TextButton(
           onPressed: () => Navigator.of(context).pop(true),
-          child: const Text(
-            'Logout',
+          child: Text(AppLocalizations.of(context).logout,
             style: TextStyle(color: Colors.red),
           ),
         ),

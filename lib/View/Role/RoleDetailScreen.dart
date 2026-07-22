@@ -1,3 +1,4 @@
+import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:deep_manage_app/Component/Buttons/PrimaryButton.dart';
 import 'package:deep_manage_app/Component/SafeArea/DetailScreenSafeArea.dart';
 import 'package:deep_manage_app/Component/SnackBar/SuccessSnackBar.dart';
@@ -33,7 +34,7 @@ class _RoleDetailScreenState extends State<RoleDetailScreen> {
   @override
   Widget build(BuildContext context) {
     return GlobalScaffold(
-      title: "Role Details",
+      title: AppLocalizations.of(context).roleDetails,
       onBackPressed: () {
         final roleBloc = context.read<RoleBloc>();
         Navigator.of(context).pop();
@@ -42,13 +43,13 @@ class _RoleDetailScreenState extends State<RoleDetailScreen> {
       body: BlocConsumer<RoleBloc, RoleState>(
         listener: (context, state) {
           if (state is RoleDeleted) {
-            SuccessSnackBar.show(context, message: "Role Deleted Successfully!");
+            SuccessSnackBar.show(context, message: AppLocalizations.of(context).roleDeletedSuccessfully);
             context.read<RoleBloc>().add(LoadRoles());
             Navigator.pop(context);
           }
 
           if (state is RoleUpdated) {
-            SuccessSnackBar.show(context, message: "Role Updated Sucessfully");
+            SuccessSnackBar.show(context, message: AppLocalizations.of(context).roleUpdatedSucessfully);
             context.read<RoleBloc>().add(LoadRoleById(widget.roleId));
           }
 
@@ -114,14 +115,14 @@ class _RoleDetailScreenState extends State<RoleDetailScreen> {
 
                         const SizedBox(height: 28),
 
-                        Text("Role Details", style: AppText.SubHeadingText()),
+                        Text(AppLocalizations.of(context).roleDetails, style: AppText.SubHeadingText()),
                         const SizedBox(height: 16),
 
                         // if (role.created_by_id != null &&
                         //     role.created_by_id!.isNotEmpty)
                         //   InfoCard(
                         //     icon: Icons.person_outline,
-                        //     title: "Created By",
+                        //     title: AppLocalizations.of(context).createdBy,
                         //     value: role.created_by_id!,
                         //   ),
                         //
@@ -129,7 +130,7 @@ class _RoleDetailScreenState extends State<RoleDetailScreen> {
 
                         InfoCard(
                           icon: Icons.calendar_today_outlined,
-                          title: "Created Date",
+                          title: AppLocalizations.of(context).createdDate,
                           value: "${role.created_date} at ${role.created_time}",
                         ),
 
@@ -137,13 +138,13 @@ class _RoleDetailScreenState extends State<RoleDetailScreen> {
 
                         InfoCard(
                           icon: Icons.update_outlined,
-                          title: "Last Updated",
+                          title: AppLocalizations.of(context).lastUpdated,
                           value: "${role.updated_date} at ${role.updated_time}",
                         ),
 
                         const SizedBox(height: 28),
 
-                        Text("Permissions", style: AppText.SubHeadingText()),
+                        Text(AppLocalizations.of(context).permissions, style: AppText.SubHeadingText()),
                         const SizedBox(height: 12),
 
                         Column(
@@ -210,8 +211,8 @@ class _RoleDetailScreenState extends State<RoleDetailScreen> {
 
           }
 
-          return const Center(
-            child: Text("No role information available"),
+          return Center(
+            child: Text(AppLocalizations.of(context).noRoleInformationAvailable),
           );
         },
       ),

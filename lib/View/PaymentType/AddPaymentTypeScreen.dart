@@ -1,3 +1,4 @@
+import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -40,11 +41,11 @@ class _AddPaymentTypeScreenState extends State<AddPaymentTypeScreen> {
   @override
   Widget build(BuildContext context) {
     return GlobalScaffold(
-      title: "Add New Payment Type",
+      title: AppLocalizations.of(context).addNewPaymentType,
       body: BlocConsumer<PaymentTypeBloc, PaymentTypeState>(
         listener: (context, state) {
           if (state is PaymentTypeCreated) {
-            SuccessSnackBar.show(context, message: "Payment Type Created Successfully!");
+            SuccessSnackBar.show(context, message: AppLocalizations.of(context).paymentTypeCreatedSuccessfully);
             WidgetsBinding.instance.addPostFrameCallback((_) {
               Navigator.pushAndRemoveUntil(
                 context,
@@ -67,16 +68,15 @@ class _AddPaymentTypeScreenState extends State<AddPaymentTypeScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  "Payment Type Information",
+                Text(AppLocalizations.of(context).paymentTypeInformation,
                   style: AppText.SubHeadingText(),
                 ),
                 const SizedBox(height: 24),
 
                 TextInputField(
                   controller: _nameController,
-                  label: 'Payment Type Name *',
-                  hintText: 'e.g., Cash, Credit Card, Bank Transfer',
+                  label: AppLocalizations.of(context).paymentTypeName,
+                  hintText: AppLocalizations.of(context).eGCashCreditCardBankTransfer,
                 ),
 
                 const SizedBox(height: 40),
@@ -100,12 +100,12 @@ class _AddPaymentTypeScreenState extends State<AddPaymentTypeScreen> {
 
   Future<void> _createPaymentType() async {
     if (_nameController.text.isEmpty) {
-      WarningSnackBar.show(context, message: "Please enter payment type name");
+      WarningSnackBar.show(context, message: AppLocalizations.of(context).pleaseEnterPaymentTypeName);
       return;
     }
 
     if (_currentUserId.isEmpty) {
-      WarningSnackBar.show(context, message: "User not authenticated");
+      WarningSnackBar.show(context, message: AppLocalizations.of(context).userNotAuthenticated);
       return;
     }
 

@@ -1,5 +1,6 @@
 import 'package:deep_manage_app/Model/Purchase/PurchaseModel.dart';
 import '../ApiService/PurchaseApi/PurchaseApi.dart';
+import 'package:deep_manage_app/Model/PaginatedResponse.dart';
 
 class PurchaseRepository {
   final PurchaseApi purchaseApi;
@@ -13,13 +14,26 @@ class PurchaseRepository {
   }
 
   // View all purchases (only non-deleted)
-  Future<List<PurchaseModel>> getPurchases() {
-    return purchaseApi.getPurchases();
+  Future<PaginatedResponse<PurchaseModel>> getPurchases({int page = 0, int size = 10}) async {
+    final response = await purchaseApi.getPurchases(page: page, size: size);
+    return PaginatedResponse.fromJson(response, (json) => PurchaseModel.fromJson(json));
   }
 
-  // View all purchases including deleted (for admin)
-  Future<List<PurchaseModel>> getAllPurchases() {
-    return purchaseApi.getPurchases();
+  // Aggregates every page so the purchases list keeps showing all records
+  // against the now-paginated backend endpoint.
+  Future<List<PurchaseModel>> getAllPurchases() async {
+    final List<PurchaseModel> all = [];
+    int page = 0;
+    const int size = 100;
+    while (true) {
+      final response = await getPurchases(page: page, size: size);
+      all.addAll(response.content);
+      if (response.last || response.content.isEmpty) {
+        break;
+      }
+      page++;
+    }
+    return all;
   }
 
   // View purchase by id

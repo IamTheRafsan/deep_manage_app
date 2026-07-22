@@ -26,8 +26,31 @@ class StockReportModel {
     required this.empty,
   });
 
-  factory StockReportModel.fromJson(Map<String, dynamic> json) =>
-      _$StockReportModelFromJson(json);
+  factory StockReportModel.fromJson(Map<String, dynamic> json) {
+    final content = (json['content'] as List<dynamic>?)
+            ?.map((e) => ProductStockModel.fromJson(e as Map<String, dynamic>))
+            .toList() ??
+        [];
+
+    // Page metadata is nested under "page" when the backend uses
+    // page-serialization-mode=via_dto, flat otherwise.
+    final Map<String, dynamic> meta =
+        (json['page'] as Map<String, dynamic>?) ?? json;
+
+    final totalPages = (meta['totalPages'] as num?)?.toInt() ?? 0;
+    final number = (meta['number'] as num?)?.toInt() ?? 0;
+
+    return StockReportModel(
+      content: content,
+      totalElements: (meta['totalElements'] as num?)?.toInt() ?? 0,
+      totalPages: totalPages,
+      number: number,
+      size: (meta['size'] as num?)?.toInt() ?? 0,
+      last: json['last'] as bool? ?? (number >= totalPages - 1),
+      first: json['first'] as bool? ?? (number == 0),
+      empty: json['empty'] as bool? ?? content.isEmpty,
+    );
+  }
 
   Map<String, dynamic> toJson() => _$StockReportModelToJson(this);
 

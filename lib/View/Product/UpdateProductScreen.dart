@@ -1,3 +1,4 @@
+import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../Bloc/Product/ProductBloc.dart';
@@ -31,9 +32,16 @@ class UpdateProductScreen extends StatefulWidget {
 class _UpdateProductScreenState extends State<UpdateProductScreen> {
   final TextEditingController _nameController = TextEditingController();
   final TextEditingController _codeController = TextEditingController();
+  final TextEditingController _barcodeController = TextEditingController();
   final TextEditingController _priceController = TextEditingController();
+  final TextEditingController _costPriceController = TextEditingController();
   final TextEditingController _stockController = TextEditingController();
   final TextEditingController _descriptionController = TextEditingController();
+
+  final List<String> _unitOptions = [
+    'PIECE', 'KG', 'GRAM', 'LITER', 'ML', 'BOX', 'PACK', 'DOZEN', 'METER'
+  ];
+  String _selectedUnit = 'PIECE';
 
   bool _isLoading = false;
   bool _initialDataLoaded = false;
@@ -74,7 +82,7 @@ class _UpdateProductScreenState extends State<UpdateProductScreen> {
   @override
   Widget build(BuildContext context) {
     return GlobalScaffold(
-      title: "Update Product",
+      title: AppLocalizations.of(context).updateProduct,
       body: MultiBlocListener(
         listeners: [
           BlocListener<ProductBloc, ProductState>(
@@ -85,10 +93,14 @@ class _UpdateProductScreenState extends State<UpdateProductScreen> {
                 // Set product data
                 _nameController.text = product.name;
                 _codeController.text = product.code;
+                _barcodeController.text = product.barcode ?? '';
                 _priceController.text = product.price.toString();
+                _costPriceController.text = product.costPrice?.toString() ?? '';
                 _stockController.text = product.stock.toString();
                 _descriptionController.text = product.description ?? '';
                 _selectedStatus = product.status;
+                final unit = product.unitOfMeasure;
+                _selectedUnit = (unit != null && _unitOptions.contains(unit)) ? unit : 'PIECE';
                 _selectedBrandId = product.brandId;
                 _selectedCategoryId = product.categoryId;
 
@@ -106,7 +118,7 @@ class _UpdateProductScreenState extends State<UpdateProductScreen> {
               }
 
               if (state is ProductUpdated) {
-                SuccessSnackBar.show(context, message: "Product Updated Successfully!");
+                SuccessSnackBar.show(context, message: AppLocalizations.of(context).productUpdatedSuccessfully2);
                 Navigator.pop(context);
               }
 
@@ -141,7 +153,7 @@ class _UpdateProductScreenState extends State<UpdateProductScreen> {
                   _loadingBrands = false;
                   _brandsLoaded = true;
                 });
-                WarningSnackBar.show(context, message: "Failed to load brands");
+                WarningSnackBar.show(context, message: AppLocalizations.of(context).failedToLoadBrands);
               }
             },
           ),
@@ -170,7 +182,7 @@ class _UpdateProductScreenState extends State<UpdateProductScreen> {
                   _loadingCategories = false;
                   _categoriesLoaded = true;
                 });
-                WarningSnackBar.show(context, message: "Failed to load categories");
+                WarningSnackBar.show(context, message: AppLocalizations.of(context).failedToLoadCategories);
               }
             },
           ),
@@ -178,14 +190,13 @@ class _UpdateProductScreenState extends State<UpdateProductScreen> {
         child: BlocBuilder<ProductBloc, ProductState>(
           builder: (context, state) {
             if (state is ProductLoading && !_initialDataLoaded) {
-              return const Center(
+              return Center(
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     CircularProgressIndicator(),
                     SizedBox(height: 16),
-                    Text(
-                      "Loading product data...",
+                    Text(AppLocalizations.of(context).loadingProductData,
                       style: TextStyle(
                         fontSize: 16,
                         color: Colors.grey,
@@ -201,25 +212,23 @@ class _UpdateProductScreenState extends State<UpdateProductScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    "Product Information",
+                  Text(AppLocalizations.of(context).productInformation,
                     style: AppText.SubHeadingText(),
                   ),
                   const SizedBox(height: 16),
 
                   TextInputField(
                     controller: _nameController,
-                    label: 'Product Name *',
+                    label: AppLocalizations.of(context).productName,
                   ),
                   const SizedBox(height: 16),
 
                   TextInputField(
                     controller: _codeController,
-                    label: 'Product Code *',
+                    label: AppLocalizations.of(context).productCode,
                   ),
                   const SizedBox(height: 8),
-                  Text(
-                    "Note: Product code must be unique",
+                  Text(AppLocalizations.of(context).noteProductCodeMustBeUnique,
                     style: TextStyle(
                       fontSize: 12,
                       color: Colors.grey[600],
@@ -233,7 +242,7 @@ class _UpdateProductScreenState extends State<UpdateProductScreen> {
                       Expanded(
                         child: TextInputField(
                           controller: _priceController,
-                          label: 'Price *',
+                          label: AppLocalizations.of(context).price2,
                           keyboardType: TextInputType.number,
                         ),
                       ),
@@ -241,7 +250,7 @@ class _UpdateProductScreenState extends State<UpdateProductScreen> {
                       Expanded(
                         child: TextInputField(
                           controller: _stockController,
-                          label: 'Stock *',
+                          label: AppLocalizations.of(context).stock,
                           keyboardType: TextInputType.number,
                         ),
                       ),
@@ -249,9 +258,42 @@ class _UpdateProductScreenState extends State<UpdateProductScreen> {
                   ),
                   const SizedBox(height: 16),
 
+                  Row(
+                    children: [
+                      Expanded(
+                        child: TextInputField(
+                          controller: _costPriceController,
+                          label: AppLocalizations.of(context).costPrice,
+                          keyboardType: TextInputType.number,
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: DropDownInputField<String>(
+                          value: _selectedUnit,
+                          label: AppLocalizations.of(context).unit,
+                          items: _unitOptions
+                              .map((u) => DropdownMenuItem(value: u, child: Text(u)))
+                              .toList(),
+                          onChanged: (value) {
+                            if (value != null) setState(() => _selectedUnit = value);
+                          },
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 16),
+
+                  TextInputField(
+                    controller: _barcodeController,
+                    label: AppLocalizations.of(context).barcode,
+                    hintText: AppLocalizations.of(context).optionalProductBarcode,
+                  ),
+                  const SizedBox(height: 16),
+
                   DropDownInputField<String>(
                     value: _selectedStatus,
-                    label: 'Status *',
+                    label: AppLocalizations.of(context).status2,
                     items: statusMenuItems,
                     onChanged: (String? newValue) {
                       setState(() {
@@ -275,7 +317,7 @@ class _UpdateProductScreenState extends State<UpdateProductScreen> {
 
                   TextInputField(
                     controller: _descriptionController,
-                    label: 'Description',
+                    label: AppLocalizations.of(context).description,
                     maxLines: 3,
                   ),
                   const SizedBox(height: 40),
@@ -303,8 +345,7 @@ class _UpdateProductScreenState extends State<UpdateProductScreen> {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            'Brand',
+          Text(AppLocalizations.of(context).brand,
             style: AppText.BodyText(),
           ),
           const SizedBox(height: 8),
@@ -319,8 +360,7 @@ class _UpdateProductScreenState extends State<UpdateProductScreen> {
               children: [
                 const CircularProgressIndicator(),
                 const SizedBox(width: 12),
-                Text(
-                  'Loading brands...',
+                Text(AppLocalizations.of(context).loadingBrands,
                   style: TextStyle(color: Colors.grey[600]),
                 ),
               ],
@@ -333,15 +373,14 @@ class _UpdateProductScreenState extends State<UpdateProductScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          'Brand',
+        Text(AppLocalizations.of(context).brand,
           style: AppText.BodyText(),
         ),
         const SizedBox(height: 8),
         DropdownButtonFormField<String>(
           value: _selectedBrandId,
           decoration: InputDecoration(
-            labelText: 'Select Brand (Optional)',
+            labelText: AppLocalizations.of(context).selectBrandOptional,
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(8),
             ),
@@ -349,9 +388,9 @@ class _UpdateProductScreenState extends State<UpdateProductScreen> {
             fillColor: Colors.white,
           ),
           items: [
-            const DropdownMenuItem<String>(
+            DropdownMenuItem<String>(
               value: null,
-              child: Text('No Brand', style: TextStyle(color: Colors.grey)),
+              child: Text(AppLocalizations.of(context).noBrand, style: const TextStyle(color: Colors.grey)),
             ),
             ..._brands.map((brand) {
               return DropdownMenuItem<String>(
@@ -381,8 +420,7 @@ class _UpdateProductScreenState extends State<UpdateProductScreen> {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            'Category',
+          Text(AppLocalizations.of(context).category,
             style: AppText.BodyText(),
           ),
           const SizedBox(height: 8),
@@ -397,8 +435,7 @@ class _UpdateProductScreenState extends State<UpdateProductScreen> {
               children: [
                 const CircularProgressIndicator(),
                 const SizedBox(width: 12),
-                Text(
-                  'Loading categories...',
+                Text(AppLocalizations.of(context).loadingCategories,
                   style: TextStyle(color: Colors.grey[600]),
                 ),
               ],
@@ -411,15 +448,14 @@ class _UpdateProductScreenState extends State<UpdateProductScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          'Category',
+        Text(AppLocalizations.of(context).category,
           style: AppText.BodyText(),
         ),
         const SizedBox(height: 8),
         DropdownButtonFormField<String>(
           value: _selectedCategoryId,
           decoration: InputDecoration(
-            labelText: 'Select Category (Optional)',
+            labelText: AppLocalizations.of(context).selectCategoryOptional,
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(8),
             ),
@@ -427,9 +463,9 @@ class _UpdateProductScreenState extends State<UpdateProductScreen> {
             fillColor: Colors.white,
           ),
           items: [
-            const DropdownMenuItem<String>(
+            DropdownMenuItem<String>(
               value: null,
-              child: Text('No Category', style: TextStyle(color: Colors.grey)),
+              child: Text(AppLocalizations.of(context).noCategory, style: const TextStyle(color: Colors.grey)),
             ),
             ..._categories.map((category) {
               return DropdownMenuItem<String>(
@@ -456,34 +492,39 @@ class _UpdateProductScreenState extends State<UpdateProductScreen> {
 
   Future<void> _updateProduct() async {
     if (_nameController.text.isEmpty || _codeController.text.isEmpty) {
-      WarningSnackBar.show(context, message: "Please fill all required fields");
+      WarningSnackBar.show(context, message: AppLocalizations.of(context).pleaseFillAllRequiredFields);
       return;
     }
 
     if (_codeController.text.trim().isEmpty) {
-      WarningSnackBar.show(context, message: "Product code cannot be empty");
+      WarningSnackBar.show(context, message: AppLocalizations.of(context).productCodeCannotBeEmpty);
       return;
     }
 
     final price = double.tryParse(_priceController.text);
     if (price == null || price < 0) {
-      WarningSnackBar.show(context, message: "Please enter a valid price");
+      WarningSnackBar.show(context, message: AppLocalizations.of(context).pleaseEnterAValidPrice);
       return;
     }
 
     final stock = double.tryParse(_stockController.text);
     if (stock == null || stock < 0) {
-      WarningSnackBar.show(context, message: "Please enter a valid stock quantity");
+      WarningSnackBar.show(context, message: AppLocalizations.of(context).pleaseEnterAValidStockQuantity);
       return;
     }
 
     setState(() => _isLoading = true);
 
     final now = DateTime.now();
+    final costPrice = double.tryParse(_costPriceController.text.trim());
     final updatedData = {
       "name": _nameController.text.trim(),
       "code": _codeController.text.trim(),
+      if (_barcodeController.text.trim().isNotEmpty)
+        "barcode": _barcodeController.text.trim(),
       "price": price,
+      if (costPrice != null) "costPrice": costPrice,
+      "unitOfMeasure": _selectedUnit,
       "stock": stock,
       "description": _descriptionController.text.trim(),
       "status": _selectedStatus,
@@ -508,7 +549,9 @@ class _UpdateProductScreenState extends State<UpdateProductScreen> {
   void dispose() {
     _nameController.dispose();
     _codeController.dispose();
+    _barcodeController.dispose();
     _priceController.dispose();
+    _costPriceController.dispose();
     _stockController.dispose();
     _descriptionController.dispose();
     super.dispose();

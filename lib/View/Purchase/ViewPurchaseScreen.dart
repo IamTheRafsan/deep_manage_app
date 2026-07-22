@@ -1,3 +1,4 @@
+import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:deep_manage_app/Bloc/User/UserBloc.dart';
 import 'package:deep_manage_app/Bloc/User/UserEvent.dart';
 import 'package:flutter/material.dart';
@@ -8,6 +9,7 @@ import '../../Bloc/Purchase/PurchaseEvent.dart';
 import '../../Component/GlobalScaffold/GlobalScaffold.dart';
 import '../../Component/Cards/ViewCard.dart';
 import '../../Component/CircularIndicator/CustomCircularIndicator.dart';
+import '../../Component/Responsive/ResponsiveLayout.dart';
 import 'PurchaseDetailScreen.dart';
 
 class ViewPurchaseScreen extends StatefulWidget {
@@ -30,7 +32,7 @@ class _ViewPurchaseScreenState extends State<ViewPurchaseScreen> {
   @override
   Widget build(BuildContext context) {
     return GlobalScaffold(
-      title: "Purchases",
+      title: AppLocalizations.of(context).purchases,
       body: BlocBuilder<PurchaseBloc, PurchaseState>(
         builder: (context, state) {
           if (state is PurchaseLoading) {
@@ -55,8 +57,7 @@ class _ViewPurchaseScreenState extends State<ViewPurchaseScreen> {
                         Icon(Icons.info, size: 16, color: Colors.orange),
                         const SizedBox(width: 8),
                         Expanded(
-                          child: Text(
-                            "Showing deleted purchases",
+                          child: Text(AppLocalizations.of(context).showingDeletedPurchases,
                             style: TextStyle(
                               color: Colors.orange.shade800,
                               fontSize: 12,
@@ -71,42 +72,27 @@ class _ViewPurchaseScreenState extends State<ViewPurchaseScreen> {
                     onRefresh: () async {
                       context.read<PurchaseBloc>().add(LoadPurchases(showDeleted: _showDeleted));
                     },
-                    child: ListView.builder(
-                      padding: const EdgeInsets.all(16),
-                      itemCount: purchases.length,
-                      itemBuilder: (context, index) {
-                        final purchase = purchases[index];
-
-                        // // Calculate total amount
-                        // final totalAmount = purchase.totalAmount ??
-                        //     purchase.purchaseItems.fold(0.0, (sum, item) {
-                        //       final quantity = item['quantity'] ?? 0.0;
-                        //       final price = item['purchasePrice'] ?? 0.0;
-                        //       return sum! + (quantity * price);
-                        //     });
-
-                        return ViewCard(
-                          title: purchase.reference,
-                          subtitle: "Purchased By: ${purchase.purchasedByName}\n"
-                              "Total: \$${(purchase.totalAmount ?? 0).toStringAsFixed(2)}",
-                          icon: Icons.shopping_cart_outlined,
-                          dateText: purchase.purchaseDate ?? purchase.createdDate ?? '',
-                          //amount: totalAmount,
-                          //isDeleted: purchase.deleted,
-                          onTap: () async {
-                            await Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (_) => PurchaseDetailScreen(
-                                  purchaseId: purchase.id,
-                                ),
-                              ),
-                            );
-                            context.read<PurchaseBloc>().add(LoadPurchases(showDeleted: _showDeleted));
-                          },
-                        );
-                      },
-                    ),
+                    child: ResponsiveLayout.isMobile(context)
+                        ? ListView.builder(
+                            padding: const EdgeInsets.all(16),
+                            itemCount: purchases.length,
+                            itemBuilder: (context, index) {
+                              return _buildPurchaseCard(purchases[index]);
+                            },
+                          )
+                        : GridView.builder(
+                            padding: const EdgeInsets.all(16),
+                            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                              crossAxisCount: ResponsiveLayout.isDesktop(context) ? 3 : 2,
+                              childAspectRatio: ResponsiveLayout.isDesktop(context) ? 3 : 2.5,
+                              crossAxisSpacing: 16,
+                              mainAxisSpacing: 16,
+                            ),
+                            itemCount: purchases.length,
+                            itemBuilder: (context, index) {
+                              return _buildPurchaseCard(purchases[index]);
+                            },
+                          ),
                   ),
                 ),
               ],
@@ -122,8 +108,7 @@ class _ViewPurchaseScreenState extends State<ViewPurchaseScreen> {
                     color: Colors.red.shade300,
                   ),
                   const SizedBox(height: 16),
-                  Text(
-                    "Error Loading Purchases",
+                  Text(AppLocalizations.of(context).errorLoadingPurchases,
                     style: Theme.of(context).textTheme.titleMedium?.copyWith(
                       fontWeight: FontWeight.w600,
                     ),
@@ -139,18 +124,39 @@ class _ViewPurchaseScreenState extends State<ViewPurchaseScreen> {
                     onPressed: () {
                       context.read<PurchaseBloc>().add(LoadPurchases(showDeleted: _showDeleted));
                     },
-                    child: const Text("Retry"),
+                    child: Text(AppLocalizations.of(context).retry),
                   ),
                 ],
               ),
             );
           }
 
-          return const Center(
-            child: Text("No purchases available"),
+          return Center(
+            child: Text(AppLocalizations.of(context).noPurchasesAvailable),
           );
         },
       ),
+    );
+  }
+
+  Widget _buildPurchaseCard(purchase) {
+    return ViewCard(
+      title: purchase.reference,
+      subtitle: "Purchased By: ${purchase.purchasedByName}\n"
+          "Total: \$${(purchase.totalAmount ?? 0).toStringAsFixed(2)}",
+      icon: Icons.shopping_cart_outlined,
+      dateText: purchase.purchaseDate ?? purchase.createdDate ?? '',
+      onTap: () async {
+        await Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (_) => PurchaseDetailScreen(
+              purchaseId: purchase.id,
+            ),
+          ),
+        );
+        context.read<PurchaseBloc>().add(LoadPurchases(showDeleted: _showDeleted));
+      },
     );
   }
 

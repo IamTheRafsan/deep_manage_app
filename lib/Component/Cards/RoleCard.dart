@@ -1,3 +1,4 @@
+import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 import '../../Model/RoleModel/RoleModel.dart';
@@ -42,7 +43,7 @@ class RoleCard extends StatelessWidget {
               const SizedBox(height: 16),
               const Divider(height: 1),
               const SizedBox(height: 16),
-              _permissionPreview(),
+              _permissionPreview(context),
               const SizedBox(height: 12),
               _datesRow(),
             ],
@@ -85,7 +86,7 @@ class RoleCard extends StatelessWidget {
     );
   }
 
-  Widget _permissionPreview() {
+  Widget _permissionPreview(BuildContext context) {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -95,8 +96,7 @@ class RoleCard extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
-                "Permissions",
+              Text(AppLocalizations.of(context).permissions,
                 style: TextStyle(
                   color: Colors.grey[600],
                   fontSize: 13,

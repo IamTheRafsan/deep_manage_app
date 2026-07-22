@@ -2,10 +2,17 @@ class ProductModel {
   final String id;
   final String name;
   final String code;
+  final String? barcode;
   final String? description;
   final String status;
+  final String? unitOfMeasure;
+  final double? costPrice;
   final double price;
   final double stock;
+  final double? openingStock;
+  final double? minimumStockLevel;
+  final bool reorderAlertEnabled;
+  final String? imageUrl;
   final String? brandId;
   final String? brandName;
   final String? categoryId;
@@ -26,10 +33,17 @@ class ProductModel {
     required this.id,
     required this.name,
     required this.code,
+    this.barcode,
     this.description,
     required this.status,
+    this.unitOfMeasure,
+    this.costPrice,
     required this.price,
     required this.stock,
+    this.openingStock,
+    this.minimumStockLevel,
+    this.reorderAlertEnabled = false,
+    this.imageUrl,
     this.brandId,
     this.brandName,
     this.categoryId,
@@ -52,10 +66,17 @@ class ProductModel {
       id: json['id'].toString(),
       name: json['name'] ?? '',
       code: json['code'] ?? '',
+      barcode: json['barcode']?.toString(),
       description: json['description'] ?? '',
       status: json['status'] ?? 'ACTIVE',
+      unitOfMeasure: json['unitOfMeasure']?.toString(),
+      costPrice: (json['costPrice'] ?? 0.0).toDouble(),
       price: (json['price'] ?? 0.0).toDouble(),
       stock: (json['stock'] ?? 0.0).toDouble(),
+      openingStock: (json['openingStock'] ?? 0.0).toDouble(),
+      minimumStockLevel: (json['minimumStockLevel'] ?? 0.0).toDouble(),
+      reorderAlertEnabled: json['reorderAlertEnabled'] ?? false,
+      imageUrl: json['imageUrl']?.toString(),
       brandId: json['brand_id']?.toString(),
       brandName: json['brand_name'] ?? json['brand']?['name'],
       categoryId: json['category_id']?.toString(),
@@ -79,10 +100,17 @@ class ProductModel {
       'id': id,
       'name': name,
       'code': code,
+      if (barcode != null) 'barcode': barcode,
       'description': description,
       'status': status,
+      if (unitOfMeasure != null) 'unitOfMeasure': unitOfMeasure,
+      'costPrice': costPrice,
       'price': price,
       'stock': stock,
+      'openingStock': openingStock,
+      'minimumStockLevel': minimumStockLevel,
+      'reorderAlertEnabled': reorderAlertEnabled,
+      if (imageUrl != null) 'imageUrl': imageUrl,
       'brand_id': brandId,
       'category_id': categoryId,
       'deleted': deleted,

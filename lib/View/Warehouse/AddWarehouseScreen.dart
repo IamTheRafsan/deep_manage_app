@@ -1,3 +1,4 @@
+import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -70,11 +71,11 @@ class _AddWarehouseScreenState extends State<AddWarehouseScreen> {
   @override
   Widget build(BuildContext context) {
     return GlobalScaffold(
-      title: "Add New Warehouse",
+      title: AppLocalizations.of(context).addNewWarehouse,
       body: BlocConsumer<WarehouseBloc, WarehouseState>(
         listener: (context, state) {
           if (state is WarehouseCreated) {
-            SuccessSnackBar.show(context, message: "Warehouse Created Successfully!");
+            SuccessSnackBar.show(context, message: AppLocalizations.of(context).warehouseCreatedSuccessfully);
             WidgetsBinding.instance.addPostFrameCallback((_) {
               Navigator.pushAndRemoveUntil(
                 context,
@@ -97,35 +98,34 @@ class _AddWarehouseScreenState extends State<AddWarehouseScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  "Warehouse Information",
+                Text(AppLocalizations.of(context).warehouseInformation,
                   style: AppText.SubHeadingText(),
                 ),
                 const SizedBox(height: 16),
 
                 TextInputField(
                   controller: _nameController,
-                  label: 'Warehouse Name *',
+                  label: AppLocalizations.of(context).warehouseName,
                 ),
                 const SizedBox(height: 16),
 
                 TextInputField(
                   controller: _emailController,
-                  label: 'Email *',
+                  label: AppLocalizations.of(context).email2,
                   keyboardType: TextInputType.emailAddress,
                 ),
                 const SizedBox(height: 16),
 
                 TextInputField(
                   controller: _mobileController,
-                  label: 'Mobile Number *',
+                  label: AppLocalizations.of(context).mobileNumber,
                   keyboardType: TextInputType.phone,
                 ),
                 const SizedBox(height: 16),
 
                 DropDownInputField<String>(
                   value: _selectedStatus,
-                  label: 'Status *',
+                  label: AppLocalizations.of(context).status2,
                   items: statusMenuItems,
                   onChanged: (String? newValue) {
                     setState(() {
@@ -141,15 +141,14 @@ class _AddWarehouseScreenState extends State<AddWarehouseScreen> {
                 ),
                 const SizedBox(height: 24),
 
-                Text(
-                  "Location Information",
+                Text(AppLocalizations.of(context).locationInformation,
                   style: AppText.SubHeadingText(),
                 ),
                 const SizedBox(height: 16),
 
                 DropDownInputField(
                   value: _selectedCountry,
-                  label: "Country *",
+                  label: AppLocalizations.of(context).country2,
                   items: countryItems,
                   onChanged: (String? newValue) {
                     setState(() {
@@ -170,14 +169,14 @@ class _AddWarehouseScreenState extends State<AddWarehouseScreen> {
                     Expanded(
                       child: TextInputField(
                         controller: _cityController,
-                        label: 'City *',
+                        label: AppLocalizations.of(context).city2,
                       ),
                     ),
                     const SizedBox(width: 12),
                     Expanded(
                       child: TextInputField(
                         controller: _areaController,
-                        label: 'Area *',
+                        label: AppLocalizations.of(context).area2,
                       ),
                     ),
                   ],
@@ -208,23 +207,23 @@ class _AddWarehouseScreenState extends State<AddWarehouseScreen> {
         _mobileController.text.isEmpty ||
         _cityController.text.isEmpty ||
         _areaController.text.isEmpty) {
-      WarningSnackBar.show(context, message: "Please fill all required fields");
+      WarningSnackBar.show(context, message: AppLocalizations.of(context).pleaseFillAllRequiredFields);
       return;
     }
 
     if (!_emailController.text.contains('@')) {
-      WarningSnackBar.show(context, message: "Please enter a valid email");
+      WarningSnackBar.show(context, message: AppLocalizations.of(context).pleaseEnterAValidEmail);
       return;
     }
 
     final mobileNumber = _mobileController.text.trim();
     if (mobileNumber.length < 10) {
-      WarningSnackBar.show(context, message: "Please enter a valid mobile number");
+      WarningSnackBar.show(context, message: AppLocalizations.of(context).pleaseEnterAValidMobileNumber);
       return;
     }
 
     if (_currentUserId.isEmpty) {
-      WarningSnackBar.show(context, message: "User not authenticated");
+      WarningSnackBar.show(context, message: AppLocalizations.of(context).userNotAuthenticated);
       return;
     }
 

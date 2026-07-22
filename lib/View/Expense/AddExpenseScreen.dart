@@ -1,4 +1,5 @@
 // lib/Screens/Expense/AddExpenseScreen.dart
+import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:deep_manage_app/Bloc/Outlet/OutletBloc.dart';
 import 'package:deep_manage_app/Bloc/Outlet/OutletEvent.dart';
 import 'package:deep_manage_app/Bloc/Warehouse/WarehouseBloc.dart';
@@ -78,11 +79,11 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
   @override
   Widget build(BuildContext context) {
     return GlobalScaffold(
-      title: "Add New Expense",
+      title: AppLocalizations.of(context).addNewExpense,
       body: BlocConsumer<ExpenseBloc, ExpenseState>(
         listener: (context, state) {
           if (state is ExpenseCreated) {
-            SuccessSnackBar.show(context, message: "Expense Created Successfully!");
+            SuccessSnackBar.show(context, message: AppLocalizations.of(context).expenseCreatedSuccessfully);
             WidgetsBinding.instance.addPostFrameCallback((_) {
               Navigator.pushAndRemoveUntil(
                 context,
@@ -112,7 +113,7 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
                 setState(() {
                   _loadingCategories = false;
                 });
-                WarningSnackBar.show(context, message: "Failed to load categories");
+                WarningSnackBar.show(context, message: AppLocalizations.of(context).failedToLoadCategories);
               }
             },
             child: SingleChildScrollView(
@@ -120,21 +121,20 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    "Expense Information",
+                  Text(AppLocalizations.of(context).expenseInformation,
                     style: AppText.SubHeadingText(),
                   ),
                   const SizedBox(height: 16),
 
                   TextInputField(
                     controller: _nameController,
-                    label: 'Expense Name *',
+                    label: AppLocalizations.of(context).expenseName,
                   ),
                   const SizedBox(height: 16),
 
                   TextInputField(
                     controller: _amountController,
-                    label: 'Amount *',
+                    label: AppLocalizations.of(context).amount2,
                     keyboardType: TextInputType.number,
                   ),
                   const SizedBox(height: 16),
@@ -144,7 +144,7 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
 
                   DropDownInputField<String>(
                     value: _selectedStatus,
-                    label: 'Status *',
+                    label: AppLocalizations.of(context).status2,
                     items: statusMenuItems,
                     onChanged: (String? newValue) {
                       setState(() {
@@ -172,7 +172,7 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
                         }
 
                         return DropDownInputField<String>(
-                          label: 'Assigned User (Optional)',
+                          label: AppLocalizations.of(context).assignedUserOptional,
                           value: validUserId,
                           // This is correct - using userId as String
                           items: state.users
@@ -195,7 +195,7 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
                       if (state is UserError) {
                         return Text("Error loading users: ${state.message}");
                       }
-                      return const Text("Unable to load users");
+                      return Text(AppLocalizations.of(context).unableToLoadUsers);
                     },
                   ),
                   const SizedBox(height: 16),
@@ -205,7 +205,7 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
                     builder: (context, state) {
                       if (state is WarehouseLoaded) {
                         return DropDownInputField<String>(
-                          label: 'Warehouse *',
+                          label: AppLocalizations.of(context).warehouse2,
                           value: warehouseId,
                           items: state.warehouses
                               .where((w) => !w.deleted) // Filter out deleted
@@ -229,7 +229,7 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
                       if (state is WarehouseLoading) {
                         return const Center(child: CircularProgressIndicator());
                       }
-                      return const Text("Error loading warehouses");
+                      return Text(AppLocalizations.of(context).errorLoadingWarehouses2);
                     },
                   ),
                   const SizedBox(height: 16),
@@ -239,7 +239,7 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
                     builder: (context, state) {
                       if (state is OutletLoaded) {
                         return DropDownInputField<String>(
-                          label: 'Outlet *',
+                          label: AppLocalizations.of(context).outlet2,
                           value: outletId,
                           items: state.outlets
                               .where((o) => !o.deleted) // Filter out deleted
@@ -263,7 +263,7 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
                       if (state is OutletLoading) {
                         return const Center(child: CircularProgressIndicator());
                       }
-                      return const Text("Error loading outlets");
+                      return Text(AppLocalizations.of(context).errorLoadingOutlets2);
                     },
                   ),
                   const SizedBox(height: 16),
@@ -273,7 +273,7 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
                     builder: (context, state) {
                       if (state is PaymentTypeLoaded) {
                         return DropDownInputField<String>(
-                          label: 'Payment Type',
+                          label: AppLocalizations.of(context).paymentType,
                           value: paymentTypeId,
                           items: state.paymentTypes
                               .where((p) => !p.deleted) // Filter out deleted
@@ -297,7 +297,7 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
                       if (state is PaymentTypeLoading) {
                         return const Center(child: CircularProgressIndicator());
                       }
-                      return const Text("Error loading payment types");
+                      return Text(AppLocalizations.of(context).errorLoadingPaymentTypes2);
                     },
                   ),
 
@@ -305,7 +305,7 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
 
                   TextInputField(
                     controller: _descriptionController,
-                    label: 'Description',
+                    label: AppLocalizations.of(context).description,
                     maxLines: 3,
                   ),
                   const SizedBox(height: 40),
@@ -334,21 +334,20 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
     }
 
     if (_categories.isEmpty) {
-      return const Text("No categories available");
+      return Text(AppLocalizations.of(context).noCategoriesAvailable);
     }
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          'Category *',
+        Text(AppLocalizations.of(context).category2,
           style: AppText.BodyText(),
         ),
         const SizedBox(height: 8),
         DropdownButtonFormField<String>(
           value: _selectedCategoryId,
           decoration: InputDecoration(
-            labelText: 'Select Category',
+            labelText: AppLocalizations.of(context).selectCategory,
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(8),
             ),
@@ -385,13 +384,13 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
     if (_nameController.text.isEmpty ||
         _amountController.text.isEmpty ||
         _selectedCategoryId == null) {
-      WarningSnackBar.show(context, message: "Please fill all required fields");
+      WarningSnackBar.show(context, message: AppLocalizations.of(context).pleaseFillAllRequiredFields);
       return;
     }
 
     final amount = double.tryParse(_amountController.text);
     if (amount == null || amount <= 0) {
-      WarningSnackBar.show(context, message: "Please enter a valid amount");
+      WarningSnackBar.show(context, message: AppLocalizations.of(context).pleaseEnterAValidAmount);
       return;
     }
 

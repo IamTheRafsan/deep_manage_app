@@ -1,3 +1,4 @@
+import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:deep_manage_app/Component/Cards/ViewCard.dart';
 import 'package:deep_manage_app/Component/CircularIndicator/CustomCircularIndicator.dart';
 import 'package:flutter/material.dart';
@@ -6,6 +7,7 @@ import '../../Bloc/DepositCategory/DepositCategoryBloc.dart';
 import '../../Bloc/DepositCategory/DepositCategoryState.dart';
 import '../../Bloc/DepositCategory/DepositCategoryEvent.dart';
 import '../../Component/GlobalScaffold/GlobalScaffold.dart';
+import '../../Component/Responsive/ResponsiveLayout.dart';
 import 'DepositCategoryDetailScreen.dart';
 
 class ViewDepositCategoryScreen extends StatefulWidget {
@@ -27,7 +29,7 @@ class _ViewDepositCategoryScreenState extends State<ViewDepositCategoryScreen> {
   @override
   Widget build(BuildContext context) {
     return GlobalScaffold(
-      title: "Deposit Categories",
+      title: AppLocalizations.of(context).depositCategories,
       body: BlocBuilder<DepositCategoryBloc, DepositCategoryState>(
         builder: (context, state) {
           if (state is DepositCategoryLoading) {
@@ -52,8 +54,7 @@ class _ViewDepositCategoryScreenState extends State<ViewDepositCategoryScreen> {
                         Icon(Icons.info, size: 16, color: Colors.orange),
                         const SizedBox(width: 8),
                         Expanded(
-                          child: Text(
-                            "Showing deleted categories",
+                          child: Text(AppLocalizations.of(context).showingDeletedCategories,
                             style: TextStyle(
                               color: Colors.orange.shade800,
                               fontSize: 12,
@@ -68,30 +69,61 @@ class _ViewDepositCategoryScreenState extends State<ViewDepositCategoryScreen> {
                     onRefresh: () async {
                       context.read<DepositCategoryBloc>().add(LoadDepositCategory(showDeleted: _showDeleted));
                     },
-                    child: ListView.builder(
-                      padding: const EdgeInsets.all(16),
-                      itemCount: categories.length,
-                      itemBuilder: (context, index) {
-                        final category = categories[index];
+                    child: ResponsiveLayout.isMobile(context)
+                        ? ListView.builder(
+                            padding: const EdgeInsets.all(16),
+                            itemCount: categories.length,
+                            itemBuilder: (context, index) {
+                              final category = categories[index];
 
-                        return ViewCard(
-                          title: category.name,
-                          subtitle: "Created: ${category.created_date}",
-                          icon: Icons.category_outlined,
-                          dateText: "${category.created_date}",
-                          //isDeleted: category.deleted,
-                          onTap: () async {
-                            await Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (_) => DepositCategoryDetailScreen(depositCategoryId: category.id),
-                              ),
-                            );
-                            context.read<DepositCategoryBloc>().add(LoadDepositCategory(showDeleted: _showDeleted));
-                          },
-                        );
-                      },
-                    ),
+                              return ViewCard(
+                                title: category.name,
+                                subtitle: "Created: ${category.created_date}",
+                                icon: Icons.category_outlined,
+                                dateText: "${category.created_date}",
+                                //isDeleted: category.deleted,
+                                onTap: () async {
+                                  await Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (_) => DepositCategoryDetailScreen(depositCategoryId: category.id),
+                                    ),
+                                  );
+                                  context.read<DepositCategoryBloc>().add(LoadDepositCategory(showDeleted: _showDeleted));
+                                },
+                              );
+                            },
+                          )
+                        : GridView.builder(
+                            padding: const EdgeInsets.all(16),
+                            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                              crossAxisCount: ResponsiveLayout.isDesktop(context) ? 3 : 2,
+                              childAspectRatio: 2.5,
+                              crossAxisSpacing: 16,
+                              mainAxisSpacing: 16,
+                            ),
+                            itemCount: categories.length,
+                            itemBuilder: (context, index) {
+                              final category = categories[index];
+
+                              return ViewCard(
+                                title: category.name,
+                                subtitle: "Created: ${category.created_date}",
+                                icon: Icons.category_outlined,
+                                dateText: "${category.created_date}",
+                                //isDeleted: category.deleted,
+                                onTap: () async {
+                                  await Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (_) => DepositCategoryDetailScreen(depositCategoryId: category.id),
+                                    ),
+                                  );
+                                  context.read<DepositCategoryBloc>().add(LoadDepositCategory(showDeleted: _showDeleted));
+                                },
+                              );
+                            },
+                          ),
                   ),
                 ),
               ],
@@ -107,8 +139,7 @@ class _ViewDepositCategoryScreenState extends State<ViewDepositCategoryScreen> {
                     color: Colors.red.shade300,
                   ),
                   const SizedBox(height: 16),
-                  Text(
-                    "Error Loading Categories",
+                  Text(AppLocalizations.of(context).errorLoadingCategories,
                     style: Theme.of(context).textTheme.titleMedium?.copyWith(
                       fontWeight: FontWeight.w600,
                     ),
@@ -124,15 +155,15 @@ class _ViewDepositCategoryScreenState extends State<ViewDepositCategoryScreen> {
                     onPressed: () {
                       context.read<DepositCategoryBloc>().add(LoadDepositCategory(showDeleted: _showDeleted));
                     },
-                    child: const Text("Retry"),
+                    child: Text(AppLocalizations.of(context).retry),
                   ),
                 ],
               ),
             );
           }
 
-          return const Center(
-            child: Text("No categories available"),
+          return Center(
+            child: Text(AppLocalizations.of(context).noCategoriesAvailable),
           );
         },
       ),

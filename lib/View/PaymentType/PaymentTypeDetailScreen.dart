@@ -1,3 +1,4 @@
+import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -50,7 +51,7 @@ class _PaymentTypeDetailScreenState extends State<PaymentTypeDetailScreen> {
   @override
   Widget build(BuildContext context) {
     return GlobalScaffold(
-      title: "Payment Type Details",
+      title: AppLocalizations.of(context).paymentTypeDetails,
       onBackPressed: () {
         final paymentTypeBloc = context.read<PaymentTypeBloc>();
         Navigator.of(context).pop();
@@ -59,18 +60,18 @@ class _PaymentTypeDetailScreenState extends State<PaymentTypeDetailScreen> {
       body: BlocConsumer<PaymentTypeBloc, PaymentTypeState>(
         listener: (context, state) {
           if (state is PaymentTypeDeleted) {
-            SuccessSnackBar.show(context, message: "Payment Type Deleted Successfully!");
+            SuccessSnackBar.show(context, message: AppLocalizations.of(context).paymentTypeDeletedSuccessfully);
             context.read<PaymentTypeBloc>().add(LoadPaymentTypes());
             Navigator.pop(context);
           }
 
           if (state is PaymentTypeRestored) {
-            SuccessSnackBar.show(context, message: "Payment Type Restored Successfully!");
+            SuccessSnackBar.show(context, message: AppLocalizations.of(context).paymentTypeRestoredSuccessfully);
             context.read<PaymentTypeBloc>().add(LoadPaymentTypeById(widget.paymentTypeId));
           }
 
           if (state is PaymentTypeUpdated) {
-            SuccessSnackBar.show(context, message: "Payment Type Updated Successfully");
+            SuccessSnackBar.show(context, message: AppLocalizations.of(context).paymentTypeUpdatedSuccessfully);
             context.read<PaymentTypeBloc>().add(LoadPaymentTypeById(widget.paymentTypeId));
           }
 
@@ -139,8 +140,7 @@ class _PaymentTypeDetailScreenState extends State<PaymentTypeDetailScreen> {
                                         color: Colors.red.shade100,
                                         borderRadius: BorderRadius.circular(20),
                                       ),
-                                      child: Text(
-                                        "DELETED",
+                                      child: Text(AppLocalizations.of(context).deleted,
                                         style: AppText.BodyText().copyWith(
                                           color: Colors.red,
                                           fontWeight: FontWeight.w500,
@@ -179,15 +179,14 @@ class _PaymentTypeDetailScreenState extends State<PaymentTypeDetailScreen> {
                   const SizedBox(height: 28),
 
                   // Audit Information
-                  Text(
-                    "Audit Information",
+                  Text(AppLocalizations.of(context).auditInformation,
                     style: AppText.SubHeadingText(),
                   ),
                   const SizedBox(height: 16),
 
                   InfoCard(
                     icon: Icons.calendar_today_outlined,
-                    title: "Created Date",
+                    title: AppLocalizations.of(context).createdDate,
                     value: "${paymentType.createdDate ?? 'N/A'} ${paymentType.createdTime != null ? 'at ${paymentType.createdTime}' : ''}",
                   ),
                   const SizedBox(height: 12),
@@ -195,7 +194,7 @@ class _PaymentTypeDetailScreenState extends State<PaymentTypeDetailScreen> {
                   if (paymentType.createdByName != null && paymentType.createdByName!.isNotEmpty)
                     InfoCard(
                       icon: Icons.person_outline,
-                      title: "Created By",
+                      title: AppLocalizations.of(context).createdBy,
                       value: paymentType.createdByName!,
                     ),
 
@@ -205,7 +204,7 @@ class _PaymentTypeDetailScreenState extends State<PaymentTypeDetailScreen> {
                         const SizedBox(height: 12),
                         InfoCard(
                           icon: Icons.update_outlined,
-                          title: "Last Updated",
+                          title: AppLocalizations.of(context).lastUpdated,
                           value: "${paymentType.updatedDate} ${paymentType.updatedTime != null ? 'at ${paymentType.updatedTime}' : ''}",
                         ),
                       ],
@@ -217,7 +216,7 @@ class _PaymentTypeDetailScreenState extends State<PaymentTypeDetailScreen> {
                         const SizedBox(height: 12),
                         InfoCard(
                           icon: Icons.person_outline,
-                          title: "Updated By",
+                          title: AppLocalizations.of(context).updatedBy,
                           value: paymentType.updatedByName!,
                         ),
                       ],
@@ -277,8 +276,7 @@ class _PaymentTypeDetailScreenState extends State<PaymentTypeDetailScreen> {
                     color: Colors.red.shade300,
                   ),
                   const SizedBox(height: 16),
-                  Text(
-                    "Error Loading Payment Type",
+                  Text(AppLocalizations.of(context).errorLoadingPaymentType,
                     style: Theme.of(context).textTheme.titleMedium?.copyWith(
                       fontWeight: FontWeight.w600,
                     ),
@@ -294,15 +292,15 @@ class _PaymentTypeDetailScreenState extends State<PaymentTypeDetailScreen> {
                     onPressed: () {
                       context.read<PaymentTypeBloc>().add(LoadPaymentTypeById(widget.paymentTypeId));
                     },
-                    child: const Text("Retry"),
+                    child: Text(AppLocalizations.of(context).retry),
                   ),
                 ],
               ),
             );
           }
 
-          return const Center(
-            child: Text("No payment type information available"),
+          return Center(
+            child: Text(AppLocalizations.of(context).noPaymentTypeInformationAvailable),
           );
         },
       ),

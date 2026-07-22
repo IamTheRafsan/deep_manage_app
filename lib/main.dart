@@ -1,3 +1,4 @@
+import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:deep_manage_app/ApiService/BrandApi/BrandApi.dart';
 import 'package:deep_manage_app/ApiService/DepositApi/DepositApi.dart';
 import 'package:deep_manage_app/ApiService/DepositCategoryApi/DepositCategoryApi.dart';
@@ -12,6 +13,13 @@ import 'package:deep_manage_app/ApiService/PurchaseReportApi/PurchaseReportApi.d
 import 'package:deep_manage_app/ApiService/StockReportApi/StockReportApi.dart';
 import 'package:deep_manage_app/ApiService/UserApi/UserApi.dart';
 import 'package:deep_manage_app/ApiService/WarehouseApi/WarehouseApi.dart';
+import 'package:deep_manage_app/ApiService/StockAdjustmentApi/StockAdjustmentApi.dart';
+import 'package:deep_manage_app/ApiService/DashboardApi/DashboardApi.dart';
+import 'package:deep_manage_app/ApiService/NotificationApi/NotificationApi.dart';
+import 'package:deep_manage_app/ApiService/TaxRateApi/TaxRateApi.dart';
+import 'package:deep_manage_app/ApiService/CouponApi/CouponApi.dart';
+import 'package:deep_manage_app/ApiService/PaymentCollectionApi/PaymentCollectionApi.dart';
+import 'package:deep_manage_app/ApiService/ShopSettingsApi/ShopSettingsApi.dart';
 import 'package:deep_manage_app/ApiService/WeightLessApi/WeightLessApi.dart';
 import 'package:deep_manage_app/Bloc/Brand/BrandBloc.dart';
 import 'package:deep_manage_app/Bloc/Deposit/DepositBloc.dart';
@@ -33,6 +41,13 @@ import 'package:deep_manage_app/Bloc/ExpenseReport/ExpenseReportBloc.dart';
 import 'package:deep_manage_app/Bloc/Role/RoleBloc.dart';
 import 'package:deep_manage_app/Bloc/Warehouse/WarehouseBloc.dart';
 import 'package:deep_manage_app/Bloc/WeightLess/WeightLessBloc.dart';
+import 'package:deep_manage_app/Bloc/StockAdjustment/StockAdjustmentBloc.dart';
+import 'package:deep_manage_app/Bloc/Dashboard/DashboardBloc.dart';
+import 'package:deep_manage_app/Bloc/Notification/NotificationBloc.dart';
+import 'package:deep_manage_app/Bloc/TaxRate/TaxRateBloc.dart';
+import 'package:deep_manage_app/Bloc/Coupon/CouponBloc.dart';
+import 'package:deep_manage_app/Bloc/PaymentCollection/PaymentCollectionBloc.dart';
+import 'package:deep_manage_app/Bloc/ShopSettings/ShopSettingsBloc.dart';
 import 'package:deep_manage_app/Bloc/WeightWastage/WeightWastageBloc.dart';
 import 'package:deep_manage_app/Repository/BrandRepository.dart';
 import 'package:deep_manage_app/Repository/DepositCategoryRespository.dart';
@@ -53,8 +68,28 @@ import 'package:deep_manage_app/Repository/SaleRepository.dart';
 import 'package:deep_manage_app/Repository/UserRepository.dart';
 import 'package:deep_manage_app/Repository/WarehouseRepository.dart';
 import 'package:deep_manage_app/Repository/WeightLessRepository.dart';
+import 'package:deep_manage_app/Repository/StockAdjustmentRepository.dart';
+import 'package:deep_manage_app/Repository/DashboardRepository.dart';
+import 'package:deep_manage_app/Repository/NotificationRepository.dart';
+import 'package:deep_manage_app/Repository/TaxRateRepository.dart';
+import 'package:deep_manage_app/Repository/CouponRepository.dart';
+import 'package:deep_manage_app/Repository/PaymentCollectionRepository.dart';
+import 'package:deep_manage_app/Repository/ShopSettingsRepository.dart';
 import 'package:deep_manage_app/Repository/WeightWastageRepository.dart';
+import 'package:deep_manage_app/ApiService/StockTransferApi/StockTransferApi.dart';
+import 'package:deep_manage_app/Repository/StockTransferRepository.dart';
+import 'package:deep_manage_app/Bloc/StockTransfer/StockTransferBloc.dart';
+import 'package:deep_manage_app/ApiService/StockLedgerApi/StockLedgerApi.dart';
+import 'package:deep_manage_app/Repository/StockLedgerRepository.dart';
+import 'package:deep_manage_app/Bloc/StockLedger/StockLedgerBloc.dart';
+import 'package:deep_manage_app/ApiService/PurchaseReturnApi/PurchaseReturnApi.dart';
+import 'package:deep_manage_app/Repository/PurchaseReturnRepository.dart';
+import 'package:deep_manage_app/Bloc/PurchaseReturn/PurchaseReturnBloc.dart';
+import 'package:deep_manage_app/ApiService/AuditLogApi/AuditLogApi.dart';
+import 'package:deep_manage_app/Repository/AuditLogRepository.dart';
+import 'package:deep_manage_app/Bloc/AuditLog/AuditLogBloc.dart';
 import 'package:deep_manage_app/Service/AppSetup.dart';
+import 'package:deep_manage_app/Styles/AppTheme.dart';
 import 'package:deep_manage_app/View/HomeScreen/HomeScreen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -86,6 +121,9 @@ import 'Repository/SaleReturnRepository.dart';
 import 'Repository/StockReportRepository.dart';
 import 'Service/AuthGate.dart';
 import 'Service/GlobalBloc.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'l10n/app_localizations.dart';
+import 'Bloc/Language/LanguageCubit.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -127,6 +165,17 @@ class MyApp extends StatelessWidget {
     final expenseReportApi = ExpenseReportApi(dio);
     final profitLossReportApi = ProfitLossReportApi(dio);
     final stockReportApi = StockReportApi(dio);
+    final stockAdjustmentApi = StockAdjustmentApi(dio);
+    final dashboardApi = DashboardApi(dio);
+    final notificationApi = NotificationApi(dio);
+    final taxRateApi = TaxRateApi(dio);
+    final couponApi = CouponApi(dio);
+    final paymentCollectionApi = PaymentCollectionApi(dio);
+    final shopSettingsApi = ShopSettingsApi(dio);
+    final stockTransferApi = StockTransferApi(dio);
+    final stockLedgerApi = StockLedgerApi(dio);
+    final purchaseReturnApi = PurchaseReturnApi(dio);
+    final auditLogApi = AuditLogApi(dio);
 
     final authRepository = AuthRepository(authApi);
     final roleRepository = RoleRepository(roleApi);
@@ -153,6 +202,17 @@ class MyApp extends StatelessWidget {
     final expenseReportRepository = ExpenseReportRepository(expenseReportApi: expenseReportApi);
     final profitLossReportRepository = ProfitLossReportRepository(profitLossReportApi: profitLossReportApi);
     final stockReportRepository = StockReportRepository(stockReportApi: stockReportApi);
+    final stockAdjustmentRepository = StockAdjustmentRepository(stockAdjustmentApi: stockAdjustmentApi);
+    final dashboardRepository = DashboardRepository(dashboardApi: dashboardApi);
+    final notificationRepository = NotificationRepository(notificationApi: notificationApi);
+    final taxRateRepository = TaxRateRepository(taxRateApi: taxRateApi);
+    final couponRepository = CouponRepository(couponApi: couponApi);
+    final paymentCollectionRepository = PaymentCollectionRepository(paymentCollectionApi: paymentCollectionApi);
+    final shopSettingsRepository = ShopSettingsRepository(shopSettingsApi: shopSettingsApi);
+    final stockTransferRepository = StockTransferRepository(stockTransferApi);
+    final stockLedgerRepository = StockLedgerRepository(stockLedgerApi);
+    final purchaseReturnRepository = PurchaseReturnRepository(purchaseReturnApi: purchaseReturnApi);
+    final auditLogRepository = AuditLogRepository(auditLogApi: auditLogApi);
 
     return MultiBlocProvider(
       providers: [
@@ -244,23 +304,67 @@ class MyApp extends StatelessWidget {
           create: (context) => ProductOverviewBloc(stockReportRepository: stockReportRepository,),
         ),
         BlocProvider(
-            create: (context) => HomeScreenBloc()
+            create: (context) => HomeScreenBloc(dashboardRepository: dashboardRepository)
+        ),
+        BlocProvider(
+            create: (context) => StockAdjustmentBloc(stockAdjustmentRepository: stockAdjustmentRepository)
+        ),
+        BlocProvider(
+            create: (context) => DashboardBloc(dashboardRepository: dashboardRepository)
+        ),
+        BlocProvider(
+            create: (context) => NotificationBloc(notificationRepository: notificationRepository)
+        ),
+        BlocProvider(
+            create: (context) => TaxRateBloc(taxRateRepository: taxRateRepository)
+        ),
+        BlocProvider(
+            create: (context) => CouponBloc(couponRepository: couponRepository)
+        ),
+        BlocProvider(
+            create: (context) => PaymentCollectionBloc(paymentCollectionRepository: paymentCollectionRepository)
+        ),
+        BlocProvider(
+            create: (context) => ShopSettingsBloc(shopSettingsRepository: shopSettingsRepository)
+        ),
+        BlocProvider(
+            create: (context) => StockTransferBloc(stockTransferRepository)
+        ),
+        BlocProvider(
+            create: (context) => StockLedgerBloc(stockLedgerRepository)
+        ),
+        BlocProvider(
+            create: (context) => PurchaseReturnBloc(purchaseReturnRepository: purchaseReturnRepository)
+        ),
+        BlocProvider(
+            create: (context) => AuditLogBloc(auditLogRepository: auditLogRepository)
+        ),
+        BlocProvider(
+            create: (context) => LanguageCubit()
         ),
 
       ],
-        child: MaterialApp(
-          debugShowCheckedModeBanner: false,
-        title: 'Inventory Management',
-        theme: ThemeData(
-          primarySwatch: Colors.blue,
-          useMaterial3: true,
-        ),
-          home: AuthGate(),
+        child: BlocBuilder<LanguageCubit, Locale>(
+          builder: (context, locale) => MaterialApp(
+            debugShowCheckedModeBanner: false,
+            onGenerateTitle: (context) =>
+                AppLocalizations.of(context).inventoryManagement,
+            theme: buildAppTheme(),
+            locale: locale,
+            supportedLocales: const [Locale('en'), Locale('bn')],
+            localizationsDelegates: const [
+              AppLocalizations.delegate,
+              GlobalMaterialLocalizations.delegate,
+              GlobalWidgetsLocalizations.delegate,
+              GlobalCupertinoLocalizations.delegate,
+            ],
+            home: AuthGate(),
 
-          routes: {
-            '/home': (context) => const CustomBottomNavigationBar(),
-            '/login': (context) => LoginScreen(),
-          },
+            routes: {
+              '/home': (context) => const CustomBottomNavigationBar(),
+              '/login': (context) => LoginScreen(),
+            },
+          ),
         ),
     );
   }

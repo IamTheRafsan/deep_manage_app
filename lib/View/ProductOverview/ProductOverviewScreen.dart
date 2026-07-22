@@ -1,3 +1,4 @@
+import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -138,7 +139,7 @@ class _ProductOverviewScreenState
   @override
   Widget build(BuildContext context) {
     return GlobalScaffold(
-      title: "Product Overview",
+      title: AppLocalizations.of(context).productOverview,
       showBackButton: false,
       body: BlocConsumer<
           ProductOverviewBloc,
@@ -254,8 +255,7 @@ class _ProductOverviewScreenState
 
             const SizedBox(height: 16),
 
-            Text(
-              "No Products Found",
+            Text(AppLocalizations.of(context).noProductsFound,
               textAlign: TextAlign.center,
               style: AppText.HeadingText().copyWith(
                 color: Colors.grey.shade600,
@@ -265,8 +265,7 @@ class _ProductOverviewScreenState
 
             const SizedBox(height: 6),
 
-            Text(
-              "Products will appear here once added",
+            Text(AppLocalizations.of(context).productsWillAppearHereOnceAdded,
               textAlign: TextAlign.center,
               style: AppText.BodyText().copyWith(
                 color: Colors.grey.shade400,
@@ -527,7 +526,7 @@ class _ProductOverviewScreenState
                 return Column(
                   children: [
                     _buildMetricTile(
-                      title: "Current Stock",
+                      title: AppLocalizations.of(context).currentStock,
                       value: _formatNumber(
                         product.currentStock,
                       ),
@@ -536,7 +535,7 @@ class _ProductOverviewScreenState
                     const SizedBox(height: 12),
 
                     _buildMetricTile(
-                      title: "Minimum Level",
+                      title: AppLocalizations.of(context).minimumLevel,
                       value: _formatNumber(
                         product.minimumStockLevel,
                       ),
@@ -545,7 +544,7 @@ class _ProductOverviewScreenState
                     const SizedBox(height: 12),
 
                     _buildMetricTile(
-                      title: "Stock Value",
+                      title: AppLocalizations.of(context).stockValue,
                       value:
                       "৳${_formatNumber(product.stockValue)}",
                       isPrimary: true,
@@ -558,7 +557,7 @@ class _ProductOverviewScreenState
                 children: [
                   Expanded(
                     child: _buildMetricTile(
-                      title: "Current Stock",
+                      title: AppLocalizations.of(context).currentStock,
                       value: _formatNumber(
                         product.currentStock,
                       ),
@@ -567,7 +566,7 @@ class _ProductOverviewScreenState
 
                   Expanded(
                     child: _buildMetricTile(
-                      title: "Minimum Level",
+                      title: AppLocalizations.of(context).minimumLevel,
                       value: _formatNumber(
                         product.minimumStockLevel,
                       ),
@@ -576,7 +575,7 @@ class _ProductOverviewScreenState
 
                   Expanded(
                     child: _buildMetricTile(
-                      title: "Stock Value",
+                      title: AppLocalizations.of(context).stockValue,
                       value:
                       "৳${_formatNumber(product.stockValue)}",
                       isPrimary: true,

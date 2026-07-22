@@ -3,58 +3,57 @@ import 'package:deep_manage_app/Bloc/User/UserState.dart';
 import 'package:deep_manage_app/Repository/UserRepository.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-class UserBloc extends Bloc<UserEvent, UserState>{
+class UserBloc extends Bloc<UserEvent, UserState> {
   final UserRepository userRepository;
 
   UserBloc({required this.userRepository}) : super(UserInitial()) {
-    on<LoadUser>((event,emit) async{
+    on<LoadUser>((event, emit) async {
       emit(UserLoading());
-      try{
-        final users = await userRepository.getUser();
+      try {
+        final users = await userRepository.getAllUsers(
+          searchQuery: event.searchQuery,
+          showDeleted: event.showDeleted,
+        );
         emit(UserLoaded(users));
-      }catch(e){
+      } catch (e) {
         emit(UserError(e.toString()));
       }
     });
 
-
-    on<LoadUserById>((event, emit) async{
+    on<LoadUserById>((event, emit) async {
       emit(UserLoading());
-      try{
+      try {
         final user = await userRepository.getUserById(event.userId);
         emit(UserLoadedSingle(user));
-      }catch (e) {
+      } catch (e) {
         emit(UserError(e.toString()));
       }
     });
 
-    on<CreateUser>((event, emit) async{
+    on<CreateUser>((event, emit) async {
       emit(UserLoading());
-      try{
+      try {
         await userRepository.userApi.addUser(event.data);
         emit(UserCreated());
-      }catch (e) {
+      } catch (e) {
         emit(UserError(e.toString()));
       }
     });
 
     on<DeleteUser>((event, emit) async {
-    emit(UserLoading());
-    try {
-      await userRepository.deleteUser(event.userId);
-      emit(UserDeleted());
-    } catch (e) {
-      emit(UserError(e.toString()));
-    }
+      emit(UserLoading());
+      try {
+        await userRepository.deleteUser(event.userId);
+        emit(UserDeleted());
+      } catch (e) {
+        emit(UserError(e.toString()));
+      }
     });
 
     on<UpdateUser>((event, emit) async {
       emit(UserLoading());
       try {
-        await userRepository.updateUser(
-          event.userId,
-          event.updatedData,
-        );
+        await userRepository.updateUser(event.userId, event.updatedData);
         emit(UserUpdated());
       } catch (e) {
         emit(UserError(e.toString()));
@@ -70,5 +69,5 @@ class UserBloc extends Bloc<UserEvent, UserState>{
         emit(UserError(e.toString()));
       }
     });
-}
+  }
 }

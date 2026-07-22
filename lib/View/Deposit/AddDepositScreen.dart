@@ -1,3 +1,4 @@
+import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../Bloc/Deposit/DepositBloc.dart';
@@ -57,11 +58,11 @@ class _AddDepositScreenState extends State<AddDepositScreen> {
   @override
   Widget build(BuildContext context) {
     return GlobalScaffold(
-      title: "Add New Deposit",
+      title: AppLocalizations.of(context).addNewDeposit,
       body: BlocConsumer<DepositBloc, DepositState>(
         listener: (context, state) {
           if (state is DepositCreated) {
-            SuccessSnackBar.show(context, message: "Deposit Created Successfully!");
+            SuccessSnackBar.show(context, message: AppLocalizations.of(context).depositCreatedSuccessfully);
             WidgetsBinding.instance.addPostFrameCallback((_) {
               Navigator.pushAndRemoveUntil(
                 context,
@@ -97,7 +98,7 @@ class _AddDepositScreenState extends State<AddDepositScreen> {
                 setState(() {
                   _loadingCategories = false;
                 });
-                WarningSnackBar.show(context, message: "Failed to load categories");
+                WarningSnackBar.show(context, message: AppLocalizations.of(context).failedToLoadCategories);
               }
             },
             child: SingleChildScrollView(
@@ -105,21 +106,20 @@ class _AddDepositScreenState extends State<AddDepositScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    "Deposit Information",
+                  Text(AppLocalizations.of(context).depositInformation,
                     style: AppText.SubHeadingText(),
                   ),
                   const SizedBox(height: 16),
 
                   TextInputField(
                     controller: _nameController,
-                    label: 'Deposit Name *',
+                    label: AppLocalizations.of(context).depositName,
                   ),
                   const SizedBox(height: 16),
 
                   TextInputField(
                     controller: _amountController,
-                    label: 'Amount *',
+                    label: AppLocalizations.of(context).amount2,
                     keyboardType: TextInputType.number,
                   ),
                   const SizedBox(height: 16),
@@ -130,7 +130,7 @@ class _AddDepositScreenState extends State<AddDepositScreen> {
                   // FIXED: Explicitly specify type <String> for DropDownInputField
                   DropDownInputField<String>(
                     value: _selectedStatus,
-                    label: 'Status *',
+                    label: AppLocalizations.of(context).status2,
                     items: statusMenuItems,
                     onChanged: (String? newValue) {
                       if (newValue != null) {
@@ -150,7 +150,7 @@ class _AddDepositScreenState extends State<AddDepositScreen> {
 
                   TextInputField(
                     controller: _descriptionController,
-                    label: 'Description',
+                    label: AppLocalizations.of(context).description,
                     maxLines: 3,
                   ),
                   const SizedBox(height: 40),
@@ -179,21 +179,20 @@ class _AddDepositScreenState extends State<AddDepositScreen> {
     }
 
     if (_categories.isEmpty) {
-      return const Text("No categories available");
+      return Text(AppLocalizations.of(context).noCategoriesAvailable);
     }
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          'Category *',
+        Text(AppLocalizations.of(context).category2,
           style: AppText.BodyText(),
         ),
         const SizedBox(height: 8),
         DropdownButtonFormField<String>(
           value: _selectedCategoryId,
           decoration: InputDecoration(
-            labelText: 'Select Category',
+            labelText: AppLocalizations.of(context).selectCategory,
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(8),
             ),
@@ -239,13 +238,13 @@ class _AddDepositScreenState extends State<AddDepositScreen> {
         _amountController.text.isEmpty ||
         _selectedCategoryId == null ||
         _selectedCategoryId!.isEmpty) {
-      WarningSnackBar.show(context, message: "Please fill all required fields");
+      WarningSnackBar.show(context, message: AppLocalizations.of(context).pleaseFillAllRequiredFields);
       return;
     }
 
     final amount = double.tryParse(_amountController.text);
     if (amount == null || amount <= 0) {
-      WarningSnackBar.show(context, message: "Please enter a valid amount");
+      WarningSnackBar.show(context, message: AppLocalizations.of(context).pleaseEnterAValidAmount);
       return;
     }
 

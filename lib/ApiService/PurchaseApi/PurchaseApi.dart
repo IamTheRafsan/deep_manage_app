@@ -13,7 +13,10 @@ abstract class PurchaseApi {
   Future<void> addPurchase(@Body() Map<String, dynamic> data);
 
   @GET("/purchase/view")
-  Future<List<PurchaseModel>> getPurchases();
+  Future<dynamic> getPurchases({
+    @Query("page") int page = 0,
+    @Query("size") int size = 10,
+  });
 
   @GET("/purchase/view/{id}")
   Future<PurchaseModel> getPurchaseById(@Path("id") String id);

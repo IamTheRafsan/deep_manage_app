@@ -1,3 +1,4 @@
+import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../Bloc/ProductCategory/ProductCategoryBloc.dart';
@@ -27,11 +28,11 @@ class _AddProductCategoryScreenState extends State<AddProductCategoryScreen> {
   @override
   Widget build(BuildContext context) {
     return GlobalScaffold(
-      title: "Add Product Category",
+      title: AppLocalizations.of(context).addProductCategory,
       body: BlocConsumer<ProductCategoryBloc, ProductCategoryState>(
         listener: (context, state) {
           if (state is ProductCategoryCreated) {
-            SuccessSnackBar.show(context, message: "Product Category Created Successfully!");
+            SuccessSnackBar.show(context, message: AppLocalizations.of(context).productCategoryCreatedSuccessfully);
             WidgetsBinding.instance.addPostFrameCallback((_) {
               Navigator.pushAndRemoveUntil(
                 context,
@@ -54,25 +55,23 @@ class _AddProductCategoryScreenState extends State<AddProductCategoryScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  "Product Category Information",
+                Text(AppLocalizations.of(context).productCategoryInformation,
                   style: AppText.SubHeadingText(),
                 ),
                 const SizedBox(height: 16),
 
                 TextInputField(
                   controller: _nameController,
-                  label: 'Category Name *',
+                  label: AppLocalizations.of(context).categoryName,
                 ),
                 const SizedBox(height: 16),
 
                 TextInputField(
                   controller: _codeController,
-                  label: 'Category Code *',
+                  label: AppLocalizations.of(context).categoryCode2,
                 ),
                 const SizedBox(height: 8),
-                Text(
-                  "Note: Category code must be unique",
+                Text(AppLocalizations.of(context).noteCategoryCodeMustBeUnique,
                   style: TextStyle(
                     fontSize: 12,
                     color: Colors.grey[600],
@@ -101,12 +100,12 @@ class _AddProductCategoryScreenState extends State<AddProductCategoryScreen> {
 
   Future<void> _createProductCategory() async {
     if (_nameController.text.isEmpty || _codeController.text.isEmpty) {
-      WarningSnackBar.show(context, message: "Please fill all required fields");
+      WarningSnackBar.show(context, message: AppLocalizations.of(context).pleaseFillAllRequiredFields);
       return;
     }
 
     if (_codeController.text.trim().isEmpty) {
-      WarningSnackBar.show(context, message: "Category code cannot be empty");
+      WarningSnackBar.show(context, message: AppLocalizations.of(context).categoryCodeCannotBeEmpty);
       return;
     }
 

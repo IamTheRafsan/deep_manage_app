@@ -1,3 +1,4 @@
+import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../Bloc/Deposit/DepositBloc.dart';
@@ -70,7 +71,7 @@ class _UpdateDepositScreenState extends State<UpdateDepositScreen> {
     print('_categoriesError: $_categoriesError');
 
     return GlobalScaffold(
-      title: "Update Deposit",
+      title: AppLocalizations.of(context).updateDeposit,
       body: MultiBlocListener(
         listeners: [
           BlocListener<DepositBloc, DepositState>(
@@ -103,7 +104,7 @@ class _UpdateDepositScreenState extends State<UpdateDepositScreen> {
               }
 
               if (state is DepositUpdated) {
-                SuccessSnackBar.show(context, message: "Deposit Updated Successfully!");
+                SuccessSnackBar.show(context, message: AppLocalizations.of(context).depositUpdatedSuccessfully2);
                 Navigator.pop(context);
               }
 
@@ -165,14 +166,13 @@ class _UpdateDepositScreenState extends State<UpdateDepositScreen> {
         child: BlocBuilder<DepositBloc, DepositState>(
           builder: (context, state) {
             if (state is DepositLoading && !_initialDataLoaded) {
-              return const Center(
+              return Center(
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     CircularProgressIndicator(),
                     SizedBox(height: 16),
-                    Text(
-                      "Loading deposit data...",
+                    Text(AppLocalizations.of(context).loadingDepositData,
                       style: TextStyle(
                         fontSize: 16,
                         color: Colors.grey,
@@ -188,21 +188,20 @@ class _UpdateDepositScreenState extends State<UpdateDepositScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    "Deposit Information",
+                  Text(AppLocalizations.of(context).depositInformation,
                     style: AppText.SubHeadingText(),
                   ),
                   const SizedBox(height: 16),
 
                   TextInputField(
                     controller: _nameController,
-                    label: 'Deposit Name *',
+                    label: AppLocalizations.of(context).depositName,
                   ),
                   const SizedBox(height: 16),
 
                   TextInputField(
                     controller: _amountController,
-                    label: 'Amount *',
+                    label: AppLocalizations.of(context).amount2,
                     keyboardType: TextInputType.number,
                   ),
                   const SizedBox(height: 16),
@@ -212,7 +211,7 @@ class _UpdateDepositScreenState extends State<UpdateDepositScreen> {
 
                   DropDownInputField<String>(
                     value: _selectedStatus,
-                    label: 'Status *',
+                    label: AppLocalizations.of(context).status2,
                     items: statusMenuItems,
                     onChanged: (String? newValue) {
                       if (newValue != null) {
@@ -232,7 +231,7 @@ class _UpdateDepositScreenState extends State<UpdateDepositScreen> {
 
                   TextInputField(
                     controller: _descriptionController,
-                    label: 'Description',
+                    label: AppLocalizations.of(context).description,
                     maxLines: 3,
                   ),
                   const SizedBox(height: 40),
@@ -260,7 +259,7 @@ class _UpdateDepositScreenState extends State<UpdateDepositScreen> {
                           });
                           context.read<DepositCategoryBloc>().add(LoadDepositCategory());
                         },
-                        child: const Text('Retry Loading Categories'),
+                        child: Text(AppLocalizations.of(context).retryLoadingCategories),
                       ),
                     ),
                 ],
@@ -308,8 +307,7 @@ class _UpdateDepositScreenState extends State<UpdateDepositScreen> {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            'Category *',
+          Text(AppLocalizations.of(context).category2,
             style: AppText.BodyText(),
           ),
           const SizedBox(height: 8),
@@ -319,11 +317,11 @@ class _UpdateDepositScreenState extends State<UpdateDepositScreen> {
               border: Border.all(color: Colors.grey),
               borderRadius: BorderRadius.circular(8),
             ),
-            child: const Row(
+            child: Row(
               children: [
                 CircularProgressIndicator(),
                 SizedBox(width: 12),
-                Text("Loading categories..."),
+                Text(AppLocalizations.of(context).loadingCategories),
               ],
             ),
           ),
@@ -335,8 +333,7 @@ class _UpdateDepositScreenState extends State<UpdateDepositScreen> {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            'Category *',
+          Text(AppLocalizations.of(context).category2,
             style: AppText.BodyText(),
           ),
           const SizedBox(height: 8),
@@ -346,10 +343,9 @@ class _UpdateDepositScreenState extends State<UpdateDepositScreen> {
               border: Border.all(color: Colors.red),
               borderRadius: BorderRadius.circular(8),
             ),
-            child: const Column(
+            child: Column(
               children: [
-                Text(
-                  "Failed to load categories. Please check your connection and try again.",
+                Text(AppLocalizations.of(context).failedToLoadCategoriesPleaseCheckYourConnectionAndTryAgain,
                   style: TextStyle(color: Colors.red),
                 ),
                 SizedBox(height: 8),
@@ -368,8 +364,7 @@ class _UpdateDepositScreenState extends State<UpdateDepositScreen> {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            'Category *',
+          Text(AppLocalizations.of(context).category2,
             style: AppText.BodyText(),
           ),
           const SizedBox(height: 8),
@@ -379,8 +374,7 @@ class _UpdateDepositScreenState extends State<UpdateDepositScreen> {
               border: Border.all(color: Colors.orange),
               borderRadius: BorderRadius.circular(8),
             ),
-            child: const Text(
-              "No categories available. Please add categories first or contact support.",
+            child: Text(AppLocalizations.of(context).noCategoriesAvailablePleaseAddCategoriesFirstOrContactSuppor,
               style: TextStyle(color: Colors.orange),
             ),
           ),
@@ -391,8 +385,7 @@ class _UpdateDepositScreenState extends State<UpdateDepositScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          'Category *',
+        Text(AppLocalizations.of(context).category2,
           style: AppText.BodyText(),
         ),
         const SizedBox(height: 8),
@@ -407,7 +400,7 @@ class _UpdateDepositScreenState extends State<UpdateDepositScreen> {
               child: DropdownButton<String>(
                 value: _selectedCategoryId,
                 isExpanded: true,
-                hint: const Text('Select Category'),
+                hint: Text(AppLocalizations.of(context).selectCategory),
                 items: _categories.map((category) {
                   final categoryIdStr = category.id.toString();
                   print('Dropdown item: $categoryIdStr - ${category.name}');
@@ -473,13 +466,13 @@ class _UpdateDepositScreenState extends State<UpdateDepositScreen> {
     // Validation
     if (_nameController.text.isEmpty ||
         _amountController.text.isEmpty) {
-      WarningSnackBar.show(context, message: "Please fill name and amount fields");
+      WarningSnackBar.show(context, message: AppLocalizations.of(context).pleaseFillNameAndAmountFields);
       return;
     }
 
     // Warn but don't block if category is not selected
     if (_selectedCategoryId == null || _selectedCategoryId!.isEmpty) {
-      WarningSnackBar.show(context, message: "No category selected. Using default category.");
+      WarningSnackBar.show(context, message: AppLocalizations.of(context).noCategorySelectedUsingDefaultCategory);
       if (_categories.isNotEmpty) {
         _selectedCategoryId = _categories.first.id.toString();
         _selectedCategoryName = _categories.first.name;
@@ -488,7 +481,7 @@ class _UpdateDepositScreenState extends State<UpdateDepositScreen> {
 
     final amount = double.tryParse(_amountController.text);
     if (amount == null || amount <= 0) {
-      WarningSnackBar.show(context, message: "Please enter a valid amount");
+      WarningSnackBar.show(context, message: AppLocalizations.of(context).pleaseEnterAValidAmount);
       return;
     }
 

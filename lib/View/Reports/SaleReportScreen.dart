@@ -1,3 +1,4 @@
+import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:deep_manage_app/Bloc/SaleReport/SaleReportBloc.dart';
 import 'package:deep_manage_app/Bloc/SaleReport/SaleReportEvent.dart';
 import 'package:deep_manage_app/Bloc/SaleReport/SaleReportState.dart';
@@ -35,6 +36,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../Component/CircularIndicator/CustomCircularIndicator.dart';
 import '../../Model/SaleReport/SaleReportModel.dart';
+import '../../../Utility/DateRangePresets.dart';
+import 'Widgets/ReportPeriodPresets.dart';
 
 class SaleReportScreen extends StatefulWidget {
   const SaleReportScreen({super.key});
@@ -52,6 +55,7 @@ class _SaleReportScreenState extends State<SaleReportScreen> {
   String? selectedSoldById;
   int? selectedProductId;
   int? selectedPaymentTypeId;
+  PresetType selectedPreset = PresetType.custom;
 
   @override
   void initState() {
@@ -105,6 +109,7 @@ class _SaleReportScreenState extends State<SaleReportScreen> {
       selectedSoldById = null;
       selectedProductId = null;
       selectedPaymentTypeId = null;
+      selectedPreset = PresetType.custom;
     });
 
     context.read<SaleReportBloc>().add(const LoadSaleReport());
@@ -123,22 +128,23 @@ class _SaleReportScreenState extends State<SaleReportScreen> {
     if (pickedDate == null) return;
 
     controller.text =
-    "${pickedDate.year.toString().padLeft(4, '0')}-"
+        "${pickedDate.year.toString().padLeft(4, '0')}-"
         "${pickedDate.month.toString().padLeft(2, '0')}-"
         "${pickedDate.day.toString().padLeft(2, '0')}";
+    setState(() {
+      selectedPreset = PresetType.custom;
+    });
   }
 
   @override
   Widget build(BuildContext context) {
     return GlobalScaffold(
-      title: "Sale Reports",
+      title: AppLocalizations.of(context).saleReports,
       onBackPressed: () => Navigator.of(context).pop(),
       body: BlocBuilder<SaleReportBloc, SaleReportState>(
         builder: (context, state) {
           if (state is SaleReportLoading) {
-            return const Center(
-              child: CustomCircularIndicator(),
-            );
+            return const Center(child: CustomCircularIndicator());
           }
 
           if (state is SaleReportError) {
@@ -158,32 +164,33 @@ class _SaleReportScreenState extends State<SaleReportScreen> {
                   // Header Card showing Net Revenue (actual revenue after returns)
                   ReportHeaderCard(
                     icon: Icons.point_of_sale_outlined,
-                    title: "Net Revenue",
+                    title: AppLocalizations.of(context).netRevenue,
                     value: _money(report.netRevenue),
-                    subtitle: "${report.totalSales} sales • ${report.totalReturns} returns",
+                    subtitle:
+                        "${report.totalSales} sales • ${report.totalReturns} returns",
                   ),
 
                   const SizedBox(height: 28),
 
-                  const ReportSectionTitle(title: "Filter Reports"),
+                  ReportSectionTitle(title: AppLocalizations.of(context).filterReports),
                   const SizedBox(height: 12),
                   _filterCard(),
 
                   const SizedBox(height: 28),
 
-                  const ReportSectionTitle(title: "Sale Summary"),
+                  ReportSectionTitle(title: AppLocalizations.of(context).saleSummary),
                   const SizedBox(height: 16),
                   _summaryCards(report),
 
                   const SizedBox(height: 28),
 
-                  const ReportSectionTitle(title: "Sales"),
+                  ReportSectionTitle(title: AppLocalizations.of(context).sales),
                   const SizedBox(height: 12),
 
                   if (report.sales.isEmpty)
-                    const InfoCard(
+                    InfoCard(
                       icon: Icons.info_outline,
-                      title: "Sales",
+                      title: AppLocalizations.of(context).sales,
                       value: "No sales found",
                     )
                   else
@@ -200,10 +207,7 @@ class _SaleReportScreenState extends State<SaleReportScreen> {
           }
 
           return Center(
-            child: Text(
-              "No sale report available",
-              style: AppText.BodyText(),
-            ),
+            child: Text(AppLocalizations.of(context).noSaleReportAvailable, style: AppText.BodyText()),
           );
         },
       ),
@@ -221,10 +225,26 @@ class _SaleReportScreenState extends State<SaleReportScreen> {
       ),
       child: Column(
         children: [
+          ReportPeriodPresets(
+            selectedPreset: selectedPreset,
+            onPresetSelected: (preset, range) {
+              setState(() {
+                selectedPreset = preset;
+              });
+              if (range != null) {
+                startDateController.text =
+                    "${range.start.year.toString().padLeft(4, '0')}-${range.start.month.toString().padLeft(2, '0')}-${range.start.day.toString().padLeft(2, '0')}";
+                endDateController.text =
+                    "${range.end.year.toString().padLeft(4, '0')}-${range.end.month.toString().padLeft(2, '0')}-${range.end.day.toString().padLeft(2, '0')}";
+                _loadReport();
+              }
+            },
+          ),
+          const SizedBox(height: 16),
           TextInputField(
             controller: startDateController,
-            label: "Start Date",
-            hintText: "YYYY-MM-DD",
+            label: AppLocalizations.of(context).startDate,
+            hintText: AppLocalizations.of(context).yyyyMmDd,
             suffixIcon: const Icon(Icons.calendar_today_outlined),
             onSuffixPressed: () => _pickDate(startDateController),
           ),
@@ -232,8 +252,8 @@ class _SaleReportScreenState extends State<SaleReportScreen> {
 
           TextInputField(
             controller: endDateController,
-            label: "End Date",
-            hintText: "YYYY-MM-DD",
+            label: AppLocalizations.of(context).endDate,
+            hintText: AppLocalizations.of(context).yyyyMmDd,
             suffixIcon: const Icon(Icons.calendar_today_outlined),
             onSuffixPressed: () => _pickDate(endDateController),
           ),
@@ -288,8 +308,8 @@ class _SaleReportScreenState extends State<SaleReportScreen> {
         if (state is OutletLoaded) {
           return DropDownInputField<int>(
             value: selectedOutletId,
-            label: "Outlet",
-            hintText: "Select outlet",
+            label: AppLocalizations.of(context).outlet,
+            hintText: AppLocalizations.of(context).selectOutlet,
             items: state.outlets.map<DropdownMenuItem<int>>((outlet) {
               return DropdownMenuItem<int>(
                 value: int.parse(outlet.id.toString()),
@@ -306,8 +326,8 @@ class _SaleReportScreenState extends State<SaleReportScreen> {
 
         return DropDownInputField<int>(
           value: selectedOutletId,
-          label: "Outlet",
-          hintText: "No outlet found",
+          label: AppLocalizations.of(context).outlet,
+          hintText: AppLocalizations.of(context).noOutletFound,
           items: const [],
           onChanged: (_) {},
           enabled: false,
@@ -326,8 +346,8 @@ class _SaleReportScreenState extends State<SaleReportScreen> {
         if (state is UserLoaded) {
           return DropDownInputField<String>(
             value: selectedCustomerId,
-            label: "Customer",
-            hintText: "Select customer",
+            label: AppLocalizations.of(context).customer,
+            hintText: AppLocalizations.of(context).selectCustomer,
             items: state.users.map<DropdownMenuItem<String>>((customer) {
               return DropdownMenuItem<String>(
                 value: customer.userId,
@@ -344,8 +364,8 @@ class _SaleReportScreenState extends State<SaleReportScreen> {
 
         return DropDownInputField<String>(
           value: selectedCustomerId,
-          label: "Customer",
-          hintText: "No customer found",
+          label: AppLocalizations.of(context).customer,
+          hintText: AppLocalizations.of(context).noCustomerFound,
           items: const [],
           onChanged: (_) {},
           enabled: false,
@@ -364,8 +384,8 @@ class _SaleReportScreenState extends State<SaleReportScreen> {
         if (state is UserLoaded) {
           return DropDownInputField<String>(
             value: selectedSoldById,
-            label: "Sold By",
-            hintText: "Select user",
+            label: AppLocalizations.of(context).soldBy,
+            hintText: AppLocalizations.of(context).selectUser,
             items: state.users.map<DropdownMenuItem<String>>((user) {
               return DropdownMenuItem<String>(
                 value: user.userId,
@@ -382,8 +402,8 @@ class _SaleReportScreenState extends State<SaleReportScreen> {
 
         return DropDownInputField<String>(
           value: selectedSoldById,
-          label: "Sold By",
-          hintText: "No user found",
+          label: AppLocalizations.of(context).soldBy,
+          hintText: AppLocalizations.of(context).noUserFound,
           items: const [],
           onChanged: (_) {},
           enabled: false,
@@ -402,8 +422,8 @@ class _SaleReportScreenState extends State<SaleReportScreen> {
         if (state is ProductLoaded) {
           return DropDownInputField<int>(
             value: selectedProductId,
-            label: "Product",
-            hintText: "Select product",
+            label: AppLocalizations.of(context).product,
+            hintText: AppLocalizations.of(context).selectProduct2,
             items: state.products.map<DropdownMenuItem<int>>((product) {
               return DropdownMenuItem<int>(
                 value: int.parse(product.id.toString()),
@@ -420,8 +440,8 @@ class _SaleReportScreenState extends State<SaleReportScreen> {
 
         return DropDownInputField<int>(
           value: selectedProductId,
-          label: "Product",
-          hintText: "No product found",
+          label: AppLocalizations.of(context).product,
+          hintText: AppLocalizations.of(context).noProductFound,
           items: const [],
           onChanged: (_) {},
           enabled: false,
@@ -440,8 +460,8 @@ class _SaleReportScreenState extends State<SaleReportScreen> {
         if (state is PaymentTypeLoaded) {
           return DropDownInputField<int>(
             value: selectedPaymentTypeId,
-            label: "Payment Type",
-            hintText: "Select payment type",
+            label: AppLocalizations.of(context).paymentType,
+            hintText: AppLocalizations.of(context).selectPaymentType,
             items: state.paymentTypes.map<DropdownMenuItem<int>>((payment) {
               return DropdownMenuItem<int>(
                 value: int.parse(payment.id.toString()),
@@ -458,8 +478,8 @@ class _SaleReportScreenState extends State<SaleReportScreen> {
 
         return DropDownInputField<int>(
           value: selectedPaymentTypeId,
-          label: "Payment Type",
-          hintText: "No payment type found",
+          label: AppLocalizations.of(context).paymentType,
+          hintText: AppLocalizations.of(context).noPaymentTypeFound,
           items: const [],
           onChanged: (_) {},
           enabled: false,
@@ -473,37 +493,37 @@ class _SaleReportScreenState extends State<SaleReportScreen> {
       children: [
         InfoCard(
           icon: Icons.receipt_long_outlined,
-          title: "Total Sales",
+          title: AppLocalizations.of(context).totalSales,
           value: report.totalSales.toString(),
         ),
         const SizedBox(height: 12),
         InfoCard(
           icon: Icons.assignment_return_outlined,
-          title: "Total Returns",
+          title: AppLocalizations.of(context).totalReturns,
           value: report.totalReturns.toString(),
         ),
         const SizedBox(height: 12),
         InfoCard(
           icon: Icons.shopping_cart_outlined,
-          title: "Net Quantity Sold",
+          title: AppLocalizations.of(context).netQuantitySold,
           value: "${report.netQuantity.toStringAsFixed(2)} units",
         ),
         const SizedBox(height: 12),
         InfoCard(
           icon: Icons.attach_money_outlined,
-          title: "Gross Revenue",
+          title: AppLocalizations.of(context).grossRevenue,
           value: _money(report.grossRevenue),
         ),
         const SizedBox(height: 12),
         InfoCard(
           icon: Icons.assignment_returned_outlined,
-          title: "Returns Value",
+          title: AppLocalizations.of(context).returnsValue,
           value: _money(report.returnRevenue),
         ),
         const SizedBox(height: 12),
         InfoCard(
           icon: Icons.account_balance_wallet_outlined,
-          title: "Net Revenue",
+          title: AppLocalizations.of(context).netRevenue,
           value: _money(report.netRevenue),
         ),
       ],
@@ -518,93 +538,95 @@ class _SaleReportScreenState extends State<SaleReportScreen> {
       detailRows: [
         ReportDetailRow(
           icon: Icons.event_outlined,
-          title: "Sale Date",
+          title: AppLocalizations.of(context).saleDate,
           value: sale.saleDate ?? "-",
         ),
         const SizedBox(height: 8),
         ReportDetailRow(
           icon: Icons.store_outlined,
-          title: "Outlet",
+          title: AppLocalizations.of(context).outlet,
           value: sale.outletName ?? "N/A",
         ),
         const SizedBox(height: 8),
         ReportDetailRow(
           icon: Icons.person_outline,
-          title: "Sold By",
+          title: AppLocalizations.of(context).soldBy,
           value: sale.soldByName ?? "N/A",
         ),
         const SizedBox(height: 8),
         ReportDetailRow(
           icon: Icons.payment_outlined,
-          title: "Payment Type",
+          title: AppLocalizations.of(context).paymentType,
           value: sale.paymentTypeName ?? "N/A",
         ),
         const SizedBox(height: 8),
         ReportDetailRow(
           icon: Icons.shopping_cart_outlined,
-          title: "Gross Quantity",
+          title: AppLocalizations.of(context).grossQuantity,
           value: sale.grossQuantity.toStringAsFixed(2),
         ),
         const SizedBox(height: 8),
         ReportDetailRow(
           icon: Icons.assignment_returned_outlined,
-          title: "Returned Quantity",
+          title: AppLocalizations.of(context).returnedQuantity,
           value: sale.returnedQuantity.toStringAsFixed(2),
         ),
         const SizedBox(height: 8),
         ReportDetailRow(
           icon: Icons.production_quantity_limits_outlined,
-          title: "Net Quantity",
+          title: AppLocalizations.of(context).netQuantity,
           value: sale.netQuantity.toStringAsFixed(2),
         ),
         const SizedBox(height: 8),
         ReportDetailRow(
           icon: Icons.attach_money_outlined,
-          title: "Gross Revenue",
+          title: AppLocalizations.of(context).grossRevenue,
           value: _money(sale.grossRevenue),
         ),
         const SizedBox(height: 8),
         ReportDetailRow(
           icon: Icons.assignment_returned_outlined,
-          title: "Return Revenue",
+          title: AppLocalizations.of(context).returnRevenue,
           value: _money(sale.returnRevenue),
         ),
         const SizedBox(height: 8),
         ReportDetailRow(
           icon: Icons.account_balance_wallet_outlined,
-          title: "Net Revenue",
+          title: AppLocalizations.of(context).netRevenue,
           value: _money(sale.netRevenue),
         ),
         const SizedBox(height: 8),
         if (sale.items.isNotEmpty) ...[
-          const ReportDetailRow(
+          ReportDetailRow(
             icon: Icons.production_quantity_limits_outlined,
-            title: "Items",
+            title: AppLocalizations.of(context).items,
             value: "",
           ),
           const SizedBox(height: 8),
-          ...sale.items.map((item) => Padding(
-            padding: const EdgeInsets.only(left: 24, bottom: 8),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  "${item.productName} (${item.productCode})",
-                  style: AppText.BodyText(),
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  "Qty: ${item.netQuantity} x ${_money(item.price)} = ${_money(item.netTotal)}",
-                  style: AppText.BodyText(),
-                ),
-                if (item.returnedQuantity > 0)
+          ...sale.items.map(
+            (item) => Padding(
+              padding: const EdgeInsets.only(left: 24, bottom: 8),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
                   Text(
-                    "Returned: ${item.returnedQuantity} units (${_money(item.returnTotal)})",
-                    style: AppText.BodyText()
+                    "${item.productName} (${item.productCode})",
+                    style: AppText.BodyText(),
                   ),
-              ],
+                  const SizedBox(height: 4),
+                  Text(
+                    "Qty: ${item.netQuantity} x ${_money(item.price)} = ${_money(item.netTotal)}",
+                    style: AppText.BodyText(),
+                  ),
+                  if (item.returnedQuantity > 0)
+                    Text(
+                      "Returned: ${item.returnedQuantity} units (${_money(item.returnTotal)})",
+                      style: AppText.BodyText(),
+                    ),
+                ],
+              ),
             ),
-          )),
+          ),
         ],
       ],
     );

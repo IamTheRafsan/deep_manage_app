@@ -1,3 +1,4 @@
+import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../Bloc/DepositCategory/DepositCategoryBloc.dart';
@@ -32,7 +33,7 @@ class _DepositCategoryDetailScreenState extends State<DepositCategoryDetailScree
   @override
   Widget build(BuildContext context) {
     return GlobalScaffold(
-      title: "Deposit Category Details",
+      title: AppLocalizations.of(context).depositCategoryDetails,
       onBackPressed: () {
         final bloc = context.read<DepositCategoryBloc>();
         Navigator.of(context).pop();
@@ -41,13 +42,13 @@ class _DepositCategoryDetailScreenState extends State<DepositCategoryDetailScree
       body: BlocConsumer<DepositCategoryBloc, DepositCategoryState>(
         listener: (context, state) {
           if (state is DepositCategoryDeleted) {
-            SuccessSnackBar.show(context, message: "Deposit Category Deleted Successfully!");
+            SuccessSnackBar.show(context, message: AppLocalizations.of(context).depositCategoryDeletedSuccessfully);
             context.read<DepositCategoryBloc>().add(LoadDepositCategory());
             Navigator.pop(context);
           }
 
           if (state is DepositCategoryUpdated) {
-            SuccessSnackBar.show(context, message: "Deposit Category Updated Successfully");
+            SuccessSnackBar.show(context, message: AppLocalizations.of(context).depositCategoryUpdatedSuccessfully);
             context.read<DepositCategoryBloc>().add(LoadDepositCategoryById(widget.depositCategoryId));
           }
 
@@ -116,8 +117,7 @@ class _DepositCategoryDetailScreenState extends State<DepositCategoryDetailScree
                                         color: Colors.red.shade100,
                                         borderRadius: BorderRadius.circular(20),
                                       ),
-                                      child: Text(
-                                        "DELETED",
+                                      child: Text(AppLocalizations.of(context).deleted,
                                         style: AppText.BodyText().copyWith(
                                           color: Colors.red,
                                           fontWeight: FontWeight.w500,
@@ -136,22 +136,21 @@ class _DepositCategoryDetailScreenState extends State<DepositCategoryDetailScree
                   const SizedBox(height: 28),
 
                   // Category Information Section
-                  Text(
-                    "Category Information",
+                  Text(AppLocalizations.of(context).categoryInformation,
                     style: AppText.SubHeadingText(),
                   ),
                   const SizedBox(height: 16),
 
                   InfoCard(
                     icon: Icons.calendar_today_outlined,
-                    title: "Created Date",
+                    title: AppLocalizations.of(context).createdDate,
                     value: "${category.created_date} at ${category.created_time}",
                   ),
                   const SizedBox(height: 12),
 
                   InfoCard(
                     icon: Icons.update_outlined,
-                    title: "Last Updated",
+                    title: AppLocalizations.of(context).lastUpdated,
                     value: "${category.updated_date} at ${category.updated_time}",
                   ),
 
@@ -204,8 +203,7 @@ class _DepositCategoryDetailScreenState extends State<DepositCategoryDetailScree
                     color: Colors.red.shade300,
                   ),
                   const SizedBox(height: 16),
-                  Text(
-                    "Error Loading Category",
+                  Text(AppLocalizations.of(context).errorLoadingCategory,
                     style: Theme.of(context).textTheme.titleMedium?.copyWith(
                       fontWeight: FontWeight.w600,
                     ),
@@ -221,15 +219,15 @@ class _DepositCategoryDetailScreenState extends State<DepositCategoryDetailScree
                     onPressed: () {
                       context.read<DepositCategoryBloc>().add(LoadDepositCategoryById(widget.depositCategoryId));
                     },
-                    child: const Text("Retry"),
+                    child: Text(AppLocalizations.of(context).retry),
                   ),
                 ],
               ),
             );
           }
 
-          return const Center(
-            child: Text("No category information available"),
+          return Center(
+            child: Text(AppLocalizations.of(context).noCategoryInformationAvailable),
           );
         },
       ),

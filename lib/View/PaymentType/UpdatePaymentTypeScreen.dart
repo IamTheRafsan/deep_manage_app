@@ -1,3 +1,4 @@
+import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -43,7 +44,7 @@ class _UpdatePaymentTypeScreenState extends State<UpdatePaymentTypeScreen> {
   @override
   Widget build(BuildContext context) {
     return GlobalScaffold(
-      title: "Update Payment Type",
+      title: AppLocalizations.of(context).updatePaymentType,
       body: BlocConsumer<PaymentTypeBloc, PaymentTypeState>(
         listener: (context, state) {
           if (state is PaymentTypeLoadedSingle && !_initialDataLoaded) {
@@ -53,7 +54,7 @@ class _UpdatePaymentTypeScreenState extends State<UpdatePaymentTypeScreen> {
           }
 
           if (state is PaymentTypeUpdated) {
-            SuccessSnackBar.show(context, message: "Payment Type Updated Successfully!");
+            SuccessSnackBar.show(context, message: AppLocalizations.of(context).paymentTypeUpdatedSuccessfully2);
             Navigator.pop(context);
           }
 
@@ -64,14 +65,13 @@ class _UpdatePaymentTypeScreenState extends State<UpdatePaymentTypeScreen> {
         },
         builder: (context, state) {
           if (state is PaymentTypeLoading && !_initialDataLoaded) {
-            return const Center(
+            return Center(
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   CircularProgressIndicator(),
                   SizedBox(height: 16),
-                  Text(
-                    "Loading payment type data...",
+                  Text(AppLocalizations.of(context).loadingPaymentTypeData,
                     style: TextStyle(
                       fontSize: 16,
                       color: Colors.grey,
@@ -93,16 +93,14 @@ class _UpdatePaymentTypeScreenState extends State<UpdatePaymentTypeScreen> {
                     color: Colors.red,
                   ),
                   const SizedBox(height: 16),
-                  Text(
-                    "Payment Type is Deleted",
+                  Text(AppLocalizations.of(context).paymentTypeIsDeleted,
                     style: Theme.of(context).textTheme.titleLarge?.copyWith(
                       color: Colors.red,
                       fontWeight: FontWeight.w600,
                     ),
                   ),
                   const SizedBox(height: 8),
-                  Text(
-                    "This payment type has been deleted and cannot be updated.",
+                  Text(AppLocalizations.of(context).thisPaymentTypeHasBeenDeletedAndCannotBeUpdated,
                     textAlign: TextAlign.center,
                     style: TextStyle(color: Colors.grey[600]),
                   ),
@@ -111,7 +109,7 @@ class _UpdatePaymentTypeScreenState extends State<UpdatePaymentTypeScreen> {
                     onPressed: () {
                       Navigator.pop(context);
                     },
-                    child: const Text("Go Back"),
+                    child: Text(AppLocalizations.of(context).goBack),
                   ),
                 ],
               ),
@@ -123,16 +121,15 @@ class _UpdatePaymentTypeScreenState extends State<UpdatePaymentTypeScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  "Payment Type Information",
+                Text(AppLocalizations.of(context).paymentTypeInformation,
                   style: AppText.SubHeadingText(),
                 ),
                 const SizedBox(height: 24),
 
                 TextInputField(
                   controller: _nameController,
-                  label: 'Payment Type Name *',
-                  hintText: 'e.g., Cash, Credit Card, Bank Transfer',
+                  label: AppLocalizations.of(context).paymentTypeName,
+                  hintText: AppLocalizations.of(context).eGCashCreditCardBankTransfer,
                 ),
 
                 const SizedBox(height: 40),
@@ -156,12 +153,12 @@ class _UpdatePaymentTypeScreenState extends State<UpdatePaymentTypeScreen> {
 
   Future<void> _updatePaymentType() async {
     if (_nameController.text.isEmpty) {
-      WarningSnackBar.show(context, message: "Please enter payment type name");
+      WarningSnackBar.show(context, message: AppLocalizations.of(context).pleaseEnterPaymentTypeName);
       return;
     }
 
     if (_currentUserId.isEmpty) {
-      WarningSnackBar.show(context, message: "User not authenticated");
+      WarningSnackBar.show(context, message: AppLocalizations.of(context).userNotAuthenticated);
       return;
     }
 

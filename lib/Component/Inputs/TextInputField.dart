@@ -79,6 +79,7 @@ class TextInputField extends StatelessWidget {
         suffixIcon: suffixIcon != null && onSuffixPressed != null
             ? IconButton(
           icon: suffixIcon!,
+          color: color.primaryColor,
           onPressed: onSuffixPressed,
         )
             : suffixIcon,

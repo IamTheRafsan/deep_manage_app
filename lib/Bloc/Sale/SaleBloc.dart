@@ -10,7 +10,7 @@ class SaleBloc extends Bloc<SaleEvent, SaleState> {
     on<LoadSales>((event, emit) async {
       emit(SaleLoading());
       try {
-        final sales = await saleRepository.getSales();
+        final sales = await saleRepository.getAllSales();
         // Filter deleted sales if needed
         final filteredSales = event.showDeleted
             ? sales

@@ -1,3 +1,4 @@
+import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../Bloc/Brand/BrandBloc.dart';
@@ -35,7 +36,7 @@ class _UpdateBrandScreenState extends State<UpdateBrandScreen> {
   @override
   Widget build(BuildContext context) {
     return GlobalScaffold(
-      title: "Update Brand",
+      title: AppLocalizations.of(context).updateBrand,
       body: BlocConsumer<BrandBloc, BrandState>(
         listener: (context, state) {
           if (state is BrandLoadedSingle && !_initialDataLoaded) {
@@ -46,7 +47,7 @@ class _UpdateBrandScreenState extends State<UpdateBrandScreen> {
           }
 
           if (state is BrandUpdated) {
-            SuccessSnackBar.show(context, message: "Brand Updated Successfully!");
+            SuccessSnackBar.show(context, message: AppLocalizations.of(context).brandUpdatedSuccessfully2);
             Navigator.pop(context);
           }
 
@@ -57,14 +58,13 @@ class _UpdateBrandScreenState extends State<UpdateBrandScreen> {
         },
         builder: (context, state) {
           if (state is BrandLoading && !_initialDataLoaded) {
-            return const Center(
+            return Center(
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   CircularProgressIndicator(),
                   SizedBox(height: 16),
-                  Text(
-                    "Loading brand data...",
+                  Text(AppLocalizations.of(context).loadingBrandData,
                     style: TextStyle(
                       fontSize: 16,
                       color: Colors.grey,
@@ -80,25 +80,23 @@ class _UpdateBrandScreenState extends State<UpdateBrandScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  "Brand Information",
+                Text(AppLocalizations.of(context).brandInformation,
                   style: AppText.SubHeadingText(),
                 ),
                 const SizedBox(height: 16),
 
                 TextInputField(
                   controller: _nameController,
-                  label: 'Brand Name *',
+                  label: AppLocalizations.of(context).brandName,
                 ),
                 const SizedBox(height: 16),
 
                 TextInputField(
                   controller: _codeController,
-                  label: 'Brand Code *',
+                  label: AppLocalizations.of(context).brandCode2,
                 ),
                 const SizedBox(height: 8),
-                Text(
-                  "Note: Brand code must be unique",
+                Text(AppLocalizations.of(context).noteBrandCodeMustBeUnique,
                   style: TextStyle(
                     fontSize: 12,
                     color: Colors.grey[600],
@@ -127,12 +125,12 @@ class _UpdateBrandScreenState extends State<UpdateBrandScreen> {
 
   Future<void> _updateBrand() async {
     if (_nameController.text.isEmpty || _codeController.text.isEmpty) {
-      WarningSnackBar.show(context, message: "Please fill all required fields");
+      WarningSnackBar.show(context, message: AppLocalizations.of(context).pleaseFillAllRequiredFields);
       return;
     }
 
     if (_codeController.text.trim().isEmpty) {
-      WarningSnackBar.show(context, message: "Brand code cannot be empty");
+      WarningSnackBar.show(context, message: AppLocalizations.of(context).brandCodeCannotBeEmpty);
       return;
     }
 

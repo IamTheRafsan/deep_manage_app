@@ -1,3 +1,4 @@
+import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:deep_manage_app/Bloc/ExpenseReport/ExpenseReportBloc.dart';
 import 'package:deep_manage_app/Bloc/ExpenseReport/ExpenseReportEvent.dart';
 import 'package:deep_manage_app/Bloc/ExpenseReport/ExpenseReportState.dart';
@@ -39,6 +40,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../Component/CircularIndicator/CustomCircularIndicator.dart';
+import '../../../Utility/DateRangePresets.dart';
+import 'Widgets/ReportPeriodPresets.dart';
 
 class ExpenseReport extends StatefulWidget {
   const ExpenseReport({super.key});
@@ -58,6 +61,7 @@ class _ExpenseReportState extends State<ExpenseReport> {
   int? selectedPaymentTypeId;
   String? selectedStatus;
   String? selectedUserId;
+  PresetType selectedPreset = PresetType.custom;
 
   final List<String> _statusOptions = ['PAID', 'UNPAID', 'DUE'];
 
@@ -146,10 +150,7 @@ class _ExpenseReportState extends State<ExpenseReport> {
         );
       } else {
         context.read<ExpenseReportBloc>().add(
-          LoadExpenseReportByDate(
-            startDate: startDate,
-            endDate: endDate,
-          ),
+          LoadExpenseReportByDate(startDate: startDate, endDate: endDate),
         );
       }
     } else {
@@ -195,6 +196,7 @@ class _ExpenseReportState extends State<ExpenseReport> {
       selectedPaymentTypeId = null;
       selectedStatus = null;
       selectedUserId = null;
+      selectedPreset = PresetType.custom;
     });
 
     context.read<ExpenseReportBloc>().add(const LoadExpenseReport());
@@ -213,22 +215,23 @@ class _ExpenseReportState extends State<ExpenseReport> {
     if (pickedDate == null) return;
 
     controller.text =
-    "${pickedDate.year.toString().padLeft(4, '0')}-"
+        "${pickedDate.year.toString().padLeft(4, '0')}-"
         "${pickedDate.month.toString().padLeft(2, '0')}-"
         "${pickedDate.day.toString().padLeft(2, '0')}";
+    setState(() {
+      selectedPreset = PresetType.custom;
+    });
   }
 
   @override
   Widget build(BuildContext context) {
     return GlobalScaffold(
-      title: "Expense Reports",
+      title: AppLocalizations.of(context).expenseReports,
       onBackPressed: () => Navigator.of(context).pop(),
       body: BlocBuilder<ExpenseReportBloc, ExpenseReportState>(
         builder: (context, state) {
           if (state is ExpenseReportLoading) {
-            return const Center(
-              child: CustomCircularIndicator(),
-            );
+            return const Center(child: CustomCircularIndicator());
           }
 
           if (state is ExpenseReportError) {
@@ -247,32 +250,32 @@ class _ExpenseReportState extends State<ExpenseReport> {
                 children: [
                   ReportHeaderCard(
                     icon: Icons.money_off_outlined,
-                    title: "Total Expense Amount",
+                    title: AppLocalizations.of(context).totalExpenseAmount,
                     value: _money(report.totalAmount),
                     subtitle: "${report.totalExpenses} expenses",
                   ),
 
                   const SizedBox(height: 28),
 
-                  const ReportSectionTitle(title: "Filter Reports"),
+                  ReportSectionTitle(title: AppLocalizations.of(context).filterReports),
                   const SizedBox(height: 12),
                   _filterCard(),
 
                   const SizedBox(height: 28),
 
-                  const ReportSectionTitle(title: "Expense Summary"),
+                  ReportSectionTitle(title: AppLocalizations.of(context).expenseSummary),
                   const SizedBox(height: 16),
                   _summaryCards(report),
 
                   const SizedBox(height: 28),
 
-                  const ReportSectionTitle(title: "Expenses"),
+                  ReportSectionTitle(title: AppLocalizations.of(context).expenses),
                   const SizedBox(height: 12),
 
                   if (report.expenses.isEmpty)
-                    const InfoCard(
+                    InfoCard(
                       icon: Icons.money_off_outlined,
-                      title: "Expenses",
+                      title: AppLocalizations.of(context).expenses,
                       value: "No expenses found",
                     )
                   else
@@ -289,8 +292,7 @@ class _ExpenseReportState extends State<ExpenseReport> {
           }
 
           return Center(
-            child: Text(
-              "No expense report available",
+            child: Text(AppLocalizations.of(context).noExpenseReportAvailable,
               style: AppText.BodyText(),
             ),
           );
@@ -306,16 +308,30 @@ class _ExpenseReportState extends State<ExpenseReport> {
       decoration: BoxDecoration(
         color: color.cardBackgroundColor,
         borderRadius: BorderRadius.circular(8),
-        border: Border.all(
-          color: color.primaryColor.withOpacity(0.3),
-        ),
+        border: Border.all(color: color.primaryColor.withOpacity(0.3)),
       ),
       child: Column(
         children: [
+          ReportPeriodPresets(
+            selectedPreset: selectedPreset,
+            onPresetSelected: (preset, range) {
+              setState(() {
+                selectedPreset = preset;
+              });
+              if (range != null) {
+                startDateController.text =
+                    "${range.start.year.toString().padLeft(4, '0')}-${range.start.month.toString().padLeft(2, '0')}-${range.start.day.toString().padLeft(2, '0')}";
+                endDateController.text =
+                    "${range.end.year.toString().padLeft(4, '0')}-${range.end.month.toString().padLeft(2, '0')}-${range.end.day.toString().padLeft(2, '0')}";
+                _loadReport();
+              }
+            },
+          ),
+          const SizedBox(height: 16),
           TextInputField(
             controller: startDateController,
-            label: "Start Date",
-            hintText: "YYYY-MM-DD",
+            label: AppLocalizations.of(context).startDate,
+            hintText: AppLocalizations.of(context).yyyyMmDd,
             suffixIcon: const Icon(Icons.calendar_today_outlined),
             onSuffixPressed: () => _pickDate(startDateController),
           ),
@@ -323,8 +339,8 @@ class _ExpenseReportState extends State<ExpenseReport> {
 
           TextInputField(
             controller: endDateController,
-            label: "End Date",
-            hintText: "YYYY-MM-DD",
+            label: AppLocalizations.of(context).endDate,
+            hintText: AppLocalizations.of(context).yyyyMmDd,
             suffixIcon: const Icon(Icons.calendar_today_outlined),
             onSuffixPressed: () => _pickDate(endDateController),
           ),
@@ -382,8 +398,8 @@ class _ExpenseReportState extends State<ExpenseReport> {
         if (state is OutletLoaded) {
           return DropDownInputField<int>(
             value: selectedOutletId,
-            label: "Outlet",
-            hintText: "Select outlet",
+            label: AppLocalizations.of(context).outlet,
+            hintText: AppLocalizations.of(context).selectOutlet,
             items: state.outlets.map<DropdownMenuItem<int>>((outlet) {
               return DropdownMenuItem<int>(
                 value: int.parse(outlet.id.toString()),
@@ -400,8 +416,8 @@ class _ExpenseReportState extends State<ExpenseReport> {
 
         return DropDownInputField<int>(
           value: selectedOutletId,
-          label: "Outlet",
-          hintText: "No outlet found",
+          label: AppLocalizations.of(context).outlet,
+          hintText: AppLocalizations.of(context).noOutletFound,
           items: const [],
           onChanged: (_) {},
           enabled: false,
@@ -420,8 +436,8 @@ class _ExpenseReportState extends State<ExpenseReport> {
         if (state is WarehouseLoaded) {
           return DropDownInputField<int>(
             value: selectedWarehouseId,
-            label: "Warehouse",
-            hintText: "Select warehouse",
+            label: AppLocalizations.of(context).warehouse,
+            hintText: AppLocalizations.of(context).selectWarehouse2,
             items: state.warehouses.map<DropdownMenuItem<int>>((warehouse) {
               return DropdownMenuItem<int>(
                 value: int.parse(warehouse.id),
@@ -438,8 +454,8 @@ class _ExpenseReportState extends State<ExpenseReport> {
 
         return DropDownInputField<int>(
           value: selectedWarehouseId,
-          label: "Warehouse",
-          hintText: "No warehouse found",
+          label: AppLocalizations.of(context).warehouse,
+          hintText: AppLocalizations.of(context).noWarehouseFound,
           items: const [],
           onChanged: (_) {},
           enabled: false,
@@ -458,9 +474,11 @@ class _ExpenseReportState extends State<ExpenseReport> {
         if (state is ExpenseCategoryLoaded) {
           return DropDownInputField<int>(
             value: selectedCategoryId,
-            label: "Category",
-            hintText: "Select category",
-            items: state.expenseCategories.map<DropdownMenuItem<int>>((category) {
+            label: AppLocalizations.of(context).category,
+            hintText: AppLocalizations.of(context).selectCategory2,
+            items: state.expenseCategories.map<DropdownMenuItem<int>>((
+              category,
+            ) {
               return DropdownMenuItem<int>(
                 value: int.parse(category.id),
                 child: Text(category.name),
@@ -476,8 +494,8 @@ class _ExpenseReportState extends State<ExpenseReport> {
 
         return DropDownInputField<int>(
           value: selectedCategoryId,
-          label: "Category",
-          hintText: "No category found",
+          label: AppLocalizations.of(context).category,
+          hintText: AppLocalizations.of(context).noCategoryFound,
           items: const [],
           onChanged: (_) {},
           enabled: false,
@@ -496,8 +514,8 @@ class _ExpenseReportState extends State<ExpenseReport> {
         if (state is PaymentTypeLoaded) {
           return DropDownInputField<int>(
             value: selectedPaymentTypeId,
-            label: "Payment Type",
-            hintText: "Select payment type",
+            label: AppLocalizations.of(context).paymentType,
+            hintText: AppLocalizations.of(context).selectPaymentType,
             items: state.paymentTypes.map<DropdownMenuItem<int>>((paymentType) {
               return DropdownMenuItem<int>(
                 value: int.parse(paymentType.id),
@@ -514,8 +532,8 @@ class _ExpenseReportState extends State<ExpenseReport> {
 
         return DropDownInputField<int>(
           value: selectedPaymentTypeId,
-          label: "Payment Type",
-          hintText: "No payment type found",
+          label: AppLocalizations.of(context).paymentType,
+          hintText: AppLocalizations.of(context).noPaymentTypeFound,
           items: const [],
           onChanged: (_) {},
           enabled: false,
@@ -527,13 +545,10 @@ class _ExpenseReportState extends State<ExpenseReport> {
   Widget _statusDropdown() {
     return DropDownInputField<String>(
       value: selectedStatus,
-      label: "Status",
-      hintText: "Select status",
+      label: AppLocalizations.of(context).status,
+      hintText: AppLocalizations.of(context).selectStatus,
       items: _statusOptions.map<DropdownMenuItem<String>>((status) {
-        return DropdownMenuItem<String>(
-          value: status,
-          child: Text(status),
-        );
+        return DropdownMenuItem<String>(value: status, child: Text(status));
       }).toList(),
       onChanged: (value) {
         setState(() {
@@ -553,8 +568,8 @@ class _ExpenseReportState extends State<ExpenseReport> {
         if (state is UserLoaded) {
           return DropDownInputField<String>(
             value: selectedUserId,
-            label: "Assigned User",
-            hintText: "Select user",
+            label: AppLocalizations.of(context).assignedUser,
+            hintText: AppLocalizations.of(context).selectUser,
             items: state.users.map<DropdownMenuItem<String>>((user) {
               return DropdownMenuItem<String>(
                 value: user.userId,
@@ -571,8 +586,8 @@ class _ExpenseReportState extends State<ExpenseReport> {
 
         return DropDownInputField<String>(
           value: selectedUserId,
-          label: "Created By",
-          hintText: "No user found",
+          label: AppLocalizations.of(context).createdBy,
+          hintText: AppLocalizations.of(context).noUserFound,
           items: const [],
           onChanged: (_) {},
           enabled: false,
@@ -587,14 +602,14 @@ class _ExpenseReportState extends State<ExpenseReport> {
         // Basic stats
         InfoCard(
           icon: Icons.receipt_long_outlined,
-          title: "Total Expenses",
+          title: AppLocalizations.of(context).totalExpenses,
           value: report.totalExpenses.toString(),
         ),
         const SizedBox(height: 12),
 
         InfoCard(
           icon: Icons.attach_money_outlined,
-          title: "Total Amount",
+          title: AppLocalizations.of(context).totalAmount,
           value: _money(report.totalAmount),
         ),
         const SizedBox(height: 12),
@@ -602,21 +617,21 @@ class _ExpenseReportState extends State<ExpenseReport> {
         // Statistical info
         InfoCard(
           icon: Icons.trending_up_outlined,
-          title: "Average Expense",
+          title: AppLocalizations.of(context).averageExpense,
           value: _money(report.averageExpense),
         ),
         const SizedBox(height: 12),
 
         InfoCard(
           icon: Icons.arrow_upward_outlined,
-          title: "Highest Expense",
+          title: AppLocalizations.of(context).highestExpense,
           value: _money(report.highestExpense),
         ),
         const SizedBox(height: 12),
 
         InfoCard(
           icon: Icons.arrow_downward_outlined,
-          title: "Lowest Expense",
+          title: AppLocalizations.of(context).lowestExpense,
           value: _money(report.lowestExpense),
         ),
         const SizedBox(height: 12),
@@ -624,21 +639,21 @@ class _ExpenseReportState extends State<ExpenseReport> {
         // Status breakdown with colors
         InfoCard(
           icon: Icons.check_circle_outlined,
-          title: "Paid Amount",
+          title: AppLocalizations.of(context).paidAmount,
           value: _money(report.paidAmount),
         ),
         const SizedBox(height: 12),
 
         InfoCard(
           icon: Icons.pending_outlined,
-          title: "Unpaid Amount",
+          title: AppLocalizations.of(context).unpaidAmount,
           value: _money(report.unpaidAmount),
         ),
         const SizedBox(height: 12),
 
         InfoCard(
           icon: Icons.warning_amber_outlined,
-          title: "Due Amount",
+          title: AppLocalizations.of(context).dueAmount,
           value: _money(report.dueAmount),
         ),
       ],
@@ -668,57 +683,57 @@ class _ExpenseReportState extends State<ExpenseReport> {
       detailRows: [
         ReportDetailRow(
           icon: Icons.event_outlined,
-          title: "Expense Date",
+          title: AppLocalizations.of(context).expenseDate,
           value: item.createdDate,
         ),
         const SizedBox(height: 8),
         ReportDetailRow(
           icon: Icons.category_outlined,
-          title: "Category",
+          title: AppLocalizations.of(context).category,
           value: item.categoryName,
         ),
         const SizedBox(height: 8),
         ReportDetailRow(
           icon: Icons.payment_outlined,
-          title: "Payment Type",
+          title: AppLocalizations.of(context).paymentType,
           value: item.paymentTypeName,
         ),
         const SizedBox(height: 8),
         ReportDetailRow(
           icon: Icons.info_outline,
-          title: "Status",
+          title: AppLocalizations.of(context).status,
           value: item.status,
         ),
         const SizedBox(height: 8),
         ReportDetailRow(
           icon: Icons.warehouse_outlined,
-          title: "Warehouse",
+          title: AppLocalizations.of(context).warehouse,
           value: item.warehouseName,
         ),
         const SizedBox(height: 8),
         ReportDetailRow(
           icon: Icons.store_outlined,
-          title: "Outlet",
+          title: AppLocalizations.of(context).outlet,
           value: item.outletName,
         ),
         const SizedBox(height: 8),
         ReportDetailRow(
           icon: Icons.person_outline,
-          title: "Created By",
+          title: AppLocalizations.of(context).createdBy,
           value: item.userName,
         ),
         if (item.description.isNotEmpty) ...[
           const SizedBox(height: 8),
           ReportDetailRow(
             icon: Icons.description_outlined,
-            title: "Description",
+            title: AppLocalizations.of(context).description,
             value: item.description,
           ),
         ],
         const SizedBox(height: 8),
         ReportDetailRow(
           icon: Icons.account_balance_wallet_outlined,
-          title: "Amount",
+          title: AppLocalizations.of(context).amount,
           value: _money(item.amount),
         ),
       ],

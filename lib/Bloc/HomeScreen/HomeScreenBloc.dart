@@ -1,11 +1,14 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../Repository/DashboardRepository.dart';
 import 'HomeScreenEvent.dart';
 import 'HomeScreenState.dart';
 
 
 class HomeScreenBloc extends Bloc<HomeScreenEvent, HomeScreenState> {
-  HomeScreenBloc() : super(const HomeInitial()) {
+  final DashboardRepository dashboardRepository;
+
+  HomeScreenBloc({required this.dashboardRepository}) : super(const HomeInitial()) {
     on<LoadHomeDashboard>(_loadDashboard);
   }
 
@@ -16,24 +19,34 @@ class HomeScreenBloc extends Bloc<HomeScreenEvent, HomeScreenState> {
     emit(const HomeLoading());
 
     try {
-      // Fetch data from your APIs
-      // This is where you'd call your repositories
+      final summary = await dashboardRepository.getDashboardSummary();
+
+      final int inStock = (summary.totalProducts -
+              summary.lowStockCount -
+              summary.outOfStockCount)
+          .clamp(0, summary.totalProducts);
 
       final data = HomeDashboardData(
-        totalRevenue: 1250000,
-        totalExpenses: 450000,
-        netProfit: 800000,
-        salesCount: 156,
-        expensesCount: 43,
-        inStockCount: 45,
-        lowStockCount: 8,
-        outOfStockCount: 12,
-        totalProducts: 65,
-        revenueTrend: [85000, 92000, 78000, 105000, 98000, 112000, 125000],
-        expenseTrend: [32000, 28000, 35000, 30000, 33000, 29000, 31000],
-        recentSales: [],
-        recentPurchases: [],
-        topProducts: [],
+        totalRevenue: summary.todaySales,
+        totalExpenses: summary.todayExpenses,
+        netProfit: summary.todayProfit,
+        todayProfit: summary.todayProfit,
+        monthlySales: summary.monthlySales,
+        monthlyProfit: summary.monthlyProfit,
+        salesDue: summary.totalSalesDue,
+        purchaseDue: summary.totalPurchaseDue,
+        todayDeposits: summary.todayDeposits,
+        salesCount: summary.todaySalesCount,
+        expensesCount: summary.todayPurchasesCount,
+        inStockCount: inStock,
+        lowStockCount: summary.lowStockCount,
+        outOfStockCount: summary.outOfStockCount,
+        totalProducts: summary.totalProducts,
+        revenueTrend: const [],
+        expenseTrend: const [],
+        recentSales: const [],
+        recentPurchases: const [],
+        topProducts: const [],
       );
 
       emit(HomeLoaded(data));

@@ -1,3 +1,4 @@
+import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:deep_manage_app/Bloc/PurchaseReport/PurchaseReportBloc.dart';
 import 'package:deep_manage_app/Bloc/PurchaseReport/PurchaseReportEvent.dart';
 import 'package:deep_manage_app/Bloc/PurchaseReport/PurchaseReportState.dart';
@@ -35,6 +36,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../Component/CircularIndicator/CustomCircularIndicator.dart';
+import '../../../Utility/DateRangePresets.dart';
+import 'Widgets/ReportPeriodPresets.dart';
 
 class PurchaseReport extends StatefulWidget {
   const PurchaseReport({super.key});
@@ -52,6 +55,7 @@ class _PurchaseReportState extends State<PurchaseReport> {
   String? selectedPurchasedById;
   int? selectedProductId;
   int? selectedPaymentTypeId;
+  PresetType selectedPreset = PresetType.custom;
 
   @override
   void initState() {
@@ -106,6 +110,7 @@ class _PurchaseReportState extends State<PurchaseReport> {
       selectedPurchasedById = null;
       selectedProductId = null;
       selectedPaymentTypeId = null;
+      selectedPreset = PresetType.custom;
     });
 
     context.read<PurchaseReportBloc>().add(LoadPurchaseReport());
@@ -124,22 +129,23 @@ class _PurchaseReportState extends State<PurchaseReport> {
     if (pickedDate == null) return;
 
     controller.text =
-    "${pickedDate.year.toString().padLeft(4, '0')}-"
+        "${pickedDate.year.toString().padLeft(4, '0')}-"
         "${pickedDate.month.toString().padLeft(2, '0')}-"
         "${pickedDate.day.toString().padLeft(2, '0')}";
+    setState(() {
+      selectedPreset = PresetType.custom;
+    });
   }
 
   @override
   Widget build(BuildContext context) {
     return GlobalScaffold(
-      title: "Purchase Reports",
+      title: AppLocalizations.of(context).purchaseReports,
       onBackPressed: () => Navigator.of(context).pop(),
       body: BlocBuilder<PurchaseReportBloc, PurchaseReportState>(
         builder: (context, state) {
           if (state is PurchaseReportLoading) {
-            return const Center(
-              child: CustomCircularIndicator(),
-            );
+            return const Center(child: CustomCircularIndicator());
           }
 
           if (state is PurchaseReportError) {
@@ -158,32 +164,32 @@ class _PurchaseReportState extends State<PurchaseReport> {
                 children: [
                   ReportHeaderCard(
                     icon: Icons.inventory_2_outlined,
-                    title: "Total Purchase Cost",
+                    title: AppLocalizations.of(context).totalPurchaseCost,
                     value: _money(report.totalCost),
                     subtitle: "${report.totalPurchases} purchases",
                   ),
 
                   const SizedBox(height: 28),
 
-                  const ReportSectionTitle(title: "Filter Reports"),
+                  ReportSectionTitle(title: AppLocalizations.of(context).filterReports),
                   const SizedBox(height: 12),
                   _filterCard(),
 
                   const SizedBox(height: 28),
 
-                  const ReportSectionTitle(title: "Purchase Summary"),
+                  ReportSectionTitle(title: AppLocalizations.of(context).purchaseSummary),
                   const SizedBox(height: 16),
                   _summaryCards(report),
 
                   const SizedBox(height: 28),
 
-                  const ReportSectionTitle(title: "Purchases"),
+                  ReportSectionTitle(title: AppLocalizations.of(context).purchases),
                   const SizedBox(height: 12),
 
                   if (report.purchases.isEmpty)
-                    const InfoCard(
+                    InfoCard(
                       icon: Icons.inventory_2_outlined,
-                      title: "Purchases",
+                      title: AppLocalizations.of(context).purchases,
                       value: "No purchases found",
                     )
                   else
@@ -200,8 +206,7 @@ class _PurchaseReportState extends State<PurchaseReport> {
           }
 
           return Center(
-            child: Text(
-              "No purchase report available",
+            child: Text(AppLocalizations.of(context).noPurchaseReportAvailable,
               style: AppText.BodyText(),
             ),
           );
@@ -217,16 +222,30 @@ class _PurchaseReportState extends State<PurchaseReport> {
       decoration: BoxDecoration(
         color: color.cardBackgroundColor,
         borderRadius: BorderRadius.circular(8),
-        border: Border.all(
-          color: color.primaryColor.withOpacity(0.3),
-        ),
+        border: Border.all(color: color.primaryColor.withOpacity(0.3)),
       ),
       child: Column(
         children: [
+          ReportPeriodPresets(
+            selectedPreset: selectedPreset,
+            onPresetSelected: (preset, range) {
+              setState(() {
+                selectedPreset = preset;
+              });
+              if (range != null) {
+                startDateController.text =
+                    "${range.start.year.toString().padLeft(4, '0')}-${range.start.month.toString().padLeft(2, '0')}-${range.start.day.toString().padLeft(2, '0')}";
+                endDateController.text =
+                    "${range.end.year.toString().padLeft(4, '0')}-${range.end.month.toString().padLeft(2, '0')}-${range.end.day.toString().padLeft(2, '0')}";
+                _loadReport();
+              }
+            },
+          ),
+          const SizedBox(height: 16),
           TextInputField(
             controller: startDateController,
-            label: "Start Date",
-            hintText: "YYYY-MM-DD",
+            label: AppLocalizations.of(context).startDate,
+            hintText: AppLocalizations.of(context).yyyyMmDd,
             suffixIcon: const Icon(Icons.calendar_today_outlined),
             onSuffixPressed: () => _pickDate(startDateController),
           ),
@@ -234,8 +253,8 @@ class _PurchaseReportState extends State<PurchaseReport> {
 
           TextInputField(
             controller: endDateController,
-            label: "End Date",
-            hintText: "YYYY-MM-DD",
+            label: AppLocalizations.of(context).endDate,
+            hintText: AppLocalizations.of(context).yyyyMmDd,
             suffixIcon: const Icon(Icons.calendar_today_outlined),
             onSuffixPressed: () => _pickDate(endDateController),
           ),
@@ -290,8 +309,8 @@ class _PurchaseReportState extends State<PurchaseReport> {
         if (state is WarehouseLoaded) {
           return DropDownInputField<int>(
             value: selectedWarehouseId,
-            label: "Warehouse",
-            hintText: "Select warehouse",
+            label: AppLocalizations.of(context).warehouse,
+            hintText: AppLocalizations.of(context).selectWarehouse2,
             items: state.warehouses.map<DropdownMenuItem<int>>((warehouse) {
               return DropdownMenuItem<int>(
                 value: int.parse(warehouse.id),
@@ -308,8 +327,8 @@ class _PurchaseReportState extends State<PurchaseReport> {
 
         return DropDownInputField<int>(
           value: selectedWarehouseId,
-          label: "Warehouse",
-          hintText: "No warehouse found",
+          label: AppLocalizations.of(context).warehouse,
+          hintText: AppLocalizations.of(context).noWarehouseFound,
           items: const [],
           onChanged: (_) {},
           enabled: false,
@@ -328,8 +347,8 @@ class _PurchaseReportState extends State<PurchaseReport> {
         if (state is UserLoaded) {
           return DropDownInputField<String>(
             value: selectedSupplierId,
-            label: "Supplier",
-            hintText: "Select supplier",
+            label: AppLocalizations.of(context).supplier,
+            hintText: AppLocalizations.of(context).selectSupplier,
             items: state.users.map<DropdownMenuItem<String>>((supplier) {
               return DropdownMenuItem<String>(
                 value: supplier.userId,
@@ -346,8 +365,8 @@ class _PurchaseReportState extends State<PurchaseReport> {
 
         return DropDownInputField<String>(
           value: selectedSupplierId,
-          label: "Supplier",
-          hintText: "No supplier found",
+          label: AppLocalizations.of(context).supplier,
+          hintText: AppLocalizations.of(context).noSupplierFound,
           items: const [],
           onChanged: (_) {},
           enabled: false,
@@ -366,8 +385,8 @@ class _PurchaseReportState extends State<PurchaseReport> {
         if (state is UserLoaded) {
           return DropDownInputField<String>(
             value: selectedPurchasedById,
-            label: "Purchased By",
-            hintText: "Select user",
+            label: AppLocalizations.of(context).purchasedBy,
+            hintText: AppLocalizations.of(context).selectUser,
             items: state.users.map<DropdownMenuItem<String>>((user) {
               return DropdownMenuItem<String>(
                 value: user.userId,
@@ -384,8 +403,8 @@ class _PurchaseReportState extends State<PurchaseReport> {
 
         return DropDownInputField<String>(
           value: selectedPurchasedById,
-          label: "Purchased By",
-          hintText: "No user found",
+          label: AppLocalizations.of(context).purchasedBy,
+          hintText: AppLocalizations.of(context).noUserFound,
           items: const [],
           onChanged: (_) {},
           enabled: false,
@@ -404,8 +423,8 @@ class _PurchaseReportState extends State<PurchaseReport> {
         if (state is ProductLoaded) {
           return DropDownInputField<int>(
             value: selectedProductId,
-            label: "Product",
-            hintText: "Select product",
+            label: AppLocalizations.of(context).product,
+            hintText: AppLocalizations.of(context).selectProduct2,
             items: state.products.map<DropdownMenuItem<int>>((product) {
               return DropdownMenuItem<int>(
                 value: int.parse(product.id),
@@ -422,8 +441,8 @@ class _PurchaseReportState extends State<PurchaseReport> {
 
         return DropDownInputField<int>(
           value: selectedProductId,
-          label: "Product",
-          hintText: "No product found",
+          label: AppLocalizations.of(context).product,
+          hintText: AppLocalizations.of(context).noProductFound,
           items: const [],
           onChanged: (_) {},
           enabled: false,
@@ -442,8 +461,8 @@ class _PurchaseReportState extends State<PurchaseReport> {
         if (state is PaymentTypeLoaded) {
           return DropDownInputField<int>(
             value: selectedPaymentTypeId,
-            label: "Payment Type",
-            hintText: "Select payment type",
+            label: AppLocalizations.of(context).paymentType,
+            hintText: AppLocalizations.of(context).selectPaymentType,
             items: state.paymentTypes.map<DropdownMenuItem<int>>((paymentType) {
               return DropdownMenuItem<int>(
                 value: int.parse(paymentType.id),
@@ -460,8 +479,8 @@ class _PurchaseReportState extends State<PurchaseReport> {
 
         return DropDownInputField<int>(
           value: selectedPaymentTypeId,
-          label: "Payment Type",
-          hintText: "No payment type found",
+          label: AppLocalizations.of(context).paymentType,
+          hintText: AppLocalizations.of(context).noPaymentTypeFound,
           items: const [],
           onChanged: (_) {},
           enabled: false,
@@ -475,19 +494,19 @@ class _PurchaseReportState extends State<PurchaseReport> {
       children: [
         InfoCard(
           icon: Icons.receipt_long_outlined,
-          title: "Total Purchases",
+          title: AppLocalizations.of(context).totalPurchases,
           value: report.totalPurchases.toString(),
         ),
         const SizedBox(height: 12),
         InfoCard(
           icon: Icons.account_balance_wallet_outlined,
-          title: "Total Cost",
+          title: AppLocalizations.of(context).totalCost,
           value: _money(report.totalCost),
         ),
         const SizedBox(height: 12),
         InfoCard(
           icon: Icons.scale_outlined,
-          title: "Total Quantity",
+          title: AppLocalizations.of(context).totalQuantity,
           value: report.totalQuantity.toStringAsFixed(2),
         ),
       ],
@@ -502,37 +521,37 @@ class _PurchaseReportState extends State<PurchaseReport> {
       detailRows: [
         ReportDetailRow(
           icon: Icons.event_outlined,
-          title: "Purchase Date",
+          title: AppLocalizations.of(context).purchaseDate,
           value: item.purchaseDate,
         ),
         const SizedBox(height: 8),
         ReportDetailRow(
           icon: Icons.warehouse_outlined,
-          title: "Warehouse",
+          title: AppLocalizations.of(context).warehouse,
           value: item.warehouseName ?? "N/A",
         ),
         const SizedBox(height: 8),
         ReportDetailRow(
           icon: Icons.person_outline,
-          title: "Purchased By",
+          title: AppLocalizations.of(context).purchasedBy,
           value: item.purchasedByName ?? "N/A",
         ),
         const SizedBox(height: 8),
         ReportDetailRow(
           icon: Icons.payment_outlined,
-          title: "Payment Type",
+          title: AppLocalizations.of(context).paymentType,
           value: item.paymentTypeName ?? "N/A",
         ),
         const SizedBox(height: 8),
         ReportDetailRow(
           icon: Icons.scale_outlined,
-          title: "Quantity",
+          title: AppLocalizations.of(context).quantity,
           value: item.totalQuantity.toStringAsFixed(2),
         ),
         const SizedBox(height: 8),
         ReportDetailRow(
           icon: Icons.account_balance_wallet_outlined,
-          title: "Total Cost",
+          title: AppLocalizations.of(context).totalCost,
           value: _money(item.totalCost),
         ),
       ],

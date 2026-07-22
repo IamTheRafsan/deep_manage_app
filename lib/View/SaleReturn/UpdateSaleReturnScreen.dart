@@ -1,3 +1,4 @@
+import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -87,7 +88,7 @@ class _UpdateSaleReturnScreenState extends State<UpdateSaleReturnScreen> {
             if (state is SaleReturnUpdated) {
               SuccessSnackBar.show(
                 context,
-                message: "Sale Return Updated Successfully!",
+                message: AppLocalizations.of(context).saleReturnUpdatedSuccessfully,
               );
 
               Navigator.pop(context);
@@ -128,7 +129,7 @@ class _UpdateSaleReturnScreenState extends State<UpdateSaleReturnScreen> {
         ),
       ],
       child: GlobalScaffold(
-        title: "Update Sale Return",
+        title: AppLocalizations.of(context).updateSaleReturn,
         body: BlocBuilder<SaleReturnBloc, SaleReturnState>(
           builder: (context, state) {
             if (state is SaleReturnLoading && !initialDataLoaded) {
@@ -142,15 +143,14 @@ class _UpdateSaleReturnScreenState extends State<UpdateSaleReturnScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    "Sale Return Information",
+                  Text(AppLocalizations.of(context).saleReturnInformation,
                     style: AppText.SubHeadingText(),
                   ),
                   const SizedBox(height: 16),
 
                   TextInputField(
                     controller: _referenceController,
-                    label: "Reference *",
+                    label: AppLocalizations.of(context).reference2,
                   ),
                   const SizedBox(height: 16),
 
@@ -158,14 +158,13 @@ class _UpdateSaleReturnScreenState extends State<UpdateSaleReturnScreen> {
                     controller: TextEditingController(
                       text: saleReference ?? saleId ?? '',
                     ),
-                    label: "Sale",
+                    label: AppLocalizations.of(context).sale,
                     enabled: false,
                   ),
 
                   if (!saleDetailsLoaded && saleId != null) ...[
                     const SizedBox(height: 8),
-                    const Text(
-                      "Loading sale items...",
+                    Text(AppLocalizations.of(context).loadingSaleItems,
                       style: TextStyle(color: Colors.grey),
                     ),
                   ],
@@ -174,14 +173,14 @@ class _UpdateSaleReturnScreenState extends State<UpdateSaleReturnScreen> {
 
                   TextInputField(
                     controller: _returnDateController,
-                    label: "Return Date",
-                    hintText: "YYYY-MM-DD",
+                    label: AppLocalizations.of(context).returnDate,
+                    hintText: AppLocalizations.of(context).yyyyMmDd,
                   ),
                   const SizedBox(height: 16),
 
                   TextInputField(
                     controller: _reasonController,
-                    label: "Reason",
+                    label: AppLocalizations.of(context).reason,
                     maxLines: 3,
                   ),
 
@@ -190,8 +189,7 @@ class _UpdateSaleReturnScreenState extends State<UpdateSaleReturnScreen> {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Text(
-                        "Return Items",
+                      Text(AppLocalizations.of(context).returnItems,
                         style: AppText.SubHeadingText(),
                       ),
                       IconButton(
@@ -210,9 +208,8 @@ class _UpdateSaleReturnScreenState extends State<UpdateSaleReturnScreen> {
                         border: Border.all(color: Colors.grey.shade300),
                         borderRadius: BorderRadius.circular(8),
                       ),
-                      child: const Center(
-                        child: Text(
-                          "No return items added.",
+                      child: Center(
+                        child: Text(AppLocalizations.of(context).noReturnItemsAdded,
                           style: TextStyle(color: Colors.grey),
                         ),
                       ),
@@ -300,7 +297,7 @@ class _UpdateSaleReturnScreenState extends State<UpdateSaleReturnScreen> {
     if (!_canOpenItemDialog()) {
       WarningSnackBar.show(
         context,
-        message: "Please wait until sale items are loaded",
+        message: AppLocalizations.of(context).pleaseWaitUntilSaleItemsAreLoaded,
       );
       return;
     }
@@ -328,7 +325,7 @@ class _UpdateSaleReturnScreenState extends State<UpdateSaleReturnScreen> {
     if (!_canOpenItemDialog()) {
       WarningSnackBar.show(
         context,
-        message: "Please wait until sale items are loaded",
+        message: AppLocalizations.of(context).pleaseWaitUntilSaleItemsAreLoaded,
       );
       return;
     }
@@ -363,7 +360,7 @@ class _UpdateSaleReturnScreenState extends State<UpdateSaleReturnScreen> {
     if (_referenceController.text.trim().isEmpty) {
       WarningSnackBar.show(
         context,
-        message: "Reference is required",
+        message: AppLocalizations.of(context).referenceIsRequired,
       );
       return;
     }
@@ -371,7 +368,7 @@ class _UpdateSaleReturnScreenState extends State<UpdateSaleReturnScreen> {
     if (returnItems.isEmpty) {
       WarningSnackBar.show(
         context,
-        message: "Please add at least one return item",
+        message: AppLocalizations.of(context).pleaseAddAtLeastOneReturnItem,
       );
       return;
     }
@@ -476,12 +473,12 @@ class _SaleReturnItemDialogState extends State<_SaleReturnItemDialog> {
 
     if (saleItems == null || saleItems.isEmpty) {
       return AlertDialog(
-        title: const Text("No Sale Items"),
-        content: const Text("This sale has no items."),
+        title: Text(AppLocalizations.of(context).noSaleItems),
+        content: Text(AppLocalizations.of(context).thisSaleHasNoItems),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text("OK"),
+            child: Text(AppLocalizations.of(context).ok),
           ),
         ],
       );
@@ -512,8 +509,8 @@ class _SaleReturnItemDialogState extends State<_SaleReturnItemDialog> {
           children: [
             DropdownButtonFormField<int>(
               value: selectedIndex,
-              decoration: const InputDecoration(
-                labelText: "Sale Item *",
+              decoration: InputDecoration(
+                labelText: AppLocalizations.of(context).saleItem,
                 border: OutlineInputBorder(),
               ),
               items: List.generate(saleItems.length, (index) {
@@ -554,7 +551,7 @@ class _SaleReturnItemDialogState extends State<_SaleReturnItemDialog> {
 
             TextInputField(
               controller: _quantityController,
-              label: "Return Quantity *",
+              label: AppLocalizations.of(context).returnQuantity,
               keyboardType: TextInputType.number,
               onChanged: (v) {
                 quantity = double.tryParse(v) ?? 0;
@@ -590,7 +587,7 @@ class _SaleReturnItemDialogState extends State<_SaleReturnItemDialog> {
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(context),
-          child: const Text("Cancel"),
+          child: Text(AppLocalizations.of(context).cancel),
         ),
         ElevatedButton(
           onPressed: () {
@@ -599,7 +596,7 @@ class _SaleReturnItemDialogState extends State<_SaleReturnItemDialog> {
             if (selectedSaleItemId == null) {
               WarningSnackBar.show(
                 context,
-                message: "Sale item ID not found",
+                message: AppLocalizations.of(context).saleItemIdNotFound,
               );
               return;
             }
@@ -607,7 +604,7 @@ class _SaleReturnItemDialogState extends State<_SaleReturnItemDialog> {
             if (quantity <= 0) {
               WarningSnackBar.show(
                 context,
-                message: "Quantity must be greater than 0",
+                message: AppLocalizations.of(context).quantityMustBeGreaterThan0,
               );
               return;
             }
@@ -615,7 +612,7 @@ class _SaleReturnItemDialogState extends State<_SaleReturnItemDialog> {
             if (quantity > soldQuantity) {
               WarningSnackBar.show(
                 context,
-                message: "Return quantity cannot be greater than sold quantity",
+                message: AppLocalizations.of(context).returnQuantityCannotBeGreaterThanSoldQuantity,
               );
               return;
             }
@@ -631,7 +628,7 @@ class _SaleReturnItemDialogState extends State<_SaleReturnItemDialog> {
 
             widget.onSave(item);
           },
-          child: const Text("Save"),
+          child: Text(AppLocalizations.of(context).save),
         ),
       ],
     );

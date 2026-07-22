@@ -1,6 +1,11 @@
+import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fl_chart/fl_chart.dart';
+import '../Sale/AddSaleScreen.dart';
+import '../Purchase/AddPurchaseScreen.dart';
+import '../Product/AddProductScreen.dart';
+import '../Reports/ProfitLossReportScreen.dart';
 
 import '../../Bloc/HomeScreen/HomeScreenBloc.dart';
 import '../../Bloc/HomeScreen/HomeScreenEvent.dart';
@@ -9,6 +14,7 @@ import '../../Component/CircularIndicator/CustomCircularIndicator.dart';
 import '../../Component/GlobalScaffold/GlobalScaffold.dart';
 import '../../Styles/AppText.dart';
 import '../../Styles/Color.dart';
+import '../../Component/Responsive/ResponsiveLayout.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -38,7 +44,7 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     return GlobalScaffold(
-      title: "ShopIntell Inventory",
+      title: AppLocalizations.of(context).shopintellInventory,
       showBackButton: false,
       body: BlocBuilder<HomeScreenBloc, HomeScreenState>(
         builder: (context, state) {
@@ -64,26 +70,56 @@ class _HomeScreenState extends State<HomeScreen> {
                   children: [
                     _buildGreetingSection(),
                     const SizedBox(height: 20),
-                    _buildStatsGrid(data),
+                    _buildStatsGrid(context, data),
+                    if (data.revenueTrend.isNotEmpty || data.expenseTrend.isNotEmpty) ...[
+                      const SizedBox(height: 20),
+                      if (ResponsiveLayout.isDesktop(context) || ResponsiveLayout.isTablet(context))
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Expanded(flex: 5, child: _buildRevenueExpenseChart(data)),
+                            const SizedBox(width: 20),
+                            Expanded(flex: 5, child: _buildSalesTrendChart(data)),
+                          ],
+                        )
+                      else
+                        Column(
+                          children: [
+                            _buildRevenueExpenseChart(data),
+                            const SizedBox(height: 20),
+                            _buildSalesTrendChart(data),
+                          ],
+                        ),
+                    ],
                     const SizedBox(height: 20),
-                    _buildRevenueExpenseChart(data),
+                    if (ResponsiveLayout.isDesktop(context) || ResponsiveLayout.isTablet(context))
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Expanded(flex: 4, child: _buildStockStatusCard(data)),
+                          const SizedBox(width: 20),
+                          Expanded(flex: 6, child: _buildRecentActivitiesCard(data)),
+                        ],
+                      )
+                    else
+                      Column(
+                        children: [
+                          _buildStockStatusCard(data),
+                          const SizedBox(height: 20),
+                          _buildRecentActivitiesCard(data),
+                        ],
+                      ),
                     const SizedBox(height: 20),
-                    _buildSalesTrendChart(data),
+                    _buildTopProductsCard(context, data),
                     const SizedBox(height: 20),
-                    _buildStockStatusCard(data),
-                    const SizedBox(height: 20),
-                    _buildRecentActivitiesCard(data),
-                    const SizedBox(height: 20),
-                    _buildTopProductsCard(data),
-                    const SizedBox(height: 20),
-                    _buildQuickActionsCard(),
+                    _buildQuickActionsCard(context),
                   ],
                 ),
               ),
             );
           }
 
-          return const Center(child: Text("No data available"));
+          return Center(child: Text(AppLocalizations.of(context).noDataAvailable));
         },
       ),
     );
@@ -102,7 +138,7 @@ class _HomeScreenState extends State<HomeScreen> {
             onPressed: () {
               context.read<HomeScreenBloc>().add(const LoadHomeDashboard());
             },
-            child: const Text("Retry"),
+            child: Text(AppLocalizations.of(context).retry),
           ),
         ],
       ),
@@ -140,8 +176,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   style: const TextStyle(color: Colors.white70, fontSize: 14),
                 ),
                 const SizedBox(height: 4),
-                const Text(
-                  "Business Dashboard",
+                Text(AppLocalizations.of(context).businessDashboard,
                   style: TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.bold),
                 ),
               ],
@@ -175,47 +210,86 @@ class _HomeScreenState extends State<HomeScreen> {
     return "${now.day}/${now.month}/${now.year}";
   }
 
-  Widget _buildStatsGrid(HomeDashboardData data) {
+  Widget _buildStatsGrid(BuildContext context, HomeDashboardData data) {
     final stats = [
       _StatItem(
-        title: "Total Revenue",
+        title: AppLocalizations.of(context).todaySSales,
         value: _formatMoney(data.totalRevenue),
-        change: "+12%",
+        change: "Today",
         changeColor: Colors.green,
         icon: Icons.trending_up_rounded,
         color: Colors.green,
       ),
       _StatItem(
-        title: "Total Expenses",
+        title: AppLocalizations.of(context).todaySExpenses,
         value: _formatMoney(data.totalExpenses),
-        change: "+5%",
+        change: "Today",
         changeColor: Colors.red,
         icon: Icons.trending_down_rounded,
         color: Colors.red,
       ),
       _StatItem(
-        title: "Net Profit",
-        value: _formatMoney(data.netProfit),
-        change: "+18%",
-        changeColor: Colors.green,
+        title: AppLocalizations.of(context).todaySProfit,
+        value: _formatMoney(data.todayProfit),
+        change: "Today",
+        changeColor: data.todayProfit >= 0 ? Colors.green : Colors.red,
         icon: Icons.account_balance_wallet_rounded,
         color: Colors.blue,
       ),
       _StatItem(
-        title: "Total Sales",
+        title: AppLocalizations.of(context).salesOrders,
         value: data.salesCount.toString(),
-        change: "${data.salesCount} orders",
+        change: "${data.salesCount} today",
         changeColor: Colors.grey,
         icon: Icons.shopping_cart_rounded,
         color: Colors.orange,
       ),
+      _StatItem(
+        title: AppLocalizations.of(context).monthlySales,
+        value: _formatMoney(data.monthlySales),
+        change: "This Month",
+        changeColor: Colors.green,
+        icon: Icons.auto_graph_rounded,
+        color: Colors.teal,
+      ),
+      _StatItem(
+        title: AppLocalizations.of(context).monthlyProfit,
+        value: _formatMoney(data.monthlyProfit),
+        change: "This Month",
+        changeColor: data.monthlyProfit >= 0 ? Colors.green : Colors.red,
+        icon: Icons.monetization_on_rounded,
+        color: Colors.indigo,
+      ),
+      _StatItem(
+        title: AppLocalizations.of(context).salesDue,
+        value: _formatMoney(data.salesDue),
+        change: "Outstanding",
+        changeColor: Colors.orange,
+        icon: Icons.pending_actions_rounded,
+        color: Colors.deepOrange,
+      ),
+      _StatItem(
+        title: AppLocalizations.of(context).purchaseDue,
+        value: _formatMoney(data.purchaseDue),
+        change: "To Pay",
+        changeColor: Colors.red,
+        icon: Icons.payment_rounded,
+        color: Colors.redAccent,
+      ),
     ];
+
+    int crossAxisCount = 2;
+    if (ResponsiveLayout.isDesktop(context)) {
+      crossAxisCount = 4;
+    } else if (ResponsiveLayout.isTablet(context)) {
+      crossAxisCount = 3;
+    }
 
     return GridView.builder(
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
-      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: 2,
+      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+        crossAxisCount: crossAxisCount,
         crossAxisSpacing: 12,
         mainAxisSpacing: 12,
         childAspectRatio: 1.2,
@@ -301,7 +375,7 @@ class _HomeScreenState extends State<HomeScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text("Revenue vs Expenses", style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+          Text(AppLocalizations.of(context).revenueVsExpenses, style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
           const SizedBox(height: 16),
           SizedBox(
             height: 220,
@@ -402,7 +476,7 @@ class _HomeScreenState extends State<HomeScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text("Sales Trend (Last 7 Days)", style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+          Text(AppLocalizations.of(context).salesTrendLast7Days, style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
           const SizedBox(height: 16),
           SizedBox(
             height: 220,
@@ -528,7 +602,7 @@ class _HomeScreenState extends State<HomeScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text("Inventory Status", style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+          Text(AppLocalizations.of(context).inventoryStatus, style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
           const SizedBox(height: 16),
           SizedBox(
             height: 180,
@@ -604,16 +678,16 @@ class _HomeScreenState extends State<HomeScreen> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              const Text("Recent Activity", style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+              Text(AppLocalizations.of(context).recentActivity, style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
               TextButton(
                 onPressed: () {},
-                child: const Text("View All", style: TextStyle(fontSize: 12)),
+                child: Text(AppLocalizations.of(context).viewAll, style: TextStyle(fontSize: 12)),
               ),
             ],
           ),
           const SizedBox(height: 12),
           if (recentActivities.isEmpty)
-            const Center(child: Text("No recent activity"))
+            Center(child: Text(AppLocalizations.of(context).noRecentActivity))
           else
             ...recentActivities.map((activity) => _buildActivityItem(activity)),
         ],
@@ -673,7 +747,7 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  Widget _buildTopProductsCard(HomeDashboardData data) {
+  Widget _buildTopProductsCard(BuildContext context, HomeDashboardData data) {
     final products = data.topProducts.take(5).toList();
 
     return Container(
@@ -688,10 +762,23 @@ class _HomeScreenState extends State<HomeScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text("Top Products", style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+          Text(AppLocalizations.of(context).topProducts, style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
           const SizedBox(height: 12),
           if (products.isEmpty)
-            const Center(child: Text("No products found"))
+            Center(child: Text(AppLocalizations.of(context).noProductsFound2))
+          else if (ResponsiveLayout.isDesktop(context) || ResponsiveLayout.isTablet(context))
+            GridView.builder(
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: ResponsiveLayout.isDesktop(context) ? 2 : 1,
+                childAspectRatio: 5,
+                crossAxisSpacing: 16,
+                mainAxisSpacing: 8,
+              ),
+              itemCount: products.length,
+              itemBuilder: (context, index) => _buildProductItem(index + 1, products[index]),
+            )
           else
             ...List.generate(products.length, (index) {
               return _buildProductItem(index + 1, products[index]);
@@ -766,12 +853,12 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  Widget _buildQuickActionsCard() {
+  Widget _buildQuickActionsCard(BuildContext context) {
     final actions = [
-      {"title": "New Sale", "icon": Icons.point_of_sale_rounded, "color": Colors.green},
-      {"title": "New Purchase", "icon": Icons.shopping_bag_rounded, "color": Colors.blue},
-      {"title": "Add Product", "icon": Icons.inventory_2_rounded, "color": Colors.orange},
-      {"title": "Reports", "icon": Icons.bar_chart_rounded, "color": Colors.purple},
+      {"title": "New Sale", "icon": Icons.point_of_sale_rounded, "color": Colors.green, "screen": const AddSaleScreen()},
+      {"title": "New Purchase", "icon": Icons.shopping_bag_rounded, "color": Colors.blue, "screen": const AddPurchaseScreen()},
+      {"title": "Add Product", "icon": Icons.inventory_2_rounded, "color": Colors.orange, "screen": const AddProductScreen()},
+      {"title": "Reports", "icon": Icons.bar_chart_rounded, "color": Colors.purple, "screen": const ProfitLossReportScreen()},
     ];
 
     return Container(
@@ -787,15 +874,22 @@ class _HomeScreenState extends State<HomeScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text("Quick Actions", style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+          Text(AppLocalizations.of(context).quickActions, style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
           const SizedBox(height: 12),
-          Row(
+          Wrap(
+            spacing: 12,
+            runSpacing: 12,
             children: actions.map((action) {
-              return Expanded(
+              return SizedBox(
+                width: ResponsiveLayout.isMobile(context)
+                    ? (MediaQuery.of(context).size.width - 64) / 2
+                    : 150,
                 child: _buildActionButton(
+                  context,
                   action["title"] as String,
                   action["icon"] as IconData,
                   action["color"] as Color,
+                  action["screen"] as Widget,
                 ),
               );
             }).toList(),
@@ -805,9 +899,13 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  Widget _buildActionButton(String title, IconData icon, Color color) {
+  Widget _buildActionButton(BuildContext context, String title, IconData icon, Color iconColor, Widget screen) {
     return GestureDetector(
-      onTap: () {},
+      onTap: () {
+        Navigator.push(context, MaterialPageRoute(builder: (_) => screen)).then((_) {
+          context.read<HomeScreenBloc>().add(const LoadHomeDashboard());
+        });
+      },
       child: Column(
         children: [
           Container(
@@ -823,7 +921,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
               ],
             ),
-            child: Icon(icon, color: color, size: 24),
+            child: Icon(icon, color: iconColor, size: 24),
           ),
           const SizedBox(height: 6),
           Text(

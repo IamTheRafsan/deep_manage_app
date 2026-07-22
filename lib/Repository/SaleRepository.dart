@@ -1,5 +1,6 @@
 import 'package:deep_manage_app/Model/Sale/SaleModel.dart';
 import '../ApiService/SaleApi/SaleApi.dart';
+import 'package:deep_manage_app/Model/PaginatedResponse.dart';
 
 class SaleRepository {
   final SaleApi saleApi;
@@ -13,13 +14,26 @@ class SaleRepository {
   }
 
   // View all sales (only non-deleted)
-  Future<List<SaleModel>> getSales() {
-    return saleApi.getSales();
+  Future<PaginatedResponse<SaleModel>> getSales({int page = 0, int size = 10}) async {
+    final response = await saleApi.getSales(page: page, size: size);
+    return PaginatedResponse.fromJson(response, (json) => SaleModel.fromJson(json));
   }
 
-  // View all sales including deleted (for admin)
-  Future<List<SaleModel>> getAllSales() {
-    return saleApi.getSales();
+  // Aggregates every page so the sales list keeps showing all records
+  // against the now-paginated backend endpoint.
+  Future<List<SaleModel>> getAllSales() async {
+    final List<SaleModel> all = [];
+    int page = 0;
+    const int size = 100;
+    while (true) {
+      final response = await getSales(page: page, size: size);
+      all.addAll(response.content);
+      if (response.last || response.content.isEmpty) {
+        break;
+      }
+      page++;
+    }
+    return all;
   }
 
   // View sale by id
@@ -49,5 +63,13 @@ class SaleRepository {
     };
 
     return saleApi.updateSale(id, data);
+  }
+
+  Future<List<int>> getSalePdf(String id) {
+    return saleApi.getSalePdf(id);
+  }
+
+  Future<List<int>> exportSalesCsv() {
+    return saleApi.exportSalesCsv();
   }
 }

@@ -1,3 +1,4 @@
+import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:deep_manage_app/Component/SafeArea/DetailScreenSafeArea.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -38,7 +39,7 @@ class _WeightLessDetailScreenState extends State<WeightLessDetailScreen> {
   @override
   Widget build(BuildContext context) {
     return GlobalScaffold(
-      title: "Weight Less Details",
+      title: AppLocalizations.of(context).weightLessDetails,
       onBackPressed: () {
         final weightLessBloc = context.read<WeightLessBloc>();
         Navigator.of(context).pop();
@@ -47,18 +48,18 @@ class _WeightLessDetailScreenState extends State<WeightLessDetailScreen> {
       body: BlocConsumer<WeightLessBloc, WeightLessState>(
         listener: (context, state) {
           if (state is WeightLessDeleted) {
-            SuccessSnackBar.show(context, message: "Weight Loss Deleted Successfully!");
+            SuccessSnackBar.show(context, message: AppLocalizations.of(context).weightLossDeletedSuccessfully);
             context.read<WeightLessBloc>().add(LoadWeightLesses());
             Navigator.pop(context);
           }
 
           if (state is WeightLessRestored) {
-            SuccessSnackBar.show(context, message: "Weight Loss Restored Successfully!");
+            SuccessSnackBar.show(context, message: AppLocalizations.of(context).weightLossRestoredSuccessfully);
             context.read<WeightLessBloc>().add(LoadWeightLessById(widget.weightLessId));
           }
 
           if (state is WeightLessUpdated) {
-            SuccessSnackBar.show(context, message: "Weight Loss Updated Successfully");
+            SuccessSnackBar.show(context, message: AppLocalizations.of(context).weightLossUpdatedSuccessfully);
             context.read<WeightLessBloc>().add(LoadWeightLessById(widget.weightLessId));
           }
 
@@ -158,8 +159,7 @@ class _WeightLessDetailScreenState extends State<WeightLessDetailScreen> {
                                                 children: [
                                                   Icon(Icons.delete, size: 14, color: Colors.red.shade800),
                                                   const SizedBox(width: 4),
-                                                  Text(
-                                                    "DELETED",
+                                                  Text(AppLocalizations.of(context).deleted,
                                                     style: TextStyle(
                                                       color: Colors.red.shade800,
                                                       fontSize: 12,
@@ -195,8 +195,7 @@ class _WeightLessDetailScreenState extends State<WeightLessDetailScreen> {
                                       Column(
                                         crossAxisAlignment: CrossAxisAlignment.start,
                                         children: [
-                                          Text(
-                                            "Total Items",
+                                          Text(AppLocalizations.of(context).totalItems,
                                             style: TextStyle(
                                               color: Colors.grey.shade600,
                                               fontSize: 14,
@@ -215,8 +214,7 @@ class _WeightLessDetailScreenState extends State<WeightLessDetailScreen> {
                                       Column(
                                         crossAxisAlignment: CrossAxisAlignment.center,
                                         children: [
-                                          Text(
-                                            "Total Weight Loss",
+                                          Text(AppLocalizations.of(context).totalWeightLoss,
                                             style: TextStyle(
                                               color: Colors.grey.shade600,
                                               fontSize: 14,
@@ -236,8 +234,7 @@ class _WeightLessDetailScreenState extends State<WeightLessDetailScreen> {
                                       Column(
                                         crossAxisAlignment: CrossAxisAlignment.end,
                                         children: [
-                                          Text(
-                                            "Percentage Loss",
+                                          Text(AppLocalizations.of(context).percentageLoss,
                                             style: TextStyle(
                                               color: Colors.grey.shade600,
                                               fontSize: 14,
@@ -262,8 +259,7 @@ class _WeightLessDetailScreenState extends State<WeightLessDetailScreen> {
                                     Row(
                                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                       children: [
-                                        Text(
-                                          "Total Original Quantity:",
+                                        Text(AppLocalizations.of(context).totalOriginalQuantity,
                                           style: TextStyle(
                                             color: Colors.grey.shade600,
                                             fontSize: 14,
@@ -287,37 +283,35 @@ class _WeightLessDetailScreenState extends State<WeightLessDetailScreen> {
                           const SizedBox(height: 28),
 
                           // Weight Less Information
-                          Text(
-                            "Weight Loss Information",
+                          Text(AppLocalizations.of(context).weightLossInformation,
                             style: AppText.SubHeadingText(),
                           ),
                           const SizedBox(height: 16),
 
                           InfoCard(
                             icon: Icons.shopping_cart_outlined,
-                            title: "Purchase Reference",
+                            title: AppLocalizations.of(context).purchaseReference,
                             value: weightLess.purchaseReference ?? "N/A",
                           ),
                           const SizedBox(height: 12),
 
                           InfoCard(
                             icon: Icons.person_outline,
-                            title: "Recorded By",
+                            title: AppLocalizations.of(context).recordedBy,
                             value: weightLess.userName ?? "N/A",
                           ),
                           const SizedBox(height: 12),
 
                           InfoCard(
                             icon: Icons.description_outlined,
-                            title: "Reason",
+                            title: AppLocalizations.of(context).reason,
                             value: weightLess.reason,
                           ),
 
                           const SizedBox(height: 28),
 
                           // Weight Less Items
-                          Text(
-                            "Weight Loss Items",
+                          Text(AppLocalizations.of(context).weightLossItems,
                             style: AppText.SubHeadingText(),
                           ),
                           const SizedBox(height: 16),
@@ -330,8 +324,7 @@ class _WeightLessDetailScreenState extends State<WeightLessDetailScreen> {
                                 borderRadius: BorderRadius.circular(8),
                               ),
                               child: Center(
-                                child: Text(
-                                  "No weight loss items found",
+                                child: Text(AppLocalizations.of(context).noWeightLossItemsFound,
                                   style: TextStyle(color: Colors.grey.shade600),
                                 ),
                               ),
@@ -462,8 +455,7 @@ class _WeightLessDetailScreenState extends State<WeightLessDetailScreen> {
                                             Column(
                                               crossAxisAlignment: CrossAxisAlignment.start,
                                               children: [
-                                                Text(
-                                                  'Original',
+                                                Text(AppLocalizations.of(context).original,
                                                   style: TextStyle(
                                                     color: Colors.grey.shade600,
                                                     fontSize: 12,
@@ -478,8 +470,7 @@ class _WeightLessDetailScreenState extends State<WeightLessDetailScreen> {
                                             Column(
                                               crossAxisAlignment: CrossAxisAlignment.center,
                                               children: [
-                                                Text(
-                                                  'Weight Loss',
+                                                Text(AppLocalizations.of(context).weightLoss,
                                                   style: TextStyle(
                                                     color: Colors.grey.shade600,
                                                     fontSize: 12,
@@ -497,8 +488,7 @@ class _WeightLessDetailScreenState extends State<WeightLessDetailScreen> {
                                             Column(
                                               crossAxisAlignment: CrossAxisAlignment.end,
                                               children: [
-                                                Text(
-                                                  'Remaining',
+                                                Text(AppLocalizations.of(context).remaining,
                                                   style: TextStyle(
                                                     color: Colors.grey.shade600,
                                                     fontSize: 12,
@@ -551,8 +541,7 @@ class _WeightLessDetailScreenState extends State<WeightLessDetailScreen> {
                           const SizedBox(height: 28),
 
                           // Audit Information
-                          Text(
-                            "Audit Information",
+                          Text(AppLocalizations.of(context).auditInformation,
                             style: AppText.SubHeadingText(),
                           ),
                           const SizedBox(height: 16),
@@ -560,7 +549,7 @@ class _WeightLessDetailScreenState extends State<WeightLessDetailScreen> {
                           if (weightLess.createdDate != null)
                             InfoCard(
                               icon: Icons.calendar_today_outlined,
-                              title: "Created Date",
+                              title: AppLocalizations.of(context).createdDate,
                               value: "${weightLess.createdDate ?? 'N/A'} ${weightLess.createdTime != null ? 'at ${weightLess.createdTime}' : ''}",
                             ),
 
@@ -570,7 +559,7 @@ class _WeightLessDetailScreenState extends State<WeightLessDetailScreen> {
                                 const SizedBox(height: 12),
                                 InfoCard(
                                   icon: Icons.update_outlined,
-                                  title: "Last Updated",
+                                  title: AppLocalizations.of(context).lastUpdated,
                                   value: "${weightLess.updatedDate} ${weightLess.updatedTime != null ? 'at ${weightLess.updatedTime}' : ''}",
                                 ),
                               ],
@@ -583,7 +572,7 @@ class _WeightLessDetailScreenState extends State<WeightLessDetailScreen> {
                                 const SizedBox(height: 12),
                                 InfoCard(
                                   icon: Icons.delete_outline,
-                                  title: "Deleted",
+                                  title: AppLocalizations.of(context).deleted2,
                                   value: "${weightLess.deletedDate ?? 'N/A'} ${weightLess.deletedTime != null ? 'at ${weightLess.deletedTime}' : ''}",
                                 ),
                               ],
@@ -604,15 +593,14 @@ class _WeightLessDetailScreenState extends State<WeightLessDetailScreen> {
                               showDialog(
                                 context: context,
                                 builder: (context) => AlertDialog(
-                                  title: const Text("Delete Weight Loss"),
-                                  content: const Text(
-                                    "Are you sure you want to delete this weight loss record? "
-                                        "This action cannot be undone.",
+                                  title: Text(AppLocalizations.of(context).deleteWeightLoss),
+                                  content: Text(
+                                    "${AppLocalizations.of(context).areYouSureYouWantToDeleteThisWeightLossRecord} ${AppLocalizations.of(context).thisActionCannotBeUndone}",
                                   ),
                                   actions: [
                                     TextButton(
                                       onPressed: () => Navigator.pop(context),
-                                      child: const Text("Cancel"),
+                                      child: Text(AppLocalizations.of(context).cancel),
                                     ),
                                     ElevatedButton(
                                       style: ElevatedButton.styleFrom(
@@ -623,7 +611,7 @@ class _WeightLessDetailScreenState extends State<WeightLessDetailScreen> {
                                         context.read<WeightLessBloc>()
                                             .add(DeleteWeightLess(weightLess.id));
                                       },
-                                      child: const Text("Delete", style: TextStyle(color: Colors.white)),
+                                      child: Text(AppLocalizations.of(context).delete, style: TextStyle(color: Colors.white)),
                                     ),
                                   ],
                                 ),
@@ -665,8 +653,7 @@ class _WeightLessDetailScreenState extends State<WeightLessDetailScreen> {
                     color: Colors.red.shade300,
                   ),
                   const SizedBox(height: 16),
-                  Text(
-                    "Error Loading Weight Loss",
+                  Text(AppLocalizations.of(context).errorLoadingWeightLoss,
                     style: Theme.of(context).textTheme.titleMedium?.copyWith(
                       fontWeight: FontWeight.w600,
                     ),
@@ -682,15 +669,15 @@ class _WeightLessDetailScreenState extends State<WeightLessDetailScreen> {
                     onPressed: () {
                       context.read<WeightLessBloc>().add(LoadWeightLessById(widget.weightLessId));
                     },
-                    child: const Text("Retry"),
+                    child: Text(AppLocalizations.of(context).retry),
                   ),
                 ],
               ),
             );
           }
 
-          return const Center(
-            child: Text("No weight loss information available"),
+          return Center(
+            child: Text(AppLocalizations.of(context).noWeightLossInformationAvailable),
           );
         },
       ),

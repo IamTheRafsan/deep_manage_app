@@ -1,4 +1,5 @@
 // lib/Screens/ExpenseCategory/ViewExpenseCategoryScreen.dart
+import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:deep_manage_app/Component/Cards/ViewCard.dart';
 import 'package:deep_manage_app/Component/CircularIndicator/CustomCircularIndicator.dart';
 import 'package:flutter/material.dart';
@@ -27,7 +28,7 @@ class _ViewExpenseCategoryScreenState extends State<ViewExpenseCategoryScreen> {
   @override
   Widget build(BuildContext context) {
     return GlobalScaffold(
-      title: "Expense Categories",
+      title: AppLocalizations.of(context).expenseCategories,
       body: BlocBuilder<ExpenseCategoryBloc, ExpenseCategoryState>(
         builder: (context, state) {
           if (state is ExpenseCategoryLoading) {
@@ -80,8 +81,7 @@ class _ViewExpenseCategoryScreenState extends State<ViewExpenseCategoryScreen> {
                     color: Colors.red.shade300,
                   ),
                   const SizedBox(height: 16),
-                  Text(
-                    "Error Loading Categories",
+                  Text(AppLocalizations.of(context).errorLoadingCategories,
                     style: Theme.of(context).textTheme.titleMedium?.copyWith(
                       fontWeight: FontWeight.w600,
                     ),
@@ -97,15 +97,15 @@ class _ViewExpenseCategoryScreenState extends State<ViewExpenseCategoryScreen> {
                     onPressed: () {
                       context.read<ExpenseCategoryBloc>().add(LoadExpenseCategory());
                     },
-                    child: const Text("Retry"),
+                    child: Text(AppLocalizations.of(context).retry),
                   ),
                 ],
               ),
             );
           }
 
-          return const Center(
-            child: Text("No categories available"),
+          return Center(
+            child: Text(AppLocalizations.of(context).noCategoriesAvailable),
           );
         },
       ),
@@ -130,15 +130,13 @@ class _ViewExpenseCategoryScreenState extends State<ViewExpenseCategoryScreen> {
             ),
           ),
           const SizedBox(height: 24),
-          Text(
-            "No Expense Categories Found",
+          Text(AppLocalizations.of(context).noExpenseCategoriesFound,
             style: Theme.of(context).textTheme.titleLarge?.copyWith(
               fontWeight: FontWeight.w600,
             ),
           ),
           const SizedBox(height: 12),
-          Text(
-            "Create your first expense category to get started",
+          Text(AppLocalizations.of(context).createYourFirstExpenseCategoryToGetStarted,
             style: TextStyle(
               color: Colors.grey[600],
               fontSize: 16,

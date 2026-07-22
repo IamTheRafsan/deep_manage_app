@@ -1,3 +1,4 @@
+import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -59,7 +60,7 @@ class _UpdateWeightLessScreenState extends State<UpdateWeightLessScreen> {
   @override
   Widget build(BuildContext context) {
     return GlobalScaffold(
-      title: "Update Weight Less",
+      title: AppLocalizations.of(context).updateWeightLess,
       body: BlocConsumer<WeightLessBloc, WeightLessState>(
         listener: (context, state) {
           if (state is WeightLessLoadedSingle && !_initialDataLoaded) {
@@ -83,7 +84,7 @@ class _UpdateWeightLessScreenState extends State<UpdateWeightLessScreen> {
             _initialDataLoaded = true;
           }
           if (state is WeightLessUpdated) {
-            SuccessSnackBar.show(context, message: "Weight Loss Updated Successfully!");
+            SuccessSnackBar.show(context, message: AppLocalizations.of(context).weightLossUpdatedSuccessfully2);
             Navigator.pop(context);
           }
           if (state is WeightLessError) {
@@ -102,16 +103,16 @@ class _UpdateWeightLessScreenState extends State<UpdateWeightLessScreen> {
                 children: [
                   const Icon(Icons.block, size: 64, color: Colors.red),
                   const SizedBox(height: 16),
-                  Text("Weight Loss is Deleted",
+                  Text(AppLocalizations.of(context).weightLossIsDeleted,
                       style: Theme.of(context)
                           .textTheme
                           .titleLarge
                           ?.copyWith(color: Colors.red, fontWeight: FontWeight.w600)),
                   const SizedBox(height: 8),
-                  Text("This weight loss record has been deleted and cannot be updated.",
+                  Text(AppLocalizations.of(context).thisWeightLossRecordHasBeenDeletedAndCannotBeUpdated,
                       textAlign: TextAlign.center, style: TextStyle(color: Colors.grey[600])),
                   const SizedBox(height: 24),
-                  ElevatedButton(onPressed: () => Navigator.pop(context), child: const Text("Go Back")),
+                  ElevatedButton(onPressed: () => Navigator.pop(context), child: Text(AppLocalizations.of(context).goBack)),
                 ],
               ),
             );
@@ -137,7 +138,7 @@ class _UpdateWeightLessScreenState extends State<UpdateWeightLessScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text("Weight Loss Information", style: AppText.SubHeadingText()),
+                    Text(AppLocalizations.of(context).weightLossInformation, style: AppText.SubHeadingText()),
                     const SizedBox(height: 16),
 
                     // Purchase Info (read-only)
@@ -150,8 +151,7 @@ class _UpdateWeightLessScreenState extends State<UpdateWeightLessScreen> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const Text(
-                            "Purchase",
+                          Text(AppLocalizations.of(context).purchase,
                             style: TextStyle(
                               fontWeight: FontWeight.bold,
                               color: Colors.grey,
@@ -170,8 +170,8 @@ class _UpdateWeightLessScreenState extends State<UpdateWeightLessScreen> {
 
                     TextInputField(
                       controller: _reasonController,
-                      label: 'Reason *',
-                      hintText: 'Enter reason for weight loss',
+                      label: AppLocalizations.of(context).reason2,
+                      hintText: AppLocalizations.of(context).enterReasonForWeightLoss,
                       maxLines: 3,
                     ),
 
@@ -181,7 +181,7 @@ class _UpdateWeightLessScreenState extends State<UpdateWeightLessScreen> {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text("Weight Loss Items", style: AppText.SubHeadingText()),
+                        Text(AppLocalizations.of(context).weightLossItems, style: AppText.SubHeadingText()),
                         IconButton(
                           onPressed: _selectedPurchase != null ? _addWeightLessItem : null,
                           icon: Icon(Icons.add_circle_outline,
@@ -201,9 +201,8 @@ class _UpdateWeightLessScreenState extends State<UpdateWeightLessScreen> {
                           border: Border.all(color: Colors.grey.shade300),
                           borderRadius: BorderRadius.circular(8),
                         ),
-                        child: const Center(
-                          child: Text(
-                            "No items available in this purchase",
+                        child: Center(
+                          child: Text(AppLocalizations.of(context).noItemsAvailableInThisPurchase,
                             style: TextStyle(color: Colors.grey),
                           ),
                         ),
@@ -216,8 +215,7 @@ class _UpdateWeightLessScreenState extends State<UpdateWeightLessScreen> {
                           borderRadius: BorderRadius.circular(8),
                         ),
                         child: Center(
-                          child: Text(
-                            "No items added. Click the + button to add weight loss items.",
+                          child: Text(AppLocalizations.of(context).noItemsAddedClickTheButtonToAddWeightLossItems,
                             style: TextStyle(color: Colors.grey.shade600),
                           ),
                         ),
@@ -235,8 +233,7 @@ class _UpdateWeightLessScreenState extends State<UpdateWeightLessScreen> {
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              Text(
-                                "Total Items:",
+                              Text(AppLocalizations.of(context).totalItems2,
                                 style: TextStyle(
                                   fontWeight: FontWeight.bold,
                                   color: Colors.blue.shade800,
@@ -261,8 +258,7 @@ class _UpdateWeightLessScreenState extends State<UpdateWeightLessScreen> {
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              Text(
-                                "Total Weight Loss:",
+                              Text(AppLocalizations.of(context).totalWeightLoss2,
                                 style: TextStyle(
                                   fontWeight: FontWeight.bold,
                                   color: Colors.red.shade800,
@@ -395,8 +391,7 @@ class _UpdateWeightLessScreenState extends State<UpdateWeightLessScreen> {
             ],
             if (quantity > maxLoss) ...[
               const SizedBox(height: 4),
-              Text(
-                '⚠️ Loss exceeds 30% of original quantity',
+              Text(AppLocalizations.of(context).lossExceeds30OfOriginalQuantity,
                 style: TextStyle(
                   color: Colors.orange.shade800,
                   fontSize: 12,
@@ -452,7 +447,7 @@ class _UpdateWeightLessScreenState extends State<UpdateWeightLessScreen> {
 
   Future<void> _updateWeightLess() async {
     if (_reasonController.text.isEmpty || _weightLessItems.isEmpty || _currentUserId.isEmpty) {
-      WarningSnackBar.show(context, message: "Please complete all required fields");
+      WarningSnackBar.show(context, message: AppLocalizations.of(context).pleaseCompleteAllRequiredFields);
       return;
     }
 
@@ -588,7 +583,7 @@ class _WeightLessItemDialogState extends State<_WeightLessItemDialog> {
             // Product Selection
             if (availableItems.isNotEmpty)
               DropDownInputField<String>(
-                label: "Product *",
+                label: AppLocalizations.of(context).product2,
                 value: _selectedPurchaseItemId,
                 items: availableItems
                     .map((item) {
@@ -656,8 +651,7 @@ class _WeightLessItemDialogState extends State<_WeightLessItemDialog> {
               ),
 
             if (availableItems.isEmpty)
-              const Text(
-                "No items available from this purchase",
+              Text(AppLocalizations.of(context).noItemsAvailableFromThisPurchase,
                 style: TextStyle(color: Colors.red),
               ),
 
@@ -673,7 +667,7 @@ class _WeightLessItemDialogState extends State<_WeightLessItemDialog> {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  const Text("Original Quantity:"),
+                  Text(AppLocalizations.of(context).originalQuantity),
                   Text(
                     "${_originalQuantity.toStringAsFixed(2)} units",
                     style: const TextStyle(fontWeight: FontWeight.bold),
@@ -686,9 +680,9 @@ class _WeightLessItemDialogState extends State<_WeightLessItemDialog> {
 
             // Weight Loss Input
             TextInputField(
-              label: "Weight Loss *",
+              label: AppLocalizations.of(context).weightLoss2,
               keyboardType: TextInputType.number,
-              hintText: "Enter weight loss amount",
+              hintText: AppLocalizations.of(context).enterWeightLossAmount,
               onChanged: (v) {
                 final parsed = double.tryParse(v) ?? 0.0;
                 setState(() => _weightLoss = parsed);
@@ -714,8 +708,8 @@ class _WeightLessItemDialogState extends State<_WeightLessItemDialog> {
             // Item-specific reason
             TextInputField(
               controller: _itemReasonController,
-              label: "Item Reason (Optional)",
-              hintText: "Reason for this specific item's weight loss",
+              label: AppLocalizations.of(context).itemReasonOptional,
+              hintText: AppLocalizations.of(context).reasonForThisSpecificItemSWeightLoss,
               maxLines: 2,
             ),
           ],
@@ -724,17 +718,17 @@ class _WeightLessItemDialogState extends State<_WeightLessItemDialog> {
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(context),
-          child: const Text("Cancel"),
+          child: Text(AppLocalizations.of(context).cancel),
         ),
         ElevatedButton(
           onPressed: () {
             if (_selectedPurchaseItemId == null || _selectedPurchaseItemId!.isEmpty) {
-              WarningSnackBar.show(context, message: "Please select a product");
+              WarningSnackBar.show(context, message: AppLocalizations.of(context).pleaseSelectAProduct);
               return;
             }
 
             if (_weightLoss <= 0) {
-              WarningSnackBar.show(context, message: "Weight loss must be greater than 0");
+              WarningSnackBar.show(context, message: AppLocalizations.of(context).weightLossMustBeGreaterThan0);
               return;
             }
 
@@ -746,7 +740,7 @@ class _WeightLessItemDialogState extends State<_WeightLessItemDialog> {
 
             if (_weightLoss > _originalQuantity) {
               WarningSnackBar.show(context,
-                  message: "Weight loss cannot exceed original quantity");
+                  message: AppLocalizations.of(context).weightLossCannotExceedOriginalQuantity);
               return;
             }
 
@@ -761,7 +755,7 @@ class _WeightLessItemDialogState extends State<_WeightLessItemDialog> {
 
             Navigator.pop(context);
           },
-          child: const Text("Save"),
+          child: Text(AppLocalizations.of(context).save),
         ),
       ],
     );

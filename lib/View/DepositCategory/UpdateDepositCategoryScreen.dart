@@ -1,3 +1,4 @@
+import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../Bloc/DepositCategory/DepositCategoryBloc.dart';
@@ -33,7 +34,7 @@ class _UpdateDepositCategoryScreenState extends State<UpdateDepositCategoryScree
   @override
   Widget build(BuildContext context) {
     return GlobalScaffold(
-      title: "Update Deposit Category",
+      title: AppLocalizations.of(context).updateDepositCategory,
       body: BlocConsumer<DepositCategoryBloc, DepositCategoryState>(
         listener: (context, state) {
           if (state is DepositCategoryLoadedSingle && !_initialDataLoaded) {
@@ -43,7 +44,7 @@ class _UpdateDepositCategoryScreenState extends State<UpdateDepositCategoryScree
           }
 
           if (state is DepositCategoryUpdated) {
-            SuccessSnackBar.show(context, message: "Deposit Category Updated Successfully!");
+            SuccessSnackBar.show(context, message: AppLocalizations.of(context).depositCategoryUpdatedSuccessfully2);
             Navigator.pop(context);
           }
 
@@ -54,14 +55,13 @@ class _UpdateDepositCategoryScreenState extends State<UpdateDepositCategoryScree
         },
         builder: (context, state) {
           if (state is DepositCategoryLoading && !_initialDataLoaded) {
-            return const Center(
+            return Center(
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   CircularProgressIndicator(),
                   SizedBox(height: 16),
-                  Text(
-                    "Loading category data...",
+                  Text(AppLocalizations.of(context).loadingCategoryData,
                     style: TextStyle(
                       fontSize: 16,
                       color: Colors.grey,
@@ -77,15 +77,14 @@ class _UpdateDepositCategoryScreenState extends State<UpdateDepositCategoryScree
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  "Deposit Category Information",
+                Text(AppLocalizations.of(context).depositCategoryInformation,
                   style: AppText.SubHeadingText(),
                 ),
                 const SizedBox(height: 16),
 
                 TextInputField(
                   controller: _nameController,
-                  label: 'Category Name *',
+                  label: AppLocalizations.of(context).categoryName,
                 ),
                 const SizedBox(height: 40),
 
@@ -108,7 +107,7 @@ class _UpdateDepositCategoryScreenState extends State<UpdateDepositCategoryScree
 
   Future<void> _updateDepositCategory() async {
     if (_nameController.text.isEmpty) {
-      WarningSnackBar.show(context, message: "Please enter category name");
+      WarningSnackBar.show(context, message: AppLocalizations.of(context).pleaseEnterCategoryName);
       return;
     }
 

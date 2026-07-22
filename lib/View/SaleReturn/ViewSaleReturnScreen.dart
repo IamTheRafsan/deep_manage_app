@@ -1,3 +1,4 @@
+import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:deep_manage_app/Component/Cards/ViewCard.dart';
 import 'package:deep_manage_app/Component/CircularIndicator/CustomCircularIndicator.dart';
 import 'package:flutter/material.dart';
@@ -7,6 +8,7 @@ import '../../Bloc/SaleReturn/SaleReturnBloc.dart';
 import '../../Bloc/SaleReturn/SaleReturnEvent.dart';
 import '../../Bloc/SaleReturn/SaleReturnState.dart';
 import '../../Component/GlobalScaffold/GlobalScaffold.dart';
+import '../../Component/Responsive/ResponsiveLayout.dart';
 import 'SaleReturnDetailScreen.dart';
 
 class ViewSaleReturnScreen extends StatefulWidget {
@@ -26,7 +28,7 @@ class _ViewSaleReturnScreenState extends State<ViewSaleReturnScreen> {
   @override
   Widget build(BuildContext context) {
     return GlobalScaffold(
-      title: "Sale Returns",
+      title: AppLocalizations.of(context).saleReturns,
       body: BlocBuilder<SaleReturnBloc, SaleReturnState>(
         builder: (context, state) {
           if (state is SaleReturnLoading) {
@@ -44,33 +46,67 @@ class _ViewSaleReturnScreenState extends State<ViewSaleReturnScreen> {
               onRefresh: () async {
                 context.read<SaleReturnBloc>().add(LoadSaleReturns());
               },
-              child: ListView.builder(
-                padding: const EdgeInsets.all(16),
-                itemCount: saleReturns.length,
-                itemBuilder: (context, index) {
-                  final saleReturn = saleReturns[index];
+              child: ResponsiveLayout.isMobile(context)
+                  ? ListView.builder(
+                      padding: const EdgeInsets.all(16),
+                      itemCount: saleReturns.length,
+                      itemBuilder: (context, index) {
+                        final saleReturn = saleReturns[index];
 
-                  return ViewCard(
-                    title: saleReturn.reference,
-                    subtitle:
-                    "Sale: ${saleReturn.saleReference ?? saleReturn.saleId}\nAmount: ৳ ${saleReturn.totalReturnAmount.toStringAsFixed(2)}",
-                    icon: Icons.assignment_return_outlined,
-                    dateText: saleReturn.returnDate ?? '',
-                    onTap: () async {
-                      await Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => SaleReturnDetailScreen(
-                            saleReturnId: saleReturn.id,
-                          ),
-                        ),
-                      );
+                        return ViewCard(
+                          title: saleReturn.reference,
+                          subtitle:
+                          "Sale: ${saleReturn.saleReference ?? saleReturn.saleId}\nAmount: ৳ ${saleReturn.totalReturnAmount.toStringAsFixed(2)}",
+                          icon: Icons.assignment_return_outlined,
+                          dateText: saleReturn.returnDate ?? '',
+                          onTap: () async {
+                            await Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (_) => SaleReturnDetailScreen(
+                                  saleReturnId: saleReturn.id,
+                                ),
+                              ),
+                            );
 
-                      context.read<SaleReturnBloc>().add(LoadSaleReturns());
-                    },
-                  );
-                },
-              ),
+                            context.read<SaleReturnBloc>().add(LoadSaleReturns());
+                          },
+                        );
+                      },
+                    )
+                  : GridView.builder(
+                      padding: const EdgeInsets.all(16),
+                      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                        crossAxisCount: ResponsiveLayout.isDesktop(context) ? 3 : 2,
+                        childAspectRatio: 2.2,
+                        crossAxisSpacing: 16,
+                        mainAxisSpacing: 16,
+                      ),
+                      itemCount: saleReturns.length,
+                      itemBuilder: (context, index) {
+                        final saleReturn = saleReturns[index];
+
+                        return ViewCard(
+                          title: saleReturn.reference,
+                          subtitle:
+                          "Sale: ${saleReturn.saleReference ?? saleReturn.saleId}\nAmount: ৳ ${saleReturn.totalReturnAmount.toStringAsFixed(2)}",
+                          icon: Icons.assignment_return_outlined,
+                          dateText: saleReturn.returnDate ?? '',
+                          onTap: () async {
+                            await Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (_) => SaleReturnDetailScreen(
+                                  saleReturnId: saleReturn.id,
+                                ),
+                              ),
+                            );
+
+                            context.read<SaleReturnBloc>().add(LoadSaleReturns());
+                          },
+                        );
+                      },
+                    ),
             );
           }
 
@@ -78,15 +114,15 @@ class _ViewSaleReturnScreenState extends State<ViewSaleReturnScreen> {
             return Center(child: Text(state.message));
           }
 
-          return const Center(child: Text("No sale returns available"));
+          return Center(child: Text(AppLocalizations.of(context).noSaleReturnsAvailable));
         },
       ),
     );
   }
 
   Widget _emptyState() {
-    return const Center(
-      child: Text("No Sale Returns Found"),
+    return Center(
+      child: Text(AppLocalizations.of(context).noSaleReturnsFound),
     );
   }
 }

@@ -26,7 +26,7 @@ class DrawerExpansionTile extends StatelessWidget {
       children: children
           .map(
             (item) => ListTile(
-          leading: Icon(item.icon),
+          leading: Icon(item.icon, color: color.primaryColor,),
           title: Text(
             item.title,
             style: AppText.BodyText(),

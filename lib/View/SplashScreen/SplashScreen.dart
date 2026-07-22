@@ -1,3 +1,4 @@
+import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:deep_manage_app/Styles/Color.dart';
 import 'package:flutter/material.dart';
 
@@ -29,8 +30,7 @@ class _SplashScreenState extends State<SplashScreen> {
             _buildAppLogo(),
             SizedBox(height: 20),
             // App name
-            Text(
-              'Inventory Management App',
+            Text(AppLocalizations.of(context).inventoryManagementApp,
               style: TextStyle(
                 fontSize: 24,
                 color: color.primaryColor,

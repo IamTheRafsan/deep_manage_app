@@ -37,7 +37,7 @@ class AppText{
     static TextStyle HeadingTextWhite(){
       return TextStyle(
         fontSize: 24,
-        color: Colors.white,
+        color: color.secondaryColor,
         fontWeight: FontWeight.w500,
       );
     }

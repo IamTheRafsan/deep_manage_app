@@ -1,3 +1,4 @@
+import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../Bloc/PaymentType/PaymentTypeBloc.dart';
@@ -6,6 +7,7 @@ import '../../Bloc/PaymentType/PaymentTypeEvent.dart';
 import '../../Component/GlobalScaffold/GlobalScaffold.dart';
 import '../../Component/Cards/ViewCard.dart';
 import '../../Component/CircularIndicator/CustomCircularIndicator.dart';
+import '../../Component/Responsive/ResponsiveLayout.dart';
 import '../PaymentType/PaymentTypeDetailScreen.dart';
 
 class ViewPaymentTypeScreen extends StatefulWidget {
@@ -27,7 +29,7 @@ class _ViewPaymentTypeScreenState extends State<ViewPaymentTypeScreen> {
   @override
   Widget build(BuildContext context) {
     return GlobalScaffold(
-      title: "Payment Types",
+      title: AppLocalizations.of(context).paymentTypes,
       body: BlocBuilder<PaymentTypeBloc, PaymentTypeState>(
         builder: (context, state) {
           if (state is PaymentTypeLoading) {
@@ -52,8 +54,7 @@ class _ViewPaymentTypeScreenState extends State<ViewPaymentTypeScreen> {
                         Icon(Icons.info, size: 16, color: Colors.orange),
                         const SizedBox(width: 8),
                         Expanded(
-                          child: Text(
-                            "Showing deleted payment types",
+                          child: Text(AppLocalizations.of(context).showingDeletedPaymentTypes,
                             style: TextStyle(
                               color: Colors.orange.shade800,
                               fontSize: 12,
@@ -68,32 +69,65 @@ class _ViewPaymentTypeScreenState extends State<ViewPaymentTypeScreen> {
                     onRefresh: () async {
                       context.read<PaymentTypeBloc>().add(LoadPaymentTypes(showDeleted: _showDeleted));
                     },
-                    child: ListView.builder(
-                      padding: const EdgeInsets.all(16),
-                      itemCount: paymentTypes.length,
-                      itemBuilder: (context, index) {
-                        final paymentType = paymentTypes[index];
+                    child: ResponsiveLayout.isMobile(context)
+                        ? ListView.builder(
+                            padding: const EdgeInsets.all(16),
+                            itemCount: paymentTypes.length,
+                            itemBuilder: (context, index) {
+                              final paymentType = paymentTypes[index];
 
-                        return ViewCard(
-                          title: paymentType.name,
-                          subtitle: paymentType.createdDate ?? '',
-                          icon: Icons.payment_outlined,
-                          dateText: paymentType.createdDate ?? '',
-                          //isDeleted: paymentType.deleted,
-                          onTap: () async {
-                            await Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (_) => PaymentTypeDetailScreen(
-                                  paymentTypeId: paymentType.id,
-                                ),
-                              ),
-                            );
-                            context.read<PaymentTypeBloc>().add(LoadPaymentTypes(showDeleted: _showDeleted));
-                          },
-                        );
-                      },
-                    ),
+                              return ViewCard(
+                                title: paymentType.name,
+                                subtitle: paymentType.createdDate ?? '',
+                                icon: Icons.payment_outlined,
+                                dateText: paymentType.createdDate ?? '',
+                                //isDeleted: paymentType.deleted,
+                                onTap: () async {
+                                  await Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (_) => PaymentTypeDetailScreen(
+                                        paymentTypeId: paymentType.id,
+                                      ),
+                                    ),
+                                  );
+                                  context.read<PaymentTypeBloc>().add(LoadPaymentTypes(showDeleted: _showDeleted));
+                                },
+                              );
+                            },
+                          )
+                        : GridView.builder(
+                            padding: const EdgeInsets.all(16),
+                            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                              crossAxisCount: ResponsiveLayout.isDesktop(context) ? 3 : 2,
+                              childAspectRatio: 2.5,
+                              crossAxisSpacing: 16,
+                              mainAxisSpacing: 16,
+                            ),
+                            itemCount: paymentTypes.length,
+                            itemBuilder: (context, index) {
+                              final paymentType = paymentTypes[index];
+
+                              return ViewCard(
+                                title: paymentType.name,
+                                subtitle: paymentType.createdDate ?? '',
+                                icon: Icons.payment_outlined,
+                                dateText: paymentType.createdDate ?? '',
+                                //isDeleted: paymentType.deleted,
+                                onTap: () async {
+                                  await Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (_) => PaymentTypeDetailScreen(
+                                        paymentTypeId: paymentType.id,
+                                      ),
+                                    ),
+                                  );
+                                  context.read<PaymentTypeBloc>().add(LoadPaymentTypes(showDeleted: _showDeleted));
+                                },
+                              );
+                            },
+                          ),
                   ),
                 ),
               ],
@@ -109,8 +143,7 @@ class _ViewPaymentTypeScreenState extends State<ViewPaymentTypeScreen> {
                     color: Colors.red.shade300,
                   ),
                   const SizedBox(height: 16),
-                  Text(
-                    "Error Loading Payment Types",
+                  Text(AppLocalizations.of(context).errorLoadingPaymentTypes,
                     style: Theme.of(context).textTheme.titleMedium?.copyWith(
                       fontWeight: FontWeight.w600,
                     ),
@@ -126,15 +159,15 @@ class _ViewPaymentTypeScreenState extends State<ViewPaymentTypeScreen> {
                     onPressed: () {
                       context.read<PaymentTypeBloc>().add(LoadPaymentTypes(showDeleted: _showDeleted));
                     },
-                    child: const Text("Retry"),
+                    child: Text(AppLocalizations.of(context).retry),
                   ),
                 ],
               ),
             );
           }
 
-          return const Center(
-            child: Text("No payment types available"),
+          return Center(
+            child: Text(AppLocalizations.of(context).noPaymentTypesAvailable),
           );
         },
       ),

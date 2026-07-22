@@ -1,256 +1,153 @@
+import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:deep_manage_app/Component/GlobalScaffold/GlobalScaffold.dart';
 import 'package:deep_manage_app/Styles/AppText.dart';
-import 'package:deep_manage_app/Styles/Color.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import '../../Bloc/ShopSettings/ShopSettingsBloc.dart';
+import '../../Bloc/ShopSettings/ShopSettingsEvent.dart';
+import '../../Bloc/ShopSettings/ShopSettingsState.dart';
+import '../../Component/Buttons/PrimaryButton.dart';
+import '../../Component/CircularIndicator/CustomCircularIndicator.dart';
+import '../../Component/Inputs/TextInputField.dart';
+import '../../Component/SnackBar/SuccessSnackBar.dart';
+import '../../Component/SnackBar/WarningSnackBar.dart';
+import '../../Model/ShopSettings/ShopSettingsModel.dart';
 
-class SettingScreen extends StatelessWidget {
+class SettingScreen extends StatefulWidget {
   const SettingScreen({super.key});
+
+  @override
+  State<SettingScreen> createState() => _SettingScreenState();
+}
+
+class _SettingScreenState extends State<SettingScreen> {
+  final TextEditingController _shopNameController = TextEditingController();
+  final TextEditingController _addressController = TextEditingController();
+  final TextEditingController _contactController = TextEditingController();
+  final TextEditingController _emailController = TextEditingController();
+  final TextEditingController _currencyController = TextEditingController();
+
+  bool _isSaving = false;
+  bool _prefilled = false;
+
+  @override
+  void initState() {
+    super.initState();
+    context.read<ShopSettingsBloc>().add(LoadShopSettings());
+  }
+
+  void _prefill(ShopSettingsModel settings) {
+    if (_prefilled) return;
+    _shopNameController.text = settings.shopName ?? '';
+    _addressController.text = settings.address ?? '';
+    _contactController.text = settings.contactNumber ?? '';
+    _emailController.text = settings.email ?? '';
+    _currencyController.text = settings.currencySymbol ?? '';
+    _prefilled = true;
+  }
 
   @override
   Widget build(BuildContext context) {
     return GlobalScaffold(
-      title: 'Settings',
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.all(20),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // Coming Soon Banner
-            Container(
-              width: double.infinity,
-              padding: const EdgeInsets.all(20),
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                  colors: [
-                    color.primaryColor.withOpacity(0.1),
-                    color.primaryColor.withOpacity(0.05),
-                  ],
+      title: AppLocalizations.of(context).shopSettings,
+      body: BlocConsumer<ShopSettingsBloc, ShopSettingsState>(
+        listener: (context, state) {
+          if (state is ShopSettingsLoaded) {
+            _prefill(state.settings);
+            if (_isSaving) setState(() => _isSaving = false);
+          }
+          if (state is ShopSettingsSaved) {
+            SuccessSnackBar.show(context, message: AppLocalizations.of(context).settingsSavedSuccessfully);
+          }
+          if (state is ShopSettingsError) {
+            WarningSnackBar.show(context, message: state.message);
+            setState(() => _isSaving = false);
+          }
+        },
+        builder: (context, state) {
+          if (state is ShopSettingsLoading && !_prefilled) {
+            return const Center(child: CustomCircularIndicator());
+          }
+
+          return SingleChildScrollView(
+            padding: const EdgeInsets.all(20),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(AppLocalizations.of(context).shopInformation, style: AppText.SubHeadingText()),
+                const SizedBox(height: 16),
+                TextInputField(
+                  controller: _shopNameController,
+                  label: AppLocalizations.of(context).shopName,
                 ),
-                borderRadius: BorderRadius.circular(12),
-                border: Border.all(
-                  color: color.primaryColor.withOpacity(0.3),
+                const SizedBox(height: 16),
+                TextInputField(
+                  controller: _addressController,
+                  label: AppLocalizations.of(context).address,
+                  maxLines: 2,
                 ),
-              ),
-              child: Column(
-                children: [
-                  Icon(
-                    Icons.settings_outlined,
-                    size: 48,
-                    color: color.primaryColor,
+                const SizedBox(height: 16),
+                TextInputField(
+                  controller: _contactController,
+                  label: AppLocalizations.of(context).contactNumber,
+                  keyboardType: TextInputType.phone,
+                ),
+                const SizedBox(height: 16),
+                TextInputField(
+                  controller: _emailController,
+                  label: AppLocalizations.of(context).email,
+                  keyboardType: TextInputType.emailAddress,
+                ),
+                const SizedBox(height: 16),
+                TextInputField(
+                  controller: _currencyController,
+                  label: AppLocalizations.of(context).currencySymbol,
+                  hintText: 'e.g. \$',
+                ),
+                const SizedBox(height: 40),
+                SizedBox(
+                  width: double.infinity,
+                  height: 56,
+                  child: PrimaryButton(
+                    onPressed: _isSaving ? null : _save,
+                    text: _isSaving ? 'Saving...' : 'Save Settings',
                   ),
-                  const SizedBox(height: 12),
-                  Text(
-                    "Settings Coming Soon",
-                    style: AppText.HeadingText().copyWith(
-                      fontSize: 18,
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    "We're working hard to bring you more options",
-                    style: AppText.BodyText().copyWith(
-                      color: Colors.grey[600],
-                    ),
-                    textAlign: TextAlign.center,
-                  ),
-                ],
-              ),
+                ),
+                const SizedBox(height: 20),
+              ],
             ),
-
-            const SizedBox(height: 24),
-
-            // // Information Section
-            // Text(
-            //   "What to expect",
-            //   style: AppText.SubHeadingText(),
-            // ),
-            // const SizedBox(height: 12),
-            //
-            // _buildInfoCard(
-            //   icon: Icons.dark_mode_outlined,
-            //   title: "Theme Options",
-            //   description: "Light, Dark, and System theme preferences",
-            // ),
-            // const SizedBox(height: 12),
-            //
-            // _buildInfoCard(
-            //   icon: Icons.notifications_outlined,
-            //   title: "Notifications",
-            //   description: "Manage your notification preferences",
-            // ),
-            // const SizedBox(height: 12),
-            //
-            // _buildInfoCard(
-            //   icon: Icons.language_outlined,
-            //   title: "Language",
-            //   description: "Change app language",
-            // ),
-            // const SizedBox(height: 12),
-            //
-            // _buildInfoCard(
-            //   icon: Icons.security_outlined,
-            //   title: "Privacy & Security",
-            //   description: "Manage your privacy settings",
-            // ),
-            // const SizedBox(height: 12),
-            //
-            // _buildInfoCard(
-            //   icon: Icons.storage_outlined,
-            //   title: "Data Management",
-            //   description: "Clear cache, export data, and more",
-            // ),
-            // const SizedBox(height: 12),
-            //
-            // _buildInfoCard(
-            //   icon: Icons.help_outline,
-            //   title: "Help & Support",
-            //   description: "FAQs, contact support, and tutorials",
-            // ),
-            // const SizedBox(height: 12),
-            //
-            // _buildInfoCard(
-            //   icon: Icons.info_outline,
-            //   title: "About",
-            //   description: "App version: 1.0.0",
-            // ),
-            //
-            // const SizedBox(height: 24),
-            //
-            // // Feedback Section
-            // Container(
-            //   width: double.infinity,
-            //   padding: const EdgeInsets.all(16),
-            //   decoration: BoxDecoration(
-            //     color: Colors.grey[100],
-            //     borderRadius: BorderRadius.circular(12),
-            //   ),
-            //   child: Row(
-            //     children: [
-            //       Container(
-            //         padding: const EdgeInsets.all(8),
-            //         decoration: BoxDecoration(
-            //           color: color.primaryColor.withOpacity(0.1),
-            //           borderRadius: BorderRadius.circular(8),
-            //         ),
-            //         child: Icon(
-            //           Icons.feedback_outlined,
-            //           color: color.primaryColor,
-            //           size: 20,
-            //         ),
-            //       ),
-            //       const SizedBox(width: 12),
-            //       Expanded(
-            //         child: Column(
-            //           crossAxisAlignment: CrossAxisAlignment.start,
-            //           children: [
-            //             Text(
-            //               "Have suggestions?",
-            //               style: AppText.BodyText().copyWith(
-            //                 fontWeight: FontWeight.bold,
-            //               ),
-            //             ),
-            //             Text(
-            //               "We'd love to hear your feedback!",
-            //               style: AppText.BodyText().copyWith(
-            //                 fontSize: 12,
-            //                 color: Colors.grey[600],
-            //               ),
-            //             ),
-            //           ],
-            //         ),
-            //       ),
-            //       TextButton(
-            //         onPressed: () {
-            //           // TODO: Add feedback functionality
-            //           ScaffoldMessenger.of(context).showSnackBar(
-            //             const SnackBar(
-            //               content: Text("Feedback feature coming soon!"),
-            //               duration: Duration(seconds: 2),
-            //             ),
-            //           );
-            //         },
-            //         child: Text(
-            //           "Send",
-            //           style: TextStyle(
-            //             color: color.primaryColor,
-            //             fontWeight: FontWeight.w600,
-            //           ),
-            //         ),
-            //       ),
-            //     ],
-            //   ),
-            // ),
-          ],
-        ),
+          );
+        },
       ),
     );
   }
 
-  Widget _buildInfoCard({
-    required IconData icon,
-    required String title,
-    required String description,
-  }) {
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: Colors.grey[200]!),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.grey.withOpacity(0.05),
-            blurRadius: 4,
-            offset: const Offset(0, 2),
-          ),
-        ],
-      ),
-      child: Row(
-        children: [
-          Container(
-            padding: const EdgeInsets.all(8),
-            decoration: BoxDecoration(
-              color: color.primaryColor.withOpacity(0.1),
-              borderRadius: BorderRadius.circular(8),
-            ),
-            child: Icon(
-              icon,
-              color: color.primaryColor,
-              size: 20,
-            ),
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  title,
-                  style: AppText.BodyText().copyWith(
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  description,
-                  style: AppText.BodyText().copyWith(
-                    fontSize: 12,
-                    color: Colors.grey[600],
-                  ),
-                ),
-              ],
-            ),
-          ),
-          Icon(
-            Icons.chevron_right,
-            size: 20,
-            color: Colors.grey[400],
-          ),
-        ],
-      ),
-    );
+  Future<void> _save() async {
+    if (_shopNameController.text.trim().isEmpty) {
+      WarningSnackBar.show(context, message: AppLocalizations.of(context).shopNameIsRequired);
+      return;
+    }
+
+    setState(() => _isSaving = true);
+
+    final data = {
+      "shopName": _shopNameController.text.trim(),
+      "address": _addressController.text.trim(),
+      "contactNumber": _contactController.text.trim(),
+      "email": _emailController.text.trim(),
+      "currencySymbol": _currencyController.text.trim(),
+    };
+
+    context.read<ShopSettingsBloc>().add(SaveShopSettings(data));
+  }
+
+  @override
+  void dispose() {
+    _shopNameController.dispose();
+    _addressController.dispose();
+    _contactController.dispose();
+    _emailController.dispose();
+    _currencyController.dispose();
+    super.dispose();
   }
 }

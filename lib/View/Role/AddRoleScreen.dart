@@ -1,3 +1,4 @@
+import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:deep_manage_app/Component/Buttons/PrimaryButton.dart';
 import 'package:deep_manage_app/Component/GlobalScaffold/GlobalScaffold.dart';
 import 'package:deep_manage_app/Component/Inputs/TextInputField.dart';
@@ -30,7 +31,7 @@ class _AddRoleScreenState extends State<AddRoleScreen> {
   @override
   Widget build(BuildContext context) {
     return GlobalScaffold(
-      title: "Create New Role",
+      title: AppLocalizations.of(context).createNewRole,
       body: Padding(
         padding: const EdgeInsets.all(20.0),
         child: Column(
@@ -38,14 +39,13 @@ class _AddRoleScreenState extends State<AddRoleScreen> {
           children: [
             const SizedBox(height: 24),
             // Role Name Field
-            Text(
-              "Role Name *",
+            Text(AppLocalizations.of(context).roleName,
               style: AppText.SubHeadingText(),
             ),
             const SizedBox(height: 8),
             TextInputField(
               controller: _nameController,
-              label: "Enter Role Name",
+              label: AppLocalizations.of(context).enterRoleName,
               validator: (value) {
                 if (value == null || value.trim().isEmpty) {
                   return 'Role name cannot be empty';
@@ -64,8 +64,7 @@ class _AddRoleScreenState extends State<AddRoleScreen> {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text(
-                  "Permissions *",
+                Text(AppLocalizations.of(context).permissions2,
                   style: AppText.SubHeadingText(),
                 ),
                 Text(
@@ -75,8 +74,7 @@ class _AddRoleScreenState extends State<AddRoleScreen> {
               ],
             ),
             const SizedBox(height: 12),
-            Text(
-              "Select permissions for this role",
+            Text(AppLocalizations.of(context).selectPermissionsForThisRole,
               style: AppText.BodyText()
             ),
             const SizedBox(height: 16),
@@ -94,7 +92,7 @@ class _AddRoleScreenState extends State<AddRoleScreen> {
                     });
                   },
                   icon: const Icon(Icons.select_all),
-                  label: const Text("Select All"),
+                  label: Text(AppLocalizations.of(context).selectAll),
                 ),
                 TextButton.icon(
                   onPressed: isNoneSelected
@@ -105,7 +103,7 @@ class _AddRoleScreenState extends State<AddRoleScreen> {
                     });
                   },
                   icon: const Icon(Icons.remove_done),
-                  label: const Text("Unselect All"),
+                  label: Text(AppLocalizations.of(context).unselectAll),
                 ),
               ],
             ),
@@ -190,12 +188,12 @@ class _AddRoleScreenState extends State<AddRoleScreen> {
 
   Future<void> _createRole() async {
     if (_nameController.text.isEmpty) {
-      WarningSnackBar.show(context, message: "Role name cannot be empty");
+      WarningSnackBar.show(context, message: AppLocalizations.of(context).roleNameCannotBeEmpty);
       return;
     }
 
     if (selectedPermissions.isEmpty) {
-      WarningSnackBar.show(context, message: "Select at least one permission");
+      WarningSnackBar.show(context, message: AppLocalizations.of(context).selectAtLeastOnePermission);
       return;
     }
 
@@ -209,7 +207,7 @@ class _AddRoleScreenState extends State<AddRoleScreen> {
         selectedPermissions,
       );
 
-      SuccessSnackBar.show(context, message: "Role Created Successfully!");
+      SuccessSnackBar.show(context, message: AppLocalizations.of(context).roleCreatedSuccessfully);
 
       context.read<RoleBloc>().add(LoadRoles());
       Navigator.pop(context);

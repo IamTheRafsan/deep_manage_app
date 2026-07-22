@@ -11,7 +11,7 @@ class PurchaseBloc extends Bloc<PurchaseEvent, PurchaseState> {
     on<LoadPurchases>((event, emit) async {
       emit(PurchaseLoading());
       try {
-        final purchases = await purchaseRepository.getPurchases();
+        final purchases = await purchaseRepository.getAllPurchases();
         // Filter deleted purchases if needed
         final filteredPurchases = event.showDeleted
             ? purchases

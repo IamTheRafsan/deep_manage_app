@@ -1,3 +1,4 @@
+import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:deep_manage_app/Model/Purchase/PurchaseModel.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -24,6 +25,9 @@ import '../../Component/Inputs/TextInputField.dart';
 import '../../Component/SnackBar/SuccessSnackBar.dart';
 import '../../Component/SnackBar/WarningSnackBar.dart';
 import '../../Styles/AppText.dart';
+import '../../Bloc/TaxRate/TaxRateBloc.dart';
+import '../../Bloc/TaxRate/TaxRateEvent.dart';
+import '../../Bloc/TaxRate/TaxRateState.dart';
 
 class AddPurchaseScreen extends StatefulWidget {
   const AddPurchaseScreen({super.key});
@@ -34,6 +38,10 @@ class AddPurchaseScreen extends StatefulWidget {
 
 class _AddPurchaseScreenState extends State<AddPurchaseScreen> {
   final TextEditingController _referenceController = TextEditingController();
+  final TextEditingController _cartDiscountPercentController = TextEditingController();
+  final TextEditingController _cartDiscountAmountController = TextEditingController();
+
+
 
   String? warehouseId;
   String? warehouseName;
@@ -56,6 +64,7 @@ class _AddPurchaseScreenState extends State<AddPurchaseScreen> {
     context.read<WarehouseBloc>().add(LoadWarehouse(showDeleted: false));
     context.read<ProductBloc>().add(LoadProduct());
     context.read<PaymentTypeBloc>().add(LoadPaymentTypes());
+    context.read<TaxRateBloc>().add(LoadTaxRates());
     context.read<UserBloc>().add(LoadUser());
   }
 
@@ -70,11 +79,11 @@ class _AddPurchaseScreenState extends State<AddPurchaseScreen> {
   @override
   Widget build(BuildContext context) {
     return GlobalScaffold(
-      title: "Add Purchase",
+      title: AppLocalizations.of(context).addPurchase,
       body: BlocConsumer<PurchaseBloc, PurchaseState>(
         listener: (context, state) {
           if (state is PurchaseCreated) {
-            SuccessSnackBar.show(context, message: "Purchase created successfully");
+            SuccessSnackBar.show(context, message: AppLocalizations.of(context).purchaseCreatedSuccessfully);
             Navigator.pop(context);
           }
           if (state is PurchaseError) {
@@ -91,8 +100,8 @@ class _AddPurchaseScreenState extends State<AddPurchaseScreen> {
                 /// Reference
                 TextInputField(
                   controller: _referenceController,
-                  label: 'Reference *',
-                  hintText: 'Enter purchase reference',
+                  label: AppLocalizations.of(context).reference2,
+                  hintText: AppLocalizations.of(context).enterPurchaseReference,
                 ),
                 const SizedBox(height: 16),
 
@@ -101,7 +110,7 @@ class _AddPurchaseScreenState extends State<AddPurchaseScreen> {
                   builder: (context, state) {
                     if (state is WarehouseLoaded) {
                       return DropDownInputField<String>(
-                        label: 'Warehouse *',
+                        label: AppLocalizations.of(context).warehouse2,
                         value: warehouseId,
                         items: state.warehouses
                             .where((w) => !w.deleted) // Filter out deleted
@@ -125,7 +134,7 @@ class _AddPurchaseScreenState extends State<AddPurchaseScreen> {
                     if (state is WarehouseLoading) {
                       return const Center(child: CircularProgressIndicator());
                     }
-                    return const Text("Error loading warehouses");
+                    return Text(AppLocalizations.of(context).errorLoadingWarehouses2);
                   },
                 ),
                 const SizedBox(height: 16),
@@ -135,7 +144,7 @@ class _AddPurchaseScreenState extends State<AddPurchaseScreen> {
                   builder: (context, state) {
                     if (state is UserLoaded) {
                       return DropDownInputField<String>(
-                        label: 'Supplier',
+                        label: AppLocalizations.of(context).supplier,
                         value: supplierId,
                         items: state.users
                             .where((u) => !u.deleted) // Filter out deleted
@@ -159,7 +168,7 @@ class _AddPurchaseScreenState extends State<AddPurchaseScreen> {
                     if (state is UserLoading) {
                       return const Center(child: CircularProgressIndicator());
                     }
-                    return const Text("Error loading suppliers");
+                    return Text(AppLocalizations.of(context).errorLoadingSuppliers);
                   },
                 ),
                 const SizedBox(height: 16),
@@ -169,7 +178,7 @@ class _AddPurchaseScreenState extends State<AddPurchaseScreen> {
                   builder: (context, state) {
                     if (state is PaymentTypeLoaded) {
                       return DropDownInputField<String>(
-                        label: 'Payment Type',
+                        label: AppLocalizations.of(context).paymentType,
                         value: paymentTypeId,
                         items: state.paymentTypes
                             .where((p) => !p.deleted) // Filter out deleted
@@ -193,7 +202,7 @@ class _AddPurchaseScreenState extends State<AddPurchaseScreen> {
                     if (state is PaymentTypeLoading) {
                       return const Center(child: CircularProgressIndicator());
                     }
-                    return const Text("Error loading payment types");
+                    return Text(AppLocalizations.of(context).errorLoadingPaymentTypes2);
                   },
                 ),
 
@@ -203,7 +212,7 @@ class _AddPurchaseScreenState extends State<AddPurchaseScreen> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text("Purchase Items", style: AppText.SubHeadingText()),
+                    Text(AppLocalizations.of(context).purchaseItems, style: AppText.SubHeadingText()),
                     IconButton(
                       icon: const Icon(Icons.add_circle_outline),
                       onPressed: _addItem,
@@ -219,9 +228,8 @@ class _AddPurchaseScreenState extends State<AddPurchaseScreen> {
                       border: Border.all(color: Colors.grey.shade300),
                       borderRadius: BorderRadius.circular(8),
                     ),
-                    child: const Center(
-                      child: Text(
-                        "No items added. Click the + button to add items.",
+                    child: Center(
+                      child: Text(AppLocalizations.of(context).noItemsAddedClickTheButtonToAddItems,
                         style: TextStyle(color: Colors.grey),
                       ),
                     ),
@@ -231,8 +239,31 @@ class _AddPurchaseScreenState extends State<AddPurchaseScreen> {
                       (e) => _itemCard(e.key, e.value),
                 ),
 
-                // Display total
+
+                // Cart Discount UI
                 if (purchaseItems.isNotEmpty) ...[
+                  const SizedBox(height: 16),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: TextInputField(
+                          controller: _cartDiscountPercentController,
+                          label: AppLocalizations.of(context).cartDiscount,
+                          keyboardType: TextInputType.number,
+                          onChanged: (v) => setState(() {}),
+                        ),
+                      ),
+                      const SizedBox(width: 16),
+                      Expanded(
+                        child: TextInputField(
+                          controller: _cartDiscountAmountController,
+                          label: 'Cart Discount \$',
+                          keyboardType: TextInputType.number,
+                          onChanged: (v) => setState(() {}),
+                        ),
+                      ),
+                    ],
+                  ),
                   const SizedBox(height: 16),
                   Card(
                     color: Colors.green.shade50,
@@ -241,21 +272,21 @@ class _AddPurchaseScreenState extends State<AddPurchaseScreen> {
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Text(
-                            "Total Items:",
-                            style: TextStyle(
-                              fontWeight: FontWeight.bold,
-                              color: Colors.green.shade800,
-                            ),
-                          ),
-                          Text(
-                            purchaseItems.length.toString(),
-                            style: TextStyle(
-                              fontWeight: FontWeight.bold,
-                              fontSize: 18,
-                              color: Colors.green.shade800,
-                            ),
-                          ),
+                          Text(AppLocalizations.of(context).totalItems2, style: TextStyle(fontWeight: FontWeight.bold, color: Colors.green.shade800)),
+                          Text(purchaseItems.length.toString(), style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18, color: Colors.green.shade800)),
+                        ],
+                      ),
+                    ),
+                  ),
+                  Card(
+                    color: Colors.orange.shade50,
+                    child: Padding(
+                      padding: const EdgeInsets.all(16),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(AppLocalizations.of(context).subTotal, style: TextStyle(fontWeight: FontWeight.bold, color: Colors.orange.shade800)),
+                          Text("\$${(purchaseItems.fold(0.0, (sum, item) => sum + (double.tryParse(item['itemTotal']?.toString() ?? '0') ?? 0.0))).toStringAsFixed(2)}", style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18, color: Colors.orange.shade800)),
                         ],
                       ),
                     ),
@@ -267,27 +298,13 @@ class _AddPurchaseScreenState extends State<AddPurchaseScreen> {
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Text(
-                            "Total Amount:",
-                            style: TextStyle(
-                              fontWeight: FontWeight.bold,
-                              color: Colors.blue.shade800,
-                            ),
-                          ),
-                          Text(
-                            "\$${_calculateTotalAmount().toStringAsFixed(2)}",
-                            style: TextStyle(
-                              fontWeight: FontWeight.bold,
-                              fontSize: 18,
-                              color: Colors.blue.shade800,
-                            ),
-                          ),
+                          Text(AppLocalizations.of(context).totalAmount2, style: TextStyle(fontWeight: FontWeight.bold, color: Colors.blue.shade800)),
+                          Text("\$${_calculateTotalAmount().toStringAsFixed(2)}", style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18, color: Colors.blue.shade800)),
                         ],
                       ),
                     ),
                   ),
                 ],
-
                 const SizedBox(height: 30),
 
                 PrimaryButton(
@@ -308,6 +325,10 @@ class _AddPurchaseScreenState extends State<AddPurchaseScreen> {
     final productCode = item['productCode'] ?? '';
     final quantity = item['quantity'] ?? 0.0;
     final price = item['purchasePrice'] ?? 0.0;
+    final discountPercent = item['discountPercent'] ?? 0.0;
+    final discountAmount = item['discountAmount'] ?? 0.0;
+    final taxPercent = item['taxPercent'] ?? 0.0;
+    final taxAmount = item['taxAmount'] ?? 0.0;
     final total = (item['itemTotal'] ?? (quantity * price)).toDouble();
     final unit = item['productUnit'] ?? '';
 
@@ -344,25 +365,32 @@ class _AddPurchaseScreenState extends State<AddPurchaseScreen> {
               ],
             ),
             const SizedBox(height: 8),
-            Row(
+            Wrap(
+              spacing: 16,
+              runSpacing: 4,
+              crossAxisAlignment: WrapCrossAlignment.center,
               children: [
-                Expanded(
-                  child: Text(
-                    'Quantity: $quantity $unit',
-                    style: TextStyle(color: Colors.grey.shade600),
-                  ),
+                Text(
+                  'Quantity: $quantity $unit',
+                  style: TextStyle(color: Colors.grey.shade600),
                 ),
-                Expanded(
-                  child: Text(
-                    'Price: \$${price.toStringAsFixed(2)}',
-                    style: TextStyle(color: Colors.grey.shade600),
-                  ),
+                Text(
+                  'Price: \$${price.toStringAsFixed(2)}',
+                  style: TextStyle(color: Colors.grey.shade600),
                 ),
-                Expanded(
-                  child: Text(
-                    'Total: \$${total.toStringAsFixed(2)}',
-                    style: const TextStyle(fontWeight: FontWeight.bold),
+                if (discountPercent > 0 || discountAmount > 0)
+                  Text(
+                    'Disc: ${discountPercent > 0 ? '$discountPercent%' : '\$$discountAmount'}',
+                    style: TextStyle(color: Colors.orange.shade700),
                   ),
+                if (taxPercent > 0 || taxAmount > 0)
+                  Text(
+                    'Tax: ${taxPercent > 0 ? '$taxPercent%' : '\$$taxAmount'}',
+                    style: TextStyle(color: Colors.red.shade700),
+                  ),
+                Text(
+                  'Total: \$${total.toStringAsFixed(2)}',
+                  style: const TextStyle(fontWeight: FontWeight.bold),
                 ),
               ],
             ),
@@ -400,31 +428,47 @@ class _AddPurchaseScreenState extends State<AddPurchaseScreen> {
   }
 
   double _calculateTotalAmount() {
-    return purchaseItems.fold(0.0, (sum, item) {
-      return sum + ((item['itemTotal'] ?? 0).toDouble());
+    double itemsTotal = purchaseItems.fold(0.0, (sum, item) {
+      return sum + (double.tryParse(item['itemTotal']?.toString() ?? '0') ?? 0.0);
     });
+    
+    double cartDiscountPercent = double.tryParse(_cartDiscountPercentController.text) ?? 0.0;
+    double cartDiscountAmount = double.tryParse(_cartDiscountAmountController.text) ?? 0.0;
+    
+    double discount = 0.0;
+    if (cartDiscountPercent > 0) {
+      discount = (itemsTotal * cartDiscountPercent / 100 * 100).roundToDouble() / 100;
+    } else if (cartDiscountAmount > 0) {
+      discount = cartDiscountAmount;
+    }
+    
+    if (discount > itemsTotal) {
+      discount = itemsTotal;
+    }
+    
+    return itemsTotal - discount;
   }
 
   /// SUBMIT - FIXED
   void _submit() {
     // Validation
     if (_referenceController.text.isEmpty) {
-      WarningSnackBar.show(context, message: "Please enter reference number");
+      WarningSnackBar.show(context, message: AppLocalizations.of(context).pleaseEnterReferenceNumber);
       return;
     }
 
     if (warehouseId == null) {
-      WarningSnackBar.show(context, message: "Please select a warehouse");
+      WarningSnackBar.show(context, message: AppLocalizations.of(context).pleaseSelectAWarehouse);
       return;
     }
 
     if (purchaseItems.isEmpty) {
-      WarningSnackBar.show(context, message: "Please add at least one item");
+      WarningSnackBar.show(context, message: AppLocalizations.of(context).pleaseAddAtLeastOneItem);
       return;
     }
 
     if (currentUserId.isEmpty) {
-      WarningSnackBar.show(context, message: "User not authenticated");
+      WarningSnackBar.show(context, message: AppLocalizations.of(context).userNotAuthenticated);
       return;
     }
 
@@ -442,6 +486,8 @@ class _AddPurchaseScreenState extends State<AddPurchaseScreen> {
       purchaseDate: "${now.year}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}",
       paymentTypeId: paymentTypeId,
       purchaseItems: purchaseItems,
+      totalDiscountPercent: double.tryParse(_cartDiscountPercentController.text),
+      totalDiscountAmount: double.tryParse(_cartDiscountAmountController.text),
       totalAmount: _calculateTotalAmount(),
     );
 
@@ -452,6 +498,9 @@ class _AddPurchaseScreenState extends State<AddPurchaseScreen> {
   @override
   void dispose() {
     _referenceController.dispose();
+    _cartDiscountPercentController.dispose();
+    _cartDiscountAmountController.dispose();
+
     super.dispose();
   }
 }
@@ -475,6 +524,27 @@ class _ProductDialogState extends State<_ProductDialog> {
   String? productUnit;
   double quantity = 1;
   double price = 0;
+  double discountPercent = 0;
+  double discountAmount = 0;
+  double taxPercent = 0;
+  double taxAmount = 0;
+  String? selectedTaxRateId;
+
+  double _round2(double v) => (v * 100).roundToDouble() / 100;
+
+  double _computeItemTotal() {
+    final subtotal = price * quantity;
+    double discount = discountPercent > 0
+        ? _round2(subtotal * discountPercent / 100)
+        : (discountAmount > 0 ? discountAmount : 0);
+    if (discount > subtotal) discount = subtotal;
+    final afterDiscount = subtotal - discount;
+    final tax = taxPercent > 0
+        ? _round2(afterDiscount * taxPercent / 100)
+        : (taxAmount > 0 ? taxAmount : 0);
+    return afterDiscount + tax;
+  }
+
 
   @override
   void initState() {
@@ -486,6 +556,10 @@ class _ProductDialogState extends State<_ProductDialog> {
       productUnit = widget.existingItem!['productUnit']?.toString();
       quantity = (widget.existingItem!['quantity'] as num).toDouble();
       price = (widget.existingItem!['purchasePrice'] as num).toDouble();
+      discountPercent = (widget.existingItem!['discountPercent'] as num?)?.toDouble() ?? 0.0;
+      discountAmount = (widget.existingItem!['discountAmount'] as num?)?.toDouble() ?? 0.0;
+      taxPercent = (widget.existingItem!['taxPercent'] as num?)?.toDouble() ?? 0.0;
+      taxAmount = (widget.existingItem!['taxAmount'] as num?)?.toDouble() ?? 0.0;
     }
   }
 
@@ -501,12 +575,12 @@ class _ProductDialogState extends State<_ProductDialog> {
 
         if (state is ProductError) {
           return AlertDialog(
-            title: const Text("Error"),
+            title: Text(AppLocalizations.of(context).error),
             content: Text(state.message),
             actions: [
               TextButton(
                 onPressed: () => Navigator.pop(context),
-                child: const Text("OK"),
+                child: Text(AppLocalizations.of(context).ok),
               ),
             ],
           );
@@ -517,12 +591,12 @@ class _ProductDialogState extends State<_ProductDialog> {
 
           if (products.isEmpty) {
             return AlertDialog(
-              title: const Text("No Products"),
-              content: const Text("No products available. Please add products first."),
+              title: Text(AppLocalizations.of(context).noProducts),
+              content: Text(AppLocalizations.of(context).noProductsAvailablePleaseAddProductsFirst),
               actions: [
                 TextButton(
                   onPressed: () => Navigator.pop(context),
-                  child: const Text("OK"),
+                  child: Text(AppLocalizations.of(context).ok),
                 ),
               ],
             );
@@ -548,7 +622,7 @@ class _ProductDialogState extends State<_ProductDialog> {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   DropDownInputField<String>(
-                    label: "Product *",
+                    label: AppLocalizations.of(context).product2,
                     value: productId,
                     items: products
                         .map((p) => DropdownMenuItem<String>(
@@ -571,19 +645,7 @@ class _ProductDialogState extends State<_ProductDialog> {
                   ),
                   const SizedBox(height: 16),
                   TextInputField(
-                    label: "Quantity *",
-                    keyboardType: TextInputType.number,
-                    hintText: quantity.toString(),
-                    onChanged: (v) {
-                      final parsed = double.tryParse(v) ?? 1.0;
-                      if (parsed > 0) {
-                        setState(() => quantity = parsed);
-                      }
-                    },
-                  ),
-                  const SizedBox(height: 16),
-                  TextInputField(
-                    label: "Price *",
+                    label: AppLocalizations.of(context).price2,
                     keyboardType: TextInputType.number,
                     hintText: price.toString(),
                     onChanged: (v) {
@@ -593,28 +655,118 @@ class _ProductDialogState extends State<_ProductDialog> {
                       }
                     },
                   ),
+                  const SizedBox(height: 16),
+                  TextInputField(
+                    label: AppLocalizations.of(context).discount,
+                    keyboardType: TextInputType.number,
+                    hintText: discountPercent.toString(),
+                    onChanged: (v) {
+                      final parsed = double.tryParse(v) ?? 0.0;
+                      setState(() => discountPercent = parsed >= 0 ? parsed : 0.0);
+                    },
+                  ),
+                  const SizedBox(height: 16),
+                  TextInputField(
+                    label: AppLocalizations.of(context).discountAmount,
+                    keyboardType: TextInputType.number,
+                    hintText: discountAmount.toString(),
+                    onChanged: (v) {
+                      final parsed = double.tryParse(v) ?? 0.0;
+                      setState(() => discountAmount = parsed >= 0 ? parsed : 0.0);
+                    },
+                  ),
+                  const SizedBox(height: 16),
+                  BlocBuilder<TaxRateBloc, TaxRateState>(
+                    builder: (context, state) {
+                      if (state is TaxRateLoaded) {
+                        return DropDownInputField<String>(
+                          label: AppLocalizations.of(context).taxRate,
+                          value: selectedTaxRateId,
+                          items: [
+                            DropdownMenuItem<String>(value: "", child: Text(AppLocalizations.of(context).noneManual)),
+                            ...state.taxRates.where((t) => !t.deleted).map((t) => DropdownMenuItem<String>(
+                              value: t.id,
+                              child: Text("${t.name} (${t.rate}%)"),
+                            )).toList()
+                          ],
+                          onChanged: (v) {
+                            setState(() {
+                              selectedTaxRateId = v == "" ? null : v;
+                              if (selectedTaxRateId != null) {
+                                final selected = state.taxRates.firstWhere((t) => t.id == v);
+                                taxPercent = selected.rate;
+                              } else {
+                                taxPercent = 0.0;
+                              }
+                            });
+                          },
+                        );
+                      } else if (state is TaxRateLoading) {
+                        return const Center(child: CircularProgressIndicator());
+                      }
+                      return const SizedBox.shrink();
+                    },
+                  ),
+                  const SizedBox(height: 16),
+                  TextInputField(
+                    label: AppLocalizations.of(context).taxManual,
+                    keyboardType: TextInputType.number,
+                    hintText: taxPercent.toString(),
+                    onChanged: (v) {
+                      final parsed = double.tryParse(v) ?? 0.0;
+                      setState(() {
+                        taxPercent = parsed >= 0 ? parsed : 0.0;
+                        selectedTaxRateId = null; // Clear dropdown selection
+                      });
+                    },
+                  ),
+                  const SizedBox(height: 16),
+                  TextInputField(
+                    label: AppLocalizations.of(context).taxAmount,
+                    keyboardType: TextInputType.number,
+                    hintText: taxAmount.toString(),
+                    onChanged: (v) {
+                      final parsed = double.tryParse(v) ?? 0.0;
+                      setState(() => taxAmount = parsed >= 0 ? parsed : 0.0);
+                    },
+                  ),
+                  const SizedBox(height: 16),
+                  Card(
+                    color: Colors.blue.shade50,
+                    child: Padding(
+                      padding: const EdgeInsets.all(12),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(AppLocalizations.of(context).itemTotal, style: TextStyle(fontWeight: FontWeight.bold)),
+                          Text("\$${_computeItemTotal().toStringAsFixed(2)}", style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+                        ],
+                      ),
+                    ),
+                  ),
+
                 ],
               ),
             ),
             actions: [
               TextButton(
                 onPressed: () => Navigator.pop(context),
-                child: const Text("Cancel"),
+                child: Text(AppLocalizations.of(context).cancel),
               ),
               ElevatedButton(
                 onPressed: () {
                   if (productId == null || productId!.isEmpty) {
-                    WarningSnackBar.show(context, message: "Please select a product");
+                    WarningSnackBar.show(context, message: AppLocalizations.of(context).pleaseSelectAProduct);
                     return;
                   }
 
                   if (quantity <= 0) {
-                    WarningSnackBar.show(context, message: "Quantity must be greater than 0");
+                    WarningSnackBar.show(context, message: AppLocalizations.of(context).quantityMustBeGreaterThan0);
                     return;
                   }
 
                   if (price < 0) {
-                    WarningSnackBar.show(context, message: "Price cannot be negative");
+                    WarningSnackBar.show(context, message: AppLocalizations.of(context).priceCannotBeNegative);
                     return;
                   }
 
@@ -625,12 +777,16 @@ class _ProductDialogState extends State<_ProductDialog> {
                     'productUnit': productUnit,
                     'quantity': quantity,
                     'purchasePrice': price,
-                    'itemTotal': quantity * price,
+                    'discountPercent': discountPercent,
+                    'discountAmount': discountAmount,
+                    'taxPercent': taxPercent,
+                    'taxAmount': taxAmount,
+                    'itemTotal': _computeItemTotal(),
                   });
 
                   Navigator.pop(context);
                 },
-                child: const Text("Save"),
+                child: Text(AppLocalizations.of(context).save),
               ),
             ],
           );

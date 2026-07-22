@@ -1,3 +1,4 @@
+import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../Bloc/WeightLess/WeightLessBloc.dart';
@@ -6,6 +7,7 @@ import '../../Bloc/WeightLess/WeightLessEvent.dart';
 import '../../Component/GlobalScaffold/GlobalScaffold.dart';
 import '../../Component/Cards/ViewCard.dart';
 import '../../Component/CircularIndicator/CustomCircularIndicator.dart';
+import '../../Component/Responsive/ResponsiveLayout.dart';
 import 'WeightLessDetailScreen.dart';
 
 class ViewWeightLessScreen extends StatefulWidget {
@@ -27,7 +29,7 @@ class _ViewWeightLessScreenState extends State<ViewWeightLessScreen> {
   @override
   Widget build(BuildContext context) {
     return GlobalScaffold(
-      title: "Weight Less Records",
+      title: AppLocalizations.of(context).weightLessRecords,
       body: BlocBuilder<WeightLessBloc, WeightLessState>(
         builder: (context, state) {
           if (state is WeightLessLoading) {
@@ -52,8 +54,7 @@ class _ViewWeightLessScreenState extends State<ViewWeightLessScreen> {
                         const Icon(Icons.info, size: 16, color: Colors.orange),
                         const SizedBox(width: 8),
                         Expanded(
-                          child: Text(
-                            "Showing deleted weight loss records",
+                          child: Text(AppLocalizations.of(context).showingDeletedWeightLossRecords,
                             style: TextStyle(
                               color: Colors.orange.shade800,
                               fontSize: 12,
@@ -68,40 +69,81 @@ class _ViewWeightLessScreenState extends State<ViewWeightLessScreen> {
                     onRefresh: () async {
                       context.read<WeightLessBloc>().add(LoadWeightLesses(showDeleted: _showDeleted));
                     },
-                    child: ListView.builder(
-                      padding: const EdgeInsets.all(16),
-                      itemCount: weightLesses.length,
-                      itemBuilder: (context, index) {
-                        final weightLess = weightLesses[index];
+                    child: ResponsiveLayout.isMobile(context)
+                        ? ListView.builder(
+                            padding: const EdgeInsets.all(16),
+                            itemCount: weightLesses.length,
+                            itemBuilder: (context, index) {
+                              final weightLess = weightLesses[index];
 
-                        // Calculate total weight loss
-                        final totalWeightLoss = weightLess.weightLessItems.fold(
-                          0.0,
-                              (sum, item) => sum + item.quantity,
-                        );
+                              // Calculate total weight loss
+                              final totalWeightLoss = weightLess.weightLessItems.fold(
+                                0.0,
+                                    (sum, item) => sum + item.quantity,
+                              );
 
-                        return ViewCard(
-                          title: "Purchase Id: ${weightLess.purchaseReference ?? 'N/A'}",
-                          subtitle: "Weight Loss Record",
-                          icon: Icons.scale_outlined,
-                          dateText: weightLess.createdDate ?? '',
-                          // amount: totalWeightLoss,
-                          // amountSuffix: "units",
-                          // isDeleted: weightLess.deleted,
-                          onTap: () async {
-                            await Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (_) => WeightLessDetailScreen(
-                                  weightLessId: weightLess.id,
-                                ),
-                              ),
-                            );
-                            context.read<WeightLessBloc>().add(LoadWeightLesses(showDeleted: _showDeleted));
-                          },
-                        );
-                      },
-                    ),
+                              return ViewCard(
+                                title: "Purchase Id: ${weightLess.purchaseReference ?? 'N/A'}",
+                                subtitle: AppLocalizations.of(context).weightLossRecord,
+                                icon: Icons.scale_outlined,
+                                dateText: weightLess.createdDate ?? '',
+                                // amount: totalWeightLoss,
+                                // amountSuffix: "units",
+                                // isDeleted: weightLess.deleted,
+                                onTap: () async {
+                                  await Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (_) => WeightLessDetailScreen(
+                                        weightLessId: weightLess.id,
+                                      ),
+                                    ),
+                                  );
+                                  context.read<WeightLessBloc>().add(LoadWeightLesses(showDeleted: _showDeleted));
+                                },
+                              );
+                            },
+                          )
+                        : GridView.builder(
+                            padding: const EdgeInsets.all(16),
+                            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                              crossAxisCount: ResponsiveLayout.isDesktop(context) ? 3 : 2,
+                              childAspectRatio: 2.2,
+                              crossAxisSpacing: 16,
+                              mainAxisSpacing: 16,
+                            ),
+                            itemCount: weightLesses.length,
+                            itemBuilder: (context, index) {
+                              final weightLess = weightLesses[index];
+
+                              // Calculate total weight loss
+                              final totalWeightLoss = weightLess.weightLessItems.fold(
+                                0.0,
+                                    (sum, item) => sum + item.quantity,
+                              );
+
+                              return ViewCard(
+                                title: "Purchase Id: ${weightLess.purchaseReference ?? 'N/A'}",
+                                subtitle: AppLocalizations.of(context).weightLossRecord,
+                                icon: Icons.scale_outlined,
+                                dateText: weightLess.createdDate ?? '',
+                                // amount: totalWeightLoss,
+                                // amountSuffix: "units",
+                                // isDeleted: weightLess.deleted,
+                                onTap: () async {
+                                  await Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (_) => WeightLessDetailScreen(
+                                        weightLessId: weightLess.id,
+                                      ),
+                                    ),
+                                  );
+                                  context.read<WeightLessBloc>().add(LoadWeightLesses(showDeleted: _showDeleted));
+                                },
+                              );
+                            },
+                          ),
                   ),
                 ),
               ],
@@ -117,8 +159,7 @@ class _ViewWeightLessScreenState extends State<ViewWeightLessScreen> {
                     color: Colors.red.shade300,
                   ),
                   const SizedBox(height: 16),
-                  Text(
-                    "Error Loading Weight Loss Records",
+                  Text(AppLocalizations.of(context).errorLoadingWeightLossRecords,
                     style: Theme.of(context).textTheme.titleMedium?.copyWith(
                       fontWeight: FontWeight.w600,
                     ),
@@ -134,15 +175,15 @@ class _ViewWeightLessScreenState extends State<ViewWeightLessScreen> {
                     onPressed: () {
                       context.read<WeightLessBloc>().add(LoadWeightLesses(showDeleted: _showDeleted));
                     },
-                    child: const Text("Retry"),
+                    child: Text(AppLocalizations.of(context).retry),
                   ),
                 ],
               ),
             );
           }
 
-          return const Center(
-            child: Text("No weight loss records available"),
+          return Center(
+            child: Text(AppLocalizations.of(context).noWeightLossRecordsAvailable),
           );
         },
       ),

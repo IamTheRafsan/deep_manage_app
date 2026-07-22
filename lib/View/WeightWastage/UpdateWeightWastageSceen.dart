@@ -1,3 +1,4 @@
+import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -59,7 +60,7 @@ class _UpdateWeightWastageScreenState extends State<UpdateWeightWastageScreen> {
   @override
   Widget build(BuildContext context) {
     return GlobalScaffold(
-      title: "Update Weight Wastage",
+      title: AppLocalizations.of(context).updateWeightWastage,
       body: BlocConsumer<WeightWastageBloc, WeightWastageState>(
         listener: (context, state) {
           if (state is WeightWastageLoadedSingle && !_initialDataLoaded) {
@@ -83,7 +84,7 @@ class _UpdateWeightWastageScreenState extends State<UpdateWeightWastageScreen> {
             _initialDataLoaded = true;
           }
           if (state is WeightWastageUpdated) {
-            SuccessSnackBar.show(context, message: "Weight Wastage Updated Successfully!");
+            SuccessSnackBar.show(context, message: AppLocalizations.of(context).weightWastageUpdatedSuccessfully2);
             Navigator.pop(context);
           }
           if (state is WeightWastageError) {
@@ -102,16 +103,16 @@ class _UpdateWeightWastageScreenState extends State<UpdateWeightWastageScreen> {
                 children: [
                   const Icon(Icons.block, size: 64, color: Colors.red),
                   const SizedBox(height: 16),
-                  Text("Weight Wastage is Deleted",
+                  Text(AppLocalizations.of(context).weightWastageIsDeleted,
                       style: Theme.of(context)
                           .textTheme
                           .titleLarge
                           ?.copyWith(color: Colors.red, fontWeight: FontWeight.w600)),
                   const SizedBox(height: 8),
-                  Text("This weight wastage record has been deleted and cannot be updated.",
+                  Text(AppLocalizations.of(context).thisWeightWastageRecordHasBeenDeletedAndCannotBeUpdated,
                       textAlign: TextAlign.center, style: TextStyle(color: Colors.grey[600])),
                   const SizedBox(height: 24),
-                  ElevatedButton(onPressed: () => Navigator.pop(context), child: const Text("Go Back")),
+                  ElevatedButton(onPressed: () => Navigator.pop(context), child: Text(AppLocalizations.of(context).goBack)),
                 ],
               ),
             );
@@ -137,7 +138,7 @@ class _UpdateWeightWastageScreenState extends State<UpdateWeightWastageScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text("Weight Wastage Information", style: AppText.SubHeadingText()),
+                    Text(AppLocalizations.of(context).weightWastageInformation, style: AppText.SubHeadingText()),
                     const SizedBox(height: 16),
 
                     // Purchase Info (read-only)
@@ -150,8 +151,7 @@ class _UpdateWeightWastageScreenState extends State<UpdateWeightWastageScreen> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const Text(
-                            "Purchase",
+                          Text(AppLocalizations.of(context).purchase,
                             style: TextStyle(
                               fontWeight: FontWeight.bold,
                               color: Colors.grey,
@@ -170,8 +170,8 @@ class _UpdateWeightWastageScreenState extends State<UpdateWeightWastageScreen> {
 
                     TextInputField(
                       controller: _reasonController,
-                      label: 'Reason *',
-                      hintText: 'Enter reason for weight wastage',
+                      label: AppLocalizations.of(context).reason2,
+                      hintText: AppLocalizations.of(context).enterReasonForWeightWastage,
                       maxLines: 3,
                     ),
 
@@ -181,7 +181,7 @@ class _UpdateWeightWastageScreenState extends State<UpdateWeightWastageScreen> {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text("Weight Wastage Items", style: AppText.SubHeadingText()),
+                        Text(AppLocalizations.of(context).weightWastageItems, style: AppText.SubHeadingText()),
                         IconButton(
                           onPressed: _selectedPurchase != null ? _addWeightWastageItem : null,
                           icon: Icon(Icons.add_circle_outline,
@@ -201,9 +201,8 @@ class _UpdateWeightWastageScreenState extends State<UpdateWeightWastageScreen> {
                           border: Border.all(color: Colors.grey.shade300),
                           borderRadius: BorderRadius.circular(8),
                         ),
-                        child: const Center(
-                          child: Text(
-                            "No items available in this purchase",
+                        child: Center(
+                          child: Text(AppLocalizations.of(context).noItemsAvailableInThisPurchase,
                             style: TextStyle(color: Colors.grey),
                           ),
                         ),
@@ -216,8 +215,7 @@ class _UpdateWeightWastageScreenState extends State<UpdateWeightWastageScreen> {
                           borderRadius: BorderRadius.circular(8),
                         ),
                         child: Center(
-                          child: Text(
-                            "No items added. Click the + button to add weight wastage items.",
+                          child: Text(AppLocalizations.of(context).noItemsAddedClickTheButtonToAddWeightWastageItems,
                             style: TextStyle(color: Colors.grey.shade600),
                           ),
                         ),
@@ -235,8 +233,7 @@ class _UpdateWeightWastageScreenState extends State<UpdateWeightWastageScreen> {
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              Text(
-                                "Total Items:",
+                              Text(AppLocalizations.of(context).totalItems2,
                                 style: TextStyle(
                                   fontWeight: FontWeight.bold,
                                   color: Colors.blue.shade800,
@@ -261,8 +258,7 @@ class _UpdateWeightWastageScreenState extends State<UpdateWeightWastageScreen> {
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              Text(
-                                "Total Weight Wastage:",
+                              Text(AppLocalizations.of(context).totalWeightWastage2,
                                 style: TextStyle(
                                   fontWeight: FontWeight.bold,
                                   color: Colors.orange.shade800,
@@ -395,8 +391,7 @@ class _UpdateWeightWastageScreenState extends State<UpdateWeightWastageScreen> {
             ],
             if (quantity > maxWastage) ...[
               const SizedBox(height: 4),
-              Text(
-                '⚠️ Wastage exceeds 30% of original quantity',
+              Text(AppLocalizations.of(context).wastageExceeds30OfOriginalQuantity,
                 style: TextStyle(
                   color: Colors.orange.shade800,
                   fontSize: 12,
@@ -452,7 +447,7 @@ class _UpdateWeightWastageScreenState extends State<UpdateWeightWastageScreen> {
 
   Future<void> _updateWeightWastage() async {
     if (_reasonController.text.isEmpty || _weightWastageItems.isEmpty || _currentUserId.isEmpty) {
-      WarningSnackBar.show(context, message: "Please complete all required fields");
+      WarningSnackBar.show(context, message: AppLocalizations.of(context).pleaseCompleteAllRequiredFields);
       return;
     }
 
@@ -575,7 +570,7 @@ class __WeightWastageItemDialogState extends State<_WeightWastageItemDialog> {
             // Product Selection
             if (availableItems.isNotEmpty)
               DropDownInputField<String>(
-                label: "Product *",
+                label: AppLocalizations.of(context).product2,
                 value: _selectedPurchaseItemId,
                 items: availableItems
                     .map((item) {
@@ -643,8 +638,7 @@ class __WeightWastageItemDialogState extends State<_WeightWastageItemDialog> {
               ),
 
             if (availableItems.isEmpty)
-              const Text(
-                "No items available from this purchase",
+              Text(AppLocalizations.of(context).noItemsAvailableFromThisPurchase,
                 style: TextStyle(color: Colors.red),
               ),
 
@@ -660,7 +654,7 @@ class __WeightWastageItemDialogState extends State<_WeightWastageItemDialog> {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  const Text("Original Quantity:"),
+                  Text(AppLocalizations.of(context).originalQuantity),
                   Text(
                     "${_originalQuantity.toStringAsFixed(2)} units",
                     style: const TextStyle(fontWeight: FontWeight.bold),
@@ -673,9 +667,9 @@ class __WeightWastageItemDialogState extends State<_WeightWastageItemDialog> {
 
             // Weight Wastage Input
             TextInputField(
-              label: "Weight Wastage *",
+              label: AppLocalizations.of(context).weightWastage2,
               keyboardType: TextInputType.number,
-              hintText: "Enter weight wastage amount",
+              hintText: AppLocalizations.of(context).enterWeightWastageAmount,
               onChanged: (v) {
                 final parsed = double.tryParse(v) ?? 0.0;
                 setState(() => _weightWastage = parsed);
@@ -700,8 +694,8 @@ class __WeightWastageItemDialogState extends State<_WeightWastageItemDialog> {
             // Item-specific reason
             TextInputField(
               controller: _itemReasonController,
-              label: "Item Reason (Optional)",
-              hintText: "Reason for this specific item's weight wastage",
+              label: AppLocalizations.of(context).itemReasonOptional,
+              hintText: AppLocalizations.of(context).reasonForThisSpecificItemSWeightWastage,
               maxLines: 2,
             ),
           ],
@@ -710,17 +704,17 @@ class __WeightWastageItemDialogState extends State<_WeightWastageItemDialog> {
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(context),
-          child: const Text("Cancel"),
+          child: Text(AppLocalizations.of(context).cancel),
         ),
         ElevatedButton(
           onPressed: () {
             if (_selectedPurchaseItemId == null || _selectedPurchaseItemId!.isEmpty) {
-              WarningSnackBar.show(context, message: "Please select a product");
+              WarningSnackBar.show(context, message: AppLocalizations.of(context).pleaseSelectAProduct);
               return;
             }
 
             if (_weightWastage <= 0) {
-              WarningSnackBar.show(context, message: "Weight wastage must be greater than 0");
+              WarningSnackBar.show(context, message: AppLocalizations.of(context).weightWastageMustBeGreaterThan0);
               return;
             }
 
@@ -732,7 +726,7 @@ class __WeightWastageItemDialogState extends State<_WeightWastageItemDialog> {
 
             if (_weightWastage > _originalQuantity) {
               WarningSnackBar.show(context,
-                  message: "Weight wastage cannot exceed original quantity");
+                  message: AppLocalizations.of(context).weightWastageCannotExceedOriginalQuantity);
               return;
             }
 
@@ -747,7 +741,7 @@ class __WeightWastageItemDialogState extends State<_WeightWastageItemDialog> {
 
             Navigator.pop(context);
           },
-          child: const Text("Save"),
+          child: Text(AppLocalizations.of(context).save),
         ),
       ],
     );

@@ -1,20 +1,22 @@
+abstract class UserEvent {}
 
-abstract class UserEvent{}
-
-class LoadUser extends UserEvent {}
+class LoadUser extends UserEvent {
+  final String? searchQuery;
+  final bool showDeleted;
+  LoadUser({this.searchQuery, this.showDeleted = false});
+}
 
 class LoadUserById extends UserEvent {
   final String userId;
   LoadUserById(this.userId);
 }
 
-class CreateUser extends UserEvent{
+class CreateUser extends UserEvent {
   final Map<String, dynamic> data;
   CreateUser(this.data);
-
 }
 
-class DeleteUser extends UserEvent{
+class DeleteUser extends UserEvent {
   final String userId;
   DeleteUser(this.userId);
 }

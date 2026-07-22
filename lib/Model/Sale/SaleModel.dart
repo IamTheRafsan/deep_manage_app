@@ -13,7 +13,11 @@ class SaleModel {
   final String? paymentTypeId;
   final String? paymentTypeName;
   final List<Map<String, dynamic>> saleItems;
+  final String? paymentStatus;
+  final double? paidAmount;
   final double? totalAmount;
+  final double? totalDiscountPercent;
+  final double? totalDiscountAmount;
   final String? createdDate;
   final String? createdTime;
   final String? createdById;
@@ -38,7 +42,11 @@ class SaleModel {
     this.paymentTypeId,
     this.paymentTypeName,
     required this.saleItems,
+    this.paymentStatus,
+    this.paidAmount,
     this.totalAmount,
+    this.totalDiscountPercent,
+    this.totalDiscountAmount,
     this.createdDate,
     this.createdTime,
     this.createdById,
@@ -89,6 +97,10 @@ class SaleModel {
             (item['price'] ?? 0).toString(),
           ) ??
               0.0,
+          'discountPercent': double.tryParse((item['discountPercent'] ?? 0).toString()) ?? 0.0,
+          'discountAmount': double.tryParse((item['discountAmount'] ?? 0).toString()) ?? 0.0,
+          'taxPercent': double.tryParse((item['taxPercent'] ?? 0).toString()) ?? 0.0,
+          'taxAmount': double.tryParse((item['taxAmount'] ?? 0).toString()) ?? 0.0,
 
           'itemTotal':
           double.tryParse(
@@ -150,12 +162,15 @@ class SaleModel {
       paymentTypeId: paymentTypeId,
       paymentTypeName: paymentTypeName,
       saleItems: items,
-
+      paymentStatus: json['paymentStatus']?.toString(),
+      paidAmount: double.tryParse((json['paidAmount'] ?? 0).toString()) ?? 0.0,
       totalAmount:
       double.tryParse(
         (json['totalAmount'] ?? 0).toString(),
       ) ??
           0.0,
+      totalDiscountPercent: double.tryParse((json['totalDiscountPercent'] ?? 0).toString()),
+      totalDiscountAmount: double.tryParse((json['totalDiscountAmount'] ?? 0).toString()),
 
       createdDate: json['created_date']?.toString(),
       createdTime: json['created_time']?.toString(),
@@ -182,8 +197,11 @@ class SaleModel {
         'paymentType': int.tryParse(paymentTypeId!),
 
       'saleItem': saleItems,
-
+      if (paymentStatus != null) 'paymentStatus': paymentStatus,
+      'paidAmount': paidAmount,
       'totalAmount': totalAmount,
+      'totalDiscountPercent': totalDiscountPercent,
+      'totalDiscountAmount': totalDiscountAmount,
 
       if (createdDate != null) 'created_date': createdDate,
       if (createdTime != null) 'created_time': createdTime,
@@ -213,6 +231,12 @@ class SaleModel {
       if (paymentTypeId != null)
         'paymentType': int.tryParse(paymentTypeId!),
 
+      if (paymentStatus != null) 'paymentStatus': paymentStatus,
+      'paidAmount': paidAmount ?? 0.0,
+
+      if (totalDiscountPercent != null) 'totalDiscountPercent': totalDiscountPercent,
+      if (totalDiscountAmount != null) 'totalDiscountAmount': totalDiscountAmount,
+
       'saleItem': saleItems.map((item) {
         return {
           'product': {
@@ -225,6 +249,11 @@ class SaleModel {
           'price': item['salePrice'] ?? 0.0,
 
           'quantity': item['quantity'] ?? 0.0,
+          'discountPercent': item['discountPercent'] ?? 0.0,
+          'discountAmount': item['discountAmount'] ?? 0.0,
+          'taxPercent': item['taxPercent'] ?? 0.0,
+          'taxAmount': item['taxAmount'] ?? 0.0,
+          'itemTotal': item['itemTotal'] ?? 0.0,
         };
       }).toList(),
     };

@@ -1,3 +1,4 @@
+import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../Bloc/User/UserBloc.dart';
@@ -76,7 +77,7 @@ class _UpdateUserScreenState extends State<UpdateUserScreen> {
   @override
   Widget build(BuildContext context) {
     return GlobalScaffold(
-      title: "Update User",
+      title: AppLocalizations.of(context).updateUser,
       body: MultiBlocListener(
         listeners: [
           BlocListener<UserBloc, UserState>(
@@ -101,7 +102,7 @@ class _UpdateUserScreenState extends State<UpdateUserScreen> {
               }
 
               if (state is UserUpdated) {
-                SuccessSnackBar.show(context, message: "User Updated Successfully!");
+                SuccessSnackBar.show(context, message: AppLocalizations.of(context).userUpdatedSuccessfully2);
                 Navigator.pop(context);
               }
 
@@ -131,7 +132,7 @@ class _UpdateUserScreenState extends State<UpdateUserScreen> {
                 setState(() {
                   _loadingRoles = false;
                 });
-                WarningSnackBar.show(context, message: "Failed to load roles");
+                WarningSnackBar.show(context, message: AppLocalizations.of(context).failedToLoadRoles);
               }
             },
           ),
@@ -139,14 +140,13 @@ class _UpdateUserScreenState extends State<UpdateUserScreen> {
         child: Builder(
           builder: (context) {
             if (!_isUserLoaded || _loadingRoles) {
-              return const Center(
+              return Center(
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     CircularProgressIndicator(),
                     SizedBox(height: 16),
-                    Text(
-                      "Loading user data...",
+                    Text(AppLocalizations.of(context).loadingUserData,
                       style: TextStyle(
                         fontSize: 16,
                         color: Colors.grey,
@@ -162,8 +162,7 @@ class _UpdateUserScreenState extends State<UpdateUserScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    "Personal Information",
+                  Text(AppLocalizations.of(context).personalInformation,
                     style: AppText.SubHeadingText(),
                   ),
                   const SizedBox(height: 16),
@@ -173,14 +172,14 @@ class _UpdateUserScreenState extends State<UpdateUserScreen> {
                       Expanded(
                         child: TextInputField(
                           controller: _firstNameController,
-                          label: 'First Name *',
+                          label: AppLocalizations.of(context).firstName,
                         ),
                       ),
                       const SizedBox(width: 12),
                       Expanded(
                         child: TextInputField(
                           controller: _lastNameController,
-                          label: 'Last Name *',
+                          label: AppLocalizations.of(context).lastName,
                         ),
                       ),
                     ],
@@ -189,14 +188,14 @@ class _UpdateUserScreenState extends State<UpdateUserScreen> {
 
                   TextInputField(
                     controller: _emailController,
-                    label: 'Email *',
+                    label: AppLocalizations.of(context).email2,
                     keyboardType: TextInputType.emailAddress,
                   ),
                   const SizedBox(height: 16),
 
                   TextInputField(
                     controller: _mobileController,
-                    label: 'Mobile Number *',
+                    label: AppLocalizations.of(context).mobileNumber,
                     keyboardType: TextInputType.phone,
                   ),
                   const SizedBox(height: 16),
@@ -204,15 +203,14 @@ class _UpdateUserScreenState extends State<UpdateUserScreen> {
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
-                        'Gender *',
+                      Text(AppLocalizations.of(context).gender2,
                         style: AppText.BodyText(),
                       ),
                       const SizedBox(height: 8),
                       Container(
                         child: DropDownInputField<String>(
                           value: _selectedGender,
-                          label: 'Gender *',
+                          label: AppLocalizations.of(context).gender2,
                           items: genderMenuItems,
                           onChanged: (String? newValue) {
                             setState(() {
@@ -232,8 +230,7 @@ class _UpdateUserScreenState extends State<UpdateUserScreen> {
 
                   const SizedBox(height: 24),
 
-                  Text(
-                    "Address Information",
+                  Text(AppLocalizations.of(context).addressInformation,
                     style: AppText.SubHeadingText(),
                   ),
                   const SizedBox(height: 16),
@@ -243,7 +240,7 @@ class _UpdateUserScreenState extends State<UpdateUserScreen> {
                     children: [
                       DropDownInputField(
                         value: _selectedCountry,
-                        label: "Country",
+                        label: AppLocalizations.of(context).country,
                         items: countryItems,
                         onChanged: (String? newValue){
                           setState(() {
@@ -263,20 +260,19 @@ class _UpdateUserScreenState extends State<UpdateUserScreen> {
 
                   TextInputField(
                     controller: _cityController,
-                    label: 'City *',
+                    label: AppLocalizations.of(context).city2,
                   ),
                   const SizedBox(height: 16),
 
                   TextInputField(
                     controller: _addressController,
-                    label: 'Address *',
+                    label: AppLocalizations.of(context).address2,
                     maxLines: 2,
                   ),
 
                   const SizedBox(height: 24),
 
-                  Text(
-                    "Role Assignment",
+                  Text(AppLocalizations.of(context).roleAssignment,
                     style: AppText.SubHeadingText(),
                   ),
                   const SizedBox(height: 16),
@@ -362,8 +358,7 @@ class _UpdateUserScreenState extends State<UpdateUserScreen> {
     }
 
     if (_availableRoles.isEmpty) {
-      return const Text(
-        "No roles available",
+      return Text(AppLocalizations.of(context).noRolesAvailable,
         style: TextStyle(color: Colors.grey),
       );
     }
@@ -375,8 +370,7 @@ class _UpdateUserScreenState extends State<UpdateUserScreen> {
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
-                "Selected Roles:",
+              Text(AppLocalizations.of(context).selectedRoles,
                 style: TextStyle(
                   fontWeight: FontWeight.bold,
                   color: Colors.grey[700],
@@ -406,7 +400,7 @@ class _UpdateUserScreenState extends State<UpdateUserScreen> {
           ),
         DropDownInputField<String>(
           value: null,
-          label: "Select Role",
+          label: AppLocalizations.of(context).selectRole,
           items: _availableRoles.map((role) {
             return DropdownMenuItem<String>(
               value: role.role_id,
@@ -435,8 +429,7 @@ class _UpdateUserScreenState extends State<UpdateUserScreen> {
           },
         ),
         const SizedBox(height: 8),
-        Text(
-          "Tip: Select roles from dropdown to assign to user",
+        Text(AppLocalizations.of(context).tipSelectRolesFromDropdownToAssignToUser,
           style: TextStyle(
             fontSize: 12,
             color: Colors.grey[600],
@@ -452,25 +445,25 @@ class _UpdateUserScreenState extends State<UpdateUserScreen> {
         _lastNameController.text.isEmpty ||
         _emailController.text.isEmpty ||
         _mobileController.text.isEmpty) {
-      WarningSnackBar.show(context, message: "Please fill all required fields");
+      WarningSnackBar.show(context, message: AppLocalizations.of(context).pleaseFillAllRequiredFields);
       return;
     }
 
     if (!_emailController.text.contains('@')) {
-      WarningSnackBar.show(context, message: "Please enter a valid email");
+      WarningSnackBar.show(context, message: AppLocalizations.of(context).pleaseEnterAValidEmail);
       return;
     }
 
     if (_selectedRoleIds.isEmpty) {
-      WarningSnackBar.show(context, message: "Please select at least one role");
+      WarningSnackBar.show(context, message: AppLocalizations.of(context).pleaseSelectAtLeastOneRole);
       return;
     }
 
     setState(() => _isLoading = true);
 
-    final mobileNumber = int.tryParse(_mobileController.text.trim());
-    if (mobileNumber == null) {
-      WarningSnackBar.show(context, message: "Please enter a valid mobile number");
+    final mobileNumber = _mobileController.text.trim();
+    if (mobileNumber.isEmpty) {
+      WarningSnackBar.show(context, message: AppLocalizations.of(context).pleaseEnterAValidMobileNumber);
       setState(() => _isLoading = false);
       return;
     }

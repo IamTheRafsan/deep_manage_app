@@ -1,3 +1,4 @@
+import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:deep_manage_app/Component/SafeArea/DetailScreenSafeArea.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -38,7 +39,7 @@ class _WeightWastageDetailScreenState extends State<WeightWastageDetailScreen> {
   @override
   Widget build(BuildContext context) {
     return GlobalScaffold(
-      title: "Weight Wastage Details",
+      title: AppLocalizations.of(context).weightWastageDetails,
       onBackPressed: () {
         final weightWastageBloc = context.read<WeightWastageBloc>();
         Navigator.of(context).pop();
@@ -47,18 +48,18 @@ class _WeightWastageDetailScreenState extends State<WeightWastageDetailScreen> {
       body: BlocConsumer<WeightWastageBloc, WeightWastageState>(
         listener: (context, state) {
           if (state is WeightWastageDeleted) {
-            SuccessSnackBar.show(context, message: "Weight Wastage Deleted Successfully!");
+            SuccessSnackBar.show(context, message: AppLocalizations.of(context).weightWastageDeletedSuccessfully);
             context.read<WeightWastageBloc>().add(LoadWeightWastages());
             Navigator.pop(context);
           }
 
           if (state is WeightWastageRestored) {
-            SuccessSnackBar.show(context, message: "Weight Wastage Restored Successfully!");
+            SuccessSnackBar.show(context, message: AppLocalizations.of(context).weightWastageRestoredSuccessfully);
             context.read<WeightWastageBloc>().add(LoadWeightWastageById(widget.weightWastageId));
           }
 
           if (state is WeightWastageUpdated) {
-            SuccessSnackBar.show(context, message: "Weight Wastage Updated Successfully");
+            SuccessSnackBar.show(context, message: AppLocalizations.of(context).weightWastageUpdatedSuccessfully);
             context.read<WeightWastageBloc>().add(LoadWeightWastageById(widget.weightWastageId));
           }
 
@@ -158,8 +159,7 @@ class _WeightWastageDetailScreenState extends State<WeightWastageDetailScreen> {
                                                 children: [
                                                   Icon(Icons.delete, size: 14, color: Colors.red.shade800),
                                                   const SizedBox(width: 4),
-                                                  Text(
-                                                    "DELETED",
+                                                  Text(AppLocalizations.of(context).deleted,
                                                     style: TextStyle(
                                                       color: Colors.red.shade800,
                                                       fontSize: 12,
@@ -189,16 +189,14 @@ class _WeightWastageDetailScreenState extends State<WeightWastageDetailScreen> {
                               padding: const EdgeInsets.all(16),
                               child: Column(
                                 children: [
-                                  SingleChildScrollView(
-                                    scrollDirection: Axis.horizontal,
-                                    child: Row(
+                                  Row(
                                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                       children: [
-                                        Column(
+                                        Expanded(
+                                          child: Column(
                                           crossAxisAlignment: CrossAxisAlignment.start,
                                           children: [
-                                            Text(
-                                              "Total Items",
+                                            Text(AppLocalizations.of(context).totalItems,
                                               style: TextStyle(
                                                 color: Colors.grey.shade600,
                                                 fontSize: 14,
@@ -214,11 +212,12 @@ class _WeightWastageDetailScreenState extends State<WeightWastageDetailScreen> {
                                             ),
                                           ],
                                         ),
-                                        Column(
+                                        ),
+                                        Expanded(
+                                          child: Column(
                                           crossAxisAlignment: CrossAxisAlignment.center,
                                           children: [
-                                            Text(
-                                              "Total Weight Wastage",
+                                            Text(AppLocalizations.of(context).totalWeightWastage,
                                               style: TextStyle(
                                                 color: Colors.grey.shade600,
                                                 fontSize: 14,
@@ -235,11 +234,12 @@ class _WeightWastageDetailScreenState extends State<WeightWastageDetailScreen> {
                                             ),
                                           ],
                                         ),
-                                        Column(
+                                        ),
+                                        Expanded(
+                                          child: Column(
                                           crossAxisAlignment: CrossAxisAlignment.end,
                                           children: [
-                                            Text(
-                                              "Percentage Wastage",
+                                            Text(AppLocalizations.of(context).percentageWastage,
                                               style: TextStyle(
                                                 color: Colors.grey.shade600,
                                                 fontSize: 14,
@@ -256,17 +256,16 @@ class _WeightWastageDetailScreenState extends State<WeightWastageDetailScreen> {
                                             ),
                                           ],
                                         ),
+                                        ),
                                       ],
                                     ),
-                                  ),
                                   if (totalOriginalQuantity > 0) ...[
                                     const SizedBox(height: 12),
                                     Divider(color: Colors.grey.shade300),
                                     Row(
                                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                       children: [
-                                        Text(
-                                          "Total Original Quantity:",
+                                        Text(AppLocalizations.of(context).totalOriginalQuantity,
                                           style: TextStyle(
                                             color: Colors.grey.shade600,
                                             fontSize: 14,
@@ -290,37 +289,35 @@ class _WeightWastageDetailScreenState extends State<WeightWastageDetailScreen> {
                           const SizedBox(height: 28),
 
                           // Weight Wastage Information
-                          Text(
-                            "Weight Wastage Information",
+                          Text(AppLocalizations.of(context).weightWastageInformation,
                             style: AppText.SubHeadingText(),
                           ),
                           const SizedBox(height: 16),
 
                           InfoCard(
                             icon: Icons.shopping_cart_outlined,
-                            title: "Purchase Reference",
+                            title: AppLocalizations.of(context).purchaseReference,
                             value: weightWastage.purchaseReference ?? "N/A",
                           ),
                           const SizedBox(height: 12),
 
                           InfoCard(
                             icon: Icons.person_outline,
-                            title: "Recorded By",
+                            title: AppLocalizations.of(context).recordedBy,
                             value: weightWastage.userName ?? "N/A",
                           ),
                           const SizedBox(height: 12),
 
                           InfoCard(
                             icon: Icons.description_outlined,
-                            title: "Reason",
+                            title: AppLocalizations.of(context).reason,
                             value: weightWastage.reason,
                           ),
 
                           const SizedBox(height: 28),
 
                           // Weight Wastage Items
-                          Text(
-                            "Weight Wastage Items",
+                          Text(AppLocalizations.of(context).weightWastageItems,
                             style: AppText.SubHeadingText(),
                           ),
                           const SizedBox(height: 16),
@@ -333,8 +330,7 @@ class _WeightWastageDetailScreenState extends State<WeightWastageDetailScreen> {
                                 borderRadius: BorderRadius.circular(8),
                               ),
                               child: Center(
-                                child: Text(
-                                  "No weight wastage items found",
+                                child: Text(AppLocalizations.of(context).noWeightWastageItemsFound,
                                   style: TextStyle(color: Colors.grey.shade600),
                                 ),
                               ),
@@ -465,8 +461,7 @@ class _WeightWastageDetailScreenState extends State<WeightWastageDetailScreen> {
                                             Column(
                                               crossAxisAlignment: CrossAxisAlignment.start,
                                               children: [
-                                                Text(
-                                                  'Original',
+                                                Text(AppLocalizations.of(context).original,
                                                   style: TextStyle(
                                                     color: Colors.grey.shade600,
                                                     fontSize: 12,
@@ -481,8 +476,7 @@ class _WeightWastageDetailScreenState extends State<WeightWastageDetailScreen> {
                                             Column(
                                               crossAxisAlignment: CrossAxisAlignment.center,
                                               children: [
-                                                Text(
-                                                  'Weight Wastage',
+                                                Text(AppLocalizations.of(context).weightWastage,
                                                   style: TextStyle(
                                                     color: Colors.grey.shade600,
                                                     fontSize: 12,
@@ -500,8 +494,7 @@ class _WeightWastageDetailScreenState extends State<WeightWastageDetailScreen> {
                                             Column(
                                               crossAxisAlignment: CrossAxisAlignment.end,
                                               children: [
-                                                Text(
-                                                  'Remaining',
+                                                Text(AppLocalizations.of(context).remaining,
                                                   style: TextStyle(
                                                     color: Colors.grey.shade600,
                                                     fontSize: 12,
@@ -554,8 +547,7 @@ class _WeightWastageDetailScreenState extends State<WeightWastageDetailScreen> {
                           const SizedBox(height: 28),
 
                           // Audit Information
-                          Text(
-                            "Audit Information",
+                          Text(AppLocalizations.of(context).auditInformation,
                             style: AppText.SubHeadingText(),
                           ),
                           const SizedBox(height: 16),
@@ -563,7 +555,7 @@ class _WeightWastageDetailScreenState extends State<WeightWastageDetailScreen> {
                           if (weightWastage.createdDate != null)
                             InfoCard(
                               icon: Icons.calendar_today_outlined,
-                              title: "Created Date",
+                              title: AppLocalizations.of(context).createdDate,
                               value: "${weightWastage.createdDate ?? 'N/A'} ${weightWastage.createdTime != null ? 'at ${weightWastage.createdTime}' : ''}",
                             ),
 
@@ -573,7 +565,7 @@ class _WeightWastageDetailScreenState extends State<WeightWastageDetailScreen> {
                                 const SizedBox(height: 12),
                                 InfoCard(
                                   icon: Icons.update_outlined,
-                                  title: "Last Updated",
+                                  title: AppLocalizations.of(context).lastUpdated,
                                   value: "${weightWastage.updatedDate} ${weightWastage.updatedTime != null ? 'at ${weightWastage.updatedTime}' : ''}",
                                 ),
                               ],
@@ -586,7 +578,7 @@ class _WeightWastageDetailScreenState extends State<WeightWastageDetailScreen> {
                                 const SizedBox(height: 12),
                                 InfoCard(
                                   icon: Icons.delete_outline,
-                                  title: "Deleted",
+                                  title: AppLocalizations.of(context).deleted2,
                                   value: "${weightWastage.deletedDate ?? 'N/A'} ${weightWastage.deletedTime != null ? 'at ${weightWastage.deletedTime}' : ''}",
                                 ),
                               ],
@@ -607,15 +599,14 @@ class _WeightWastageDetailScreenState extends State<WeightWastageDetailScreen> {
                               showDialog(
                                 context: context,
                                 builder: (context) => AlertDialog(
-                                  title: const Text("Delete Weight Wastage"),
-                                  content: const Text(
-                                    "Are you sure you want to delete this weight wastage record? "
-                                        "This action cannot be undone.",
+                                  title: Text(AppLocalizations.of(context).deleteWeightWastage),
+                                  content: Text(
+                                    "${AppLocalizations.of(context).areYouSureYouWantToDeleteThisWeightWastageRecord} ${AppLocalizations.of(context).thisActionCannotBeUndone}",
                                   ),
                                   actions: [
                                     TextButton(
                                       onPressed: () => Navigator.pop(context),
-                                      child: const Text("Cancel"),
+                                      child: Text(AppLocalizations.of(context).cancel),
                                     ),
                                     ElevatedButton(
                                       style: ElevatedButton.styleFrom(
@@ -626,7 +617,7 @@ class _WeightWastageDetailScreenState extends State<WeightWastageDetailScreen> {
                                         context.read<WeightWastageBloc>()
                                             .add(DeleteWeightWastage(weightWastage.id));
                                       },
-                                      child: const Text("Delete", style: TextStyle(color: Colors.white)),
+                                      child: Text(AppLocalizations.of(context).delete, style: TextStyle(color: Colors.white)),
                                     ),
                                   ],
                                 ),
@@ -668,8 +659,7 @@ class _WeightWastageDetailScreenState extends State<WeightWastageDetailScreen> {
                     color: Colors.red.shade300,
                   ),
                   const SizedBox(height: 16),
-                  Text(
-                    "Error Loading Weight Wastage",
+                  Text(AppLocalizations.of(context).errorLoadingWeightWastage,
                     style: Theme.of(context).textTheme.titleMedium?.copyWith(
                       fontWeight: FontWeight.w600,
                     ),
@@ -685,15 +675,15 @@ class _WeightWastageDetailScreenState extends State<WeightWastageDetailScreen> {
                     onPressed: () {
                       context.read<WeightWastageBloc>().add(LoadWeightWastageById(widget.weightWastageId));
                     },
-                    child: const Text("Retry"),
+                    child: Text(AppLocalizations.of(context).retry),
                   ),
                 ],
               ),
             );
           }
 
-          return const Center(
-            child: Text("No weight wastage information available"),
+          return Center(
+            child: Text(AppLocalizations.of(context).noWeightWastageInformationAvailable),
           );
         },
       ),

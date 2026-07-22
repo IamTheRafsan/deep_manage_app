@@ -1,3 +1,4 @@
+import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../Bloc/Brand/BrandBloc.dart';
@@ -32,7 +33,7 @@ class _BrandDetailScreenState extends State<BrandDetailScreen> {
   @override
   Widget build(BuildContext context) {
     return GlobalScaffold(
-      title: "Brand Details",
+      title: AppLocalizations.of(context).brandDetails,
       onBackPressed: () {
         final brandBloc = context.read<BrandBloc>();
         Navigator.of(context).pop();
@@ -41,13 +42,13 @@ class _BrandDetailScreenState extends State<BrandDetailScreen> {
       body: BlocConsumer<BrandBloc, BrandState>(
         listener: (context, state) {
           if (state is BrandDeleted) {
-            SuccessSnackBar.show(context, message: "Brand Deleted Successfully!");
+            SuccessSnackBar.show(context, message: AppLocalizations.of(context).brandDeletedSuccessfully);
             context.read<BrandBloc>().add(LoadBrand());
             Navigator.pop(context);
           }
 
           if (state is BrandUpdated) {
-            SuccessSnackBar.show(context, message: "Brand Updated Successfully");
+            SuccessSnackBar.show(context, message: AppLocalizations.of(context).brandUpdatedSuccessfully);
             context.read<BrandBloc>().add(LoadBrandById(widget.brandId));
           }
 
@@ -135,29 +136,28 @@ class _BrandDetailScreenState extends State<BrandDetailScreen> {
                   const SizedBox(height: 28),
 
                   // Brand Information Section
-                  Text(
-                    "Brand Information",
+                  Text(AppLocalizations.of(context).brandInformation,
                     style: AppText.SubHeadingText(),
                   ),
                   const SizedBox(height: 16),
 
                   InfoCard(
                     icon: Icons.code_outlined,
-                    title: "Brand Code",
+                    title: AppLocalizations.of(context).brandCode,
                     value: brand.code,
                   ),
                   const SizedBox(height: 12),
 
                   InfoCard(
                     icon: Icons.calendar_today_outlined,
-                    title: "Created Date",
+                    title: AppLocalizations.of(context).createdDate,
                     value: "${brand.created_date} at ${brand.created_time}",
                   ),
                   const SizedBox(height: 12),
 
                   InfoCard(
                     icon: Icons.update_outlined,
-                    title: "Last Updated",
+                    title: AppLocalizations.of(context).lastUpdated,
                     value: "${brand.updated_date} at ${brand.updated_time}",
                   ),
 
@@ -210,8 +210,7 @@ class _BrandDetailScreenState extends State<BrandDetailScreen> {
                     color: Colors.red.shade300,
                   ),
                   const SizedBox(height: 16),
-                  Text(
-                    "Error Loading Brand",
+                  Text(AppLocalizations.of(context).errorLoadingBrand,
                     style: Theme.of(context).textTheme.titleMedium?.copyWith(
                       fontWeight: FontWeight.w600,
                     ),
@@ -227,15 +226,15 @@ class _BrandDetailScreenState extends State<BrandDetailScreen> {
                     onPressed: () {
                       context.read<BrandBloc>().add(LoadBrandById(widget.brandId));
                     },
-                    child: const Text("Retry"),
+                    child: Text(AppLocalizations.of(context).retry),
                   ),
                 ],
               ),
             );
           }
 
-          return const Center(
-            child: Text("No brand information available"),
+          return Center(
+            child: Text(AppLocalizations.of(context).noBrandInformationAvailable),
           );
         },
       ),

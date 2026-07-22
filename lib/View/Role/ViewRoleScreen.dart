@@ -1,3 +1,4 @@
+import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:deep_manage_app/Component/Cards/RoleCard.dart';
 import 'package:deep_manage_app/Styles/AppText.dart';
 import 'package:flutter/material.dart';
@@ -9,6 +10,7 @@ import '../../Model/RoleModel/RoleModel.dart';
 import '../../Styles/Color.dart';
 import 'RoleDetailScreen.dart';
 import '../../Component/GlobalScaffold/GlobalScaffold.dart';
+import '../../Component/Responsive/ResponsiveLayout.dart';
 
 class ViewRoleScreen extends StatefulWidget {
   const ViewRoleScreen({super.key});
@@ -27,7 +29,7 @@ class _ViewRoleScreenState extends State<ViewRoleScreen> {
   @override
   Widget build(BuildContext context) {
     return GlobalScaffold(
-      title: "Roles",
+      title: AppLocalizations.of(context).roles,
       body: BlocBuilder<RoleBloc, RoleState>(
         builder: (context, state) {
           if (state is RoleLoading) {
@@ -48,26 +50,53 @@ class _ViewRoleScreenState extends State<ViewRoleScreen> {
               onRefresh: () async {
                 context.read<RoleBloc>().add(LoadRoles());
               },
-              child: ListView.builder(
-                padding: const EdgeInsets.all(16),
-                itemCount: roles.length,
-                itemBuilder: (context, index) {
-                  final role = roles[index];
-                  return RoleCard(
-                    role: role,
-                    onTap: () async {
-                      await Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => RoleDetailScreen(roleId: role.role_id),
-                        ),
-                      );
-                      context.read<RoleBloc>().add(LoadRoles());
-                    },
-                  );
+              child: ResponsiveLayout.isMobile(context)
+                  ? ListView.builder(
+                      padding: const EdgeInsets.all(16),
+                      itemCount: roles.length,
+                      itemBuilder: (context, index) {
+                        final role = roles[index];
+                        return RoleCard(
+                          role: role,
+                          onTap: () async {
+                            await Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (_) => RoleDetailScreen(roleId: role.role_id),
+                              ),
+                            );
+                            context.read<RoleBloc>().add(LoadRoles());
+                          },
+                        );
 
-                },
-              ),
+                      },
+                    )
+                  : GridView.builder(
+                      padding: const EdgeInsets.all(16),
+                      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                        crossAxisCount: ResponsiveLayout.isDesktop(context) ? 3 : 2,
+                        childAspectRatio: 2.5,
+                        crossAxisSpacing: 16,
+                        mainAxisSpacing: 16,
+                      ),
+                      itemCount: roles.length,
+                      itemBuilder: (context, index) {
+                        final role = roles[index];
+                        return RoleCard(
+                          role: role,
+                          onTap: () async {
+                            await Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (_) => RoleDetailScreen(roleId: role.role_id),
+                              ),
+                            );
+                            context.read<RoleBloc>().add(LoadRoles());
+                          },
+                        );
+
+                      },
+                    ),
             );
           } else if (state is RoleError) {
             return Center(
@@ -80,8 +109,7 @@ class _ViewRoleScreenState extends State<ViewRoleScreen> {
                     color: Colors.red.shade300,
                   ),
                   const SizedBox(height: 16),
-                  Text(
-                    "Error Loading Roles",
+                  Text(AppLocalizations.of(context).errorLoadingRoles,
                     style: Theme.of(context).textTheme.titleMedium?.copyWith(
                       fontWeight: FontWeight.w600,
                     ),
@@ -97,15 +125,15 @@ class _ViewRoleScreenState extends State<ViewRoleScreen> {
                     onPressed: () {
                       context.read<RoleBloc>().add(LoadRoles());
                     },
-                    child: const Text("Retry"),
+                    child: Text(AppLocalizations.of(context).retry),
                   ),
                 ],
               ),
             );
           }
 
-          return const Center(
-            child: Text("No roles available"),
+          return Center(
+            child: Text(AppLocalizations.of(context).noRolesAvailable),
           );
         },
       ),
@@ -130,15 +158,13 @@ class _ViewRoleScreenState extends State<ViewRoleScreen> {
             ),
           ),
           const SizedBox(height: 24),
-          Text(
-            "No Roles Found",
+          Text(AppLocalizations.of(context).noRolesFound,
             style: Theme.of(context).textTheme.titleLarge?.copyWith(
               fontWeight: FontWeight.w600,
             ),
           ),
           const SizedBox(height: 12),
-          Text(
-            "Create your first role to get started",
+          Text(AppLocalizations.of(context).createYourFirstRoleToGetStarted,
             style: TextStyle(
               color: Colors.grey[600],
               fontSize: 16,

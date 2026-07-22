@@ -1,3 +1,4 @@
+import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../Bloc/ProductCategory/ProductCategoryBloc.dart';
@@ -35,7 +36,7 @@ class _UpdateProductCategoryScreenState extends State<UpdateProductCategoryScree
   @override
   Widget build(BuildContext context) {
     return GlobalScaffold(
-      title: "Update Product Category",
+      title: AppLocalizations.of(context).updateProductCategory,
       body: BlocConsumer<ProductCategoryBloc, ProductCategoryState>(
         listener: (context, state) {
           if (state is ProductCategoryLoadedSingle && !_initialDataLoaded) {
@@ -46,7 +47,7 @@ class _UpdateProductCategoryScreenState extends State<UpdateProductCategoryScree
           }
 
           if (state is ProductCategoryUpdated) {
-            SuccessSnackBar.show(context, message: "Product Category Updated Successfully!");
+            SuccessSnackBar.show(context, message: AppLocalizations.of(context).productCategoryUpdatedSuccessfully2);
             Navigator.pop(context);
           }
 
@@ -57,14 +58,13 @@ class _UpdateProductCategoryScreenState extends State<UpdateProductCategoryScree
         },
         builder: (context, state) {
           if (state is ProductCategoryLoading && !_initialDataLoaded) {
-            return const Center(
+            return Center(
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   CircularProgressIndicator(),
                   SizedBox(height: 16),
-                  Text(
-                    "Loading category data...",
+                  Text(AppLocalizations.of(context).loadingCategoryData,
                     style: TextStyle(
                       fontSize: 16,
                       color: Colors.grey,
@@ -80,25 +80,23 @@ class _UpdateProductCategoryScreenState extends State<UpdateProductCategoryScree
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  "Product Category Information",
+                Text(AppLocalizations.of(context).productCategoryInformation,
                   style: AppText.SubHeadingText(),
                 ),
                 const SizedBox(height: 16),
 
                 TextInputField(
                   controller: _nameController,
-                  label: 'Category Name *',
+                  label: AppLocalizations.of(context).categoryName,
                 ),
                 const SizedBox(height: 16),
 
                 TextInputField(
                   controller: _codeController,
-                  label: 'Category Code *',
+                  label: AppLocalizations.of(context).categoryCode2,
                 ),
                 const SizedBox(height: 8),
-                Text(
-                  "Note: Category code must be unique",
+                Text(AppLocalizations.of(context).noteCategoryCodeMustBeUnique,
                   style: TextStyle(
                     fontSize: 12,
                     color: Colors.grey[600],
@@ -127,12 +125,12 @@ class _UpdateProductCategoryScreenState extends State<UpdateProductCategoryScree
 
   Future<void> _updateProductCategory() async {
     if (_nameController.text.isEmpty || _codeController.text.isEmpty) {
-      WarningSnackBar.show(context, message: "Please fill all required fields");
+      WarningSnackBar.show(context, message: AppLocalizations.of(context).pleaseFillAllRequiredFields);
       return;
     }
 
     if (_codeController.text.trim().isEmpty) {
-      WarningSnackBar.show(context, message: "Category code cannot be empty");
+      WarningSnackBar.show(context, message: AppLocalizations.of(context).categoryCodeCannotBeEmpty);
       return;
     }
 

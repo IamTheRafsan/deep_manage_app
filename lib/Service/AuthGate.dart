@@ -1,3 +1,4 @@
+import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:deep_manage_app/View/SplashScreen/SplashScreen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -17,7 +18,7 @@ class AuthGate extends StatelessWidget {
         if (state is AuthFailure) {
           WarningSnackBar.show(
             context,
-            message: "Login Failed: Please enter correct Email and Password",
+            message: AppLocalizations.of(context).loginFailedPleaseEnterCorrectEmailAndPassword,
           );
         }
       },

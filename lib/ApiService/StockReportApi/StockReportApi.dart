@@ -20,4 +20,16 @@ abstract class StockReportApi {
     @Query("size") int? size,
     @Query("sort") String? sort,
   });
+
+  @GET("/stock-report/dead-stock")
+  Future<StockReportModel> getDeadStockReport({
+    @Query("warehouseId") int? warehouseId,
+    @Query("outletId") int? outletId,
+    @Query("categoryId") int? categoryId,
+    @Query("status") String? status,
+    @Query("daysThreshold") int? daysThreshold,
+    @Query("page") int? page,
+    @Query("size") int? size,
+    @Query("sort") String? sort,
+  });
 }

@@ -1,4 +1,5 @@
 // lib/screens/stock_report/stock_report_screen.dart
+import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:deep_manage_app/Bloc/ProductCategory/ProductCategoryBloc.dart';
 import 'package:deep_manage_app/Bloc/ProductCategory/ProductCategoryEvent.dart';
 import 'package:deep_manage_app/Bloc/ProductCategory/ProductCategoryState.dart';
@@ -55,7 +56,9 @@ class _StockReportScreenState extends State<StockReportScreen> {
 
     context.read<WarehouseBloc>().add(LoadWarehouse(showDeleted: false));
     context.read<OutletBloc>().add(LoadOutlet(showDeleted: false));
-    context.read<ProductCategoryBloc>().add(LoadProductCategory(showDeleted: false));
+    context.read<ProductCategoryBloc>().add(
+      LoadProductCategory(showDeleted: false),
+    );
   }
 
   @override
@@ -130,7 +133,7 @@ class _StockReportScreenState extends State<StockReportScreen> {
   @override
   Widget build(BuildContext context) {
     return GlobalScaffold(
-      title: "Stock Report",
+      title: AppLocalizations.of(context).stockReport,
       onBackPressed: () => Navigator.of(context).pop(),
       body: Column(
         children: [
@@ -156,12 +159,17 @@ class _StockReportScreenState extends State<StockReportScreen> {
                     _isLoadingMore = false;
                   });
                   ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(content: Text(state.message), backgroundColor: Colors.red),
+                    SnackBar(
+                      content: Text(state.message),
+                      backgroundColor: Colors.red,
+                    ),
                   );
                 }
               },
               builder: (context, state) {
-                if (state is StockReportLoading && !state.isLoadingMore && _allProducts.isEmpty) {
+                if (state is StockReportLoading &&
+                    !state.isLoadingMore &&
+                    _allProducts.isEmpty) {
                   return const Center(child: CustomCircularIndicator());
                 }
 
@@ -170,9 +178,15 @@ class _StockReportScreenState extends State<StockReportScreen> {
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Icon(Icons.inventory_2_outlined, size: 64, color: Colors.grey),
+                        Icon(
+                          Icons.inventory_2_outlined,
+                          size: 64,
+                          color: Colors.grey,
+                        ),
                         const SizedBox(height: 16),
-                        Text("No stock data available", style: AppText.BodyText()),
+                        Text(AppLocalizations.of(context).noStockDataAvailable,
+                          style: AppText.BodyText(),
+                        ),
                       ],
                     ),
                   );
@@ -257,16 +271,21 @@ class _StockReportScreenState extends State<StockReportScreen> {
         if (state is WarehouseLoaded) {
           return DropDownInputField<int>(
             value: selectedWarehouseId,
-            label: "Warehouse",
-            hintText: "All Warehouses",
+            label: AppLocalizations.of(context).warehouse,
+            hintText: AppLocalizations.of(context).allWarehouses,
             items: [
-              const DropdownMenuItem(value: null, child: Text("All Warehouses")),
+              DropdownMenuItem(
+                value: null,
+                child: Text(AppLocalizations.of(context).allWarehouses),
+              ),
               ...state.warehouses
                   .where((w) => !w.deleted)
-                  .map((warehouse) => DropdownMenuItem<int>(
-                value: int.parse(warehouse.id),
-                child: Text(warehouse.name),
-              ))
+                  .map(
+                    (warehouse) => DropdownMenuItem<int>(
+                      value: int.parse(warehouse.id),
+                      child: Text(warehouse.name),
+                    ),
+                  ),
             ],
             onChanged: (value) {
               setState(() => selectedWarehouseId = value);
@@ -275,8 +294,8 @@ class _StockReportScreenState extends State<StockReportScreen> {
         }
         return DropDownInputField<int>(
           value: selectedWarehouseId,
-          label: "Warehouse",
-          hintText: "No warehouses found",
+          label: AppLocalizations.of(context).warehouse,
+          hintText: AppLocalizations.of(context).noWarehousesFound,
           items: const [],
           onChanged: (_) {},
           enabled: false,
@@ -294,16 +313,18 @@ class _StockReportScreenState extends State<StockReportScreen> {
         if (state is OutletLoaded) {
           return DropDownInputField<int>(
             value: selectedOutletId,
-            label: "Outlet",
-            hintText: "All Outlets",
+            label: AppLocalizations.of(context).outlet,
+            hintText: AppLocalizations.of(context).allOutlets,
             items: [
-              const DropdownMenuItem(value: null, child: Text("All Outlets")),
+              DropdownMenuItem(value: null, child: Text(AppLocalizations.of(context).allOutlets)),
               ...state.outlets
                   .where((o) => !o.deleted)
-                  .map((outlet) => DropdownMenuItem<int>(
-                value: int.parse(outlet.id.toString()),
-                child: Text(outlet.name),
-              ))
+                  .map(
+                    (outlet) => DropdownMenuItem<int>(
+                      value: int.parse(outlet.id.toString()),
+                      child: Text(outlet.name),
+                    ),
+                  ),
             ],
             onChanged: (value) {
               setState(() => selectedOutletId = value);
@@ -312,8 +333,8 @@ class _StockReportScreenState extends State<StockReportScreen> {
         }
         return DropDownInputField<int>(
           value: selectedOutletId,
-          label: "Outlet",
-          hintText: "No outlets found",
+          label: AppLocalizations.of(context).outlet,
+          hintText: AppLocalizations.of(context).noOutletsFound,
           items: const [],
           onChanged: (_) {},
           enabled: false,
@@ -331,16 +352,21 @@ class _StockReportScreenState extends State<StockReportScreen> {
         if (state is ProductCategoryLoaded) {
           return DropDownInputField<int>(
             value: selectedCategoryId,
-            label: "Category",
-            hintText: "All Categories",
+            label: AppLocalizations.of(context).category,
+            hintText: AppLocalizations.of(context).allCategories,
             items: [
-              const DropdownMenuItem(value: null, child: Text("All Categories")),
+              DropdownMenuItem(
+                value: null,
+                child: Text(AppLocalizations.of(context).allCategories),
+              ),
               ...state.productCategories
                   .where((c) => !c.deleted)
-                  .map((category) => DropdownMenuItem<int>(
-                value: int.parse(category.id),
-                child: Text(category.name),
-              ))
+                  .map(
+                    (category) => DropdownMenuItem<int>(
+                      value: int.parse(category.id),
+                      child: Text(category.name),
+                    ),
+                  ),
             ],
             onChanged: (value) {
               setState(() => selectedCategoryId = value);
@@ -349,8 +375,8 @@ class _StockReportScreenState extends State<StockReportScreen> {
         }
         return DropDownInputField<int>(
           value: selectedCategoryId,
-          label: "Category",
-          hintText: "No categories found",
+          label: AppLocalizations.of(context).category,
+          hintText: AppLocalizations.of(context).noCategoriesFound,
           items: const [],
           onChanged: (_) {},
           enabled: false,
@@ -362,14 +388,16 @@ class _StockReportScreenState extends State<StockReportScreen> {
   Widget _buildStatusDropdown() {
     return DropDownInputField<String>(
       value: selectedStatus,
-      label: "Stock Status",
-      hintText: "All Status",
+      label: AppLocalizations.of(context).stockStatus,
+      hintText: AppLocalizations.of(context).allStatus,
       items: [
-        const DropdownMenuItem(value: null, child: Text("All Status")),
-        ..._statusOptions.map((status) => DropdownMenuItem<String>(
-          value: status,
-          child: Text(status.replaceAll('_', ' ')),
-        ))
+        DropdownMenuItem(value: null, child: Text(AppLocalizations.of(context).allStatus)),
+        ..._statusOptions.map(
+          (status) => DropdownMenuItem<String>(
+            value: status,
+            child: Text(status.replaceAll('_', ' ')),
+          ),
+        ),
       ],
       onChanged: (value) {
         setState(() => selectedStatus = value);
@@ -381,35 +409,36 @@ class _StockReportScreenState extends State<StockReportScreen> {
     return ReportItemCard(
       icon: Icons.inventory_2_outlined,
       title: product.productName,
-      subtitle: "Code: ${product.productCode} | ${product.categoryName ?? 'No Category'}",
+      subtitle:
+          "Code: ${product.productCode} | ${product.categoryName ?? 'No Category'}",
       detailRows: [
         ReportDetailRow(
           icon: Icons.category_outlined,
-          title: "Category",
+          title: AppLocalizations.of(context).category,
           value: product.categoryName ?? 'N/A',
         ),
         const SizedBox(height: 8),
         ReportDetailRow(
           icon: Icons.branding_watermark_outlined,
-          title: "Brand",
+          title: AppLocalizations.of(context).brand,
           value: product.brandName ?? 'N/A',
         ),
         const SizedBox(height: 8),
         ReportDetailRow(
           icon: Icons.attach_money_outlined,
-          title: "Unit Price",
+          title: AppLocalizations.of(context).unitPrice,
           value: _money(product.price),
         ),
         const SizedBox(height: 8),
         ReportDetailRow(
           icon: Icons.inventory_2_outlined,
-          title: "Current Stock",
+          title: AppLocalizations.of(context).currentStock,
           value: product.currentStock.toStringAsFixed(3),
         ),
         const SizedBox(height: 8),
         ReportDetailRow(
           icon: Icons.attach_money_outlined,
-          title: "Stock Value",
+          title: AppLocalizations.of(context).stockValue,
           value: _money(product.stockValue),
         ),
         const SizedBox(height: 12),
@@ -422,20 +451,51 @@ class _StockReportScreenState extends State<StockReportScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
-                "Stock Movement Summary",
-                style: AppText.BodyText(),
-              ),
+              Text(AppLocalizations.of(context).stockMovementSummary, style: AppText.BodyText()),
               const SizedBox(height: 8),
-              _buildMovementRow(Icons.shopping_cart_outlined, "Purchased", product.totalPurchased),
+              _buildMovementRow(
+                Icons.shopping_cart_outlined,
+                "Purchased",
+                product.totalPurchased,
+              ),
               _buildMovementRow(Icons.sell_outlined, "Sold", product.totalSold),
-              _buildMovementRow(Icons.assignment_return_outlined, "Returned", product.totalReturned),
-              _buildMovementRow(Icons.swap_horiz_outlined, "Transferred In", product.stockTransferredIn),
-              _buildMovementRow(Icons.swap_horiz_outlined, "Transferred Out", product.stockTransferredOut),
-              _buildMovementRow(Icons.fitness_center_outlined, "Weight Less", product.totalWeightLess),
-              _buildMovementRow(Icons.delete_outline, "Weight Wastage", product.totalWeightWastage),
-              _buildMovementRow(Icons.add_circle_outline, "Positive Adjustment", product.positiveAdjustment, Colors.green),
-              _buildMovementRow(Icons.remove_circle_outline, "Negative Adjustment", product.negativeAdjustment, Colors.red),
+              _buildMovementRow(
+                Icons.assignment_return_outlined,
+                "Returned",
+                product.totalReturned,
+              ),
+              _buildMovementRow(
+                Icons.swap_horiz_outlined,
+                "Transferred In",
+                product.stockTransferredIn,
+              ),
+              _buildMovementRow(
+                Icons.swap_horiz_outlined,
+                "Transferred Out",
+                product.stockTransferredOut,
+              ),
+              _buildMovementRow(
+                Icons.fitness_center_outlined,
+                "Weight Less",
+                product.totalWeightLess,
+              ),
+              _buildMovementRow(
+                Icons.delete_outline,
+                "Weight Wastage",
+                product.totalWeightWastage,
+              ),
+              _buildMovementRow(
+                Icons.add_circle_outline,
+                "Positive Adjustment",
+                product.positiveAdjustment,
+                Colors.green,
+              ),
+              _buildMovementRow(
+                Icons.remove_circle_outline,
+                "Negative Adjustment",
+                product.negativeAdjustment,
+                Colors.red,
+              ),
             ],
           ),
         ),
@@ -443,7 +503,12 @@ class _StockReportScreenState extends State<StockReportScreen> {
     );
   }
 
-  Widget _buildMovementRow(IconData icon, String title, double value, [Color? color]) {
+  Widget _buildMovementRow(
+    IconData icon,
+    String title,
+    double value, [
+    Color? color,
+  ]) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 4),
       child: Row(
@@ -456,10 +521,7 @@ class _StockReportScreenState extends State<StockReportScreen> {
               Text(title, style: AppText.BodyText()),
             ],
           ),
-          Text(
-            value.toStringAsFixed(3),
-            style: AppText.BodyText(),
-          ),
+          Text(value.toStringAsFixed(3), style: AppText.BodyText()),
         ],
       ),
     );

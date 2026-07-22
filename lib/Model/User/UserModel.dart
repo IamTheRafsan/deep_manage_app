@@ -8,7 +8,14 @@ class UserModel {
   final String country;
   final String city;
   final String address;
+  final String? companyName;
+  final String? taxId;
+  final double? creditLimit;
+  final double? outstandingBalance;
+  final String? userType;
   final List<String> roles;
+  final List<String> warehouses;
+  final List<String> outlets;
   final bool deleted;
   final String? created_date;
   final String? created_time;
@@ -26,7 +33,14 @@ class UserModel {
     required this.country,
     required this.city,
     required this.address,
+    this.companyName,
+    this.taxId,
+    this.creditLimit,
+    this.outstandingBalance,
+    this.userType,
     required this.roles,
+    this.warehouses = const [],
+    this.outlets = const [],
     this.deleted = false,
     this.created_date,
     this.created_time,
@@ -49,6 +63,20 @@ class UserModel {
           json['role'].map((r) => r['name'] ?? '')
       );
     }
+    
+    List<String> warehouseList = [];
+    if (json['warehouse'] != null && json['warehouse'] is List) {
+      warehouseList = List<String>.from(
+          (json['warehouse'] as List).map((w) => w is Map ? w['id']?.toString() ?? '' : w.toString())
+      );
+    }
+
+    List<String> outletList = [];
+    if (json['outlet'] != null && json['outlet'] is List) {
+      outletList = List<String>.from(
+          (json['outlet'] as List).map((o) => o is Map ? o['id']?.toString() ?? '' : o.toString())
+      );
+    }
 
     return UserModel(
       userId: json['user_id'] ?? json['userId'] ?? '',
@@ -60,7 +88,14 @@ class UserModel {
       country: json['country'] ?? '',
       city: json['city'] ?? '',
       address: json['address'] ?? '',
+      companyName: json['companyName']?.toString(),
+      taxId: json['taxId']?.toString(),
+      creditLimit: double.tryParse((json['creditLimit'] ?? 0).toString()),
+      outstandingBalance: double.tryParse((json['outstandingBalance'] ?? 0).toString()),
+      userType: json['userType']?.toString(),
       roles: roleList,
+      warehouses: warehouseList,
+      outlets: outletList,
       deleted: json['deleted'] ?? false,
       created_date: json['created_date'] ?? '',
       created_time: json['created_time'] ?? '',
@@ -80,7 +115,14 @@ class UserModel {
       'country': country,
       'city': city,
       'address': address,
+      if (companyName != null) 'companyName': companyName,
+      if (taxId != null) 'taxId': taxId,
+      'creditLimit': creditLimit,
+      'outstandingBalance': outstandingBalance,
+      if (userType != null) 'userType': userType,
       'role': roles.map((role) => {'name': role}).toList(),
+      'warehouse': warehouses,
+      'outlet': outlets,
       'deleted': deleted,
       'created_date': created_date,
       'created_time': created_time,

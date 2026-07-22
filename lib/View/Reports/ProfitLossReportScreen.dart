@@ -1,3 +1,4 @@
+import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:deep_manage_app/Bloc/ProfitLossReport/ProfitLossReportBloc.dart';
 import 'package:deep_manage_app/Bloc/ProfitLossReport/ProfitLossReportEvent.dart';
 import 'package:deep_manage_app/Bloc/ProfitLossReport/ProfitLossReportState.dart';
@@ -28,6 +29,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../Component/CircularIndicator/CustomCircularIndicator.dart';
 import '../../Model/ProfitLossReport/ProfitLossReportModel.dart';
+import '../../../Utility/DateRangePresets.dart';
+import 'Widgets/ReportPeriodPresets.dart';
 
 class ProfitLossReportScreen extends StatefulWidget {
   const ProfitLossReportScreen({super.key});
@@ -44,6 +47,7 @@ class _ProfitLossReportScreenState extends State<ProfitLossReportScreen> {
   int? selectedWarehouseId;
   int? selectedExpenseCategoryId;
   int? selectedDepositCategoryId;
+  PresetType selectedPreset = PresetType.custom;
 
   @override
   void initState() {
@@ -96,6 +100,7 @@ class _ProfitLossReportScreenState extends State<ProfitLossReportScreen> {
       selectedWarehouseId = null;
       selectedExpenseCategoryId = null;
       selectedDepositCategoryId = null;
+      selectedPreset = PresetType.custom;
     });
     context.read<ProfitLossReportBloc>().add(const LoadProfitLossReport());
   }
@@ -110,15 +115,18 @@ class _ProfitLossReportScreenState extends State<ProfitLossReportScreen> {
     );
     if (pickedDate == null) return;
     controller.text =
-    "${pickedDate.year.toString().padLeft(4, '0')}-"
+        "${pickedDate.year.toString().padLeft(4, '0')}-"
         "${pickedDate.month.toString().padLeft(2, '0')}-"
         "${pickedDate.day.toString().padLeft(2, '0')}";
+    setState(() {
+      selectedPreset = PresetType.custom;
+    });
   }
 
   @override
   Widget build(BuildContext context) {
     return GlobalScaffold(
-      title: "Profit & Loss Report",
+      title: AppLocalizations.of(context).profitLossReport,
       onBackPressed: () => Navigator.of(context).pop(),
       body: BlocBuilder<ProfitLossReportBloc, ProfitLossReportState>(
         builder: (context, state) {
@@ -143,34 +151,34 @@ class _ProfitLossReportScreenState extends State<ProfitLossReportScreen> {
                   // Header Card - Net Profit
                   ReportHeaderCard(
                     icon: Icons.show_chart_outlined,
-                    title: "Net Profit",
+                    title: AppLocalizations.of(context).netProfit2,
                     value: _money(report.netProfit),
                     subtitle: "${_percentage(report.netProfitMargin)} margin",
                   ),
                   const SizedBox(height: 28),
 
                   // Filter Section
-                  const ReportSectionTitle(title: "Filter Reports"),
+                  ReportSectionTitle(title: AppLocalizations.of(context).filterReports),
                   const SizedBox(height: 12),
                   _filterCard(),
                   const SizedBox(height: 28),
 
                   // Summary Section
-                  const ReportSectionTitle(title: "Financial Summary"),
+                  ReportSectionTitle(title: AppLocalizations.of(context).financialSummary),
                   const SizedBox(height: 16),
                   _summaryCards(report),
                   const SizedBox(height: 28),
 
                   // Breakdown Sections
                   if (report.expenseBreakdown.isNotEmpty) ...[
-                    const ReportSectionTitle(title: "Expense Breakdown"),
+                    ReportSectionTitle(title: AppLocalizations.of(context).expenseBreakdown),
                     const SizedBox(height: 12),
                     _breakdownCard(report.expenseBreakdown, isExpense: true),
                     const SizedBox(height: 28),
                   ],
 
                   if (report.depositBreakdown.isNotEmpty) ...[
-                    const ReportSectionTitle(title: "Deposit Breakdown"),
+                    ReportSectionTitle(title: AppLocalizations.of(context).depositBreakdown),
                     const SizedBox(height: 12),
                     _breakdownCard(report.depositBreakdown, isExpense: false),
                     const SizedBox(height: 28),
@@ -180,7 +188,7 @@ class _ProfitLossReportScreenState extends State<ProfitLossReportScreen> {
             );
           }
 
-          return const Center(child: Text("No profit & loss report available"));
+          return Center(child: Text(AppLocalizations.of(context).noProfitLossReportAvailable));
         },
       ),
     );
@@ -197,18 +205,34 @@ class _ProfitLossReportScreenState extends State<ProfitLossReportScreen> {
       ),
       child: Column(
         children: [
+          ReportPeriodPresets(
+            selectedPreset: selectedPreset,
+            onPresetSelected: (preset, range) {
+              setState(() {
+                selectedPreset = preset;
+              });
+              if (range != null) {
+                startDateController.text =
+                    "${range.start.year.toString().padLeft(4, '0')}-${range.start.month.toString().padLeft(2, '0')}-${range.start.day.toString().padLeft(2, '0')}";
+                endDateController.text =
+                    "${range.end.year.toString().padLeft(4, '0')}-${range.end.month.toString().padLeft(2, '0')}-${range.end.day.toString().padLeft(2, '0')}";
+                _loadReport();
+              }
+            },
+          ),
+          const SizedBox(height: 16),
           TextInputField(
             controller: startDateController,
-            label: "Start Date",
-            hintText: "YYYY-MM-DD",
+            label: AppLocalizations.of(context).startDate,
+            hintText: AppLocalizations.of(context).yyyyMmDd,
             suffixIcon: const Icon(Icons.calendar_today_outlined),
             onSuffixPressed: () => _pickDate(startDateController),
           ),
           const SizedBox(height: 12),
           TextInputField(
             controller: endDateController,
-            label: "End Date",
-            hintText: "YYYY-MM-DD",
+            label: AppLocalizations.of(context).endDate,
+            hintText: AppLocalizations.of(context).yyyyMmDd,
             suffixIcon: const Icon(Icons.calendar_today_outlined),
             onSuffixPressed: () => _pickDate(endDateController),
           ),
@@ -254,8 +278,8 @@ class _ProfitLossReportScreenState extends State<ProfitLossReportScreen> {
         if (state is OutletLoaded) {
           return DropDownInputField<int>(
             value: selectedOutletId,
-            label: "Outlet",
-            hintText: "Select outlet",
+            label: AppLocalizations.of(context).outlet,
+            hintText: AppLocalizations.of(context).selectOutlet,
             items: state.outlets.map((outlet) {
               return DropdownMenuItem<int>(
                 value: int.parse(outlet.id.toString()),
@@ -269,8 +293,8 @@ class _ProfitLossReportScreenState extends State<ProfitLossReportScreen> {
         }
         return DropDownInputField<int>(
           value: selectedOutletId,
-          label: "Outlet",
-          hintText: "No outlet found",
+          label: AppLocalizations.of(context).outlet,
+          hintText: AppLocalizations.of(context).noOutletFound,
           items: const [],
           onChanged: (_) {},
           enabled: false,
@@ -288,8 +312,8 @@ class _ProfitLossReportScreenState extends State<ProfitLossReportScreen> {
         if (state is WarehouseLoaded) {
           return DropDownInputField<int>(
             value: selectedWarehouseId,
-            label: "Warehouse",
-            hintText: "Select warehouse",
+            label: AppLocalizations.of(context).warehouse,
+            hintText: AppLocalizations.of(context).selectWarehouse2,
             items: state.warehouses.map((warehouse) {
               return DropdownMenuItem<int>(
                 value: int.parse(warehouse.id),
@@ -303,8 +327,8 @@ class _ProfitLossReportScreenState extends State<ProfitLossReportScreen> {
         }
         return DropDownInputField<int>(
           value: selectedWarehouseId,
-          label: "Warehouse",
-          hintText: "No warehouse found",
+          label: AppLocalizations.of(context).warehouse,
+          hintText: AppLocalizations.of(context).noWarehouseFound,
           items: const [],
           onChanged: (_) {},
           enabled: false,
@@ -322,8 +346,8 @@ class _ProfitLossReportScreenState extends State<ProfitLossReportScreen> {
         if (state is ExpenseCategoryLoaded) {
           return DropDownInputField<int>(
             value: selectedExpenseCategoryId,
-            label: "Expense Category",
-            hintText: "Select expense category",
+            label: AppLocalizations.of(context).expenseCategory,
+            hintText: AppLocalizations.of(context).selectExpenseCategory,
             items: state.expenseCategories.map((category) {
               return DropdownMenuItem<int>(
                 value: int.parse(category.id),
@@ -337,8 +361,8 @@ class _ProfitLossReportScreenState extends State<ProfitLossReportScreen> {
         }
         return DropDownInputField<int>(
           value: selectedExpenseCategoryId,
-          label: "Expense Category",
-          hintText: "No expense categories found",
+          label: AppLocalizations.of(context).expenseCategory,
+          hintText: AppLocalizations.of(context).noExpenseCategoriesFound2,
           items: const [],
           onChanged: (_) {},
           enabled: false,
@@ -356,8 +380,8 @@ class _ProfitLossReportScreenState extends State<ProfitLossReportScreen> {
         if (state is DepositCategoryLoaded) {
           return DropDownInputField<int>(
             value: selectedDepositCategoryId,
-            label: "Deposit Category",
-            hintText: "Select deposit category",
+            label: AppLocalizations.of(context).depositCategory,
+            hintText: AppLocalizations.of(context).selectDepositCategory,
             items: state.depositCategories.map((category) {
               return DropdownMenuItem<int>(
                 value: int.parse(category.id),
@@ -371,8 +395,8 @@ class _ProfitLossReportScreenState extends State<ProfitLossReportScreen> {
         }
         return DropDownInputField<int>(
           value: selectedDepositCategoryId,
-          label: "Deposit Category",
-          hintText: "No deposit categories found",
+          label: AppLocalizations.of(context).depositCategory,
+          hintText: AppLocalizations.of(context).noDepositCategoriesFound,
           items: const [],
           onChanged: (_) {},
           enabled: false,
@@ -390,7 +414,7 @@ class _ProfitLossReportScreenState extends State<ProfitLossReportScreen> {
             Expanded(
               child: InfoCard(
                 icon: Icons.attach_money_outlined,
-                title: "Revenue",
+                title: AppLocalizations.of(context).revenue,
                 value: _money(report.totalRevenue),
                 subTitle: "${report.totalSalesCount} sales",
               ),
@@ -399,7 +423,7 @@ class _ProfitLossReportScreenState extends State<ProfitLossReportScreen> {
             Expanded(
               child: InfoCard(
                 icon: Icons.shopping_cart_outlined,
-                title: "COGS",
+                title: AppLocalizations.of(context).cogs,
                 value: _money(report.totalCogs),
                 subTitle: "${report.totalPurchasesCount} purchases",
                 valueColor: Colors.red,
@@ -412,7 +436,7 @@ class _ProfitLossReportScreenState extends State<ProfitLossReportScreen> {
         // Gross Profit
         InfoCard(
           icon: Icons.trending_up_outlined,
-          title: "Gross Profit",
+          title: AppLocalizations.of(context).grossProfit,
           value: _money(report.grossProfit),
           subTitle: "${_percentage(report.grossProfitMargin)} margin",
           valueColor: report.grossProfit >= 0 ? Colors.green : Colors.red,
@@ -425,7 +449,7 @@ class _ProfitLossReportScreenState extends State<ProfitLossReportScreen> {
             Expanded(
               child: InfoCard(
                 icon: Icons.money_off_outlined,
-                title: "Expenses",
+                title: AppLocalizations.of(context).expenses,
                 value: _money(report.totalExpenses),
                 subTitle: "${report.totalExpensesCount} transactions",
                 valueColor: Colors.orange,
@@ -435,7 +459,7 @@ class _ProfitLossReportScreenState extends State<ProfitLossReportScreen> {
             Expanded(
               child: InfoCard(
                 icon: Icons.account_balance_wallet_outlined,
-                title: "Other Income",
+                title: AppLocalizations.of(context).otherIncome,
                 value: _money(report.totalDeposits),
                 subTitle: "${report.totalDepositsCount} deposits",
                 valueColor: Colors.blue,
@@ -448,7 +472,7 @@ class _ProfitLossReportScreenState extends State<ProfitLossReportScreen> {
         // Operating Profit
         InfoCard(
           icon: Icons.business_center_outlined,
-          title: "Operating Profit",
+          title: AppLocalizations.of(context).operatingProfit,
           value: _money(report.operatingProfit),
           subTitle: "${_percentage(report.operatingProfitMargin)} margin",
           valueColor: report.operatingProfit >= 0 ? Colors.green : Colors.red,
@@ -469,7 +493,7 @@ class _ProfitLossReportScreenState extends State<ProfitLossReportScreen> {
           ),
           child: InfoCard(
             icon: Icons.emoji_events_outlined,
-            title: "NET PROFIT",
+            title: AppLocalizations.of(context).netProfit,
             value: _money(report.netProfit),
             subTitle: "${_percentage(report.netProfitMargin)} margin",
             valueColor: report.netProfit >= 0 ? Colors.green : Colors.red,
@@ -512,10 +536,7 @@ class _ProfitLossReportScreenState extends State<ProfitLossReportScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
-                item.categoryName,
-                style: AppText.BodyText(),
-              ),
+              Text(item.categoryName, style: AppText.BodyText()),
               Text(
                 "${item.count} transaction${item.count != 1 ? 's' : ''}",
                 style: AppText.BodyText(),
@@ -523,11 +544,7 @@ class _ProfitLossReportScreenState extends State<ProfitLossReportScreen> {
             ],
           ),
         ),
-        Text(
-          _money(item.totalAmount),
-          style: AppText.BodyText(
-          ),
-        ),
+        Text(_money(item.totalAmount), style: AppText.BodyText()),
       ],
     );
   }

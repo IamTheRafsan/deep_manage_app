@@ -1,4 +1,5 @@
 // lib/Screens/Outlet/ViewOutletScreen.dart
+import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:deep_manage_app/Component/Cards/ViewCard.dart';
 import 'package:deep_manage_app/Component/CircularIndicator/CustomCircularIndicator.dart';
 import 'package:flutter/material.dart';
@@ -7,6 +8,7 @@ import '../../Bloc/Outlet/OutletBloc.dart';
 import '../../Bloc/Outlet/OutletState.dart';
 import '../../Bloc/Outlet/OutletEvent.dart';
 import '../../Component/GlobalScaffold/GlobalScaffold.dart';
+import '../../Component/Responsive/ResponsiveLayout.dart';
 import 'OutletDetailScreen.dart';
 
 class ViewOutletScreen extends StatefulWidget {
@@ -28,7 +30,7 @@ class _ViewOutletScreenState extends State<ViewOutletScreen> {
   @override
   Widget build(BuildContext context) {
     return GlobalScaffold(
-      title: "Outlets",
+      title: AppLocalizations.of(context).outlets,
       body: BlocBuilder<OutletBloc, OutletState>(
         builder: (context, state) {
           if (state is OutletLoading) {
@@ -53,8 +55,7 @@ class _ViewOutletScreenState extends State<ViewOutletScreen> {
                         Icon(Icons.info, size: 16, color: Colors.orange),
                         const SizedBox(width: 8),
                         Expanded(
-                          child: Text(
-                            "Showing deleted outlets",
+                          child: Text(AppLocalizations.of(context).showingDeletedOutlets,
                             style: TextStyle(
                               color: Colors.orange.shade800,
                               fontSize: 12,
@@ -69,29 +70,59 @@ class _ViewOutletScreenState extends State<ViewOutletScreen> {
                     onRefresh: () async {
                       context.read<OutletBloc>().add(LoadOutlet(showDeleted: _showDeleted));
                     },
-                    child: ListView.builder(
-                      padding: const EdgeInsets.all(16),
-                      itemCount: outlets.length,
-                      itemBuilder: (context, index) {
-                        final outlet = outlets[index];
+                    child: ResponsiveLayout.isMobile(context)
+                        ? ListView.builder(
+                            padding: const EdgeInsets.all(16),
+                            itemCount: outlets.length,
+                            itemBuilder: (context, index) {
+                              final outlet = outlets[index];
 
-                        return ViewCard(
-                          title: outlet.name.isNotEmpty ? outlet.name : "Unnamed Outlet",
-                          subtitle: "${outlet.city}, ${outlet.area}\n${outlet.email}",
-                          icon: Icons.store_outlined,
-                          dateText: outlet.created_date ?? '',
-                          onTap: () async {
-                            await Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (_) => OutletDetailScreen(outletId: outlet.id),
-                              ),
-                            );
-                            context.read<OutletBloc>().add(LoadOutlet(showDeleted: _showDeleted));
-                          },
-                        );
-                      },
-                    ),
+                              return ViewCard(
+                                title: outlet.name.isNotEmpty ? outlet.name : "Unnamed Outlet",
+                                subtitle: "${outlet.city}, ${outlet.area}\n${outlet.email}",
+                                icon: Icons.store_outlined,
+                                dateText: outlet.created_date ?? '',
+                                onTap: () async {
+                                  await Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (_) => OutletDetailScreen(outletId: outlet.id),
+                                    ),
+                                  );
+                                  context.read<OutletBloc>().add(LoadOutlet(showDeleted: _showDeleted));
+                                },
+                              );
+                            },
+                          )
+                        : GridView.builder(
+                            padding: const EdgeInsets.all(16),
+                            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                              crossAxisCount: ResponsiveLayout.isDesktop(context) ? 3 : 2,
+                              childAspectRatio: 2.5,
+                              crossAxisSpacing: 16,
+                              mainAxisSpacing: 16,
+                            ),
+                            itemCount: outlets.length,
+                            itemBuilder: (context, index) {
+                              final outlet = outlets[index];
+
+                              return ViewCard(
+                                title: outlet.name.isNotEmpty ? outlet.name : "Unnamed Outlet",
+                                subtitle: "${outlet.city}, ${outlet.area}\n${outlet.email}",
+                                icon: Icons.store_outlined,
+                                dateText: outlet.created_date ?? '',
+                                onTap: () async {
+                                  await Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (_) => OutletDetailScreen(outletId: outlet.id),
+                                    ),
+                                  );
+                                  context.read<OutletBloc>().add(LoadOutlet(showDeleted: _showDeleted));
+                                },
+                              );
+                            },
+                          ),
                   ),
                 ),
               ],
@@ -107,8 +138,7 @@ class _ViewOutletScreenState extends State<ViewOutletScreen> {
                     color: Colors.red.shade300,
                   ),
                   const SizedBox(height: 16),
-                  Text(
-                    "Error Loading Outlets",
+                  Text(AppLocalizations.of(context).errorLoadingOutlets,
                     style: Theme.of(context).textTheme.titleMedium?.copyWith(
                       fontWeight: FontWeight.w600,
                     ),
@@ -124,15 +154,15 @@ class _ViewOutletScreenState extends State<ViewOutletScreen> {
                     onPressed: () {
                       context.read<OutletBloc>().add(LoadOutlet(showDeleted: _showDeleted));
                     },
-                    child: const Text("Retry"),
+                    child: Text(AppLocalizations.of(context).retry),
                   ),
                 ],
               ),
             );
           }
 
-          return const Center(
-            child: Text("No outlets available"),
+          return Center(
+            child: Text(AppLocalizations.of(context).noOutletsAvailable),
           );
         },
       ),

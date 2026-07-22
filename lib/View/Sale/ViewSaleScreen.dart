@@ -1,3 +1,4 @@
+import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:deep_manage_app/Bloc/User/UserBloc.dart';
 import 'package:deep_manage_app/Bloc/User/UserEvent.dart';
 import 'package:flutter/material.dart';
@@ -8,6 +9,10 @@ import '../../Bloc/Sale/SaleEvent.dart';
 import '../../Component/GlobalScaffold/GlobalScaffold.dart';
 import '../../Component/Cards/ViewCard.dart';
 import '../../Component/CircularIndicator/CustomCircularIndicator.dart';
+import '../../Component/Responsive/ResponsiveLayout.dart';
+import '../../Component/SnackBar/SuccessSnackBar.dart';
+import '../../Component/SnackBar/WarningSnackBar.dart';
+import '../../Service/FileExportService.dart';
 import 'SaleDetailScreen.dart';
 
 class ViewSaleScreen extends StatefulWidget {
@@ -19,6 +24,7 @@ class ViewSaleScreen extends StatefulWidget {
 
 class _ViewSaleScreenState extends State<ViewSaleScreen> {
   bool _showDeleted = false;
+  bool _exporting = false;
 
   @override
   void initState() {
@@ -27,10 +33,41 @@ class _ViewSaleScreenState extends State<ViewSaleScreen> {
     context.read<UserBloc>().add(LoadUser(),);
   }
 
+  Future<void> _exportCsv() async {
+    if (_exporting) return;
+    setState(() => _exporting = true);
+    try {
+      final bytes = await context.read<SaleBloc>().saleRepository.exportSalesCsv();
+      await FileExportService.saveAndShare(
+        bytes: bytes,
+        fileName: 'sales.csv',
+        mimeType: 'text/csv',
+      );
+      if (mounted) SuccessSnackBar.show(context, message: AppLocalizations.of(context).salesExported);
+    } catch (e) {
+      if (mounted) WarningSnackBar.show(context, message: "Export failed: $e");
+    } finally {
+      if (mounted) setState(() => _exporting = false);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return GlobalScaffold(
-      title: "Sales",
+      title: AppLocalizations.of(context).sales,
+      actions: [
+        IconButton(
+          tooltip: AppLocalizations.of(context).exportCsv,
+          icon: _exporting
+              ? const SizedBox(
+                  width: 18,
+                  height: 18,
+                  child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
+                )
+              : const Icon(Icons.download_outlined),
+          onPressed: _exporting ? null : _exportCsv,
+        ),
+      ],
       body: BlocBuilder<SaleBloc, SaleState>(
         builder: (context, state) {
           if (state is SaleLoading) {
@@ -55,8 +92,7 @@ class _ViewSaleScreenState extends State<ViewSaleScreen> {
                         Icon(Icons.info, size: 16, color: Colors.orange),
                         const SizedBox(width: 8),
                         Expanded(
-                          child: Text(
-                            "Showing deleted sales",
+                          child: Text(AppLocalizations.of(context).showingDeletedSales,
                             style: TextStyle(
                               color: Colors.orange.shade800,
                               fontSize: 12,
@@ -71,33 +107,27 @@ class _ViewSaleScreenState extends State<ViewSaleScreen> {
                     onRefresh: () async {
                       context.read<SaleBloc>().add(LoadSales(showDeleted: _showDeleted));
                     },
-                    child: ListView.builder(
-                      padding: const EdgeInsets.all(16),
-                      itemCount: sales.length,
-                      itemBuilder: (context, index) {
-                        final sale = sales[index];
-
-                        return ViewCard(
-                          title: sale.reference,
-                          subtitle:
-                          "Sold By: ${sale.soldByName}\n"
-                              "Total: \$${(sale.totalAmount ?? 0).toStringAsFixed(2)}",
-                          icon: Icons.shopping_bag_outlined,
-                          dateText: sale.saleDate ?? sale.createdDate ?? '',
-                          onTap: () async {
-                            await Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (_) => SaleDetailScreen(
-                                  saleId: sale.id,
-                                ),
-                              ),
-                            );
-                            context.read<SaleBloc>().add(LoadSales(showDeleted: _showDeleted));
-                          },
-                        );
-                      },
-                    ),
+                    child: ResponsiveLayout.isMobile(context)
+                        ? ListView.builder(
+                            padding: const EdgeInsets.all(16),
+                            itemCount: sales.length,
+                            itemBuilder: (context, index) {
+                              return _buildSaleCard(sales[index]);
+                            },
+                          )
+                        : GridView.builder(
+                            padding: const EdgeInsets.all(16),
+                            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                              crossAxisCount: ResponsiveLayout.isDesktop(context) ? 3 : 2,
+                              childAspectRatio: ResponsiveLayout.isDesktop(context) ? 3 : 2.5,
+                              crossAxisSpacing: 16,
+                              mainAxisSpacing: 16,
+                            ),
+                            itemCount: sales.length,
+                            itemBuilder: (context, index) {
+                              return _buildSaleCard(sales[index]);
+                            },
+                          ),
                   ),
                 ),
               ],
@@ -113,8 +143,7 @@ class _ViewSaleScreenState extends State<ViewSaleScreen> {
                     color: Colors.red.shade300,
                   ),
                   const SizedBox(height: 16),
-                  Text(
-                    "Error Loading Sales",
+                  Text(AppLocalizations.of(context).errorLoadingSales,
                     style: Theme.of(context).textTheme.titleMedium?.copyWith(
                       fontWeight: FontWeight.w600,
                     ),
@@ -130,18 +159,40 @@ class _ViewSaleScreenState extends State<ViewSaleScreen> {
                     onPressed: () {
                       context.read<SaleBloc>().add(LoadSales(showDeleted: _showDeleted));
                     },
-                    child: const Text("Retry"),
+                    child: Text(AppLocalizations.of(context).retry),
                   ),
                 ],
               ),
             );
           }
 
-          return const Center(
-            child: Text("No sales available"),
+          return Center(
+            child: Text(AppLocalizations.of(context).noSalesAvailable),
           );
         },
       ),
+    );
+  }
+
+  Widget _buildSaleCard(sale) {
+    return ViewCard(
+      title: sale.reference,
+      subtitle:
+      "Sold By: ${sale.soldByName}\n"
+          "Total: \$${(sale.totalAmount ?? 0).toStringAsFixed(2)}",
+      icon: Icons.shopping_bag_outlined,
+      dateText: sale.saleDate ?? sale.createdDate ?? '',
+      onTap: () async {
+        await Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (_) => SaleDetailScreen(
+              saleId: sale.id,
+            ),
+          ),
+        );
+        context.read<SaleBloc>().add(LoadSales(showDeleted: _showDeleted));
+      },
     );
   }
 

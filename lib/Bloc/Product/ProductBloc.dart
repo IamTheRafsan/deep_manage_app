@@ -1,3 +1,4 @@
+import 'package:deep_manage_app/Model/Product/ProductModel.dart';
 import 'package:deep_manage_app/Bloc/Product/ProductEvent.dart';
 import 'package:deep_manage_app/Bloc/Product/ProductState.dart';
 import 'package:deep_manage_app/Repository/ProductRepository.dart';
@@ -10,7 +11,10 @@ class ProductBloc extends Bloc<ProductEvent, ProductState> {
     on<LoadProduct>((event, emit) async {
       emit(ProductLoading());
       try {
-        final products = await productRepository.getProduct();
+        final products = await productRepository.getAllProducts(
+          searchQuery: event.searchQuery,
+          showDeleted: event.showDeleted,
+        );
         // Filter deleted products if needed
         final filteredProducts = event.showDeleted
             ? products
@@ -33,12 +37,30 @@ class ProductBloc extends Bloc<ProductEvent, ProductState> {
 
     on<CreateProduct>((event, emit) async {
       emit(ProductLoading());
+      ProductModel? created;
       try {
-        await productRepository.addProduct(event.data);
-        emit(ProductCreated());
+        created = await productRepository.addProduct(event.data);
       } catch (e) {
         emit(ProductError(e.toString()));
+        return;
       }
+      if (event.imageFile != null) {
+        try {
+          created = await productRepository.uploadImage(
+            created.id,
+            event.imageFile!,
+          );
+        } catch (e) {
+          emit(
+            ProductCreatedImageFailed(
+              created!,
+              "Product created but image upload failed",
+            ),
+          );
+          return;
+        }
+      }
+      emit(ProductCreated(created));
     });
 
     on<DeleteProduct>((event, emit) async {
@@ -59,6 +81,28 @@ class ProductBloc extends Bloc<ProductEvent, ProductState> {
           event.updatedData,
         );
         emit(ProductUpdated());
+      } catch (e) {
+        emit(ProductError(e.toString()));
+      }
+    });
+
+    on<LoadProductByBarcode>((event, emit) async {
+      emit(ProductLoading());
+      try {
+        final product = await productRepository.getProductByBarcode(
+          event.barcode,
+        );
+        emit(ProductLoadedSingle(product));
+      } catch (e) {
+        emit(ProductError(e.toString()));
+      }
+    });
+
+    on<UploadProductImage>((event, emit) async {
+      emit(ProductLoading());
+      try {
+        await productRepository.uploadImage(event.productId, event.file);
+        emit(ProductUpdated()); // Or a new ProductImageUploaded state
       } catch (e) {
         emit(ProductError(e.toString()));
       }

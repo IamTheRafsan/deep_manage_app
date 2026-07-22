@@ -1,3 +1,4 @@
+import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:deep_manage_app/Component/SafeArea/DetailScreenSafeArea.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -34,7 +35,7 @@ class _UserDetailScreenState extends State<UserDetailScreen> {
   @override
   Widget build(BuildContext context) {
     return GlobalScaffold(
-      title: "User Details",
+      title: AppLocalizations.of(context).userDetails,
       onBackPressed: () {
         final userBloc = context.read<UserBloc>();
         Navigator.of(context).pop();
@@ -43,13 +44,13 @@ class _UserDetailScreenState extends State<UserDetailScreen> {
       body: BlocConsumer<UserBloc, UserState>(
         listener: (context, state) {
           if (state is UserDeleted) {
-            SuccessSnackBar.show(context, message: "User Deleted Successfully!");
+            SuccessSnackBar.show(context, message: AppLocalizations.of(context).userDeletedSuccessfully);
             context.read<UserBloc>().add(LoadUser());
             Navigator.pop(context);
           }
 
           if (state is UserUpdated) {
-            SuccessSnackBar.show(context, message: "User Updated Successfully");
+            SuccessSnackBar.show(context, message: AppLocalizations.of(context).userUpdatedSuccessfully);
             context.read<UserBloc>().add(LoadUserById(widget.userId));
           }
 
@@ -129,44 +130,42 @@ class _UserDetailScreenState extends State<UserDetailScreen> {
                       const SizedBox(height: 28),
 
                       // Personal Information Section
-                      Text(
-                          "Personal Details",
+                      Text(AppLocalizations.of(context).personalDetails,
                           style: AppText.SubHeadingText()
                       ),
                       const SizedBox(height: 16),
 
                       InfoCard(
                         icon: Icons.email,
-                        title: "Email",
+                        title: AppLocalizations.of(context).email,
                         value: user.email,
                       ),
                       const SizedBox(height: 12),
 
                       InfoCard(
                         icon: Icons.phone,
-                        title: "Mobile",
+                        title: AppLocalizations.of(context).mobile,
                         value: user.mobile,
                       ),
                       const SizedBox(height: 12),
 
                       InfoCard(
                         icon: Icons.male,
-                        title: "Gender",
+                        title: AppLocalizations.of(context).gender,
                         value: user.gender,
                       ),
 
                       const SizedBox(height: 28),
 
                       // Address Information Section
-                      Text(
-                          "Address Information",
+                      Text(AppLocalizations.of(context).addressInformation,
                           style: AppText.SubHeadingText()
                       ),
                       const SizedBox(height: 16),
 
                       InfoCard(
                         icon: Icons.location_city_outlined,
-                        title: "Address",
+                        title: AppLocalizations.of(context).address,
                         value: user.address,
                       ),
                       const SizedBox(height: 12),
@@ -176,7 +175,7 @@ class _UserDetailScreenState extends State<UserDetailScreen> {
                           Expanded(
                             child: InfoCard(
                               icon: Icons.flag,
-                              title: "Country",
+                              title: AppLocalizations.of(context).country,
                               value: user.country,
                             ),
                           ),
@@ -184,7 +183,7 @@ class _UserDetailScreenState extends State<UserDetailScreen> {
                           Expanded(
                             child: InfoCard(
                               icon: Icons.location_pin,
-                              title: "City",
+                              title: AppLocalizations.of(context).city,
                               value: user.city,
                             ),
                           ),
@@ -193,22 +192,21 @@ class _UserDetailScreenState extends State<UserDetailScreen> {
                       const SizedBox(height: 28),
 
                       // User Info
-                      Text(
-                          "Status Information",
+                      Text(AppLocalizations.of(context).statusInformation,
                           style: AppText.SubHeadingText()
                       ),
                       const SizedBox(height: 16),
 
                       InfoCard(
                         icon: Icons.calendar_today_outlined,
-                        title: "Created Date",
+                        title: AppLocalizations.of(context).createdDate,
                         value: "${user.created_date} at ${user.created_time}",
                       ),
                       const SizedBox(height: 12),
 
                       InfoCard(
                         icon: Icons.update_outlined,
-                        title: "Last Updated",
+                        title: AppLocalizations.of(context).lastUpdated,
                         value: "${user.updated_date} at ${user.updated_time}",
                       ),
 
@@ -337,8 +335,7 @@ class _UserDetailScreenState extends State<UserDetailScreen> {
                     color: Colors.red.shade300,
                   ),
                   const SizedBox(height: 16),
-                  Text(
-                    "Error Loading User",
+                  Text(AppLocalizations.of(context).errorLoadingUser,
                     style: Theme.of(context).textTheme.titleMedium?.copyWith(
                       fontWeight: FontWeight.w600,
                     ),
@@ -354,15 +351,15 @@ class _UserDetailScreenState extends State<UserDetailScreen> {
                     onPressed: () {
                       context.read<UserBloc>().add(LoadUserById(widget.userId));
                     },
-                    child: const Text("Retry"),
+                    child: Text(AppLocalizations.of(context).retry),
                   ),
                 ],
               ),
             );
           }
 
-          return const Center(
-            child: Text("No user information available"),
+          return Center(
+            child: Text(AppLocalizations.of(context).noUserInformationAvailable),
           );
         },
       ),

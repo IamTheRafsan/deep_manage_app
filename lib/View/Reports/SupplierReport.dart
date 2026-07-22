@@ -1,3 +1,4 @@
+import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:deep_manage_app/Bloc/SupplierReport/SupplierReportBloc.dart';
 import 'package:deep_manage_app/Bloc/SupplierReport/SupplierReportEvent.dart';
 import 'package:deep_manage_app/Bloc/SupplierReport/SupplierReportState.dart';
@@ -26,6 +27,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../Component/CircularIndicator/CustomCircularIndicator.dart';
+import '../../../Utility/DateRangePresets.dart';
+import 'Widgets/ReportPeriodPresets.dart';
 
 class SupplierReportScreen extends StatefulWidget {
   const SupplierReportScreen({super.key});
@@ -41,6 +44,7 @@ class _SupplierReportScreenState extends State<SupplierReportScreen> {
   String selectedReportType = "Summary";
   String? selectedSupplierId;
   int? selectedProductId;
+  PresetType selectedPreset = PresetType.custom;
 
   final List<String> reportTypes = const ["Summary", "Details"];
 
@@ -92,6 +96,7 @@ class _SupplierReportScreenState extends State<SupplierReportScreen> {
       selectedReportType = "Summary";
       selectedSupplierId = null;
       selectedProductId = null;
+      selectedPreset = PresetType.custom;
     });
 
     context.read<SupplierReportBloc>().add(
@@ -112,9 +117,12 @@ class _SupplierReportScreenState extends State<SupplierReportScreen> {
     if (pickedDate == null) return;
 
     controller.text =
-    "${pickedDate.year.toString().padLeft(4, '0')}-"
+        "${pickedDate.year.toString().padLeft(4, '0')}-"
         "${pickedDate.month.toString().padLeft(2, '0')}-"
         "${pickedDate.day.toString().padLeft(2, '0')}";
+    setState(() {
+      selectedPreset = PresetType.custom;
+    });
   }
 
   double _detailsTotalAmount(List<SupplierReportDetailsModel> details) {
@@ -152,14 +160,12 @@ class _SupplierReportScreenState extends State<SupplierReportScreen> {
   @override
   Widget build(BuildContext context) {
     return GlobalScaffold(
-      title: "Supplier Reports",
+      title: AppLocalizations.of(context).supplierReports,
       onBackPressed: () => Navigator.of(context).pop(),
       body: BlocBuilder<SupplierReportBloc, SupplierReportState>(
         builder: (context, state) {
           if (state is SupplierReportLoading) {
-            return const Center(
-              child: CustomCircularIndicator(),
-            );
+            return const Center(child: CustomCircularIndicator());
           }
 
           if (state is SupplierReportError) {
@@ -184,8 +190,7 @@ class _SupplierReportScreenState extends State<SupplierReportScreen> {
           }
 
           return Center(
-            child: Text(
-              "No supplier report available",
+            child: Text(AppLocalizations.of(context).noSupplierReportAvailable,
               style: AppText.BodyText(),
             ),
           );
@@ -205,49 +210,49 @@ class _SupplierReportScreenState extends State<SupplierReportScreen> {
         children: [
           ReportHeaderCard(
             icon: Icons.groups_outlined,
-            title: "Supplier Summary",
+            title: AppLocalizations.of(context).supplierSummary,
             value: _money(totalAmount),
             subtitle: "${summary.length} rows",
           ),
 
           const SizedBox(height: 28),
 
-          const ReportSectionTitle(title: "Filter Reports"),
+          ReportSectionTitle(title: AppLocalizations.of(context).filterReports),
           const SizedBox(height: 12),
           _filterCard(),
 
           const SizedBox(height: 28),
 
-          const ReportSectionTitle(title: "Summary"),
+          ReportSectionTitle(title: AppLocalizations.of(context).summary),
           const SizedBox(height: 16),
 
           InfoCard(
             icon: Icons.receipt_long_outlined,
-            title: "Total Rows",
+            title: AppLocalizations.of(context).totalRows,
             value: summary.length.toString(),
           ),
           const SizedBox(height: 12),
           InfoCard(
             icon: Icons.shopping_cart_outlined,
-            title: "Total Quantity",
+            title: AppLocalizations.of(context).totalQuantity,
             value: totalQuantity.toStringAsFixed(2),
           ),
           const SizedBox(height: 12),
           InfoCard(
             icon: Icons.attach_money_outlined,
-            title: "Total Amount",
+            title: AppLocalizations.of(context).totalAmount,
             value: _money(totalAmount),
           ),
 
           const SizedBox(height: 28),
 
-          const ReportSectionTitle(title: "Supplier Product Summary"),
+          ReportSectionTitle(title: AppLocalizations.of(context).supplierProductSummary),
           const SizedBox(height: 12),
 
           if (summary.isEmpty)
-            const InfoCard(
+            InfoCard(
               icon: Icons.info_outline,
-              title: "Supplier Summary",
+              title: AppLocalizations.of(context).supplierSummary,
               value: "No data found",
             )
           else
@@ -272,49 +277,49 @@ class _SupplierReportScreenState extends State<SupplierReportScreen> {
         children: [
           ReportHeaderCard(
             icon: Icons.receipt_long_outlined,
-            title: "Supplier Details",
+            title: AppLocalizations.of(context).supplierDetails,
             value: _money(totalAmount),
             subtitle: "${details.length} items",
           ),
 
           const SizedBox(height: 28),
 
-          const ReportSectionTitle(title: "Filter Reports"),
+          ReportSectionTitle(title: AppLocalizations.of(context).filterReports),
           const SizedBox(height: 12),
           _filterCard(),
 
           const SizedBox(height: 28),
 
-          const ReportSectionTitle(title: "Details Summary"),
+          ReportSectionTitle(title: AppLocalizations.of(context).detailsSummary),
           const SizedBox(height: 16),
 
           InfoCard(
             icon: Icons.list_alt_outlined,
-            title: "Total Items",
+            title: AppLocalizations.of(context).totalItems,
             value: details.length.toString(),
           ),
           const SizedBox(height: 12),
           InfoCard(
             icon: Icons.shopping_cart_outlined,
-            title: "Total Quantity",
+            title: AppLocalizations.of(context).totalQuantity,
             value: totalQuantity.toStringAsFixed(2),
           ),
           const SizedBox(height: 12),
           InfoCard(
             icon: Icons.attach_money_outlined,
-            title: "Total Amount",
+            title: AppLocalizations.of(context).totalAmount,
             value: _money(totalAmount),
           ),
 
           const SizedBox(height: 28),
 
-          const ReportSectionTitle(title: "Purchase Details"),
+          ReportSectionTitle(title: AppLocalizations.of(context).purchaseDetails),
           const SizedBox(height: 12),
 
           if (details.isEmpty)
-            const InfoCard(
+            InfoCard(
               icon: Icons.info_outline,
-              title: "Purchase Details",
+              title: AppLocalizations.of(context).purchaseDetails,
               value: "No data found",
             )
           else
@@ -341,13 +346,10 @@ class _SupplierReportScreenState extends State<SupplierReportScreen> {
         children: [
           DropDownInputField<String>(
             value: selectedReportType,
-            label: "Report Type",
-            hintText: "Select report type",
+            label: AppLocalizations.of(context).reportType,
+            hintText: AppLocalizations.of(context).selectReportType,
             items: reportTypes.map((type) {
-              return DropdownMenuItem<String>(
-                value: type,
-                child: Text(type),
-              );
+              return DropdownMenuItem<String>(value: type, child: Text(type));
             }).toList(),
             onChanged: (value) {
               if (value == null) return;
@@ -367,10 +369,27 @@ class _SupplierReportScreenState extends State<SupplierReportScreen> {
           _productDropdown(),
           const SizedBox(height: 12),
 
+          ReportPeriodPresets(
+            selectedPreset: selectedPreset,
+            onPresetSelected: (preset, range) {
+              setState(() {
+                selectedPreset = preset;
+              });
+              if (range != null) {
+                startDateController.text =
+                    "${range.start.year.toString().padLeft(4, '0')}-${range.start.month.toString().padLeft(2, '0')}-${range.start.day.toString().padLeft(2, '0')}";
+                endDateController.text =
+                    "${range.end.year.toString().padLeft(4, '0')}-${range.end.month.toString().padLeft(2, '0')}-${range.end.day.toString().padLeft(2, '0')}";
+                _loadReport();
+              }
+            },
+          ),
+          const SizedBox(height: 16),
+
           TextInputField(
             controller: startDateController,
-            label: "Start Date",
-            hintText: "YYYY-MM-DD",
+            label: AppLocalizations.of(context).startDate,
+            hintText: AppLocalizations.of(context).yyyyMmDd,
             suffixIcon: const Icon(Icons.calendar_today_outlined),
             onSuffixPressed: () => _pickDate(startDateController),
           ),
@@ -378,8 +397,8 @@ class _SupplierReportScreenState extends State<SupplierReportScreen> {
 
           TextInputField(
             controller: endDateController,
-            label: "End Date",
-            hintText: "YYYY-MM-DD",
+            label: AppLocalizations.of(context).endDate,
+            hintText: AppLocalizations.of(context).yyyyMmDd,
             suffixIcon: const Icon(Icons.calendar_today_outlined),
             onSuffixPressed: () => _pickDate(endDateController),
           ),
@@ -419,8 +438,8 @@ class _SupplierReportScreenState extends State<SupplierReportScreen> {
         if (state is UserLoaded) {
           return DropDownInputField<String>(
             value: selectedSupplierId,
-            label: "Supplier",
-            hintText: "Select supplier",
+            label: AppLocalizations.of(context).supplier,
+            hintText: AppLocalizations.of(context).selectSupplier,
             items: state.users.map<DropdownMenuItem<String>>((supplier) {
               return DropdownMenuItem<String>(
                 value: supplier.userId,
@@ -437,8 +456,8 @@ class _SupplierReportScreenState extends State<SupplierReportScreen> {
 
         return DropDownInputField<String>(
           value: selectedSupplierId,
-          label: "Supplier",
-          hintText: "No supplier found",
+          label: AppLocalizations.of(context).supplier,
+          hintText: AppLocalizations.of(context).noSupplierFound,
           items: const [],
           onChanged: (_) {},
           enabled: false,
@@ -457,8 +476,8 @@ class _SupplierReportScreenState extends State<SupplierReportScreen> {
         if (state is ProductLoaded) {
           return DropDownInputField<int>(
             value: selectedProductId,
-            label: "Product",
-            hintText: "Select product",
+            label: AppLocalizations.of(context).product,
+            hintText: AppLocalizations.of(context).selectProduct2,
             items: state.products.map<DropdownMenuItem<int>>((product) {
               return DropdownMenuItem<int>(
                 value: int.parse(product.id.toString()),
@@ -475,8 +494,8 @@ class _SupplierReportScreenState extends State<SupplierReportScreen> {
 
         return DropDownInputField<int>(
           value: selectedProductId,
-          label: "Product",
-          hintText: "No product found",
+          label: AppLocalizations.of(context).product,
+          hintText: AppLocalizations.of(context).noProductFound,
           items: const [],
           onChanged: (_) {},
           enabled: false,
@@ -493,25 +512,25 @@ class _SupplierReportScreenState extends State<SupplierReportScreen> {
       detailRows: [
         ReportDetailRow(
           icon: Icons.person_outline,
-          title: "Supplier ID",
+          title: AppLocalizations.of(context).supplierId,
           value: item.supplierId ?? "-",
         ),
         const SizedBox(height: 8),
         ReportDetailRow(
           icon: Icons.inventory_2_outlined,
-          title: "Product ID",
+          title: AppLocalizations.of(context).productId,
           value: item.productId?.toString() ?? "-",
         ),
         const SizedBox(height: 8),
         ReportDetailRow(
           icon: Icons.shopping_cart_outlined,
-          title: "Quantity",
+          title: AppLocalizations.of(context).quantity,
           value: item.totalQuantity.toStringAsFixed(2),
         ),
         const SizedBox(height: 8),
         ReportDetailRow(
           icon: Icons.attach_money_outlined,
-          title: "Amount",
+          title: AppLocalizations.of(context).amount,
           value: _money(item.totalAmount),
         ),
       ],
@@ -526,31 +545,31 @@ class _SupplierReportScreenState extends State<SupplierReportScreen> {
       detailRows: [
         ReportDetailRow(
           icon: Icons.event_outlined,
-          title: "Purchase Date",
+          title: AppLocalizations.of(context).purchaseDate,
           value: item.purchaseDate ?? "-",
         ),
         const SizedBox(height: 8),
         ReportDetailRow(
           icon: Icons.inventory_2_outlined,
-          title: "Product",
+          title: AppLocalizations.of(context).product,
           value: item.productName ?? "-",
         ),
         const SizedBox(height: 8),
         ReportDetailRow(
           icon: Icons.attach_money_outlined,
-          title: "Price",
+          title: AppLocalizations.of(context).price,
           value: _money(item.price),
         ),
         const SizedBox(height: 8),
         ReportDetailRow(
           icon: Icons.shopping_cart_outlined,
-          title: "Quantity",
+          title: AppLocalizations.of(context).quantity,
           value: item.quantity.toStringAsFixed(2),
         ),
         const SizedBox(height: 8),
         ReportDetailRow(
           icon: Icons.account_balance_wallet_outlined,
-          title: "Subtotal",
+          title: AppLocalizations.of(context).subtotal,
           value: _money(item.subTotal),
         ),
       ],

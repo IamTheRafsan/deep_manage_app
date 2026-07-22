@@ -1,3 +1,4 @@
+import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../Bloc/Expense/ExpenseBloc.dart';
@@ -93,7 +94,7 @@ class _UpdateExpenseScreenState extends State<UpdateExpenseScreen> {
     print('_categoriesError: $_categoriesError');
 
     return GlobalScaffold(
-      title: "Update Expense",
+      title: AppLocalizations.of(context).updateExpense,
       body: MultiBlocListener(
         listeners: [
           BlocListener<ExpenseBloc, ExpenseState>(
@@ -118,7 +119,7 @@ class _UpdateExpenseScreenState extends State<UpdateExpenseScreen> {
               }
 
               if (state is ExpenseUpdated) {
-                SuccessSnackBar.show(context, message: "Expense Updated Successfully!");
+                SuccessSnackBar.show(context, message: AppLocalizations.of(context).expenseUpdatedSuccessfully2);
                 Navigator.pop(context);
               }
 
@@ -172,14 +173,13 @@ class _UpdateExpenseScreenState extends State<UpdateExpenseScreen> {
         child: BlocBuilder<ExpenseBloc, ExpenseState>(
           builder: (context, state) {
             if (state is ExpenseLoading && !_initialDataLoaded) {
-              return const Center(
+              return Center(
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     CircularProgressIndicator(),
                     SizedBox(height: 16),
-                    Text(
-                      "Loading expense data...",
+                    Text(AppLocalizations.of(context).loadingExpenseData,
                       style: TextStyle(
                         fontSize: 16,
                         color: Colors.grey,
@@ -195,21 +195,20 @@ class _UpdateExpenseScreenState extends State<UpdateExpenseScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    "Expense Information",
+                  Text(AppLocalizations.of(context).expenseInformation,
                     style: AppText.SubHeadingText(),
                   ),
                   const SizedBox(height: 16),
 
                   TextInputField(
                     controller: _nameController,
-                    label: 'Expense Name *',
+                    label: AppLocalizations.of(context).expenseName,
                   ),
                   const SizedBox(height: 16),
 
                   TextInputField(
                     controller: _amountController,
-                    label: 'Amount *',
+                    label: AppLocalizations.of(context).amount2,
                     keyboardType: TextInputType.number,
                   ),
                   const SizedBox(height: 16),
@@ -219,7 +218,7 @@ class _UpdateExpenseScreenState extends State<UpdateExpenseScreen> {
 
                   DropDownInputField<String>(
                     value: _selectedStatus,
-                    label: 'Status *',
+                    label: AppLocalizations.of(context).status2,
                     items: statusMenuItems,
                     onChanged: (String? newValue) {
                       setState(() {
@@ -240,7 +239,7 @@ class _UpdateExpenseScreenState extends State<UpdateExpenseScreen> {
                     builder: (context, state) {
                       if (state is UserLoaded) {
                         return DropDownInputField<String>(
-                          label: 'Assigned User',
+                          label: AppLocalizations.of(context).assignedUser,
                           value: userId,
                           items: state.users
                               .where((u) => !u.deleted) // Filter out deleted
@@ -263,7 +262,7 @@ class _UpdateExpenseScreenState extends State<UpdateExpenseScreen> {
                       if (state is UserLoading) {
                         return const Center(child: CircularProgressIndicator());
                       }
-                      return const Text("Error loading suppliers");
+                      return Text(AppLocalizations.of(context).errorLoadingSuppliers);
                     },
                   ),
                   const SizedBox(height: 16),
@@ -273,7 +272,7 @@ class _UpdateExpenseScreenState extends State<UpdateExpenseScreen> {
                     builder: (context, state) {
                       if (state is WarehouseLoaded) {
                         return DropDownInputField<String>(
-                          label: 'Warehouse *',
+                          label: AppLocalizations.of(context).warehouse2,
                           value: warehouseId,
                           items: state.warehouses
                               .where((w) => !w.deleted) // Filter out deleted
@@ -297,7 +296,7 @@ class _UpdateExpenseScreenState extends State<UpdateExpenseScreen> {
                       if (state is WarehouseLoading) {
                         return const Center(child: CircularProgressIndicator());
                       }
-                      return const Text("Error loading warehouses");
+                      return Text(AppLocalizations.of(context).errorLoadingWarehouses2);
                     },
                   ),
                   const SizedBox(height: 16),
@@ -307,7 +306,7 @@ class _UpdateExpenseScreenState extends State<UpdateExpenseScreen> {
                     builder: (context, state) {
                       if (state is OutletLoaded) {
                         return DropDownInputField<String>(
-                          label: 'Outlet *',
+                          label: AppLocalizations.of(context).outlet2,
                           value: outletId,
                           items: state.outlets
                               .where((o) => !o.deleted) // Filter out deleted
@@ -331,7 +330,7 @@ class _UpdateExpenseScreenState extends State<UpdateExpenseScreen> {
                       if (state is OutletLoading) {
                         return const Center(child: CircularProgressIndicator());
                       }
-                      return const Text("Error loading outlets");
+                      return Text(AppLocalizations.of(context).errorLoadingOutlets2);
                     },
                   ),
                   const SizedBox(height: 16),
@@ -341,7 +340,7 @@ class _UpdateExpenseScreenState extends State<UpdateExpenseScreen> {
                     builder: (context, state) {
                       if (state is PaymentTypeLoaded) {
                         return DropDownInputField<String>(
-                          label: 'Payment Type',
+                          label: AppLocalizations.of(context).paymentType,
                           value: paymentTypeId,
                           items: state.paymentTypes
                               .where((p) => !p.deleted) // Filter out deleted
@@ -365,7 +364,7 @@ class _UpdateExpenseScreenState extends State<UpdateExpenseScreen> {
                       if (state is PaymentTypeLoading) {
                         return const Center(child: CircularProgressIndicator());
                       }
-                      return const Text("Error loading payment types");
+                      return Text(AppLocalizations.of(context).errorLoadingPaymentTypes2);
                     },
                   ),
 
@@ -373,7 +372,7 @@ class _UpdateExpenseScreenState extends State<UpdateExpenseScreen> {
 
                   TextInputField(
                     controller: _descriptionController,
-                    label: 'Description',
+                    label: AppLocalizations.of(context).description,
                     maxLines: 3,
                   ),
                   const SizedBox(height: 40),
@@ -401,7 +400,7 @@ class _UpdateExpenseScreenState extends State<UpdateExpenseScreen> {
                           });
                           context.read<ExpenseCategoryBloc>().add(LoadExpenseCategory());
                         },
-                        child: const Text('Retry Loading Categories'),
+                        child: Text(AppLocalizations.of(context).retryLoadingCategories),
                       ),
                     ),
                 ],
@@ -424,8 +423,7 @@ class _UpdateExpenseScreenState extends State<UpdateExpenseScreen> {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            'Category *',
+          Text(AppLocalizations.of(context).category2,
             style: AppText.BodyText(),
           ),
           const SizedBox(height: 8),
@@ -435,11 +433,11 @@ class _UpdateExpenseScreenState extends State<UpdateExpenseScreen> {
               border: Border.all(color: Colors.grey),
               borderRadius: BorderRadius.circular(8),
             ),
-            child: const Row(
+            child: Row(
               children: [
                 CircularProgressIndicator(),
                 SizedBox(width: 12),
-                Text("Loading expense categories..."),
+                Text(AppLocalizations.of(context).loadingExpenseCategories),
               ],
             ),
           ),
@@ -451,8 +449,7 @@ class _UpdateExpenseScreenState extends State<UpdateExpenseScreen> {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            'Category *',
+          Text(AppLocalizations.of(context).category2,
             style: AppText.BodyText(),
           ),
           const SizedBox(height: 8),
@@ -470,8 +467,7 @@ class _UpdateExpenseScreenState extends State<UpdateExpenseScreen> {
                   style: const TextStyle(color: Colors.red),
                 ),
                 const SizedBox(height: 8),
-                const Text(
-                  "You can still update other fields.",
+                Text(AppLocalizations.of(context).youCanStillUpdateOtherFields,
                   style: TextStyle(fontSize: 12, color: Colors.orange),
                 ),
               ],
@@ -485,8 +481,7 @@ class _UpdateExpenseScreenState extends State<UpdateExpenseScreen> {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            'Category *',
+          Text(AppLocalizations.of(context).category2,
             style: AppText.BodyText(),
           ),
           const SizedBox(height: 8),
@@ -496,8 +491,7 @@ class _UpdateExpenseScreenState extends State<UpdateExpenseScreen> {
               border: Border.all(color: Colors.orange),
               borderRadius: BorderRadius.circular(8),
             ),
-            child: const Text(
-              "No expense categories available.",
+            child: Text(AppLocalizations.of(context).noExpenseCategoriesAvailable,
               style: TextStyle(color: Colors.orange),
             ),
           ),
@@ -508,8 +502,7 @@ class _UpdateExpenseScreenState extends State<UpdateExpenseScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          'Category *',
+        Text(AppLocalizations.of(context).category2,
           style: AppText.BodyText(),
         ),
         const SizedBox(height: 8),
@@ -524,7 +517,7 @@ class _UpdateExpenseScreenState extends State<UpdateExpenseScreen> {
               child: DropdownButton<String>(
                 value: _selectedCategoryId,
                 isExpanded: true,
-                hint: const Text('Select Category'),
+                hint: Text(AppLocalizations.of(context).selectCategory),
                 items: _categories.map((category) {
                   print('Dropdown item: ${category.id} - ${category.name}');
                   return DropdownMenuItem<String>(
@@ -582,12 +575,12 @@ class _UpdateExpenseScreenState extends State<UpdateExpenseScreen> {
 
     // Validation
     if (_nameController.text.isEmpty || _amountController.text.isEmpty) {
-      WarningSnackBar.show(context, message: "Please fill name and amount fields");
+      WarningSnackBar.show(context, message: AppLocalizations.of(context).pleaseFillNameAndAmountFields);
       return;
     }
 
     if (_selectedCategoryId == null || _selectedCategoryId!.isEmpty) {
-      WarningSnackBar.show(context, message: "No category selected. Using default.");
+      WarningSnackBar.show(context, message: AppLocalizations.of(context).noCategorySelectedUsingDefault);
       if (_categories.isNotEmpty) {
         _selectedCategoryId = _categories.first.id;
         _selectedCategoryName = _categories.first.name;
@@ -596,7 +589,7 @@ class _UpdateExpenseScreenState extends State<UpdateExpenseScreen> {
 
     final amount = double.tryParse(_amountController.text);
     if (amount == null || amount <= 0) {
-      WarningSnackBar.show(context, message: "Please enter a valid amount");
+      WarningSnackBar.show(context, message: AppLocalizations.of(context).pleaseEnterAValidAmount);
       return;
     }
 

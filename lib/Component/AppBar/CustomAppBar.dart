@@ -1,3 +1,4 @@
+import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:deep_manage_app/Styles/AppText.dart';
 import 'package:flutter/material.dart';
 import 'package:deep_manage_app/Styles/Color.dart';
@@ -57,7 +58,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
         icon: const Icon(Icons.arrow_back_ios_new, color: color.buttonTextPrimaryColor,),
         iconSize: 20.0,
         onPressed: onBackPressed ?? () => Navigator.of(context).pop(),
-        tooltip: 'Back',
+        tooltip: AppLocalizations.of(context).back,
       );
     }
 

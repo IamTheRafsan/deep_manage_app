@@ -1,3 +1,4 @@
+import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:deep_manage_app/Component/Cards/ViewCard.dart';
 import 'package:deep_manage_app/Component/CircularIndicator/CustomCircularIndicator.dart';
 import 'package:flutter/material.dart';
@@ -6,6 +7,7 @@ import '../../Bloc/Deposit/DepositBloc.dart';
 import '../../Bloc/Deposit/DepositState.dart';
 import '../../Bloc/Deposit/DepositEvent.dart';
 import '../../Component/GlobalScaffold/GlobalScaffold.dart';
+import '../../Component/Responsive/ResponsiveLayout.dart';
 import 'DepositDetailScreen.dart';
 
 class ViewDepositScreen extends StatefulWidget {
@@ -27,7 +29,7 @@ class _ViewDepositScreenState extends State<ViewDepositScreen> {
   @override
   Widget build(BuildContext context) {
     return GlobalScaffold(
-      title: "Deposits",
+      title: AppLocalizations.of(context).deposits,
       body: BlocBuilder<DepositBloc, DepositState>(
         builder: (context, state) {
           if (state is DepositLoading) {
@@ -52,8 +54,7 @@ class _ViewDepositScreenState extends State<ViewDepositScreen> {
                         Icon(Icons.info, size: 16, color: Colors.orange),
                         const SizedBox(width: 8),
                         Expanded(
-                          child: Text(
-                            "Showing deleted deposits",
+                          child: Text(AppLocalizations.of(context).showingDeletedDeposits,
                             style: TextStyle(
                               color: Colors.orange.shade800,
                               fontSize: 12,
@@ -68,30 +69,61 @@ class _ViewDepositScreenState extends State<ViewDepositScreen> {
                     onRefresh: () async {
                       context.read<DepositBloc>().add(LoadDeposit(showDeleted: _showDeleted));
                     },
-                    child: ListView.builder(
-                      padding: const EdgeInsets.all(16),
-                      itemCount: deposits.length,
-                      itemBuilder: (context, index) {
-                        final deposit = deposits[index];
+                    child: ResponsiveLayout.isMobile(context)
+                        ? ListView.builder(
+                            padding: const EdgeInsets.all(16),
+                            itemCount: deposits.length,
+                            itemBuilder: (context, index) {
+                              final deposit = deposits[index];
 
-                        return ViewCard(
-                          title: deposit.name,
-                          subtitle: "${deposit.categoryName ?? 'No Category'}\n৳${deposit.amount}",
-                          icon: Icons.account_balance_wallet_outlined,
-                          dateText: "${deposit.created_date}",
-                          //isDeleted: deposit.deleted,
-                          onTap: () async {
-                            await Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (_) => DepositDetailScreen(depositId: deposit.id),
-                              ),
-                            );
-                            context.read<DepositBloc>().add(LoadDeposit(showDeleted: _showDeleted));
-                          },
-                        );
-                      },
-                    ),
+                              return ViewCard(
+                                title: deposit.name,
+                                subtitle: "${deposit.categoryName ?? 'No Category'}\n৳${deposit.amount}",
+                                icon: Icons.account_balance_wallet_outlined,
+                                dateText: "${deposit.created_date}",
+                                //isDeleted: deposit.deleted,
+                                onTap: () async {
+                                  await Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (_) => DepositDetailScreen(depositId: deposit.id),
+                                    ),
+                                  );
+                                  context.read<DepositBloc>().add(LoadDeposit(showDeleted: _showDeleted));
+                                },
+                              );
+                            },
+                          )
+                        : GridView.builder(
+                            padding: const EdgeInsets.all(16),
+                            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                              crossAxisCount: ResponsiveLayout.isDesktop(context) ? 3 : 2,
+                              childAspectRatio: 2.2,
+                              crossAxisSpacing: 16,
+                              mainAxisSpacing: 16,
+                            ),
+                            itemCount: deposits.length,
+                            itemBuilder: (context, index) {
+                              final deposit = deposits[index];
+
+                              return ViewCard(
+                                title: deposit.name,
+                                subtitle: "${deposit.categoryName ?? 'No Category'}\n৳${deposit.amount}",
+                                icon: Icons.account_balance_wallet_outlined,
+                                dateText: "${deposit.created_date}",
+                                //isDeleted: deposit.deleted,
+                                onTap: () async {
+                                  await Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (_) => DepositDetailScreen(depositId: deposit.id),
+                                    ),
+                                  );
+                                  context.read<DepositBloc>().add(LoadDeposit(showDeleted: _showDeleted));
+                                },
+                              );
+                            },
+                          ),
                   ),
                 ),
               ],
@@ -107,8 +139,7 @@ class _ViewDepositScreenState extends State<ViewDepositScreen> {
                     color: Colors.red.shade300,
                   ),
                   const SizedBox(height: 16),
-                  Text(
-                    "Error Loading Deposits",
+                  Text(AppLocalizations.of(context).errorLoadingDeposits,
                     style: Theme.of(context).textTheme.titleMedium?.copyWith(
                       fontWeight: FontWeight.w600,
                     ),
@@ -124,15 +155,15 @@ class _ViewDepositScreenState extends State<ViewDepositScreen> {
                     onPressed: () {
                       context.read<DepositBloc>().add(LoadDeposit(showDeleted: _showDeleted));
                     },
-                    child: const Text("Retry"),
+                    child: Text(AppLocalizations.of(context).retry),
                   ),
                 ],
               ),
             );
           }
 
-          return const Center(
-            child: Text("No deposits available"),
+          return Center(
+            child: Text(AppLocalizations.of(context).noDepositsAvailable),
           );
         },
       ),

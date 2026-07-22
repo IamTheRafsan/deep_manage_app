@@ -1,4 +1,5 @@
 // lib/Screens/Outlet/OutletDetailScreen.dart
+import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:deep_manage_app/Component/SafeArea/DetailScreenSafeArea.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -34,7 +35,7 @@ class _OutletDetailScreenState extends State<OutletDetailScreen> {
   @override
   Widget build(BuildContext context) {
     return GlobalScaffold(
-      title: "Outlet Details",
+      title: AppLocalizations.of(context).outletDetails,
       onBackPressed: () {
         final outletBloc = context.read<OutletBloc>();
         Navigator.of(context).pop();
@@ -43,13 +44,13 @@ class _OutletDetailScreenState extends State<OutletDetailScreen> {
       body: BlocConsumer<OutletBloc, OutletState>(
         listener: (context, state) {
           if (state is OutletDeleted) {
-            SuccessSnackBar.show(context, message: "Outlet Deleted Successfully!");
+            SuccessSnackBar.show(context, message: AppLocalizations.of(context).outletDeletedSuccessfully);
             context.read<OutletBloc>().add(LoadOutlet());
             Navigator.pop(context);
           }
 
           if (state is OutletUpdated) {
-            SuccessSnackBar.show(context, message: "Outlet Updated Successfully");
+            SuccessSnackBar.show(context, message: AppLocalizations.of(context).outletUpdatedSuccessfully);
             context.read<OutletBloc>().add(LoadOutletById(widget.outletId));
           }
 
@@ -143,8 +144,7 @@ class _OutletDetailScreenState extends State<OutletDetailScreen> {
                                                     color: Colors.red.shade100,
                                                     borderRadius: BorderRadius.circular(20),
                                                   ),
-                                                  child: Text(
-                                                    "DELETED",
+                                                  child: Text(AppLocalizations.of(context).deleted,
                                                     style: AppText.BodyText().copyWith(
                                                       color: Colors.red,
                                                       fontWeight: FontWeight.w500,
@@ -189,14 +189,13 @@ class _OutletDetailScreenState extends State<OutletDetailScreen> {
                             Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Text(
-                                  "Warehouse Information",
+                                Text(AppLocalizations.of(context).warehouseInformation,
                                   style: AppText.SubHeadingText(),
                                 ),
                                 const SizedBox(height: 16),
                                 InfoCard(
                                   icon: Icons.warehouse_outlined,
-                                  title: "Assigned Warehouse",
+                                  title: AppLocalizations.of(context).assignedWarehouse,
                                   value: outlet.warehouseName!,
                                 ),
                                 const SizedBox(height: 28),
@@ -204,37 +203,35 @@ class _OutletDetailScreenState extends State<OutletDetailScreen> {
                             ),
 
                           // Contact Information Section
-                          Text(
-                            "Contact Details",
+                          Text(AppLocalizations.of(context).contactDetails,
                             style: AppText.SubHeadingText(),
                           ),
                           const SizedBox(height: 16),
 
                           InfoCard(
                             icon: Icons.email,
-                            title: "Email",
+                            title: AppLocalizations.of(context).email,
                             value: outlet.email,
                           ),
                           const SizedBox(height: 12),
 
                           InfoCard(
                             icon: Icons.phone,
-                            title: "Mobile",
+                            title: AppLocalizations.of(context).mobile,
                             value: outlet.mobile,
                           ),
 
                           const SizedBox(height: 28),
 
                           // Location Information Section
-                          Text(
-                            "Location Information",
+                          Text(AppLocalizations.of(context).locationInformation,
                             style: AppText.SubHeadingText(),
                           ),
                           const SizedBox(height: 16),
 
                           InfoCard(
                             icon: Icons.flag,
-                            title: "Country",
+                            title: AppLocalizations.of(context).country,
                             value: outlet.country,
                           ),
                           const SizedBox(height: 12),
@@ -244,7 +241,7 @@ class _OutletDetailScreenState extends State<OutletDetailScreen> {
                               Expanded(
                                 child: InfoCard(
                                   icon: Icons.location_city_outlined,
-                                  title: "City",
+                                  title: AppLocalizations.of(context).city,
                                   value: outlet.city,
                                 ),
                               ),
@@ -252,7 +249,7 @@ class _OutletDetailScreenState extends State<OutletDetailScreen> {
                               Expanded(
                                 child: InfoCard(
                                   icon: Icons.pin_drop_outlined,
-                                  title: "Area",
+                                  title: AppLocalizations.of(context).area,
                                   value: outlet.area,
                                 ),
                               ),
@@ -262,15 +259,14 @@ class _OutletDetailScreenState extends State<OutletDetailScreen> {
                           const SizedBox(height: 28),
 
                           // Audit Information
-                          Text(
-                            "Audit Information",
+                          Text(AppLocalizations.of(context).auditInformation,
                             style: AppText.SubHeadingText(),
                           ),
                           const SizedBox(height: 16),
 
                           InfoCard(
                             icon: Icons.calendar_today_outlined,
-                            title: "Created Date",
+                            title: AppLocalizations.of(context).createdDate,
                             value: "${outlet.created_date} at ${outlet.created_time}",
                           ),
                           const SizedBox(height: 12),
@@ -278,7 +274,7 @@ class _OutletDetailScreenState extends State<OutletDetailScreen> {
                           if (outlet.updated_date != null && outlet.updated_date!.isNotEmpty)
                             InfoCard(
                               icon: Icons.update_outlined,
-                              title: "Last Updated",
+                              title: AppLocalizations.of(context).lastUpdated,
                               value: "${outlet.updated_date} at ${outlet.updated_time}",
                             ),
 
@@ -331,8 +327,7 @@ class _OutletDetailScreenState extends State<OutletDetailScreen> {
                     color: Colors.red.shade300,
                   ),
                   const SizedBox(height: 16),
-                  Text(
-                    "Error Loading Outlet",
+                  Text(AppLocalizations.of(context).errorLoadingOutlet,
                     style: Theme.of(context).textTheme.titleMedium?.copyWith(
                       fontWeight: FontWeight.w600,
                     ),
@@ -348,15 +343,15 @@ class _OutletDetailScreenState extends State<OutletDetailScreen> {
                     onPressed: () {
                       context.read<OutletBloc>().add(LoadOutletById(widget.outletId));
                     },
-                    child: const Text("Retry"),
+                    child: Text(AppLocalizations.of(context).retry),
                   ),
                 ],
               ),
             );
           }
 
-          return const Center(
-            child: Text("No outlet information available"),
+          return Center(
+            child: Text(AppLocalizations.of(context).noOutletInformationAvailable),
           );
         },
       ),

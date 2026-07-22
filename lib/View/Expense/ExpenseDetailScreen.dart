@@ -1,3 +1,4 @@
+import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:deep_manage_app/Component/SafeArea/DetailScreenSafeArea.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -33,7 +34,7 @@ class _ExpenseDetailScreenState extends State<ExpenseDetailScreen> {
   @override
   Widget build(BuildContext context) {
     return GlobalScaffold(
-      title: "Expense Details",
+      title: AppLocalizations.of(context).expenseDetails,
       onBackPressed: () {
         final bloc = context.read<ExpenseBloc>();
         Navigator.of(context).pop();
@@ -42,13 +43,13 @@ class _ExpenseDetailScreenState extends State<ExpenseDetailScreen> {
       body: BlocConsumer<ExpenseBloc, ExpenseState>(
         listener: (context, state) {
           if (state is ExpenseDeleted) {
-            SuccessSnackBar.show(context, message: "Expense Deleted Successfully!");
+            SuccessSnackBar.show(context, message: AppLocalizations.of(context).expenseDeletedSuccessfully);
             context.read<ExpenseBloc>().add(LoadExpense());
             Navigator.pop(context);
           }
 
           if (state is ExpenseUpdated) {
-            SuccessSnackBar.show(context, message: "Expense Updated Successfully");
+            SuccessSnackBar.show(context, message: AppLocalizations.of(context).expenseUpdatedSuccessfully);
             context.read<ExpenseBloc>().add(LoadExpenseById(widget.expenseId));
           }
 
@@ -167,37 +168,35 @@ class _ExpenseDetailScreenState extends State<ExpenseDetailScreen> {
                         const SizedBox(height: 28),
 
                         // Expense Information Section
-                        Text(
-                          "Expense Details",
+                        Text(AppLocalizations.of(context).expenseDetails,
                           style: AppText.SubHeadingText(),
                         ),
                         const SizedBox(height: 16),
 
                         InfoCard(
                           icon: Icons.category_outlined,
-                          title: "Category",
+                          title: AppLocalizations.of(context).category,
                           value: expense.categoryName ?? 'N/A',
                         ),
                         const SizedBox(height: 12),
 
                         InfoCard(
                           icon: Icons.description_outlined,
-                          title: "Description",
+                          title: AppLocalizations.of(context).description,
                           value: expense.description.isNotEmpty ? expense.description : 'No description',
                         ),
 
                         const SizedBox(height: 28),
 
                         // Related Information Section
-                        Text(
-                          "Related Information",
+                        Text(AppLocalizations.of(context).relatedInformation,
                           style: AppText.SubHeadingText(),
                         ),
                         const SizedBox(height: 16),
 
                         InfoCard(
                           icon: Icons.payment_outlined,
-                          title: "Payment Type",
+                          title: AppLocalizations.of(context).paymentType,
                           value: expense.paymentTypeName ?? 'N/A',
                         ),
                         const SizedBox(height: 12),
@@ -205,7 +204,7 @@ class _ExpenseDetailScreenState extends State<ExpenseDetailScreen> {
                         if (expense.warehouseName != null && expense.warehouseName!.isNotEmpty)
                           InfoCard(
                             icon: Icons.warehouse_outlined,
-                            title: "Warehouse",
+                            title: AppLocalizations.of(context).warehouse,
                             value: expense.warehouseName!,
                           ),
                         const SizedBox(height: 12),
@@ -213,36 +212,35 @@ class _ExpenseDetailScreenState extends State<ExpenseDetailScreen> {
                         if (expense.outletName != null && expense.outletName!.isNotEmpty)
                           InfoCard(
                             icon: Icons.store_outlined,
-                            title: "Outlet",
+                            title: AppLocalizations.of(context).outlet,
                             value: expense.outletName!,
                           ),
                         const SizedBox(height: 12),
 
                         InfoCard(
                           icon: Icons.person_outlined,
-                          title: "Assigned User",
+                          title: AppLocalizations.of(context).assignedUser,
                           value: userName,
                         ),
 
                         const SizedBox(height: 28),
 
                         // Audit Information
-                        Text(
-                          "Audit Information",
+                        Text(AppLocalizations.of(context).auditInformation,
                           style: AppText.SubHeadingText(),
                         ),
                         const SizedBox(height: 16),
 
                         InfoCard(
                           icon: Icons.calendar_today_outlined,
-                          title: "Created Date",
+                          title: AppLocalizations.of(context).createdDate,
                           value: "${expense.created_date ?? 'N/A'} at ${expense.created_time ?? 'N/A'}",
                         ),
                         const SizedBox(height: 12),
 
                         InfoCard(
                           icon: Icons.update_outlined,
-                          title: "Last Updated",
+                          title: AppLocalizations.of(context).lastUpdated,
                           value: "${expense.updated_date ?? 'N/A'} at ${expense.updated_time ?? 'N/A'}",
                         ),
 
@@ -296,8 +294,7 @@ class _ExpenseDetailScreenState extends State<ExpenseDetailScreen> {
                     color: Colors.red.shade300,
                   ),
                   const SizedBox(height: 16),
-                  Text(
-                    "Error Loading Expense",
+                  Text(AppLocalizations.of(context).errorLoadingExpense,
                     style: Theme.of(context).textTheme.titleMedium?.copyWith(
                       fontWeight: FontWeight.w600,
                     ),
@@ -313,15 +310,15 @@ class _ExpenseDetailScreenState extends State<ExpenseDetailScreen> {
                     onPressed: () {
                       context.read<ExpenseBloc>().add(LoadExpenseById(widget.expenseId));
                     },
-                    child: const Text("Retry"),
+                    child: Text(AppLocalizations.of(context).retry),
                   ),
                 ],
               ),
             );
           }
 
-          return const Center(
-            child: Text("No expense information available"),
+          return Center(
+            child: Text(AppLocalizations.of(context).noExpenseInformationAvailable),
           );
         },
       ),

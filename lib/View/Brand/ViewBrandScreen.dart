@@ -1,3 +1,4 @@
+import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:deep_manage_app/Component/Cards/ViewCard.dart';
 import 'package:deep_manage_app/Component/CircularIndicator/CustomCircularIndicator.dart';
 import 'package:flutter/material.dart';
@@ -7,6 +8,7 @@ import '../../Bloc/Brand/BrandState.dart';
 import '../../Bloc/Brand/BrandEvent.dart';
 import '../../Model/Brand/BrandModel.dart';
 import '../../Component/GlobalScaffold/GlobalScaffold.dart';
+import '../../Component/Responsive/ResponsiveLayout.dart';
 import 'BrandDetailScreen.dart';
 
 class ViewBrandScreen extends StatefulWidget {
@@ -26,7 +28,7 @@ class _ViewBrandScreenState extends State<ViewBrandScreen> {
   @override
   Widget build(BuildContext context) {
     return GlobalScaffold(
-      title: "Brands",
+      title: AppLocalizations.of(context).brands,
       body: BlocBuilder<BrandBloc, BrandState>(
         builder: (context, state) {
           if (state is BrandLoading) {
@@ -44,29 +46,59 @@ class _ViewBrandScreenState extends State<ViewBrandScreen> {
               onRefresh: () async {
                 context.read<BrandBloc>().add(LoadBrand());
               },
-              child: ListView.builder(
-                padding: const EdgeInsets.all(16),
-                itemCount: brands.length,
-                itemBuilder: (context, index) {
-                  final brand = brands[index];
+              child: ResponsiveLayout.isMobile(context)
+                  ? ListView.builder(
+                      padding: const EdgeInsets.all(16),
+                      itemCount: brands.length,
+                      itemBuilder: (context, index) {
+                        final brand = brands[index];
 
-                  return ViewCard(
-                    title: brand.name,
-                    subtitle: "Code: ${brand.code}",
-                    icon: Icons.branding_watermark_outlined,
-                    dateText: "${brand.created_date}",
-                    onTap: () async {
-                      await Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => BrandDetailScreen(brandId: brand.id),
-                        ),
-                      );
-                      context.read<BrandBloc>().add(LoadBrand());
-                    },
-                  );
-                },
-              ),
+                        return ViewCard(
+                          title: brand.name,
+                          subtitle: "Code: ${brand.code}",
+                          icon: Icons.branding_watermark_outlined,
+                          dateText: "${brand.created_date}",
+                          onTap: () async {
+                            await Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (_) => BrandDetailScreen(brandId: brand.id),
+                              ),
+                            );
+                            context.read<BrandBloc>().add(LoadBrand());
+                          },
+                        );
+                      },
+                    )
+                  : GridView.builder(
+                      padding: const EdgeInsets.all(16),
+                      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                        crossAxisCount: ResponsiveLayout.isDesktop(context) ? 3 : 2,
+                        childAspectRatio: 2.5,
+                        crossAxisSpacing: 16,
+                        mainAxisSpacing: 16,
+                      ),
+                      itemCount: brands.length,
+                      itemBuilder: (context, index) {
+                        final brand = brands[index];
+
+                        return ViewCard(
+                          title: brand.name,
+                          subtitle: "Code: ${brand.code}",
+                          icon: Icons.branding_watermark_outlined,
+                          dateText: "${brand.created_date}",
+                          onTap: () async {
+                            await Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (_) => BrandDetailScreen(brandId: brand.id),
+                              ),
+                            );
+                            context.read<BrandBloc>().add(LoadBrand());
+                          },
+                        );
+                      },
+                    ),
             );
           } else if (state is BrandError) {
             return Center(
@@ -79,8 +111,7 @@ class _ViewBrandScreenState extends State<ViewBrandScreen> {
                     color: Colors.red.shade300,
                   ),
                   const SizedBox(height: 16),
-                  Text(
-                    "Error Loading Brands",
+                  Text(AppLocalizations.of(context).errorLoadingBrands,
                     style: Theme.of(context).textTheme.titleMedium?.copyWith(
                       fontWeight: FontWeight.w600,
                     ),
@@ -96,15 +127,15 @@ class _ViewBrandScreenState extends State<ViewBrandScreen> {
                     onPressed: () {
                       context.read<BrandBloc>().add(LoadBrand());
                     },
-                    child: const Text("Retry"),
+                    child: Text(AppLocalizations.of(context).retry),
                   ),
                 ],
               ),
             );
           }
 
-          return const Center(
-            child: Text("No brands available"),
+          return Center(
+            child: Text(AppLocalizations.of(context).noBrandsAvailable),
           );
         },
       ),
@@ -129,15 +160,13 @@ class _ViewBrandScreenState extends State<ViewBrandScreen> {
             ),
           ),
           const SizedBox(height: 24),
-          Text(
-            "No Brands Found",
+          Text(AppLocalizations.of(context).noBrandsFound,
             style: Theme.of(context).textTheme.titleLarge?.copyWith(
               fontWeight: FontWeight.w600,
             ),
           ),
           const SizedBox(height: 12),
-          Text(
-            "Create your first brand to get started",
+          Text(AppLocalizations.of(context).createYourFirstBrandToGetStarted,
             style: TextStyle(
               color: Colors.grey[600],
               fontSize: 16,

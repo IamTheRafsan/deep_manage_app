@@ -1,3 +1,4 @@
+import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:deep_manage_app/Component/SafeArea/DetailScreenSafeArea.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -51,7 +52,7 @@ class _WarehouseDetailScreenState extends State<WarehouseDetailScreen> {
   @override
   Widget build(BuildContext context) {
     return GlobalScaffold(
-      title: "Warehouse Details",
+      title: AppLocalizations.of(context).warehouseDetails,
       onBackPressed: () {
         final warehouseBloc = context.read<WarehouseBloc>();
         Navigator.of(context).pop();
@@ -60,18 +61,18 @@ class _WarehouseDetailScreenState extends State<WarehouseDetailScreen> {
       body: BlocConsumer<WarehouseBloc, WarehouseState>(
         listener: (context, state) {
           if (state is WarehouseDeleted) {
-            SuccessSnackBar.show(context, message: "Warehouse Deleted Successfully!");
+            SuccessSnackBar.show(context, message: AppLocalizations.of(context).warehouseDeletedSuccessfully);
             context.read<WarehouseBloc>().add(LoadWarehouse());
             Navigator.pop(context);
           }
 
           if (state is WarehouseRestored) {
-            SuccessSnackBar.show(context, message: "Warehouse Restored Successfully!");
+            SuccessSnackBar.show(context, message: AppLocalizations.of(context).warehouseRestoredSuccessfully);
             context.read<WarehouseBloc>().add(LoadWarehouseById(widget.warehouseId));
           }
 
           if (state is WarehouseUpdated) {
-            SuccessSnackBar.show(context, message: "Warehouse Updated Successfully");
+            SuccessSnackBar.show(context, message: AppLocalizations.of(context).warehouseUpdatedSuccessfully);
             context.read<WarehouseBloc>().add(LoadWarehouseById(widget.warehouseId));
           }
 
@@ -165,8 +166,7 @@ class _WarehouseDetailScreenState extends State<WarehouseDetailScreen> {
                                                     color: Colors.red.shade100,
                                                     borderRadius: BorderRadius.circular(20),
                                                   ),
-                                                  child: Text(
-                                                    "DELETED",
+                                                  child: Text(AppLocalizations.of(context).deleted,
                                                     style: AppText.BodyText().copyWith(
                                                       color: Colors.red,
                                                       fontWeight: FontWeight.w500,
@@ -207,37 +207,35 @@ class _WarehouseDetailScreenState extends State<WarehouseDetailScreen> {
                           const SizedBox(height: 28),
 
                           // Contact Information Section
-                          Text(
-                            "Contact Details",
+                          Text(AppLocalizations.of(context).contactDetails,
                             style: AppText.SubHeadingText(),
                           ),
                           const SizedBox(height: 16),
 
                           InfoCard(
                             icon: Icons.email,
-                            title: "Email",
+                            title: AppLocalizations.of(context).email,
                             value: warehouse.email,
                           ),
                           const SizedBox(height: 12),
 
                           InfoCard(
                             icon: Icons.phone,
-                            title: "Mobile",
+                            title: AppLocalizations.of(context).mobile,
                             value: warehouse.mobile,
                           ),
 
                           const SizedBox(height: 28),
 
                           // Location Information Section
-                          Text(
-                            "Location Information",
+                          Text(AppLocalizations.of(context).locationInformation,
                             style: AppText.SubHeadingText(),
                           ),
                           const SizedBox(height: 16),
 
                           InfoCard(
                             icon: Icons.flag,
-                            title: "Country",
+                            title: AppLocalizations.of(context).country,
                             value: warehouse.country,
                           ),
                           const SizedBox(height: 12),
@@ -247,7 +245,7 @@ class _WarehouseDetailScreenState extends State<WarehouseDetailScreen> {
                               Expanded(
                                 child: InfoCard(
                                   icon: Icons.location_city_outlined,
-                                  title: "City",
+                                  title: AppLocalizations.of(context).city,
                                   value: warehouse.city,
                                 ),
                               ),
@@ -255,7 +253,7 @@ class _WarehouseDetailScreenState extends State<WarehouseDetailScreen> {
                               Expanded(
                                 child: InfoCard(
                                   icon: Icons.pin_drop_outlined,
-                                  title: "Area",
+                                  title: AppLocalizations.of(context).area,
                                   value: warehouse.area,
                                 ),
                               ),
@@ -265,8 +263,7 @@ class _WarehouseDetailScreenState extends State<WarehouseDetailScreen> {
                           const SizedBox(height: 28),
 
                           // Audit Information
-                          Text(
-                            "Audit Information",
+                          Text(AppLocalizations.of(context).auditInformation,
                             style: AppText.SubHeadingText(),
                           ),
                           const SizedBox(height: 16),
@@ -275,7 +272,7 @@ class _WarehouseDetailScreenState extends State<WarehouseDetailScreen> {
 
                           InfoCard(
                             icon: Icons.calendar_today_outlined,
-                            title: "Created Date",
+                            title: AppLocalizations.of(context).createdDate,
                             value: "${warehouse.created_date} at ${warehouse.created_time}",
                           ),
                           const SizedBox(height: 12),
@@ -284,7 +281,7 @@ class _WarehouseDetailScreenState extends State<WarehouseDetailScreen> {
                           if (warehouse.updated_date != null && warehouse.updated_date!.isNotEmpty)
                             InfoCard(
                               icon: Icons.update_outlined,
-                              title: "Last Updated",
+                              title: AppLocalizations.of(context).lastUpdated,
                               value: "${warehouse.updated_date} at ${warehouse.updated_time}",
                             ),
 
@@ -337,8 +334,7 @@ class _WarehouseDetailScreenState extends State<WarehouseDetailScreen> {
                     color: Colors.red.shade300,
                   ),
                   const SizedBox(height: 16),
-                  Text(
-                    "Error Loading Warehouse",
+                  Text(AppLocalizations.of(context).errorLoadingWarehouse,
                     style: Theme.of(context).textTheme.titleMedium?.copyWith(
                       fontWeight: FontWeight.w600,
                     ),
@@ -354,15 +350,15 @@ class _WarehouseDetailScreenState extends State<WarehouseDetailScreen> {
                     onPressed: () {
                       context.read<WarehouseBloc>().add(LoadWarehouseById(widget.warehouseId));
                     },
-                    child: const Text("Retry"),
+                    child: Text(AppLocalizations.of(context).retry),
                   ),
                 ],
               ),
             );
           }
 
-          return const Center(
-            child: Text("No warehouse information available"),
+          return Center(
+            child: Text(AppLocalizations.of(context).noWarehouseInformationAvailable),
           );
         },
       ),

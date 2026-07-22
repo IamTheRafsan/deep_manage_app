@@ -1,3 +1,4 @@
+import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:deep_manage_app/Component/Buttons/PrimaryButton.dart';
 import 'package:deep_manage_app/Component/GlobalScaffold/GlobalScaffold.dart';
 import 'package:deep_manage_app/Component/Inputs/TextInputField.dart';
@@ -41,7 +42,7 @@ class _UpdateRoleScreenState extends State<UpdateRoleScreen> {
   @override
   Widget build(BuildContext context) {
     return GlobalScaffold(
-      title: "Update Role",
+      title: AppLocalizations.of(context).updateRole,
       body: BlocConsumer<RoleBloc, RoleState>(
         listener: (context, state) {
           if (state is RoleLoadedSingle && !_initialDataLoaded) {
@@ -53,7 +54,7 @@ class _UpdateRoleScreenState extends State<UpdateRoleScreen> {
           }
 
           if (state is RoleUpdated) {
-            SuccessSnackBar.show(context, message: "Role Updated Successfully!");
+            SuccessSnackBar.show(context, message: AppLocalizations.of(context).roleUpdatedSuccessfully);
             Navigator.pop(context); // Go back after update
           }
 
@@ -63,14 +64,13 @@ class _UpdateRoleScreenState extends State<UpdateRoleScreen> {
         },
         builder: (context, state) {
           if (state is RoleLoading && !_initialDataLoaded) {
-            return const Center(
+            return Center(
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   CircularProgressIndicator(),
                   SizedBox(height: 16),
-                  Text(
-                    "Loading role data...",
+                  Text(AppLocalizations.of(context).loadingRoleData,
                     style: TextStyle(
                       fontSize: 16,
                       color: Colors.grey,
@@ -88,8 +88,7 @@ class _UpdateRoleScreenState extends State<UpdateRoleScreen> {
               children: [
                 // Header
                 const SizedBox(height: 8),
-                Text(
-                  "Update role information and permissions",
+                Text(AppLocalizations.of(context).updateRoleInformationAndPermissions,
                   style: AppText.BodyText(),
                 ),
                 const SizedBox(height: 24),
@@ -98,7 +97,7 @@ class _UpdateRoleScreenState extends State<UpdateRoleScreen> {
                 const SizedBox(height: 8),
                 TextInputField(
                   controller: _nameController,
-                  label: 'Enter Role Name',
+                  label: AppLocalizations.of(context).enterRoleName,
                 ),
                 const SizedBox(height: 28),
 
@@ -106,8 +105,7 @@ class _UpdateRoleScreenState extends State<UpdateRoleScreen> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text(
-                      "Permissions *",
+                    Text(AppLocalizations.of(context).permissions2,
                       style: AppText.SubHeadingText(),
                     ),
                     Text(
@@ -117,8 +115,7 @@ class _UpdateRoleScreenState extends State<UpdateRoleScreen> {
                   ],
                 ),
                 const SizedBox(height: 12),
-                Text(
-                  "Select permissions for this role",
+                Text(AppLocalizations.of(context).selectPermissionsForThisRole,
                   style: AppText.BodyText()
                 ),
                 const SizedBox(height: 16),
@@ -136,7 +133,7 @@ class _UpdateRoleScreenState extends State<UpdateRoleScreen> {
                         });
                       },
                       icon: const Icon(Icons.select_all),
-                      label: const Text("Select All"),
+                      label: Text(AppLocalizations.of(context).selectAll),
                     ),
                     TextButton.icon(
                       onPressed: isNoneSelected
@@ -147,7 +144,7 @@ class _UpdateRoleScreenState extends State<UpdateRoleScreen> {
                         });
                       },
                       icon: const Icon(Icons.remove_done),
-                      label: const Text("Unselect All"),
+                      label: Text(AppLocalizations.of(context).unselectAll),
                     ),
                   ],
                 ),
@@ -236,7 +233,7 @@ class _UpdateRoleScreenState extends State<UpdateRoleScreen> {
     if (_nameController.text.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: const Text("Role name is required"),
+          content: Text(AppLocalizations.of(context).roleNameIsRequired),
           backgroundColor: Colors.red,
           behavior: SnackBarBehavior.floating,
           shape: RoundedRectangleBorder(
@@ -250,7 +247,7 @@ class _UpdateRoleScreenState extends State<UpdateRoleScreen> {
     if (selectedPermissions.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: const Text("Select at least one permission"),
+          content: Text(AppLocalizations.of(context).selectAtLeastOnePermission),
           backgroundColor: Colors.orange,
           behavior: SnackBarBehavior.floating,
           shape: RoundedRectangleBorder(

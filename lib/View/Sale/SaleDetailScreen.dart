@@ -1,3 +1,4 @@
+import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:deep_manage_app/Component/SafeArea/DetailScreenSafeArea.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -10,6 +11,7 @@ import '../../Component/GlobalScaffold/GlobalScaffold.dart';
 import '../../Component/SnackBar/SuccessSnackBar.dart';
 import '../../Component/SnackBar/WarningSnackBar.dart';
 import '../../Model/Sale/SaleModel.dart';
+import '../../Service/FileExportService.dart';
 import '../../Styles/AppText.dart';
 import '../../Component/Cards/InfoCard.dart';
 import '../../Styles/Color.dart';
@@ -31,14 +33,34 @@ class _SaleDetailScreenState extends State<SaleDetailScreen> {
     context.read<SaleBloc>().add(LoadSaleById(widget.saleId));
   }
 
+  bool _downloadingPdf = false;
+
   void _restoreSale(SaleModel sale) {
     context.read<SaleBloc>().add(RestoreSale(sale.id));
+  }
+
+  Future<void> _downloadPdf(SaleModel sale) async {
+    if (_downloadingPdf) return;
+    setState(() => _downloadingPdf = true);
+    try {
+      final bytes = await context.read<SaleBloc>().saleRepository.getSalePdf(sale.id);
+      await FileExportService.saveAndShare(
+        bytes: bytes,
+        fileName: 'receipt_${sale.reference}.pdf',
+        mimeType: 'application/pdf',
+      );
+      if (mounted) SuccessSnackBar.show(context, message: AppLocalizations.of(context).receiptReady);
+    } catch (e) {
+      if (mounted) WarningSnackBar.show(context, message: "Download failed: $e");
+    } finally {
+      if (mounted) setState(() => _downloadingPdf = false);
+    }
   }
 
   @override
   Widget build(BuildContext context) {
     return GlobalScaffold(
-      title: "Sale Details",
+      title: AppLocalizations.of(context).saleDetails,
       onBackPressed: () {
         final saleBloc = context.read<SaleBloc>();
         Navigator.of(context).pop();
@@ -47,18 +69,18 @@ class _SaleDetailScreenState extends State<SaleDetailScreen> {
       body: BlocConsumer<SaleBloc, SaleState>(
         listener: (context, state) {
           if (state is SaleDeleted) {
-            SuccessSnackBar.show(context, message: "Sale Deleted Successfully!");
+            SuccessSnackBar.show(context, message: AppLocalizations.of(context).saleDeletedSuccessfully);
             context.read<SaleBloc>().add(LoadSales());
             Navigator.pop(context);
           }
 
           if (state is SaleRestored) {
-            SuccessSnackBar.show(context, message: "Sale Restored Successfully!");
+            SuccessSnackBar.show(context, message: AppLocalizations.of(context).saleRestoredSuccessfully);
             context.read<SaleBloc>().add(LoadSaleById(widget.saleId));
           }
 
           if (state is SaleUpdated) {
-            SuccessSnackBar.show(context, message: "Sale Updated Successfully");
+            SuccessSnackBar.show(context, message: AppLocalizations.of(context).saleUpdatedSuccessfully);
             context.read<SaleBloc>().add(LoadSaleById(widget.saleId));
           }
 
@@ -145,8 +167,7 @@ class _SaleDetailScreenState extends State<SaleDetailScreen> {
                                   Column(
                                     crossAxisAlignment: CrossAxisAlignment.start,
                                     children: [
-                                      Text(
-                                        "Total Items",
+                                      Text(AppLocalizations.of(context).totalItems,
                                         style: TextStyle(
                                           color: Colors.grey.shade600,
                                           fontSize: 14,
@@ -165,8 +186,7 @@ class _SaleDetailScreenState extends State<SaleDetailScreen> {
                                   Column(
                                     crossAxisAlignment: CrossAxisAlignment.center,
                                     children: [
-                                      Text(
-                                        "Total Quantity",
+                                      Text(AppLocalizations.of(context).totalQuantity,
                                         style: TextStyle(
                                           color: Colors.grey.shade600,
                                           fontSize: 14,
@@ -188,8 +208,7 @@ class _SaleDetailScreenState extends State<SaleDetailScreen> {
                                   Column(
                                     crossAxisAlignment: CrossAxisAlignment.end,
                                     children: [
-                                      Text(
-                                        "Total Amount",
+                                      Text(AppLocalizations.of(context).totalAmount,
                                         style: TextStyle(
                                           color: Colors.grey.shade600,
                                           fontSize: 14,
@@ -214,29 +233,28 @@ class _SaleDetailScreenState extends State<SaleDetailScreen> {
                           const SizedBox(height: 28),
 
                           // Sale Information
-                          Text(
-                            "Sale Information",
+                          Text(AppLocalizations.of(context).saleInformation,
                             style: AppText.SubHeadingText(),
                           ),
                           const SizedBox(height: 16),
 
                           InfoCard(
                             icon: Icons.store,
-                            title: "Outlet",
+                            title: AppLocalizations.of(context).outlet,
                             value: sale.outletName ?? "Outlet Name",
                           ),
                           const SizedBox(height: 12),
 
                           InfoCard(
                             icon: Icons.account_circle,
-                            title: "Customer",
+                            title: AppLocalizations.of(context).customer,
                             value: sale.customerName ?? "Customer Name",
                           ),
                           const SizedBox(height: 12),
 
                           InfoCard(
                             icon: Icons.account_circle,
-                            title: "Sold By",
+                            title: AppLocalizations.of(context).soldBy,
                             value: sale.soldByName ?? "Sold By Name",
                           ),
                           const SizedBox(height: 12),
@@ -247,7 +265,7 @@ class _SaleDetailScreenState extends State<SaleDetailScreen> {
                               children: [
                                 InfoCard(
                                   icon: Icons.payment_outlined,
-                                  title: "Payment Type",
+                                  title: AppLocalizations.of(context).paymentType,
                                   value: sale.paymentTypeName!,
                                 ),
                               ],
@@ -256,15 +274,14 @@ class _SaleDetailScreenState extends State<SaleDetailScreen> {
 
                           InfoCard(
                             icon: Icons.calendar_today_outlined,
-                            title: "Sale Date",
+                            title: AppLocalizations.of(context).saleDate,
                             value: sale.saleDate ?? 'N/A',
                           ),
 
                           const SizedBox(height: 28),
 
                           // Sale Items
-                          Text(
-                            "Sale Items",
+                          Text(AppLocalizations.of(context).saleItems,
                             style: AppText.SubHeadingText(),
                           ),
                           const SizedBox(height: 16),
@@ -277,8 +294,7 @@ class _SaleDetailScreenState extends State<SaleDetailScreen> {
                                 borderRadius: BorderRadius.circular(8),
                               ),
                               child: Center(
-                                child: Text(
-                                  "No items found",
+                                child: Text(AppLocalizations.of(context).noItemsFound,
                                   style: TextStyle(color: Colors.grey.shade600),
                                 ),
                               ),
@@ -341,15 +357,14 @@ class _SaleDetailScreenState extends State<SaleDetailScreen> {
                           const SizedBox(height: 28),
 
                           // Audit Information
-                          Text(
-                            "Audit Information",
+                          Text(AppLocalizations.of(context).auditInformation,
                             style: AppText.SubHeadingText(),
                           ),
                           const SizedBox(height: 16),
 
                           InfoCard(
                             icon: Icons.calendar_today_outlined,
-                            title: "Created Date",
+                            title: AppLocalizations.of(context).createdDate,
                             value: "${sale.createdDate ?? 'N/A'} ${sale.createdTime != null ? 'at ${sale.createdTime}' : ''}",
                           ),
 
@@ -359,7 +374,7 @@ class _SaleDetailScreenState extends State<SaleDetailScreen> {
                                 const SizedBox(height: 12),
                                 InfoCard(
                                   icon: Icons.update_outlined,
-                                  title: "Last Updated",
+                                  title: AppLocalizations.of(context).lastUpdated,
                                   value: "${sale.updatedDate} ${sale.updatedTime != null ? 'at ${sale.updatedTime}' : ''}",
                                 ),
                               ],
@@ -369,6 +384,28 @@ class _SaleDetailScreenState extends State<SaleDetailScreen> {
                         ],
                       ),
                     )
+                ),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+                  child: SizedBox(
+                    width: double.infinity,
+                    child: OutlinedButton.icon(
+                      onPressed: _downloadingPdf ? null : () => _downloadPdf(sale),
+                      icon: _downloadingPdf
+                          ? const SizedBox(
+                              width: 16,
+                              height: 16,
+                              child: CircularProgressIndicator(strokeWidth: 2),
+                            )
+                          : const Icon(Icons.picture_as_pdf_outlined, size: 18),
+                      label: Text(_downloadingPdf ? "Preparing..." : "Download Receipt (PDF)"),
+                      style: OutlinedButton.styleFrom(
+                        foregroundColor: color.primaryColor,
+                        side: const BorderSide(color: color.primaryColor),
+                        padding: const EdgeInsets.symmetric(vertical: 12),
+                      ),
+                    ),
+                  ),
                 ),
                 CustomSafeArea(
                     child: Row(
@@ -414,8 +451,7 @@ class _SaleDetailScreenState extends State<SaleDetailScreen> {
                     color: Colors.red.shade300,
                   ),
                   const SizedBox(height: 16),
-                  Text(
-                    "Error Loading Sale",
+                  Text(AppLocalizations.of(context).errorLoadingSale,
                     style: Theme.of(context).textTheme.titleMedium?.copyWith(
                       fontWeight: FontWeight.w600,
                     ),
@@ -431,15 +467,15 @@ class _SaleDetailScreenState extends State<SaleDetailScreen> {
                     onPressed: () {
                       context.read<SaleBloc>().add(LoadSaleById(widget.saleId));
                     },
-                    child: const Text("Retry"),
+                    child: Text(AppLocalizations.of(context).retry),
                   ),
                 ],
               ),
             );
           }
 
-          return const Center(
-            child: Text("No sale information available"),
+          return Center(
+            child: Text(AppLocalizations.of(context).noSaleInformationAvailable),
           );
         },
       ),

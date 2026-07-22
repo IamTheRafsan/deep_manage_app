@@ -1,4 +1,5 @@
 // lib/Screens/Expense/ViewExpenseScreen.dart
+import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:deep_manage_app/Component/Cards/ViewCard.dart';
 import 'package:deep_manage_app/Component/CircularIndicator/CustomCircularIndicator.dart';
 import 'package:flutter/material.dart';
@@ -11,6 +12,7 @@ import '../../Bloc/User/UserEvent.dart';
 import '../../Bloc/User/UserState.dart';
 import '../../Model/Expense/ExpenseModel.dart';
 import '../../Component/GlobalScaffold/GlobalScaffold.dart';
+import '../../Component/Responsive/ResponsiveLayout.dart';
 import '../../Model/User/UserModel.dart';
 import 'ExpenseDetailScreen.dart';
 
@@ -31,7 +33,7 @@ class _ViewExpenseScreenState extends State<ViewExpenseScreen> {
   @override
   Widget build(BuildContext context) {
     return GlobalScaffold(
-      title: "Expenses",
+      title: AppLocalizations.of(context).expenses,
       body: BlocBuilder<ExpenseBloc, ExpenseState>(
         builder: (context, expenseState) {
           if (expenseState is ExpenseLoading) {
@@ -49,36 +51,73 @@ class _ViewExpenseScreenState extends State<ViewExpenseScreen> {
               onRefresh: () async {
                 context.read<ExpenseBloc>().add(LoadExpense());
               },
-              child: ListView.builder(
-                padding: const EdgeInsets.all(16),
-                itemCount: expenses.length,
-                itemBuilder: (context, index) {
-                  final expense = expenses[index];
+              child: ResponsiveLayout.isMobile(context)
+                  ? ListView.builder(
+                      padding: const EdgeInsets.all(16),
+                      itemCount: expenses.length,
+                      itemBuilder: (context, index) {
+                        final expense = expenses[index];
 
-                  // Get user name from the user object
-                  final userName = expense.user != null
-                      ? "${expense.user!.firstName} ${expense.user!.lastName}"
-                      : 'Unassigned';
+                        // Get user name from the user object
+                        final userName = expense.user != null
+                            ? "${expense.user!.firstName} ${expense.user!.lastName}"
+                            : 'Unassigned';
 
-                  return ViewCard(
-                    title: expense.name,
-                    subtitle: "${expense.categoryName ?? 'No Category'}\n"
-                        "By: ${expense.userName}\n"  // Use the getter instead
-                        "৳${expense.amount}",
-                    icon: Icons.money_off_outlined,
-                    dateText: expense.created_date ?? '',
-                    onTap: () async {
-                      await Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => ExpenseDetailScreen(expenseId: expense.id),
-                        ),
-                      );
-                      context.read<ExpenseBloc>().add(LoadExpense());
-                    },
-                  );
-                },
-              ),
+                        return ViewCard(
+                          title: expense.name,
+                          subtitle: "${expense.categoryName ?? 'No Category'}\n"
+                              "By: ${expense.userName}\n"  // Use the getter instead
+                              "৳${expense.amount}",
+                          icon: Icons.money_off_outlined,
+                          dateText: expense.created_date ?? '',
+                          onTap: () async {
+                            await Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (_) => ExpenseDetailScreen(expenseId: expense.id),
+                              ),
+                            );
+                            context.read<ExpenseBloc>().add(LoadExpense());
+                          },
+                        );
+                      },
+                    )
+                  : GridView.builder(
+                      padding: const EdgeInsets.all(16),
+                      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                        crossAxisCount: ResponsiveLayout.isDesktop(context) ? 3 : 2,
+                        childAspectRatio: 2.2,
+                        crossAxisSpacing: 16,
+                        mainAxisSpacing: 16,
+                      ),
+                      itemCount: expenses.length,
+                      itemBuilder: (context, index) {
+                        final expense = expenses[index];
+
+                        // Get user name from the user object
+                        final userName = expense.user != null
+                            ? "${expense.user!.firstName} ${expense.user!.lastName}"
+                            : 'Unassigned';
+
+                        return ViewCard(
+                          title: expense.name,
+                          subtitle: "${expense.categoryName ?? 'No Category'}\n"
+                              "By: ${expense.userName}\n"  // Use the getter instead
+                              "৳${expense.amount}",
+                          icon: Icons.money_off_outlined,
+                          dateText: expense.created_date ?? '',
+                          onTap: () async {
+                            await Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (_) => ExpenseDetailScreen(expenseId: expense.id),
+                              ),
+                            );
+                            context.read<ExpenseBloc>().add(LoadExpense());
+                          },
+                        );
+                      },
+                    ),
             );
           } else if (expenseState is ExpenseError) {
             return Center(
@@ -91,8 +130,7 @@ class _ViewExpenseScreenState extends State<ViewExpenseScreen> {
                     color: Colors.red.shade300,
                   ),
                   const SizedBox(height: 16),
-                  Text(
-                    "Error Loading Expenses",
+                  Text(AppLocalizations.of(context).errorLoadingExpenses,
                     style: Theme.of(context).textTheme.titleMedium?.copyWith(
                       fontWeight: FontWeight.w600,
                     ),
@@ -108,15 +146,15 @@ class _ViewExpenseScreenState extends State<ViewExpenseScreen> {
                     onPressed: () {
                       context.read<ExpenseBloc>().add(LoadExpense());
                     },
-                    child: const Text("Retry"),
+                    child: Text(AppLocalizations.of(context).retry),
                   ),
                 ],
               ),
             );
           }
 
-          return const Center(
-            child: Text("No expenses available"),
+          return Center(
+            child: Text(AppLocalizations.of(context).noExpensesAvailable),
           );
         },
       ),
@@ -141,15 +179,13 @@ class _ViewExpenseScreenState extends State<ViewExpenseScreen> {
             ),
           ),
           const SizedBox(height: 24),
-          Text(
-            "No Expenses Found",
+          Text(AppLocalizations.of(context).noExpensesFound,
             style: Theme.of(context).textTheme.titleLarge?.copyWith(
               fontWeight: FontWeight.w600,
             ),
           ),
           const SizedBox(height: 12),
-          Text(
-            "Create your first expense to get started",
+          Text(AppLocalizations.of(context).createYourFirstExpenseToGetStarted,
             style: TextStyle(
               color: Colors.grey[600],
               fontSize: 16,

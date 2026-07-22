@@ -8,12 +8,17 @@ import 'GlobalBloc.dart';
 
 class AppSetup{
 
+  // Exposed so screens can build absolute URLs (e.g. product images) from
+  // relative paths returned by the backend.
+  static const String baseUrl =
+      //"http://10.0.2.2:8083";
+      //"http://192.168.240.1:8083";//waydroid
+      //"http://127.0.0.1:8083";//chrome
+      //"http://192.168.0.108:8083";//physical phone
+      'http://151.158.159.18:8085';//Vps
+
   //Dio
   static Dio createDio(){
-
-    final String baseUrl = kIsWeb
-        ? "http://127.0.0.1:8085"
-        : 'http://151.158.159.18:8085';  // For mobile testing
 
     final dio = Dio(
       BaseOptions(

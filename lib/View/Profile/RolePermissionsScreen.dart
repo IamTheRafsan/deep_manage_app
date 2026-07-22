@@ -1,3 +1,4 @@
+import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../Bloc/Authentication/AuthBloc.dart';
@@ -48,7 +49,7 @@ class _RolePermissionsScreenState extends State<RolePermissionsScreen> {
   @override
   Widget build(BuildContext context) {
     return GlobalScaffold(
-      title: "My Permissions",
+      title: AppLocalizations.of(context).myPermissions,
       body: BlocListener<RoleBloc, RoleState>(
         listener: (context, state) {
           if (state is RoleLoaded) {
@@ -66,13 +67,13 @@ class _RolePermissionsScreenState extends State<RolePermissionsScreen> {
         child: BlocBuilder<RoleBloc, RoleState>(
           builder: (context, state) {
             if (state is RoleLoading || _isLoading) {
-              return const Center(
+              return Center(
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     CircularProgressIndicator(),
                     SizedBox(height: 16),
-                    Text("Loading your permissions..."),
+                    Text(AppLocalizations.of(context).loadingYourPermissions),
                   ],
                 ),
               );
@@ -89,13 +90,11 @@ class _RolePermissionsScreenState extends State<RolePermissionsScreen> {
                       color: Colors.grey[400],
                     ),
                     const SizedBox(height: 16),
-                    Text(
-                      "No permissions found",
+                    Text(AppLocalizations.of(context).noPermissionsFound,
                       style: AppText.HeadingText(),
                     ),
                     const SizedBox(height: 8),
-                    Text(
-                      "You don't have any permissions assigned yet",
+                    Text(AppLocalizations.of(context).youDonTHaveAnyPermissionsAssignedYet,
                       style: AppText.BodyText().copyWith(
                         color: Colors.grey[600],
                       ),
@@ -141,8 +140,7 @@ class _RolePermissionsScreenState extends State<RolePermissionsScreen> {
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  Text(
-                                    "My Roles",
+                                  Text(AppLocalizations.of(context).myRoles,
                                     style: AppText.HeadingText(),
                                   ),
                                   const SizedBox(height: 4),
@@ -171,8 +169,7 @@ class _RolePermissionsScreenState extends State<RolePermissionsScreen> {
                   const SizedBox(height: 28),
 
                   // Permissions Section
-                  Text(
-                    "My Permissions",
+                  Text(AppLocalizations.of(context).myPermissions,
                     style: AppText.SubHeadingText(),
                   ),
                   const SizedBox(height: 16),
@@ -237,8 +234,7 @@ class _RolePermissionsScreenState extends State<RolePermissionsScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
-                          "All Permissions (Combined)",
+                        Text(AppLocalizations.of(context).allPermissionsCombined,
                           style: AppText.BodyText().copyWith(
                             fontWeight: FontWeight.bold,
                           ),

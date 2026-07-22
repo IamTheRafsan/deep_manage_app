@@ -16,7 +16,16 @@ class ProductLoadedSingle extends ProductState {
   ProductLoadedSingle(this.product);
 }
 
-class ProductCreated extends ProductState {}
+class ProductCreated extends ProductState {
+  final ProductModel? product;
+  ProductCreated([this.product]);
+}
+
+class ProductCreatedImageFailed extends ProductState {
+  final ProductModel product;
+  final String message;
+  ProductCreatedImageFailed(this.product, this.message);
+}
 
 class ProductDeleted extends ProductState {}
 

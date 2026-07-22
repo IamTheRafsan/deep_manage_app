@@ -1,3 +1,4 @@
+import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:deep_manage_app/Component/SafeArea/DetailScreenSafeArea.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -50,7 +51,7 @@ class _PurchaseDetailScreenState extends State<PurchaseDetailScreen> {
   @override
   Widget build(BuildContext context) {
     return GlobalScaffold(
-      title: "Purchase Details",
+      title: AppLocalizations.of(context).purchaseDetails,
       onBackPressed: () {
         final purchaseBloc = context.read<PurchaseBloc>();
         Navigator.of(context).pop();
@@ -59,18 +60,18 @@ class _PurchaseDetailScreenState extends State<PurchaseDetailScreen> {
       body: BlocConsumer<PurchaseBloc, PurchaseState>(
         listener: (context, state) {
           if (state is PurchaseDeleted) {
-            SuccessSnackBar.show(context, message: "Purchase Deleted Successfully!");
+            SuccessSnackBar.show(context, message: AppLocalizations.of(context).purchaseDeletedSuccessfully);
             context.read<PurchaseBloc>().add(LoadPurchases());
             Navigator.pop(context);
           }
 
           if (state is PurchaseRestored) {
-            SuccessSnackBar.show(context, message: "Purchase Restored Successfully!");
+            SuccessSnackBar.show(context, message: AppLocalizations.of(context).purchaseRestoredSuccessfully);
             context.read<PurchaseBloc>().add(LoadPurchaseById(widget.purchaseId));
           }
 
           if (state is PurchaseUpdated) {
-            SuccessSnackBar.show(context, message: "Purchase Updated Successfully");
+            SuccessSnackBar.show(context, message: AppLocalizations.of(context).purchaseUpdatedSuccessfully);
             context.read<PurchaseBloc>().add(LoadPurchaseById(widget.purchaseId));
           }
 
@@ -168,8 +169,7 @@ class _PurchaseDetailScreenState extends State<PurchaseDetailScreen> {
                                   Column(
                                     crossAxisAlignment: CrossAxisAlignment.start,
                                     children: [
-                                      Text(
-                                        "Total Items",
+                                      Text(AppLocalizations.of(context).totalItems,
                                         style: TextStyle(
                                           color: Colors.grey.shade600,
                                           fontSize: 14,
@@ -188,8 +188,7 @@ class _PurchaseDetailScreenState extends State<PurchaseDetailScreen> {
                                   Column(
                                     crossAxisAlignment: CrossAxisAlignment.center,
                                     children: [
-                                      Text(
-                                        "Total Quantity",
+                                      Text(AppLocalizations.of(context).totalQuantity,
                                         style: TextStyle(
                                           color: Colors.grey.shade600,
                                           fontSize: 14,
@@ -212,8 +211,7 @@ class _PurchaseDetailScreenState extends State<PurchaseDetailScreen> {
                                   Column(
                                     crossAxisAlignment: CrossAxisAlignment.end,
                                     children: [
-                                      Text(
-                                        "Total Amount",
+                                      Text(AppLocalizations.of(context).totalAmount,
                                         style: TextStyle(
                                           color: Colors.grey.shade600,
                                           fontSize: 14,
@@ -238,29 +236,28 @@ class _PurchaseDetailScreenState extends State<PurchaseDetailScreen> {
                           const SizedBox(height: 28),
 
                           // Purchase Information
-                          Text(
-                            "Purchase Information",
+                          Text(AppLocalizations.of(context).purchaseInformation,
                             style: AppText.SubHeadingText(),
                           ),
                           const SizedBox(height: 16),
 
                           InfoCard(
                             icon: Icons.store,
-                            title: "Warehouse",
+                            title: AppLocalizations.of(context).warehouse,
                             value: purchase.warehouseName?? "Warehouse Name",
                           ),
                           const SizedBox(height: 12),
 
                           InfoCard(
                             icon: Icons.account_circle,
-                            title: "Supplier",
+                            title: AppLocalizations.of(context).supplier,
                             value: purchase.supplierName?? "Supplier Name",
                           ),
                           const SizedBox(height: 12),
 
                           InfoCard(
                             icon: Icons.account_circle,
-                            title: "Purchased By",
+                            title: AppLocalizations.of(context).purchasedBy,
                             value: purchase.purchasedByName?? "Purchased By Name",
                           ),
                           const SizedBox(height: 12),
@@ -272,7 +269,7 @@ class _PurchaseDetailScreenState extends State<PurchaseDetailScreen> {
                                 //const SizedBox(height: 12),
                                 InfoCard(
                                   icon: Icons.payment_outlined,
-                                  title: "Payment Type",
+                                  title: AppLocalizations.of(context).paymentType,
                                   value: purchase.paymentTypeName!,
                                 ),
                               ],
@@ -282,15 +279,14 @@ class _PurchaseDetailScreenState extends State<PurchaseDetailScreen> {
                           //const SizedBox(height: 12),
                           InfoCard(
                             icon: Icons.calendar_today_outlined,
-                            title: "Purchase Date",
+                            title: AppLocalizations.of(context).purchaseDate,
                             value: purchase.purchaseDate ?? 'N/A',
                           ),
 
                           const SizedBox(height: 28),
 
                           // Purchase Items
-                          Text(
-                            "Purchase Items",
+                          Text(AppLocalizations.of(context).purchaseItems,
                             style: AppText.SubHeadingText(),
                           ),
                           const SizedBox(height: 16),
@@ -303,8 +299,7 @@ class _PurchaseDetailScreenState extends State<PurchaseDetailScreen> {
                                 borderRadius: BorderRadius.circular(8),
                               ),
                               child: Center(
-                                child: Text(
-                                  "No items found",
+                                child: Text(AppLocalizations.of(context).noItemsFound,
                                   style: TextStyle(color: Colors.grey.shade600),
                                 ),
                               ),
@@ -367,15 +362,14 @@ class _PurchaseDetailScreenState extends State<PurchaseDetailScreen> {
                           const SizedBox(height: 28),
 
                           // Audit Information
-                          Text(
-                            "Audit Information",
+                          Text(AppLocalizations.of(context).auditInformation,
                             style: AppText.SubHeadingText(),
                           ),
                           const SizedBox(height: 16),
 
                           InfoCard(
                             icon: Icons.calendar_today_outlined,
-                            title: "Created Date",
+                            title: AppLocalizations.of(context).createdDate,
                             value: "${purchase.createdDate ?? 'N/A'} ${purchase.createdTime != null ? 'at ${purchase.createdTime}' : ''}",
                           ),
 
@@ -385,7 +379,7 @@ class _PurchaseDetailScreenState extends State<PurchaseDetailScreen> {
                           //       const SizedBox(height: 12),
                           //       InfoCard(
                           //         icon: Icons.person_outline,
-                          //         title: "Created By",
+                          //         title: AppLocalizations.of(context).createdBy,
                           //         value: purchase.createdByName!,
                           //       ),
                           //     ],
@@ -397,7 +391,7 @@ class _PurchaseDetailScreenState extends State<PurchaseDetailScreen> {
                                 const SizedBox(height: 12),
                                 InfoCard(
                                   icon: Icons.update_outlined,
-                                  title: "Last Updated",
+                                  title: AppLocalizations.of(context).lastUpdated,
                                   value: "${purchase.updatedDate} ${purchase.updatedTime != null ? 'at ${purchase.updatedTime}' : ''}",
                                 ),
                               ],
@@ -409,7 +403,7 @@ class _PurchaseDetailScreenState extends State<PurchaseDetailScreen> {
                           //       const SizedBox(height: 12),
                           //       InfoCard(
                           //         icon: Icons.person_outline,
-                          //         title: "Updated By",
+                          //         title: AppLocalizations.of(context).updatedBy,
                           //         value: purchase.updatedByName!,
                           //       ),
                           //     ],
@@ -464,8 +458,7 @@ class _PurchaseDetailScreenState extends State<PurchaseDetailScreen> {
                     color: Colors.red.shade300,
                   ),
                   const SizedBox(height: 16),
-                  Text(
-                    "Error Loading Purchase",
+                  Text(AppLocalizations.of(context).errorLoadingPurchase,
                     style: Theme.of(context).textTheme.titleMedium?.copyWith(
                       fontWeight: FontWeight.w600,
                     ),
@@ -481,15 +474,15 @@ class _PurchaseDetailScreenState extends State<PurchaseDetailScreen> {
                     onPressed: () {
                       context.read<PurchaseBloc>().add(LoadPurchaseById(widget.purchaseId));
                     },
-                    child: const Text("Retry"),
+                    child: Text(AppLocalizations.of(context).retry),
                   ),
                 ],
               ),
             );
           }
 
-          return const Center(
-            child: Text("No purchase information available"),
+          return Center(
+            child: Text(AppLocalizations.of(context).noPurchaseInformationAvailable),
           );
         },
       ),

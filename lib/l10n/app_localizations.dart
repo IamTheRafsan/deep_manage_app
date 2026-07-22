@@ -1,0 +1,5390 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations_bn.dart';
+import 'app_localizations_en.dart';
+
+// ignore_for_file: type=lint
+
+/// Callers can lookup localized strings with an instance of AppLocalizations
+/// returned by `AppLocalizations.of(context)`.
+///
+/// Applications need to include `AppLocalizations.delegate()` in their app's
+/// `localizationDelegates` list, and the locales they support in the app's
+/// `supportedLocales` list. For example:
+///
+/// ```dart
+/// import 'l10n/app_localizations.dart';
+///
+/// return MaterialApp(
+///   localizationsDelegates: AppLocalizations.localizationsDelegates,
+///   supportedLocales: AppLocalizations.supportedLocales,
+///   home: MyApplicationHome(),
+/// );
+/// ```
+///
+/// ## Update pubspec.yaml
+///
+/// Please make sure to update your pubspec.yaml to include the following
+/// packages:
+///
+/// ```yaml
+/// dependencies:
+///   # Internationalization support.
+///   flutter_localizations:
+///     sdk: flutter
+///   intl: any # Use the pinned version from flutter_localizations
+///
+///   # Rest of dependencies
+/// ```
+///
+/// ## iOS Applications
+///
+/// iOS applications define key application metadata, including supported
+/// locales, in an Info.plist file that is built into the application bundle.
+/// To configure the locales supported by your app, you’ll need to edit this
+/// file.
+///
+/// First, open your project’s ios/Runner.xcworkspace Xcode workspace file.
+/// Then, in the Project Navigator, open the Info.plist file under the Runner
+/// project’s Runner folder.
+///
+/// Next, select the Information Property List item, select Add Item from the
+/// Editor menu, then select Localizations from the pop-up menu.
+///
+/// Select and expand the newly-created Localizations item then, for each
+/// locale your application supports, add a new item and select the locale
+/// you wish to add from the pop-up menu in the Value field. This list should
+/// be consistent with the languages listed in the AppLocalizations.supportedLocales
+/// property.
+abstract class AppLocalizations {
+  AppLocalizations(String locale)
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+
+  final String localeName;
+
+  static AppLocalizations of(BuildContext context) {
+    return Localizations.of<AppLocalizations>(context, AppLocalizations)!;
+  }
+
+  static const LocalizationsDelegate<AppLocalizations> delegate =
+      _AppLocalizationsDelegate();
+
+  /// A list of this localizations delegate along with the default localizations
+  /// delegates.
+  ///
+  /// Returns a list of localizations delegates containing this delegate along with
+  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
+  /// and GlobalWidgetsLocalizations.delegate.
+  ///
+  /// Additional delegates can be added by appending to this list in
+  /// MaterialApp. This list does not have to be used at all if a custom list
+  /// of delegates is preferred or required.
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+        delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ];
+
+  /// A list of this localizations delegate's supported locales.
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('bn'),
+    Locale('en'),
+  ];
+
+  /// No description provided for @activityLog.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity Log'**
+  String get activityLog;
+
+  /// No description provided for @addBrand.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Brand'**
+  String get addBrand;
+
+  /// No description provided for @addCollection.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Collection'**
+  String get addCollection;
+
+  /// No description provided for @addCoupon.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Coupon'**
+  String get addCoupon;
+
+  /// No description provided for @addDeposit.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Deposit'**
+  String get addDeposit;
+
+  /// No description provided for @addDepositCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Deposit Category'**
+  String get addDepositCategory;
+
+  /// No description provided for @addExpense.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Expense'**
+  String get addExpense;
+
+  /// No description provided for @addExpenseCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Expense Category'**
+  String get addExpenseCategory;
+
+  /// No description provided for @addItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Item'**
+  String get addItem;
+
+  /// No description provided for @addNewBrand.
+  ///
+  /// In en, this message translates to:
+  /// **'Add New Brand'**
+  String get addNewBrand;
+
+  /// No description provided for @addNewDeposit.
+  ///
+  /// In en, this message translates to:
+  /// **'Add New Deposit'**
+  String get addNewDeposit;
+
+  /// No description provided for @addNewExpense.
+  ///
+  /// In en, this message translates to:
+  /// **'Add New Expense'**
+  String get addNewExpense;
+
+  /// No description provided for @addNewOutlet.
+  ///
+  /// In en, this message translates to:
+  /// **'Add New Outlet'**
+  String get addNewOutlet;
+
+  /// No description provided for @addNewPaymentType.
+  ///
+  /// In en, this message translates to:
+  /// **'Add New Payment Type'**
+  String get addNewPaymentType;
+
+  /// No description provided for @addNewProduct.
+  ///
+  /// In en, this message translates to:
+  /// **'Add New Product'**
+  String get addNewProduct;
+
+  /// No description provided for @addNewUser.
+  ///
+  /// In en, this message translates to:
+  /// **'Add New User'**
+  String get addNewUser;
+
+  /// No description provided for @addNewWarehouse.
+  ///
+  /// In en, this message translates to:
+  /// **'Add New Warehouse'**
+  String get addNewWarehouse;
+
+  /// No description provided for @addOutlet.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Outlet'**
+  String get addOutlet;
+
+  /// No description provided for @addPaymentCollection.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Payment Collection'**
+  String get addPaymentCollection;
+
+  /// No description provided for @addPaymentType.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Payment Type'**
+  String get addPaymentType;
+
+  /// No description provided for @addProduct.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Product'**
+  String get addProduct;
+
+  /// No description provided for @addProductCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Product Category'**
+  String get addProductCategory;
+
+  /// No description provided for @addPurchase.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Purchase'**
+  String get addPurchase;
+
+  /// No description provided for @addPurchaseReturn.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Purchase Return'**
+  String get addPurchaseReturn;
+
+  /// No description provided for @addRole.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Role'**
+  String get addRole;
+
+  /// No description provided for @addSale.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Sale'**
+  String get addSale;
+
+  /// No description provided for @addSaleReturn.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Sale Return'**
+  String get addSaleReturn;
+
+  /// No description provided for @addStockAdjustment.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Stock Adjustment'**
+  String get addStockAdjustment;
+
+  /// No description provided for @addStockTransfer.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Stock Transfer'**
+  String get addStockTransfer;
+
+  /// No description provided for @addTaxRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Tax Rate'**
+  String get addTaxRate;
+
+  /// No description provided for @addUser.
+  ///
+  /// In en, this message translates to:
+  /// **'Add User'**
+  String get addUser;
+
+  /// No description provided for @addWarehouse.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Warehouse'**
+  String get addWarehouse;
+
+  /// No description provided for @addWeightLess.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Weight Less'**
+  String get addWeightLess;
+
+  /// No description provided for @addWeightWastage.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Weight Wastage'**
+  String get addWeightWastage;
+
+  /// No description provided for @address.
+  ///
+  /// In en, this message translates to:
+  /// **'Address'**
+  String get address;
+
+  /// No description provided for @address2.
+  ///
+  /// In en, this message translates to:
+  /// **'Address *'**
+  String get address2;
+
+  /// No description provided for @addressInformation.
+  ///
+  /// In en, this message translates to:
+  /// **'Address Information'**
+  String get addressInformation;
+
+  /// No description provided for @adjustedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Adjusted By'**
+  String get adjustedBy;
+
+  /// No description provided for @adjustmentItems.
+  ///
+  /// In en, this message translates to:
+  /// **'Adjustment Items'**
+  String get adjustmentItems;
+
+  /// No description provided for @adjustmentType.
+  ///
+  /// In en, this message translates to:
+  /// **'Adjustment Type'**
+  String get adjustmentType;
+
+  /// No description provided for @adjustmentType2.
+  ///
+  /// In en, this message translates to:
+  /// **'Adjustment Type *'**
+  String get adjustmentType2;
+
+  /// No description provided for @allCategories.
+  ///
+  /// In en, this message translates to:
+  /// **'All Categories'**
+  String get allCategories;
+
+  /// No description provided for @allOutlets.
+  ///
+  /// In en, this message translates to:
+  /// **'All Outlets'**
+  String get allOutlets;
+
+  /// No description provided for @allPermissionsCombined.
+  ///
+  /// In en, this message translates to:
+  /// **'All Permissions (Combined)'**
+  String get allPermissionsCombined;
+
+  /// No description provided for @allStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'All Status'**
+  String get allStatus;
+
+  /// No description provided for @allWarehouses.
+  ///
+  /// In en, this message translates to:
+  /// **'All Warehouses'**
+  String get allWarehouses;
+
+  /// No description provided for @amount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get amount;
+
+  /// No description provided for @amount2.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount *'**
+  String get amount2;
+
+  /// No description provided for @areYouSureYouWantToDeleteThisPurchaseReturn.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to delete this purchase return?'**
+  String get areYouSureYouWantToDeleteThisPurchaseReturn;
+
+  /// No description provided for @areYouSureYouWantToDeleteThisWeightLossRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to delete this weight loss record? '**
+  String get areYouSureYouWantToDeleteThisWeightLossRecord;
+
+  /// No description provided for @areYouSureYouWantToDeleteThisWeightWastageRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to delete this weight wastage record? '**
+  String get areYouSureYouWantToDeleteThisWeightWastageRecord;
+
+  /// No description provided for @areYouSureYouWantToLogout.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to logout?'**
+  String get areYouSureYouWantToLogout;
+
+  /// No description provided for @area.
+  ///
+  /// In en, this message translates to:
+  /// **'Area'**
+  String get area;
+
+  /// No description provided for @area2.
+  ///
+  /// In en, this message translates to:
+  /// **'Area *'**
+  String get area2;
+
+  /// No description provided for @assignedUser.
+  ///
+  /// In en, this message translates to:
+  /// **'Assigned User'**
+  String get assignedUser;
+
+  /// No description provided for @assignedUserOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Assigned User (Optional)'**
+  String get assignedUserOptional;
+
+  /// No description provided for @assignedWarehouse.
+  ///
+  /// In en, this message translates to:
+  /// **'Assigned Warehouse'**
+  String get assignedWarehouse;
+
+  /// No description provided for @atLeast6CharactersLong.
+  ///
+  /// In en, this message translates to:
+  /// **'At least 6 characters long'**
+  String get atLeast6CharactersLong;
+
+  /// No description provided for @auditInformation.
+  ///
+  /// In en, this message translates to:
+  /// **'Audit Information'**
+  String get auditInformation;
+
+  /// No description provided for @averageExpense.
+  ///
+  /// In en, this message translates to:
+  /// **'Average Expense'**
+  String get averageExpense;
+
+  /// No description provided for @back.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get back;
+
+  /// No description provided for @balance.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance'**
+  String get balance;
+
+  /// No description provided for @barcode.
+  ///
+  /// In en, this message translates to:
+  /// **'Barcode'**
+  String get barcode;
+
+  /// No description provided for @brand.
+  ///
+  /// In en, this message translates to:
+  /// **'Brand'**
+  String get brand;
+
+  /// No description provided for @brandCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Brand Code'**
+  String get brandCode;
+
+  /// No description provided for @brandCode2.
+  ///
+  /// In en, this message translates to:
+  /// **'Brand Code *'**
+  String get brandCode2;
+
+  /// No description provided for @brandCreatedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Brand Created Successfully!'**
+  String get brandCreatedSuccessfully;
+
+  /// No description provided for @brandDeletedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Brand Deleted Successfully!'**
+  String get brandDeletedSuccessfully;
+
+  /// No description provided for @brandDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Brand Details'**
+  String get brandDetails;
+
+  /// No description provided for @brandInformation.
+  ///
+  /// In en, this message translates to:
+  /// **'Brand Information'**
+  String get brandInformation;
+
+  /// No description provided for @brandName.
+  ///
+  /// In en, this message translates to:
+  /// **'Brand Name *'**
+  String get brandName;
+
+  /// No description provided for @brandUpdatedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Brand Updated Successfully'**
+  String get brandUpdatedSuccessfully;
+
+  /// No description provided for @brandUpdatedSuccessfully2.
+  ///
+  /// In en, this message translates to:
+  /// **'Brand Updated Successfully!'**
+  String get brandUpdatedSuccessfully2;
+
+  /// No description provided for @brandCodeCannotBeEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Brand code cannot be empty'**
+  String get brandCodeCannotBeEmpty;
+
+  /// No description provided for @brands.
+  ///
+  /// In en, this message translates to:
+  /// **'Brands'**
+  String get brands;
+
+  /// No description provided for @businessDashboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Business Dashboard'**
+  String get businessDashboard;
+
+  /// No description provided for @cogs.
+  ///
+  /// In en, this message translates to:
+  /// **'COGS'**
+  String get cogs;
+
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// No description provided for @cartDiscount.
+  ///
+  /// In en, this message translates to:
+  /// **'Cart Discount %'**
+  String get cartDiscount;
+
+  /// No description provided for @category.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get category;
+
+  /// No description provided for @category2.
+  ///
+  /// In en, this message translates to:
+  /// **'Category *'**
+  String get category2;
+
+  /// No description provided for @categoryCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Category Code'**
+  String get categoryCode;
+
+  /// No description provided for @categoryCode2.
+  ///
+  /// In en, this message translates to:
+  /// **'Category Code *'**
+  String get categoryCode2;
+
+  /// No description provided for @categoryInformation.
+  ///
+  /// In en, this message translates to:
+  /// **'Category Information'**
+  String get categoryInformation;
+
+  /// No description provided for @categoryName.
+  ///
+  /// In en, this message translates to:
+  /// **'Category Name *'**
+  String get categoryName;
+
+  /// No description provided for @categoryCodeCannotBeEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Category code cannot be empty'**
+  String get categoryCodeCannotBeEmpty;
+
+  /// No description provided for @changePassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Change Password'**
+  String get changePassword;
+
+  /// No description provided for @changeYourAccountPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Change your account password'**
+  String get changeYourAccountPassword;
+
+  /// No description provided for @checkForUpdates.
+  ///
+  /// In en, this message translates to:
+  /// **'Check for updates'**
+  String get checkForUpdates;
+
+  /// No description provided for @city.
+  ///
+  /// In en, this message translates to:
+  /// **'City'**
+  String get city;
+
+  /// No description provided for @city2.
+  ///
+  /// In en, this message translates to:
+  /// **'City *'**
+  String get city2;
+
+  /// No description provided for @clear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get clear;
+
+  /// No description provided for @collectionDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Collection Date'**
+  String get collectionDate;
+
+  /// No description provided for @collectionInformation.
+  ///
+  /// In en, this message translates to:
+  /// **'Collection Information'**
+  String get collectionInformation;
+
+  /// No description provided for @confirmNewPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm New Password *'**
+  String get confirmNewPassword;
+
+  /// No description provided for @confirmPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm Password *'**
+  String get confirmPassword;
+
+  /// No description provided for @contactDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact Details'**
+  String get contactDetails;
+
+  /// No description provided for @contactNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact Number'**
+  String get contactNumber;
+
+  /// No description provided for @correction.
+  ///
+  /// In en, this message translates to:
+  /// **'Correction'**
+  String get correction;
+
+  /// No description provided for @costPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Cost Price'**
+  String get costPrice;
+
+  /// No description provided for @couldnTLoadActivityLog.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load activity log'**
+  String get couldnTLoadActivityLog;
+
+  /// No description provided for @couldnTLoadNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load notifications'**
+  String get couldnTLoadNotifications;
+
+  /// No description provided for @country.
+  ///
+  /// In en, this message translates to:
+  /// **'Country'**
+  String get country;
+
+  /// No description provided for @country2.
+  ///
+  /// In en, this message translates to:
+  /// **'Country *'**
+  String get country2;
+
+  /// No description provided for @coupon.
+  ///
+  /// In en, this message translates to:
+  /// **'Coupon'**
+  String get coupon;
+
+  /// No description provided for @couponCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Coupon Code *'**
+  String get couponCode;
+
+  /// No description provided for @couponCreatedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Coupon Created Successfully!'**
+  String get couponCreatedSuccessfully;
+
+  /// No description provided for @couponInformation.
+  ///
+  /// In en, this message translates to:
+  /// **'Coupon Information'**
+  String get couponInformation;
+
+  /// No description provided for @coupons.
+  ///
+  /// In en, this message translates to:
+  /// **'Coupons'**
+  String get coupons;
+
+  /// No description provided for @createNewRole.
+  ///
+  /// In en, this message translates to:
+  /// **'Create New Role'**
+  String get createNewRole;
+
+  /// No description provided for @createYourFirstBrandToGetStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Create your first brand to get started'**
+  String get createYourFirstBrandToGetStarted;
+
+  /// No description provided for @createYourFirstCouponToGetStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Create your first coupon to get started'**
+  String get createYourFirstCouponToGetStarted;
+
+  /// No description provided for @createYourFirstExpenseCategoryToGetStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Create your first expense category to get started'**
+  String get createYourFirstExpenseCategoryToGetStarted;
+
+  /// No description provided for @createYourFirstExpenseToGetStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Create your first expense to get started'**
+  String get createYourFirstExpenseToGetStarted;
+
+  /// No description provided for @createYourFirstRoleToGetStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Create your first role to get started'**
+  String get createYourFirstRoleToGetStarted;
+
+  /// No description provided for @createYourFirstTaxRateToGetStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Create your first tax rate to get started'**
+  String get createYourFirstTaxRateToGetStarted;
+
+  /// No description provided for @createYourFirstUserToGetStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Create your first user to get started'**
+  String get createYourFirstUserToGetStarted;
+
+  /// No description provided for @createdBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Created By'**
+  String get createdBy;
+
+  /// No description provided for @createdDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Created Date'**
+  String get createdDate;
+
+  /// No description provided for @currencySymbol.
+  ///
+  /// In en, this message translates to:
+  /// **'Currency Symbol'**
+  String get currencySymbol;
+
+  /// No description provided for @currentPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Current Password *'**
+  String get currentPassword;
+
+  /// No description provided for @currentStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Current Stock'**
+  String get currentStock;
+
+  /// No description provided for @customer.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer'**
+  String get customer;
+
+  /// No description provided for @customerDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer Details'**
+  String get customerDetails;
+
+  /// No description provided for @customerReports.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer Reports'**
+  String get customerReports;
+
+  /// No description provided for @customerSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer Summary'**
+  String get customerSummary;
+
+  /// No description provided for @deleted.
+  ///
+  /// In en, this message translates to:
+  /// **'DELETED'**
+  String get deleted;
+
+  /// No description provided for @date.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get date;
+
+  /// No description provided for @daysThresholdNoSales.
+  ///
+  /// In en, this message translates to:
+  /// **'Days Threshold (No Sales)'**
+  String get daysThresholdNoSales;
+
+  /// No description provided for @deadStockReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Dead Stock Report'**
+  String get deadStockReport;
+
+  /// No description provided for @deadStockReports.
+  ///
+  /// In en, this message translates to:
+  /// **'Dead Stock Reports'**
+  String get deadStockReports;
+
+  /// No description provided for @decrease.
+  ///
+  /// In en, this message translates to:
+  /// **'Decrease'**
+  String get decrease;
+
+  /// No description provided for @delete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get delete;
+
+  /// No description provided for @deleteReturn.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Return'**
+  String get deleteReturn;
+
+  /// No description provided for @deleteWeightLoss.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Weight Loss'**
+  String get deleteWeightLoss;
+
+  /// No description provided for @deleteWeightWastage.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Weight Wastage'**
+  String get deleteWeightWastage;
+
+  /// No description provided for @deleted2.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted'**
+  String get deleted2;
+
+  /// No description provided for @deletedRecords.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted Records'**
+  String get deletedRecords;
+
+  /// No description provided for @deposit.
+  ///
+  /// In en, this message translates to:
+  /// **'Deposit'**
+  String get deposit;
+
+  /// No description provided for @depositBreakdown.
+  ///
+  /// In en, this message translates to:
+  /// **'Deposit Breakdown'**
+  String get depositBreakdown;
+
+  /// No description provided for @depositCategories.
+  ///
+  /// In en, this message translates to:
+  /// **'Deposit Categories'**
+  String get depositCategories;
+
+  /// No description provided for @depositCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Deposit Category'**
+  String get depositCategory;
+
+  /// No description provided for @depositCategoryCreatedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Deposit Category Created Successfully!'**
+  String get depositCategoryCreatedSuccessfully;
+
+  /// No description provided for @depositCategoryDeletedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Deposit Category Deleted Successfully!'**
+  String get depositCategoryDeletedSuccessfully;
+
+  /// No description provided for @depositCategoryDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Deposit Category Details'**
+  String get depositCategoryDetails;
+
+  /// No description provided for @depositCategoryInformation.
+  ///
+  /// In en, this message translates to:
+  /// **'Deposit Category Information'**
+  String get depositCategoryInformation;
+
+  /// No description provided for @depositCategoryUpdatedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Deposit Category Updated Successfully'**
+  String get depositCategoryUpdatedSuccessfully;
+
+  /// No description provided for @depositCategoryUpdatedSuccessfully2.
+  ///
+  /// In en, this message translates to:
+  /// **'Deposit Category Updated Successfully!'**
+  String get depositCategoryUpdatedSuccessfully2;
+
+  /// No description provided for @depositCreatedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Deposit Created Successfully!'**
+  String get depositCreatedSuccessfully;
+
+  /// No description provided for @depositDeletedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Deposit Deleted Successfully!'**
+  String get depositDeletedSuccessfully;
+
+  /// No description provided for @depositDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Deposit Details'**
+  String get depositDetails;
+
+  /// No description provided for @depositInformation.
+  ///
+  /// In en, this message translates to:
+  /// **'Deposit Information'**
+  String get depositInformation;
+
+  /// No description provided for @depositName.
+  ///
+  /// In en, this message translates to:
+  /// **'Deposit Name *'**
+  String get depositName;
+
+  /// No description provided for @depositUpdatedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Deposit Updated Successfully'**
+  String get depositUpdatedSuccessfully;
+
+  /// No description provided for @depositUpdatedSuccessfully2.
+  ///
+  /// In en, this message translates to:
+  /// **'Deposit Updated Successfully!'**
+  String get depositUpdatedSuccessfully2;
+
+  /// No description provided for @deposits.
+  ///
+  /// In en, this message translates to:
+  /// **'Deposits'**
+  String get deposits;
+
+  /// No description provided for @description.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get description;
+
+  /// No description provided for @detailsSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Details Summary'**
+  String get detailsSummary;
+
+  /// No description provided for @differentFromCurrentPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Different from current password'**
+  String get differentFromCurrentPassword;
+
+  /// No description provided for @discount.
+  ///
+  /// In en, this message translates to:
+  /// **'Discount %'**
+  String get discount;
+
+  /// No description provided for @discountAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Discount Amount'**
+  String get discountAmount;
+
+  /// No description provided for @discountType.
+  ///
+  /// In en, this message translates to:
+  /// **'Discount Type *'**
+  String get discountType;
+
+  /// No description provided for @discountValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Discount Value *'**
+  String get discountValue;
+
+  /// No description provided for @dueAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Due Amount'**
+  String get dueAmount;
+
+  /// No description provided for @email.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get email;
+
+  /// No description provided for @email2.
+  ///
+  /// In en, this message translates to:
+  /// **'Email *'**
+  String get email2;
+
+  /// No description provided for @endDate.
+  ///
+  /// In en, this message translates to:
+  /// **'End Date'**
+  String get endDate;
+
+  /// No description provided for @enterRoleName.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter Role Name'**
+  String get enterRoleName;
+
+  /// No description provided for @enterFiltersToViewLedger.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter filters to view ledger'**
+  String get enterFiltersToViewLedger;
+
+  /// No description provided for @enterPurchaseReference.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter purchase reference'**
+  String get enterPurchaseReference;
+
+  /// No description provided for @enterReasonForAdjustment.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter reason for adjustment'**
+  String get enterReasonForAdjustment;
+
+  /// No description provided for @enterReasonForWeightLoss.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter reason for weight loss'**
+  String get enterReasonForWeightLoss;
+
+  /// No description provided for @enterReasonForWeightWastage.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter reason for weight wastage'**
+  String get enterReasonForWeightWastage;
+
+  /// No description provided for @enterReference.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter reference'**
+  String get enterReference;
+
+  /// No description provided for @enterSaleReference.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter sale reference'**
+  String get enterSaleReference;
+
+  /// No description provided for @enterSaleReturnReference.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter sale return reference'**
+  String get enterSaleReturnReference;
+
+  /// No description provided for @enterWeightLossAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter weight loss amount'**
+  String get enterWeightLossAmount;
+
+  /// No description provided for @enterWeightWastageAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter weight wastage amount'**
+  String get enterWeightWastageAmount;
+
+  /// No description provided for @error.
+  ///
+  /// In en, this message translates to:
+  /// **'Error'**
+  String get error;
+
+  /// No description provided for @errorLoadingBrand.
+  ///
+  /// In en, this message translates to:
+  /// **'Error Loading Brand'**
+  String get errorLoadingBrand;
+
+  /// No description provided for @errorLoadingBrands.
+  ///
+  /// In en, this message translates to:
+  /// **'Error Loading Brands'**
+  String get errorLoadingBrands;
+
+  /// No description provided for @errorLoadingCategories.
+  ///
+  /// In en, this message translates to:
+  /// **'Error Loading Categories'**
+  String get errorLoadingCategories;
+
+  /// No description provided for @errorLoadingCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Error Loading Category'**
+  String get errorLoadingCategory;
+
+  /// No description provided for @errorLoadingCoupons.
+  ///
+  /// In en, this message translates to:
+  /// **'Error Loading Coupons'**
+  String get errorLoadingCoupons;
+
+  /// No description provided for @errorLoadingDeposit.
+  ///
+  /// In en, this message translates to:
+  /// **'Error Loading Deposit'**
+  String get errorLoadingDeposit;
+
+  /// No description provided for @errorLoadingDeposits.
+  ///
+  /// In en, this message translates to:
+  /// **'Error Loading Deposits'**
+  String get errorLoadingDeposits;
+
+  /// No description provided for @errorLoadingExpense.
+  ///
+  /// In en, this message translates to:
+  /// **'Error Loading Expense'**
+  String get errorLoadingExpense;
+
+  /// No description provided for @errorLoadingExpenses.
+  ///
+  /// In en, this message translates to:
+  /// **'Error Loading Expenses'**
+  String get errorLoadingExpenses;
+
+  /// No description provided for @errorLoadingOutlet.
+  ///
+  /// In en, this message translates to:
+  /// **'Error Loading Outlet'**
+  String get errorLoadingOutlet;
+
+  /// No description provided for @errorLoadingOutlets.
+  ///
+  /// In en, this message translates to:
+  /// **'Error Loading Outlets'**
+  String get errorLoadingOutlets;
+
+  /// No description provided for @errorLoadingPaymentCollections.
+  ///
+  /// In en, this message translates to:
+  /// **'Error Loading Payment Collections'**
+  String get errorLoadingPaymentCollections;
+
+  /// No description provided for @errorLoadingPaymentType.
+  ///
+  /// In en, this message translates to:
+  /// **'Error Loading Payment Type'**
+  String get errorLoadingPaymentType;
+
+  /// No description provided for @errorLoadingPaymentTypes.
+  ///
+  /// In en, this message translates to:
+  /// **'Error Loading Payment Types'**
+  String get errorLoadingPaymentTypes;
+
+  /// No description provided for @errorLoadingProduct.
+  ///
+  /// In en, this message translates to:
+  /// **'Error Loading Product'**
+  String get errorLoadingProduct;
+
+  /// No description provided for @errorLoadingProducts.
+  ///
+  /// In en, this message translates to:
+  /// **'Error Loading Products'**
+  String get errorLoadingProducts;
+
+  /// No description provided for @errorLoadingPurchase.
+  ///
+  /// In en, this message translates to:
+  /// **'Error Loading Purchase'**
+  String get errorLoadingPurchase;
+
+  /// No description provided for @errorLoadingPurchases.
+  ///
+  /// In en, this message translates to:
+  /// **'Error Loading Purchases'**
+  String get errorLoadingPurchases;
+
+  /// No description provided for @errorLoadingRoles.
+  ///
+  /// In en, this message translates to:
+  /// **'Error Loading Roles'**
+  String get errorLoadingRoles;
+
+  /// No description provided for @errorLoadingSale.
+  ///
+  /// In en, this message translates to:
+  /// **'Error Loading Sale'**
+  String get errorLoadingSale;
+
+  /// No description provided for @errorLoadingSales.
+  ///
+  /// In en, this message translates to:
+  /// **'Error Loading Sales'**
+  String get errorLoadingSales;
+
+  /// No description provided for @errorLoadingStockAdjustments.
+  ///
+  /// In en, this message translates to:
+  /// **'Error Loading Stock Adjustments'**
+  String get errorLoadingStockAdjustments;
+
+  /// No description provided for @errorLoadingStockTransfers.
+  ///
+  /// In en, this message translates to:
+  /// **'Error Loading Stock Transfers'**
+  String get errorLoadingStockTransfers;
+
+  /// No description provided for @errorLoadingTaxRates.
+  ///
+  /// In en, this message translates to:
+  /// **'Error Loading Tax Rates'**
+  String get errorLoadingTaxRates;
+
+  /// No description provided for @errorLoadingUser.
+  ///
+  /// In en, this message translates to:
+  /// **'Error Loading User'**
+  String get errorLoadingUser;
+
+  /// No description provided for @errorLoadingUsers.
+  ///
+  /// In en, this message translates to:
+  /// **'Error Loading Users'**
+  String get errorLoadingUsers;
+
+  /// No description provided for @errorLoadingWarehouse.
+  ///
+  /// In en, this message translates to:
+  /// **'Error Loading Warehouse'**
+  String get errorLoadingWarehouse;
+
+  /// No description provided for @errorLoadingWarehouses.
+  ///
+  /// In en, this message translates to:
+  /// **'Error Loading Warehouses'**
+  String get errorLoadingWarehouses;
+
+  /// No description provided for @errorLoadingWeightLoss.
+  ///
+  /// In en, this message translates to:
+  /// **'Error Loading Weight Loss'**
+  String get errorLoadingWeightLoss;
+
+  /// No description provided for @errorLoadingWeightLossRecords.
+  ///
+  /// In en, this message translates to:
+  /// **'Error Loading Weight Loss Records'**
+  String get errorLoadingWeightLossRecords;
+
+  /// No description provided for @errorLoadingWeightWastage.
+  ///
+  /// In en, this message translates to:
+  /// **'Error Loading Weight Wastage'**
+  String get errorLoadingWeightWastage;
+
+  /// No description provided for @errorLoadingWeightWastageRecords.
+  ///
+  /// In en, this message translates to:
+  /// **'Error Loading Weight Wastage Records'**
+  String get errorLoadingWeightWastageRecords;
+
+  /// No description provided for @errorLoadingCustomers.
+  ///
+  /// In en, this message translates to:
+  /// **'Error loading customers'**
+  String get errorLoadingCustomers;
+
+  /// No description provided for @errorLoadingOutlets2.
+  ///
+  /// In en, this message translates to:
+  /// **'Error loading outlets'**
+  String get errorLoadingOutlets2;
+
+  /// No description provided for @errorLoadingPaymentTypes2.
+  ///
+  /// In en, this message translates to:
+  /// **'Error loading payment types'**
+  String get errorLoadingPaymentTypes2;
+
+  /// No description provided for @errorLoadingProducts2.
+  ///
+  /// In en, this message translates to:
+  /// **'Error loading products'**
+  String get errorLoadingProducts2;
+
+  /// No description provided for @errorLoadingPurchases2.
+  ///
+  /// In en, this message translates to:
+  /// **'Error loading purchases'**
+  String get errorLoadingPurchases2;
+
+  /// No description provided for @errorLoadingSuppliers.
+  ///
+  /// In en, this message translates to:
+  /// **'Error loading suppliers'**
+  String get errorLoadingSuppliers;
+
+  /// No description provided for @errorLoadingWarehouses2.
+  ///
+  /// In en, this message translates to:
+  /// **'Error loading warehouses'**
+  String get errorLoadingWarehouses2;
+
+  /// No description provided for @expense.
+  ///
+  /// In en, this message translates to:
+  /// **'Expense'**
+  String get expense;
+
+  /// No description provided for @expenseBreakdown.
+  ///
+  /// In en, this message translates to:
+  /// **'Expense Breakdown'**
+  String get expenseBreakdown;
+
+  /// No description provided for @expenseCategories.
+  ///
+  /// In en, this message translates to:
+  /// **'Expense Categories'**
+  String get expenseCategories;
+
+  /// No description provided for @expenseCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Expense Category'**
+  String get expenseCategory;
+
+  /// No description provided for @expenseCategoryCreatedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Expense Category Created Successfully!'**
+  String get expenseCategoryCreatedSuccessfully;
+
+  /// No description provided for @expenseCategoryDeletedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Expense Category Deleted Successfully!'**
+  String get expenseCategoryDeletedSuccessfully;
+
+  /// No description provided for @expenseCategoryDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Expense Category Details'**
+  String get expenseCategoryDetails;
+
+  /// No description provided for @expenseCategoryInformation.
+  ///
+  /// In en, this message translates to:
+  /// **'Expense Category Information'**
+  String get expenseCategoryInformation;
+
+  /// No description provided for @expenseCategoryUpdatedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Expense Category Updated Successfully'**
+  String get expenseCategoryUpdatedSuccessfully;
+
+  /// No description provided for @expenseCategoryUpdatedSuccessfully2.
+  ///
+  /// In en, this message translates to:
+  /// **'Expense Category Updated Successfully!'**
+  String get expenseCategoryUpdatedSuccessfully2;
+
+  /// No description provided for @expenseCreatedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Expense Created Successfully!'**
+  String get expenseCreatedSuccessfully;
+
+  /// No description provided for @expenseDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Expense Date'**
+  String get expenseDate;
+
+  /// No description provided for @expenseDeletedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Expense Deleted Successfully!'**
+  String get expenseDeletedSuccessfully;
+
+  /// No description provided for @expenseDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Expense Details'**
+  String get expenseDetails;
+
+  /// No description provided for @expenseInformation.
+  ///
+  /// In en, this message translates to:
+  /// **'Expense Information'**
+  String get expenseInformation;
+
+  /// No description provided for @expenseName.
+  ///
+  /// In en, this message translates to:
+  /// **'Expense Name *'**
+  String get expenseName;
+
+  /// No description provided for @expenseReports.
+  ///
+  /// In en, this message translates to:
+  /// **'Expense Reports'**
+  String get expenseReports;
+
+  /// No description provided for @expenseSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Expense Summary'**
+  String get expenseSummary;
+
+  /// No description provided for @expenseUpdatedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Expense Updated Successfully'**
+  String get expenseUpdatedSuccessfully;
+
+  /// No description provided for @expenseUpdatedSuccessfully2.
+  ///
+  /// In en, this message translates to:
+  /// **'Expense Updated Successfully!'**
+  String get expenseUpdatedSuccessfully2;
+
+  /// No description provided for @expenses.
+  ///
+  /// In en, this message translates to:
+  /// **'Expenses'**
+  String get expenses;
+
+  /// No description provided for @expiryDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Expiry Date'**
+  String get expiryDate;
+
+  /// No description provided for @exportCsv.
+  ///
+  /// In en, this message translates to:
+  /// **'Export CSV'**
+  String get exportCsv;
+
+  /// No description provided for @failedToLoadBrands.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to load brands'**
+  String get failedToLoadBrands;
+
+  /// No description provided for @failedToLoadCategories.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to load categories'**
+  String get failedToLoadCategories;
+
+  /// No description provided for @failedToLoadCategoriesPleaseCheckYourConnectionAndTryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to load categories. Please check your connection and try again.'**
+  String get failedToLoadCategoriesPleaseCheckYourConnectionAndTryAgain;
+
+  /// No description provided for @failedToLoadRoles.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to load roles'**
+  String get failedToLoadRoles;
+
+  /// No description provided for @filter.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter'**
+  String get filter;
+
+  /// No description provided for @filterReports.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter Reports'**
+  String get filterReports;
+
+  /// No description provided for @financialSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Financial Summary'**
+  String get financialSummary;
+
+  /// No description provided for @firstName.
+  ///
+  /// In en, this message translates to:
+  /// **'First Name *'**
+  String get firstName;
+
+  /// No description provided for @fixedAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Fixed Amount'**
+  String get fixedAmount;
+
+  /// No description provided for @fromDate.
+  ///
+  /// In en, this message translates to:
+  /// **'From Date'**
+  String get fromDate;
+
+  /// No description provided for @fromWarehouse.
+  ///
+  /// In en, this message translates to:
+  /// **'From Warehouse'**
+  String get fromWarehouse;
+
+  /// No description provided for @gender.
+  ///
+  /// In en, this message translates to:
+  /// **'Gender'**
+  String get gender;
+
+  /// No description provided for @gender2.
+  ///
+  /// In en, this message translates to:
+  /// **'Gender *'**
+  String get gender2;
+
+  /// No description provided for @goBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Go Back'**
+  String get goBack;
+
+  /// No description provided for @grossProfit.
+  ///
+  /// In en, this message translates to:
+  /// **'Gross Profit'**
+  String get grossProfit;
+
+  /// No description provided for @grossQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Gross Quantity'**
+  String get grossQuantity;
+
+  /// No description provided for @grossRevenue.
+  ///
+  /// In en, this message translates to:
+  /// **'Gross Revenue'**
+  String get grossRevenue;
+
+  /// No description provided for @highestExpense.
+  ///
+  /// In en, this message translates to:
+  /// **'Highest Expense'**
+  String get highestExpense;
+
+  /// No description provided for @home.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get home;
+
+  /// No description provided for @imageUploadedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Image Uploaded Successfully'**
+  String get imageUploadedSuccessfully;
+
+  /// No description provided for @increase.
+  ///
+  /// In en, this message translates to:
+  /// **'Increase'**
+  String get increase;
+
+  /// No description provided for @info.
+  ///
+  /// In en, this message translates to:
+  /// **'Info'**
+  String get info;
+
+  /// No description provided for @inventoryManagement.
+  ///
+  /// In en, this message translates to:
+  /// **'Inventory Management'**
+  String get inventoryManagement;
+
+  /// No description provided for @inventoryManagementApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Inventory Management App'**
+  String get inventoryManagementApp;
+
+  /// No description provided for @inventoryStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Inventory Status'**
+  String get inventoryStatus;
+
+  /// No description provided for @itemReasonOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Item Reason (Optional)'**
+  String get itemReasonOptional;
+
+  /// No description provided for @itemTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Item Total:'**
+  String get itemTotal;
+
+  /// No description provided for @items.
+  ///
+  /// In en, this message translates to:
+  /// **'Items'**
+  String get items;
+
+  /// No description provided for @lastName.
+  ///
+  /// In en, this message translates to:
+  /// **'Last Name *'**
+  String get lastName;
+
+  /// No description provided for @lastUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Last Updated'**
+  String get lastUpdated;
+
+  /// No description provided for @lastUpdatedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Last Updated By'**
+  String get lastUpdatedBy;
+
+  /// No description provided for @loadingBrandData.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading brand data...'**
+  String get loadingBrandData;
+
+  /// No description provided for @loadingBrands.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading brands...'**
+  String get loadingBrands;
+
+  /// No description provided for @loadingCategories.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading categories...'**
+  String get loadingCategories;
+
+  /// No description provided for @loadingCategoryData.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading category data...'**
+  String get loadingCategoryData;
+
+  /// No description provided for @loadingDepositData.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading deposit data...'**
+  String get loadingDepositData;
+
+  /// No description provided for @loadingExpenseCategories.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading expense categories...'**
+  String get loadingExpenseCategories;
+
+  /// No description provided for @loadingExpenseData.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading expense data...'**
+  String get loadingExpenseData;
+
+  /// No description provided for @loadingPaymentTypeData.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading payment type data...'**
+  String get loadingPaymentTypeData;
+
+  /// No description provided for @loadingProductData.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading product data...'**
+  String get loadingProductData;
+
+  /// No description provided for @loadingRoleData.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading role data...'**
+  String get loadingRoleData;
+
+  /// No description provided for @loadingSaleItems.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading sale items...'**
+  String get loadingSaleItems;
+
+  /// No description provided for @loadingUserData.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading user data...'**
+  String get loadingUserData;
+
+  /// No description provided for @loadingWarehouseData.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading warehouse data...'**
+  String get loadingWarehouseData;
+
+  /// No description provided for @loadingYourPermissions.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading your permissions...'**
+  String get loadingYourPermissions;
+
+  /// No description provided for @location.
+  ///
+  /// In en, this message translates to:
+  /// **'Location'**
+  String get location;
+
+  /// No description provided for @locationInformation.
+  ///
+  /// In en, this message translates to:
+  /// **'Location Information'**
+  String get locationInformation;
+
+  /// No description provided for @login.
+  ///
+  /// In en, this message translates to:
+  /// **'Login'**
+  String get login;
+
+  /// No description provided for @loginFailedPleaseEnterCorrectEmailAndPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Login Failed: Please enter correct Email and Password'**
+  String get loginFailedPleaseEnterCorrectEmailAndPassword;
+
+  /// No description provided for @logout.
+  ///
+  /// In en, this message translates to:
+  /// **'Logout'**
+  String get logout;
+
+  /// No description provided for @lowestExpense.
+  ///
+  /// In en, this message translates to:
+  /// **'Lowest Expense'**
+  String get lowestExpense;
+
+  /// No description provided for @maxUses.
+  ///
+  /// In en, this message translates to:
+  /// **'Max Uses'**
+  String get maxUses;
+
+  /// No description provided for @menu.
+  ///
+  /// In en, this message translates to:
+  /// **'Menu'**
+  String get menu;
+
+  /// No description provided for @minimumLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Minimum Level'**
+  String get minimumLevel;
+
+  /// No description provided for @mobile.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile'**
+  String get mobile;
+
+  /// No description provided for @mobileNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile Number *'**
+  String get mobileNumber;
+
+  /// No description provided for @monthlyProfit.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly Profit'**
+  String get monthlyProfit;
+
+  /// No description provided for @monthlySales.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly Sales'**
+  String get monthlySales;
+
+  /// No description provided for @myPermissions.
+  ///
+  /// In en, this message translates to:
+  /// **'My Permissions'**
+  String get myPermissions;
+
+  /// No description provided for @myRoles.
+  ///
+  /// In en, this message translates to:
+  /// **'My Roles'**
+  String get myRoles;
+
+  /// No description provided for @netProfit.
+  ///
+  /// In en, this message translates to:
+  /// **'NET PROFIT'**
+  String get netProfit;
+
+  /// No description provided for @name.
+  ///
+  /// In en, this message translates to:
+  /// **'Name *'**
+  String get name;
+
+  /// No description provided for @netProfit2.
+  ///
+  /// In en, this message translates to:
+  /// **'Net Profit'**
+  String get netProfit2;
+
+  /// No description provided for @netQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Net Quantity'**
+  String get netQuantity;
+
+  /// No description provided for @netQuantitySold.
+  ///
+  /// In en, this message translates to:
+  /// **'Net Quantity Sold'**
+  String get netQuantitySold;
+
+  /// No description provided for @netRevenue.
+  ///
+  /// In en, this message translates to:
+  /// **'Net Revenue'**
+  String get netRevenue;
+
+  /// No description provided for @newPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'New Password *'**
+  String get newPassword;
+
+  /// No description provided for @newPasswordCannotBeTheSameAsCurrentPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'New password cannot be the same as current password'**
+  String get newPasswordCannotBeTheSameAsCurrentPassword;
+
+  /// No description provided for @newPasswordsDoNotMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'New passwords do not match'**
+  String get newPasswordsDoNotMatch;
+
+  /// No description provided for @noActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'No Activity'**
+  String get noActivity;
+
+  /// No description provided for @noBrand.
+  ///
+  /// In en, this message translates to:
+  /// **'No Brand'**
+  String get noBrand;
+
+  /// No description provided for @noBrandsFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No Brands Found'**
+  String get noBrandsFound;
+
+  /// No description provided for @noCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'No Category'**
+  String get noCategory;
+
+  /// No description provided for @noCouponsFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No Coupons Found'**
+  String get noCouponsFound;
+
+  /// No description provided for @noExpenseCategoriesFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No Expense Categories Found'**
+  String get noExpenseCategoriesFound;
+
+  /// No description provided for @noExpensesFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No Expenses Found'**
+  String get noExpensesFound;
+
+  /// No description provided for @noNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'No Notifications'**
+  String get noNotifications;
+
+  /// No description provided for @noPaymentCollections.
+  ///
+  /// In en, this message translates to:
+  /// **'No Payment Collections'**
+  String get noPaymentCollections;
+
+  /// No description provided for @noProducts.
+  ///
+  /// In en, this message translates to:
+  /// **'No Products'**
+  String get noProducts;
+
+  /// No description provided for @noProductsFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No Products Found'**
+  String get noProductsFound;
+
+  /// No description provided for @noPurchaseReturns.
+  ///
+  /// In en, this message translates to:
+  /// **'No Purchase Returns'**
+  String get noPurchaseReturns;
+
+  /// No description provided for @noRolesFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No Roles Found'**
+  String get noRolesFound;
+
+  /// No description provided for @noSaleItems.
+  ///
+  /// In en, this message translates to:
+  /// **'No Sale Items'**
+  String get noSaleItems;
+
+  /// No description provided for @noSaleReturnsFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No Sale Returns Found'**
+  String get noSaleReturnsFound;
+
+  /// No description provided for @noStockAdjustments.
+  ///
+  /// In en, this message translates to:
+  /// **'No Stock Adjustments'**
+  String get noStockAdjustments;
+
+  /// No description provided for @noStockTransfers.
+  ///
+  /// In en, this message translates to:
+  /// **'No Stock Transfers'**
+  String get noStockTransfers;
+
+  /// No description provided for @noTaxRatesFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No Tax Rates Found'**
+  String get noTaxRatesFound;
+
+  /// No description provided for @noUsersFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No Users Found'**
+  String get noUsersFound;
+
+  /// No description provided for @noBrandInformationAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No brand information available'**
+  String get noBrandInformationAvailable;
+
+  /// No description provided for @noBrandsAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No brands available'**
+  String get noBrandsAvailable;
+
+  /// No description provided for @noCategoriesAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No categories available'**
+  String get noCategoriesAvailable;
+
+  /// No description provided for @noCategoriesAvailablePleaseAddCategoriesFirstOrContactSuppor.
+  ///
+  /// In en, this message translates to:
+  /// **'No categories available. Please add categories first or contact support.'**
+  String get noCategoriesAvailablePleaseAddCategoriesFirstOrContactSuppor;
+
+  /// No description provided for @noCategoriesFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No categories found'**
+  String get noCategoriesFound;
+
+  /// No description provided for @noCategoryFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No category found'**
+  String get noCategoryFound;
+
+  /// No description provided for @noCategoryInformationAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No category information available'**
+  String get noCategoryInformationAvailable;
+
+  /// No description provided for @noCategorySelectedUsingDefaultCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'No category selected. Using default category.'**
+  String get noCategorySelectedUsingDefaultCategory;
+
+  /// No description provided for @noCategorySelectedUsingDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'No category selected. Using default.'**
+  String get noCategorySelectedUsingDefault;
+
+  /// No description provided for @noCouponsAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No coupons available'**
+  String get noCouponsAvailable;
+
+  /// No description provided for @noCustomerFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No customer found'**
+  String get noCustomerFound;
+
+  /// No description provided for @noCustomerReportAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No customer report available'**
+  String get noCustomerReportAvailable;
+
+  /// No description provided for @noDataAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No data available'**
+  String get noDataAvailable;
+
+  /// No description provided for @noDeletedRecords.
+  ///
+  /// In en, this message translates to:
+  /// **'No deleted records'**
+  String get noDeletedRecords;
+
+  /// No description provided for @noDepositCategoriesFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No deposit categories found'**
+  String get noDepositCategoriesFound;
+
+  /// No description provided for @noDepositInformationAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No deposit information available'**
+  String get noDepositInformationAvailable;
+
+  /// No description provided for @noDepositsAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No deposits available'**
+  String get noDepositsAvailable;
+
+  /// No description provided for @noExpenseCategoriesAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No expense categories available.'**
+  String get noExpenseCategoriesAvailable;
+
+  /// No description provided for @noExpenseCategoriesFound2.
+  ///
+  /// In en, this message translates to:
+  /// **'No expense categories found'**
+  String get noExpenseCategoriesFound2;
+
+  /// No description provided for @noExpenseInformationAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No expense information available'**
+  String get noExpenseInformationAvailable;
+
+  /// No description provided for @noExpenseReportAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No expense report available'**
+  String get noExpenseReportAvailable;
+
+  /// No description provided for @noExpensesAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No expenses available'**
+  String get noExpensesAvailable;
+
+  /// No description provided for @noItemsAddedYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No items added yet.'**
+  String get noItemsAddedYet;
+
+  /// No description provided for @noItemsAddedClickTheButtonToAddItems.
+  ///
+  /// In en, this message translates to:
+  /// **'No items added. Click the + button to add items.'**
+  String get noItemsAddedClickTheButtonToAddItems;
+
+  /// No description provided for @noItemsAddedClickTheButtonToAddWeightLossItems.
+  ///
+  /// In en, this message translates to:
+  /// **'No items added. Click the + button to add weight loss items.'**
+  String get noItemsAddedClickTheButtonToAddWeightLossItems;
+
+  /// No description provided for @noItemsAddedClickTheButtonToAddWeightWastageItems.
+  ///
+  /// In en, this message translates to:
+  /// **'No items added. Click the + button to add weight wastage items.'**
+  String get noItemsAddedClickTheButtonToAddWeightWastageItems;
+
+  /// No description provided for @noItemsAvailableFromThisPurchase.
+  ///
+  /// In en, this message translates to:
+  /// **'No items available from this purchase'**
+  String get noItemsAvailableFromThisPurchase;
+
+  /// No description provided for @noItemsAvailableInThisPurchase.
+  ///
+  /// In en, this message translates to:
+  /// **'No items available in this purchase'**
+  String get noItemsAvailableInThisPurchase;
+
+  /// No description provided for @noItemsFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No items found'**
+  String get noItemsFound;
+
+  /// No description provided for @noOutletFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No outlet found'**
+  String get noOutletFound;
+
+  /// No description provided for @noOutletInformationAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No outlet information available'**
+  String get noOutletInformationAvailable;
+
+  /// No description provided for @noOutletsAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No outlets available'**
+  String get noOutletsAvailable;
+
+  /// No description provided for @noOutletsFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No outlets found'**
+  String get noOutletsFound;
+
+  /// No description provided for @noPaymentCollectionsAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No payment collections available'**
+  String get noPaymentCollectionsAvailable;
+
+  /// No description provided for @noPaymentTypeFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No payment type found'**
+  String get noPaymentTypeFound;
+
+  /// No description provided for @noPaymentTypeInformationAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No payment type information available'**
+  String get noPaymentTypeInformationAvailable;
+
+  /// No description provided for @noPaymentTypesAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No payment types available'**
+  String get noPaymentTypesAvailable;
+
+  /// No description provided for @noPermissionsFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No permissions found'**
+  String get noPermissionsFound;
+
+  /// No description provided for @noProductFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No product found'**
+  String get noProductFound;
+
+  /// No description provided for @noProductInformationAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No product information available'**
+  String get noProductInformationAvailable;
+
+  /// No description provided for @noProductsAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No products available'**
+  String get noProductsAvailable;
+
+  /// No description provided for @noProductsAvailable2.
+  ///
+  /// In en, this message translates to:
+  /// **'No products available.'**
+  String get noProductsAvailable2;
+
+  /// No description provided for @noProductsAvailablePleaseAddProductsFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'No products available. Please add products first.'**
+  String get noProductsAvailablePleaseAddProductsFirst;
+
+  /// No description provided for @noProductsFound2.
+  ///
+  /// In en, this message translates to:
+  /// **'No products found'**
+  String get noProductsFound2;
+
+  /// No description provided for @noProfitLossReportAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No profit & loss report available'**
+  String get noProfitLossReportAvailable;
+
+  /// No description provided for @noPurchaseInformationAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No purchase information available'**
+  String get noPurchaseInformationAvailable;
+
+  /// No description provided for @noPurchaseReportAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No purchase report available'**
+  String get noPurchaseReportAvailable;
+
+  /// No description provided for @noPurchaseReturnsAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No purchase returns available'**
+  String get noPurchaseReturnsAvailable;
+
+  /// No description provided for @noPurchasesAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No purchases available'**
+  String get noPurchasesAvailable;
+
+  /// No description provided for @noRecentActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'No recent activity'**
+  String get noRecentActivity;
+
+  /// No description provided for @noReturnItemsAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'No return items added.'**
+  String get noReturnItemsAdded;
+
+  /// No description provided for @noReturnItemsAddedSelectASaleAndClick.
+  ///
+  /// In en, this message translates to:
+  /// **'No return items added. Select a sale and click +.'**
+  String get noReturnItemsAddedSelectASaleAndClick;
+
+  /// No description provided for @noRoleInformationAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No role information available'**
+  String get noRoleInformationAvailable;
+
+  /// No description provided for @noRolesAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No roles available'**
+  String get noRolesAvailable;
+
+  /// No description provided for @noSaleInformationAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No sale information available'**
+  String get noSaleInformationAvailable;
+
+  /// No description provided for @noSaleReportAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No sale report available'**
+  String get noSaleReportAvailable;
+
+  /// No description provided for @noSaleReturnInformationAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No sale return information available'**
+  String get noSaleReturnInformationAvailable;
+
+  /// No description provided for @noSaleReturnsAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No sale returns available'**
+  String get noSaleReturnsAvailable;
+
+  /// No description provided for @noSalesAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No sales available'**
+  String get noSalesAvailable;
+
+  /// No description provided for @noStockAdjustmentsAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No stock adjustments available'**
+  String get noStockAdjustmentsAvailable;
+
+  /// No description provided for @noStockDataAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No stock data available'**
+  String get noStockDataAvailable;
+
+  /// No description provided for @noStockLedgerEntriesFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No stock ledger entries found.'**
+  String get noStockLedgerEntriesFound;
+
+  /// No description provided for @noStockTransfersAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No stock transfers available'**
+  String get noStockTransfersAvailable;
+
+  /// No description provided for @noSupplierFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No supplier found'**
+  String get noSupplierFound;
+
+  /// No description provided for @noSupplierReportAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No supplier report available'**
+  String get noSupplierReportAvailable;
+
+  /// No description provided for @noTaxRatesAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No tax rates available'**
+  String get noTaxRatesAvailable;
+
+  /// No description provided for @noUserFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No user found'**
+  String get noUserFound;
+
+  /// No description provided for @noUserInformationAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No user information available'**
+  String get noUserInformationAvailable;
+
+  /// No description provided for @noUsersAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No users available'**
+  String get noUsersAvailable;
+
+  /// No description provided for @noWarehouseFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No warehouse found'**
+  String get noWarehouseFound;
+
+  /// No description provided for @noWarehouseInformationAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No warehouse information available'**
+  String get noWarehouseInformationAvailable;
+
+  /// No description provided for @noWarehousesAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No warehouses available'**
+  String get noWarehousesAvailable;
+
+  /// No description provided for @noWarehousesAvailable2.
+  ///
+  /// In en, this message translates to:
+  /// **'No warehouses available.'**
+  String get noWarehousesAvailable2;
+
+  /// No description provided for @noWarehousesAvailablePleaseCreateAWarehouseFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'No warehouses available. Please create a warehouse first.'**
+  String get noWarehousesAvailablePleaseCreateAWarehouseFirst;
+
+  /// No description provided for @noWarehousesFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No warehouses found'**
+  String get noWarehousesFound;
+
+  /// No description provided for @noWeightLossInformationAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No weight loss information available'**
+  String get noWeightLossInformationAvailable;
+
+  /// No description provided for @noWeightLossItemsFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No weight loss items found'**
+  String get noWeightLossItemsFound;
+
+  /// No description provided for @noWeightLossRecordsAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No weight loss records available'**
+  String get noWeightLossRecordsAvailable;
+
+  /// No description provided for @noWeightWastageInformationAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No weight wastage information available'**
+  String get noWeightWastageInformationAvailable;
+
+  /// No description provided for @noWeightWastageItemsFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No weight wastage items found'**
+  String get noWeightWastageItemsFound;
+
+  /// No description provided for @noWeightWastageRecordsAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No weight wastage records available'**
+  String get noWeightWastageRecordsAvailable;
+
+  /// No description provided for @noneManual.
+  ///
+  /// In en, this message translates to:
+  /// **'None / Manual'**
+  String get noneManual;
+
+  /// No description provided for @noteBrandCodeMustBeUnique.
+  ///
+  /// In en, this message translates to:
+  /// **'Note: Brand code must be unique'**
+  String get noteBrandCodeMustBeUnique;
+
+  /// No description provided for @noteCategoryCodeMustBeUnique.
+  ///
+  /// In en, this message translates to:
+  /// **'Note: Category code must be unique'**
+  String get noteCategoryCodeMustBeUnique;
+
+  /// No description provided for @noteProductCodeMustBeUnique.
+  ///
+  /// In en, this message translates to:
+  /// **'Note: Product code must be unique'**
+  String get noteProductCodeMustBeUnique;
+
+  /// No description provided for @notifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get notifications;
+
+  /// No description provided for @ok.
+  ///
+  /// In en, this message translates to:
+  /// **'OK'**
+  String get ok;
+
+  /// No description provided for @operatingProfit.
+  ///
+  /// In en, this message translates to:
+  /// **'Operating Profit'**
+  String get operatingProfit;
+
+  /// No description provided for @optionalProductBarcode.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional product barcode'**
+  String get optionalProductBarcode;
+
+  /// No description provided for @original.
+  ///
+  /// In en, this message translates to:
+  /// **'Original'**
+  String get original;
+
+  /// No description provided for @originalQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Original Quantity:'**
+  String get originalQuantity;
+
+  /// No description provided for @otherIncome.
+  ///
+  /// In en, this message translates to:
+  /// **'Other Income'**
+  String get otherIncome;
+
+  /// No description provided for @outlet.
+  ///
+  /// In en, this message translates to:
+  /// **'Outlet'**
+  String get outlet;
+
+  /// No description provided for @outlet2.
+  ///
+  /// In en, this message translates to:
+  /// **'Outlet *'**
+  String get outlet2;
+
+  /// No description provided for @outletCreatedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Outlet Created Successfully!'**
+  String get outletCreatedSuccessfully;
+
+  /// No description provided for @outletDeletedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Outlet Deleted Successfully!'**
+  String get outletDeletedSuccessfully;
+
+  /// No description provided for @outletDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Outlet Details'**
+  String get outletDetails;
+
+  /// No description provided for @outletInformation.
+  ///
+  /// In en, this message translates to:
+  /// **'Outlet Information'**
+  String get outletInformation;
+
+  /// No description provided for @outletName.
+  ///
+  /// In en, this message translates to:
+  /// **'Outlet Name'**
+  String get outletName;
+
+  /// No description provided for @outletUpdatedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Outlet Updated Successfully'**
+  String get outletUpdatedSuccessfully;
+
+  /// No description provided for @outletUpdatedSuccessfully2.
+  ///
+  /// In en, this message translates to:
+  /// **'Outlet Updated Successfully!'**
+  String get outletUpdatedSuccessfully2;
+
+  /// No description provided for @outlets.
+  ///
+  /// In en, this message translates to:
+  /// **'Outlets'**
+  String get outlets;
+
+  /// No description provided for @overview.
+  ///
+  /// In en, this message translates to:
+  /// **'Overview'**
+  String get overview;
+
+  /// No description provided for @paidAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid Amount'**
+  String get paidAmount;
+
+  /// No description provided for @password.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get password;
+
+  /// No description provided for @password2.
+  ///
+  /// In en, this message translates to:
+  /// **'Password *'**
+  String get password2;
+
+  /// No description provided for @passwordInformation.
+  ///
+  /// In en, this message translates to:
+  /// **'Password Information'**
+  String get passwordInformation;
+
+  /// No description provided for @passwordRequirements.
+  ///
+  /// In en, this message translates to:
+  /// **'Password Requirements:'**
+  String get passwordRequirements;
+
+  /// No description provided for @passwordChangedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Password changed successfully!'**
+  String get passwordChangedSuccessfully;
+
+  /// No description provided for @passwordMustBeAtLeast6CharactersLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Password must be at least 6 characters long'**
+  String get passwordMustBeAtLeast6CharactersLong;
+
+  /// No description provided for @passwordsDoNotMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Passwords do not match'**
+  String get passwordsDoNotMatch;
+
+  /// No description provided for @passwordsMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Passwords match'**
+  String get passwordsMatch;
+
+  /// No description provided for @paymentCollection.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment Collection'**
+  String get paymentCollection;
+
+  /// No description provided for @paymentCollectionRecordedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment Collection Recorded Successfully!'**
+  String get paymentCollectionRecordedSuccessfully;
+
+  /// No description provided for @paymentCollections.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment Collections'**
+  String get paymentCollections;
+
+  /// No description provided for @paymentType.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment Type'**
+  String get paymentType;
+
+  /// No description provided for @paymentTypeCreatedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment Type Created Successfully!'**
+  String get paymentTypeCreatedSuccessfully;
+
+  /// No description provided for @paymentTypeDeletedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment Type Deleted Successfully!'**
+  String get paymentTypeDeletedSuccessfully;
+
+  /// No description provided for @paymentTypeDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment Type Details'**
+  String get paymentTypeDetails;
+
+  /// No description provided for @paymentTypeInformation.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment Type Information'**
+  String get paymentTypeInformation;
+
+  /// No description provided for @paymentTypeName.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment Type Name *'**
+  String get paymentTypeName;
+
+  /// No description provided for @paymentTypeRestoredSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment Type Restored Successfully!'**
+  String get paymentTypeRestoredSuccessfully;
+
+  /// No description provided for @paymentTypeUpdatedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment Type Updated Successfully'**
+  String get paymentTypeUpdatedSuccessfully;
+
+  /// No description provided for @paymentTypeUpdatedSuccessfully2.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment Type Updated Successfully!'**
+  String get paymentTypeUpdatedSuccessfully2;
+
+  /// No description provided for @paymentTypeIsDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment Type is Deleted'**
+  String get paymentTypeIsDeleted;
+
+  /// No description provided for @paymentTypes.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment Types'**
+  String get paymentTypes;
+
+  /// No description provided for @percentage.
+  ///
+  /// In en, this message translates to:
+  /// **'Percentage (%)'**
+  String get percentage;
+
+  /// No description provided for @percentageLoss.
+  ///
+  /// In en, this message translates to:
+  /// **'Percentage Loss'**
+  String get percentageLoss;
+
+  /// No description provided for @percentageWastage.
+  ///
+  /// In en, this message translates to:
+  /// **'Percentage Wastage'**
+  String get percentageWastage;
+
+  /// No description provided for @permissions.
+  ///
+  /// In en, this message translates to:
+  /// **'Permissions'**
+  String get permissions;
+
+  /// No description provided for @permissions2.
+  ///
+  /// In en, this message translates to:
+  /// **'Permissions *'**
+  String get permissions2;
+
+  /// No description provided for @personalDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal Details'**
+  String get personalDetails;
+
+  /// No description provided for @personalInformation.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal Information'**
+  String get personalInformation;
+
+  /// No description provided for @pickImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick Image'**
+  String get pickImage;
+
+  /// No description provided for @pleaseAddAtLeastOneAdjustmentItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Please add at least one adjustment item'**
+  String get pleaseAddAtLeastOneAdjustmentItem;
+
+  /// No description provided for @pleaseAddAtLeastOneItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Please add at least one item'**
+  String get pleaseAddAtLeastOneItem;
+
+  /// No description provided for @pleaseAddAtLeastOneItemToReturn.
+  ///
+  /// In en, this message translates to:
+  /// **'Please add at least one item to return'**
+  String get pleaseAddAtLeastOneItemToReturn;
+
+  /// No description provided for @pleaseAddAtLeastOneProduct.
+  ///
+  /// In en, this message translates to:
+  /// **'Please add at least one product'**
+  String get pleaseAddAtLeastOneProduct;
+
+  /// No description provided for @pleaseAddAtLeastOneReturnItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Please add at least one return item'**
+  String get pleaseAddAtLeastOneReturnItem;
+
+  /// No description provided for @pleaseAddAtLeastOneWeightLossItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Please add at least one weight loss item'**
+  String get pleaseAddAtLeastOneWeightLossItem;
+
+  /// No description provided for @pleaseAddAtLeastOneWeightWastageItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Please add at least one weight wastage item'**
+  String get pleaseAddAtLeastOneWeightWastageItem;
+
+  /// No description provided for @pleaseCheckYourConnectionAndTryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Please check your connection and try again.'**
+  String get pleaseCheckYourConnectionAndTryAgain;
+
+  /// No description provided for @pleaseCompleteAllRequiredFields.
+  ///
+  /// In en, this message translates to:
+  /// **'Please complete all required fields'**
+  String get pleaseCompleteAllRequiredFields;
+
+  /// No description provided for @pleaseConfirmYourNewPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Please confirm your new password'**
+  String get pleaseConfirmYourNewPassword;
+
+  /// No description provided for @pleaseEnterANewPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a new password'**
+  String get pleaseEnterANewPassword;
+
+  /// No description provided for @pleaseEnterAReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a reason'**
+  String get pleaseEnterAReason;
+
+  /// No description provided for @pleaseEnterAReference.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a reference'**
+  String get pleaseEnterAReference;
+
+  /// No description provided for @pleaseEnterAValidAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a valid amount'**
+  String get pleaseEnterAValidAmount;
+
+  /// No description provided for @pleaseEnterAValidDiscountValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a valid discount value'**
+  String get pleaseEnterAValidDiscountValue;
+
+  /// No description provided for @pleaseEnterAValidEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a valid email'**
+  String get pleaseEnterAValidEmail;
+
+  /// No description provided for @pleaseEnterAValidMobileNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a valid mobile number'**
+  String get pleaseEnterAValidMobileNumber;
+
+  /// No description provided for @pleaseEnterAValidPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a valid price'**
+  String get pleaseEnterAValidPrice;
+
+  /// No description provided for @pleaseEnterAValidRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a valid rate'**
+  String get pleaseEnterAValidRate;
+
+  /// No description provided for @pleaseEnterAValidStockQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a valid stock quantity'**
+  String get pleaseEnterAValidStockQuantity;
+
+  /// No description provided for @pleaseEnterCategoryName.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter category name'**
+  String get pleaseEnterCategoryName;
+
+  /// No description provided for @pleaseEnterPaymentTypeName.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter payment type name'**
+  String get pleaseEnterPaymentTypeName;
+
+  /// No description provided for @pleaseEnterReference.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter reference'**
+  String get pleaseEnterReference;
+
+  /// No description provided for @pleaseEnterReferenceNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter reference number'**
+  String get pleaseEnterReferenceNumber;
+
+  /// No description provided for @pleaseEnterYourCurrentPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your current password'**
+  String get pleaseEnterYourCurrentPassword;
+
+  /// No description provided for @pleaseFillAllRequiredFields.
+  ///
+  /// In en, this message translates to:
+  /// **'Please fill all required fields'**
+  String get pleaseFillAllRequiredFields;
+
+  /// No description provided for @pleaseFillNameAndAmountFields.
+  ///
+  /// In en, this message translates to:
+  /// **'Please fill name and amount fields'**
+  String get pleaseFillNameAndAmountFields;
+
+  /// No description provided for @pleaseSelectADestinationOutlet.
+  ///
+  /// In en, this message translates to:
+  /// **'Please select a destination outlet'**
+  String get pleaseSelectADestinationOutlet;
+
+  /// No description provided for @pleaseSelectAProduct.
+  ///
+  /// In en, this message translates to:
+  /// **'Please select a product'**
+  String get pleaseSelectAProduct;
+
+  /// No description provided for @pleaseSelectAPurchase.
+  ///
+  /// In en, this message translates to:
+  /// **'Please select a purchase'**
+  String get pleaseSelectAPurchase;
+
+  /// No description provided for @pleaseSelectASourceWarehouse.
+  ///
+  /// In en, this message translates to:
+  /// **'Please select a source warehouse'**
+  String get pleaseSelectASourceWarehouse;
+
+  /// No description provided for @pleaseSelectAWarehouse.
+  ///
+  /// In en, this message translates to:
+  /// **'Please select a warehouse'**
+  String get pleaseSelectAWarehouse;
+
+  /// No description provided for @pleaseSelectAWarehouseOrOutlet.
+  ///
+  /// In en, this message translates to:
+  /// **'Please select a warehouse or outlet'**
+  String get pleaseSelectAWarehouseOrOutlet;
+
+  /// No description provided for @pleaseSelectAnOutlet.
+  ///
+  /// In en, this message translates to:
+  /// **'Please select an outlet'**
+  String get pleaseSelectAnOutlet;
+
+  /// No description provided for @pleaseSelectAtLeastOneRole.
+  ///
+  /// In en, this message translates to:
+  /// **'Please select at least one role'**
+  String get pleaseSelectAtLeastOneRole;
+
+  /// No description provided for @pleaseSelectSale.
+  ///
+  /// In en, this message translates to:
+  /// **'Please select sale'**
+  String get pleaseSelectSale;
+
+  /// No description provided for @pleaseWaitUntilSaleItemsAreLoaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Please wait until sale items are loaded'**
+  String get pleaseWaitUntilSaleItemsAreLoaded;
+
+  /// No description provided for @price.
+  ///
+  /// In en, this message translates to:
+  /// **'Price'**
+  String get price;
+
+  /// No description provided for @price2.
+  ///
+  /// In en, this message translates to:
+  /// **'Price *'**
+  String get price2;
+
+  /// No description provided for @priceCannotBeNegative.
+  ///
+  /// In en, this message translates to:
+  /// **'Price cannot be negative'**
+  String get priceCannotBeNegative;
+
+  /// No description provided for @product.
+  ///
+  /// In en, this message translates to:
+  /// **'Product'**
+  String get product;
+
+  /// No description provided for @product2.
+  ///
+  /// In en, this message translates to:
+  /// **'Product *'**
+  String get product2;
+
+  /// No description provided for @productCategories.
+  ///
+  /// In en, this message translates to:
+  /// **'Product Categories'**
+  String get productCategories;
+
+  /// No description provided for @productCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Product Category'**
+  String get productCategory;
+
+  /// No description provided for @productCategoryCreatedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Product Category Created Successfully!'**
+  String get productCategoryCreatedSuccessfully;
+
+  /// No description provided for @productCategoryDeletedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Product Category Deleted Successfully!'**
+  String get productCategoryDeletedSuccessfully;
+
+  /// No description provided for @productCategoryDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Product Category Details'**
+  String get productCategoryDetails;
+
+  /// No description provided for @productCategoryInformation.
+  ///
+  /// In en, this message translates to:
+  /// **'Product Category Information'**
+  String get productCategoryInformation;
+
+  /// No description provided for @productCategoryUpdatedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Product Category Updated Successfully'**
+  String get productCategoryUpdatedSuccessfully;
+
+  /// No description provided for @productCategoryUpdatedSuccessfully2.
+  ///
+  /// In en, this message translates to:
+  /// **'Product Category Updated Successfully!'**
+  String get productCategoryUpdatedSuccessfully2;
+
+  /// No description provided for @productCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Product Code *'**
+  String get productCode;
+
+  /// No description provided for @productCreatedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Product Created Successfully!'**
+  String get productCreatedSuccessfully;
+
+  /// No description provided for @productDeletedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Product Deleted Successfully!'**
+  String get productDeletedSuccessfully;
+
+  /// No description provided for @productDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Product Details'**
+  String get productDetails;
+
+  /// No description provided for @productId.
+  ///
+  /// In en, this message translates to:
+  /// **'Product ID'**
+  String get productId;
+
+  /// No description provided for @productImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Product Image'**
+  String get productImage;
+
+  /// No description provided for @productInformation.
+  ///
+  /// In en, this message translates to:
+  /// **'Product Information'**
+  String get productInformation;
+
+  /// No description provided for @productName.
+  ///
+  /// In en, this message translates to:
+  /// **'Product Name *'**
+  String get productName;
+
+  /// No description provided for @productOverview.
+  ///
+  /// In en, this message translates to:
+  /// **'Product Overview'**
+  String get productOverview;
+
+  /// No description provided for @productUpdatedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Product Updated Successfully'**
+  String get productUpdatedSuccessfully;
+
+  /// No description provided for @productUpdatedSuccessfully2.
+  ///
+  /// In en, this message translates to:
+  /// **'Product Updated Successfully!'**
+  String get productUpdatedSuccessfully2;
+
+  /// No description provided for @productCodeCannotBeEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Product code cannot be empty'**
+  String get productCodeCannotBeEmpty;
+
+  /// No description provided for @productCreatedButImageUploadFailedRetryFromProductDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Product created but image upload failed — retry from product details'**
+  String get productCreatedButImageUploadFailedRetryFromProductDetails;
+
+  /// No description provided for @products.
+  ///
+  /// In en, this message translates to:
+  /// **'Products'**
+  String get products;
+
+  /// No description provided for @productsWillAppearHereOnceAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Products will appear here once added'**
+  String get productsWillAppearHereOnceAdded;
+
+  /// No description provided for @profile.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get profile;
+
+  /// No description provided for @profitLossReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Profit & Loss Report'**
+  String get profitLossReport;
+
+  /// No description provided for @profitLossReports.
+  ///
+  /// In en, this message translates to:
+  /// **'Profit Loss Reports'**
+  String get profitLossReports;
+
+  /// No description provided for @purchase.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase'**
+  String get purchase;
+
+  /// No description provided for @purchaseCannotChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase (Cannot change)'**
+  String get purchaseCannotChange;
+
+  /// No description provided for @purchase2.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase *'**
+  String get purchase2;
+
+  /// No description provided for @purchaseDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase Date'**
+  String get purchaseDate;
+
+  /// No description provided for @purchaseDate2.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase Date *'**
+  String get purchaseDate2;
+
+  /// No description provided for @purchaseDeletedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase Deleted Successfully!'**
+  String get purchaseDeletedSuccessfully;
+
+  /// No description provided for @purchaseDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase Details'**
+  String get purchaseDetails;
+
+  /// No description provided for @purchaseDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase Due'**
+  String get purchaseDue;
+
+  /// No description provided for @purchaseInformation.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase Information'**
+  String get purchaseInformation;
+
+  /// No description provided for @purchaseItems.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase Items'**
+  String get purchaseItems;
+
+  /// No description provided for @purchaseReference.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase Reference'**
+  String get purchaseReference;
+
+  /// No description provided for @purchaseReports.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase Reports'**
+  String get purchaseReports;
+
+  /// No description provided for @purchaseRestoredSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase Restored Successfully!'**
+  String get purchaseRestoredSuccessfully;
+
+  /// No description provided for @purchaseReturnDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase Return Detail'**
+  String get purchaseReturnDetail;
+
+  /// No description provided for @purchaseReturnList.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase Return List'**
+  String get purchaseReturnList;
+
+  /// No description provided for @purchaseReturns.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase Returns'**
+  String get purchaseReturns;
+
+  /// No description provided for @purchaseSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase Summary'**
+  String get purchaseSummary;
+
+  /// No description provided for @purchaseUpdatedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase Updated Successfully'**
+  String get purchaseUpdatedSuccessfully;
+
+  /// No description provided for @purchaseUpdatedSuccessfully2.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase Updated Successfully!'**
+  String get purchaseUpdatedSuccessfully2;
+
+  /// No description provided for @purchaseCreatedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase created successfully'**
+  String get purchaseCreatedSuccessfully;
+
+  /// No description provided for @purchaseIsDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase is Deleted'**
+  String get purchaseIsDeleted;
+
+  /// No description provided for @purchaseReturnsWillAppearHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase returns will appear here'**
+  String get purchaseReturnsWillAppearHere;
+
+  /// No description provided for @purchasedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchased By'**
+  String get purchasedBy;
+
+  /// No description provided for @purchases.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchases'**
+  String get purchases;
+
+  /// No description provided for @qty.
+  ///
+  /// In en, this message translates to:
+  /// **'Qty'**
+  String get qty;
+
+  /// No description provided for @qtyIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Qty In'**
+  String get qtyIn;
+
+  /// No description provided for @qtyOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Qty Out'**
+  String get qtyOut;
+
+  /// No description provided for @quantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity'**
+  String get quantity;
+
+  /// No description provided for @quantity2.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity *'**
+  String get quantity2;
+
+  /// No description provided for @quantityMustBeGreaterThan0.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity must be greater than 0'**
+  String get quantityMustBeGreaterThan0;
+
+  /// No description provided for @quickActions.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick Actions'**
+  String get quickActions;
+
+  /// No description provided for @rate.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate (%) *'**
+  String get rate;
+
+  /// No description provided for @reason.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason'**
+  String get reason;
+
+  /// No description provided for @reason2.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason *'**
+  String get reason2;
+
+  /// No description provided for @reasonForThisSpecificItemSWeightLoss.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason for this specific item\'s weight loss'**
+  String get reasonForThisSpecificItemSWeightLoss;
+
+  /// No description provided for @reasonForThisSpecificItemSWeightWastage.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason for this specific item\'s weight wastage'**
+  String get reasonForThisSpecificItemSWeightWastage;
+
+  /// No description provided for @receiptReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt ready'**
+  String get receiptReady;
+
+  /// No description provided for @recentActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent Activity'**
+  String get recentActivity;
+
+  /// No description provided for @recordYourFirstPaymentCollectionToGetStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Record your first payment collection to get started'**
+  String get recordYourFirstPaymentCollectionToGetStarted;
+
+  /// No description provided for @recordedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Recorded By'**
+  String get recordedBy;
+
+  /// No description provided for @reference.
+  ///
+  /// In en, this message translates to:
+  /// **'Reference'**
+  String get reference;
+
+  /// No description provided for @referenceOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Reference (Optional)'**
+  String get referenceOptional;
+
+  /// No description provided for @reference2.
+  ///
+  /// In en, this message translates to:
+  /// **'Reference *'**
+  String get reference2;
+
+  /// No description provided for @referenceNoOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Reference No (Optional)'**
+  String get referenceNoOptional;
+
+  /// No description provided for @referenceNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Reference Number *'**
+  String get referenceNumber;
+
+  /// No description provided for @referenceIsRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Reference is required'**
+  String get referenceIsRequired;
+
+  /// No description provided for @relatedInformation.
+  ///
+  /// In en, this message translates to:
+  /// **'Related Information'**
+  String get relatedInformation;
+
+  /// No description provided for @remaining.
+  ///
+  /// In en, this message translates to:
+  /// **'Remaining'**
+  String get remaining;
+
+  /// No description provided for @remove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get remove;
+
+  /// No description provided for @reportType.
+  ///
+  /// In en, this message translates to:
+  /// **'Report Type'**
+  String get reportType;
+
+  /// No description provided for @reports.
+  ///
+  /// In en, this message translates to:
+  /// **'Reports'**
+  String get reports;
+
+  /// No description provided for @restore.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore'**
+  String get restore;
+
+  /// No description provided for @restoreRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore record?'**
+  String get restoreRecord;
+
+  /// No description provided for @retry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get retry;
+
+  /// No description provided for @retryLoadingCategories.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry Loading Categories'**
+  String get retryLoadingCategories;
+
+  /// No description provided for @returnDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Return Date'**
+  String get returnDate;
+
+  /// No description provided for @returnItems.
+  ///
+  /// In en, this message translates to:
+  /// **'Return Items'**
+  String get returnItems;
+
+  /// No description provided for @returnQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Return Quantity *'**
+  String get returnQuantity;
+
+  /// No description provided for @returnRevenue.
+  ///
+  /// In en, this message translates to:
+  /// **'Return Revenue'**
+  String get returnRevenue;
+
+  /// No description provided for @returnSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Return Summary'**
+  String get returnSummary;
+
+  /// No description provided for @returnQuantityCannotBeGreaterThanSoldQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Return quantity cannot be greater than sold quantity'**
+  String get returnQuantityCannotBeGreaterThanSoldQuantity;
+
+  /// No description provided for @returnedItems.
+  ///
+  /// In en, this message translates to:
+  /// **'Returned Items'**
+  String get returnedItems;
+
+  /// No description provided for @returnedQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Returned Quantity'**
+  String get returnedQuantity;
+
+  /// No description provided for @returnsValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Returns Value'**
+  String get returnsValue;
+
+  /// No description provided for @revenue.
+  ///
+  /// In en, this message translates to:
+  /// **'Revenue'**
+  String get revenue;
+
+  /// No description provided for @revenueVsExpenses.
+  ///
+  /// In en, this message translates to:
+  /// **'Revenue vs Expenses'**
+  String get revenueVsExpenses;
+
+  /// No description provided for @role.
+  ///
+  /// In en, this message translates to:
+  /// **'Role'**
+  String get role;
+
+  /// No description provided for @roleAssignment.
+  ///
+  /// In en, this message translates to:
+  /// **'Role Assignment'**
+  String get roleAssignment;
+
+  /// No description provided for @roleCreatedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Role Created Successfully!'**
+  String get roleCreatedSuccessfully;
+
+  /// No description provided for @roleDeletedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Role Deleted Successfully!'**
+  String get roleDeletedSuccessfully;
+
+  /// No description provided for @roleDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Role Details'**
+  String get roleDetails;
+
+  /// No description provided for @roleName.
+  ///
+  /// In en, this message translates to:
+  /// **'Role Name *'**
+  String get roleName;
+
+  /// No description provided for @roleUpdatedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Role Updated Successfully!'**
+  String get roleUpdatedSuccessfully;
+
+  /// No description provided for @roleUpdatedSucessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Role Updated Sucessfully'**
+  String get roleUpdatedSucessfully;
+
+  /// No description provided for @roleNameCannotBeEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Role name cannot be empty'**
+  String get roleNameCannotBeEmpty;
+
+  /// No description provided for @roleNameIsRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Role name is required'**
+  String get roleNameIsRequired;
+
+  /// No description provided for @roles.
+  ///
+  /// In en, this message translates to:
+  /// **'Roles'**
+  String get roles;
+
+  /// No description provided for @sale.
+  ///
+  /// In en, this message translates to:
+  /// **'Sale'**
+  String get sale;
+
+  /// No description provided for @sale2.
+  ///
+  /// In en, this message translates to:
+  /// **'Sale *'**
+  String get sale2;
+
+  /// No description provided for @saleDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Sale Date'**
+  String get saleDate;
+
+  /// No description provided for @saleDate2.
+  ///
+  /// In en, this message translates to:
+  /// **'Sale Date *'**
+  String get saleDate2;
+
+  /// No description provided for @saleDeletedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Sale Deleted Successfully!'**
+  String get saleDeletedSuccessfully;
+
+  /// No description provided for @saleDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Sale Details'**
+  String get saleDetails;
+
+  /// No description provided for @saleInformation.
+  ///
+  /// In en, this message translates to:
+  /// **'Sale Information'**
+  String get saleInformation;
+
+  /// No description provided for @saleItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Sale Item *'**
+  String get saleItem;
+
+  /// No description provided for @saleItems.
+  ///
+  /// In en, this message translates to:
+  /// **'Sale Items'**
+  String get saleItems;
+
+  /// No description provided for @saleReference.
+  ///
+  /// In en, this message translates to:
+  /// **'Sale Reference'**
+  String get saleReference;
+
+  /// No description provided for @saleReports.
+  ///
+  /// In en, this message translates to:
+  /// **'Sale Reports'**
+  String get saleReports;
+
+  /// No description provided for @saleRestoredSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Sale Restored Successfully!'**
+  String get saleRestoredSuccessfully;
+
+  /// No description provided for @saleReturn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sale Return'**
+  String get saleReturn;
+
+  /// No description provided for @saleReturnCreatedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Sale Return Created Successfully!'**
+  String get saleReturnCreatedSuccessfully;
+
+  /// No description provided for @saleReturnDeletedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Sale Return Deleted Successfully!'**
+  String get saleReturnDeletedSuccessfully;
+
+  /// No description provided for @saleReturnDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Sale Return Details'**
+  String get saleReturnDetails;
+
+  /// No description provided for @saleReturnInformation.
+  ///
+  /// In en, this message translates to:
+  /// **'Sale Return Information'**
+  String get saleReturnInformation;
+
+  /// No description provided for @saleReturnUpdatedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Sale Return Updated Successfully!'**
+  String get saleReturnUpdatedSuccessfully;
+
+  /// No description provided for @saleReturns.
+  ///
+  /// In en, this message translates to:
+  /// **'Sale Returns'**
+  String get saleReturns;
+
+  /// No description provided for @saleSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Sale Summary'**
+  String get saleSummary;
+
+  /// No description provided for @saleUpdatedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Sale Updated Successfully'**
+  String get saleUpdatedSuccessfully;
+
+  /// No description provided for @saleUpdatedSuccessfully2.
+  ///
+  /// In en, this message translates to:
+  /// **'Sale Updated Successfully!'**
+  String get saleUpdatedSuccessfully2;
+
+  /// No description provided for @saleCreatedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Sale created successfully'**
+  String get saleCreatedSuccessfully;
+
+  /// No description provided for @saleIsDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Sale is Deleted'**
+  String get saleIsDeleted;
+
+  /// No description provided for @saleItemIdNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Sale item ID not found'**
+  String get saleItemIdNotFound;
+
+  /// No description provided for @saleItemIdNotFoundCheckSaleItemIdInApiModel.
+  ///
+  /// In en, this message translates to:
+  /// **'Sale item ID not found. Check sale item id in API/model.'**
+  String get saleItemIdNotFoundCheckSaleItemIdInApiModel;
+
+  /// No description provided for @sales.
+  ///
+  /// In en, this message translates to:
+  /// **'Sales'**
+  String get sales;
+
+  /// No description provided for @salesDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Sales Details'**
+  String get salesDetails;
+
+  /// No description provided for @salesDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Sales Due'**
+  String get salesDue;
+
+  /// No description provided for @salesOrders.
+  ///
+  /// In en, this message translates to:
+  /// **'Sales Orders'**
+  String get salesOrders;
+
+  /// No description provided for @salesTrendLast7Days.
+  ///
+  /// In en, this message translates to:
+  /// **'Sales Trend (Last 7 Days)'**
+  String get salesTrendLast7Days;
+
+  /// No description provided for @salesExported.
+  ///
+  /// In en, this message translates to:
+  /// **'Sales exported'**
+  String get salesExported;
+
+  /// No description provided for @save.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get save;
+
+  /// No description provided for @savePurchaseReturn.
+  ///
+  /// In en, this message translates to:
+  /// **'Save Purchase Return'**
+  String get savePurchaseReturn;
+
+  /// No description provided for @saveStockTransfer.
+  ///
+  /// In en, this message translates to:
+  /// **'Save Stock Transfer'**
+  String get saveStockTransfer;
+
+  /// No description provided for @searchByNameOrCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by name or code...'**
+  String get searchByNameOrCode;
+
+  /// No description provided for @searchByNameEmailOrPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by name, email, or phone...'**
+  String get searchByNameEmailOrPhone;
+
+  /// No description provided for @security.
+  ///
+  /// In en, this message translates to:
+  /// **'Security'**
+  String get security;
+
+  /// No description provided for @selectAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Select All'**
+  String get selectAll;
+
+  /// No description provided for @selectBrandOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Brand (Optional)'**
+  String get selectBrandOptional;
+
+  /// No description provided for @selectCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Category'**
+  String get selectCategory;
+
+  /// No description provided for @selectCategoryOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Category (Optional)'**
+  String get selectCategoryOptional;
+
+  /// No description provided for @selectProduct.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Product'**
+  String get selectProduct;
+
+  /// No description provided for @selectPurchase.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Purchase'**
+  String get selectPurchase;
+
+  /// No description provided for @selectPurchaseItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Purchase Item'**
+  String get selectPurchaseItem;
+
+  /// No description provided for @selectRole.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Role'**
+  String get selectRole;
+
+  /// No description provided for @selectWarehouse.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Warehouse *'**
+  String get selectWarehouse;
+
+  /// No description provided for @selectAtLeastOnePermission.
+  ///
+  /// In en, this message translates to:
+  /// **'Select at least one permission'**
+  String get selectAtLeastOnePermission;
+
+  /// No description provided for @selectCategory2.
+  ///
+  /// In en, this message translates to:
+  /// **'Select category'**
+  String get selectCategory2;
+
+  /// No description provided for @selectCustomer.
+  ///
+  /// In en, this message translates to:
+  /// **'Select customer'**
+  String get selectCustomer;
+
+  /// No description provided for @selectDepositCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Select deposit category'**
+  String get selectDepositCategory;
+
+  /// No description provided for @selectExpenseCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Select expense category'**
+  String get selectExpenseCategory;
+
+  /// No description provided for @selectOutlet.
+  ///
+  /// In en, this message translates to:
+  /// **'Select outlet'**
+  String get selectOutlet;
+
+  /// No description provided for @selectPaymentType.
+  ///
+  /// In en, this message translates to:
+  /// **'Select payment type'**
+  String get selectPaymentType;
+
+  /// No description provided for @selectPermissionsForThisRole.
+  ///
+  /// In en, this message translates to:
+  /// **'Select permissions for this role'**
+  String get selectPermissionsForThisRole;
+
+  /// No description provided for @selectProduct2.
+  ///
+  /// In en, this message translates to:
+  /// **'Select product'**
+  String get selectProduct2;
+
+  /// No description provided for @selectReportType.
+  ///
+  /// In en, this message translates to:
+  /// **'Select report type'**
+  String get selectReportType;
+
+  /// No description provided for @selectStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Select status'**
+  String get selectStatus;
+
+  /// No description provided for @selectSupplier.
+  ///
+  /// In en, this message translates to:
+  /// **'Select supplier'**
+  String get selectSupplier;
+
+  /// No description provided for @selectUser.
+  ///
+  /// In en, this message translates to:
+  /// **'Select user'**
+  String get selectUser;
+
+  /// No description provided for @selectWarehouse2.
+  ///
+  /// In en, this message translates to:
+  /// **'Select warehouse'**
+  String get selectWarehouse2;
+
+  /// No description provided for @selectedRoles.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected Roles:'**
+  String get selectedRoles;
+
+  /// No description provided for @settingsSavedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings saved successfully!'**
+  String get settingsSavedSuccessfully;
+
+  /// No description provided for @shopInformation.
+  ///
+  /// In en, this message translates to:
+  /// **'Shop Information'**
+  String get shopInformation;
+
+  /// No description provided for @shopName.
+  ///
+  /// In en, this message translates to:
+  /// **'Shop Name *'**
+  String get shopName;
+
+  /// No description provided for @shopSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Shop Settings'**
+  String get shopSettings;
+
+  /// No description provided for @shopNameIsRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Shop name is required'**
+  String get shopNameIsRequired;
+
+  /// No description provided for @shopintellInventory.
+  ///
+  /// In en, this message translates to:
+  /// **'ShopIntell Inventory'**
+  String get shopintellInventory;
+
+  /// No description provided for @showingDeletedCategories.
+  ///
+  /// In en, this message translates to:
+  /// **'Showing deleted categories'**
+  String get showingDeletedCategories;
+
+  /// No description provided for @showingDeletedDeposits.
+  ///
+  /// In en, this message translates to:
+  /// **'Showing deleted deposits'**
+  String get showingDeletedDeposits;
+
+  /// No description provided for @showingDeletedOutlets.
+  ///
+  /// In en, this message translates to:
+  /// **'Showing deleted outlets'**
+  String get showingDeletedOutlets;
+
+  /// No description provided for @showingDeletedPaymentTypes.
+  ///
+  /// In en, this message translates to:
+  /// **'Showing deleted payment types'**
+  String get showingDeletedPaymentTypes;
+
+  /// No description provided for @showingDeletedProducts.
+  ///
+  /// In en, this message translates to:
+  /// **'Showing deleted products'**
+  String get showingDeletedProducts;
+
+  /// No description provided for @showingDeletedPurchases.
+  ///
+  /// In en, this message translates to:
+  /// **'Showing deleted purchases'**
+  String get showingDeletedPurchases;
+
+  /// No description provided for @showingDeletedSales.
+  ///
+  /// In en, this message translates to:
+  /// **'Showing deleted sales'**
+  String get showingDeletedSales;
+
+  /// No description provided for @showingDeletedWarehouses.
+  ///
+  /// In en, this message translates to:
+  /// **'Showing deleted warehouses'**
+  String get showingDeletedWarehouses;
+
+  /// No description provided for @showingDeletedWeightLossRecords.
+  ///
+  /// In en, this message translates to:
+  /// **'Showing deleted weight loss records'**
+  String get showingDeletedWeightLossRecords;
+
+  /// No description provided for @showingDeletedWeightWastageRecords.
+  ///
+  /// In en, this message translates to:
+  /// **'Showing deleted weight wastage records'**
+  String get showingDeletedWeightWastageRecords;
+
+  /// No description provided for @soldBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Sold By'**
+  String get soldBy;
+
+  /// No description provided for @startDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Start Date'**
+  String get startDate;
+
+  /// No description provided for @status.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get status;
+
+  /// No description provided for @status2.
+  ///
+  /// In en, this message translates to:
+  /// **'Status *'**
+  String get status2;
+
+  /// No description provided for @statusInformation.
+  ///
+  /// In en, this message translates to:
+  /// **'Status Information'**
+  String get statusInformation;
+
+  /// No description provided for @stock.
+  ///
+  /// In en, this message translates to:
+  /// **'Stock *'**
+  String get stock;
+
+  /// No description provided for @stockAdjustment.
+  ///
+  /// In en, this message translates to:
+  /// **'Stock Adjustment'**
+  String get stockAdjustment;
+
+  /// No description provided for @stockAdjustmentDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Stock Adjustment Details'**
+  String get stockAdjustmentDetails;
+
+  /// No description provided for @stockAdjustmentRecordedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Stock Adjustment recorded successfully'**
+  String get stockAdjustmentRecordedSuccessfully;
+
+  /// No description provided for @stockAdjustments.
+  ///
+  /// In en, this message translates to:
+  /// **'Stock Adjustments'**
+  String get stockAdjustments;
+
+  /// No description provided for @stockLedger.
+  ///
+  /// In en, this message translates to:
+  /// **'Stock Ledger'**
+  String get stockLedger;
+
+  /// No description provided for @stockLedgerReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Stock Ledger Report'**
+  String get stockLedgerReport;
+
+  /// No description provided for @stockMovementSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Stock Movement Summary'**
+  String get stockMovementSummary;
+
+  /// No description provided for @stockReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Stock Report'**
+  String get stockReport;
+
+  /// No description provided for @stockReports.
+  ///
+  /// In en, this message translates to:
+  /// **'Stock Reports'**
+  String get stockReports;
+
+  /// No description provided for @stockStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Stock Status'**
+  String get stockStatus;
+
+  /// No description provided for @stockTransfer.
+  ///
+  /// In en, this message translates to:
+  /// **'Stock Transfer'**
+  String get stockTransfer;
+
+  /// No description provided for @stockTransferDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Stock Transfer Detail'**
+  String get stockTransferDetail;
+
+  /// No description provided for @stockTransfers.
+  ///
+  /// In en, this message translates to:
+  /// **'Stock Transfers'**
+  String get stockTransfers;
+
+  /// No description provided for @stockValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Stock Value'**
+  String get stockValue;
+
+  /// No description provided for @stockAdjustmentsWillAppearHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Stock adjustments will appear here'**
+  String get stockAdjustmentsWillAppearHere;
+
+  /// No description provided for @stockTransfersWillAppearHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Stock transfers will appear here'**
+  String get stockTransfersWillAppearHere;
+
+  /// No description provided for @subTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Sub Total:'**
+  String get subTotal;
+
+  /// No description provided for @subtotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Subtotal'**
+  String get subtotal;
+
+  /// No description provided for @summary.
+  ///
+  /// In en, this message translates to:
+  /// **'Summary'**
+  String get summary;
+
+  /// No description provided for @supplier.
+  ///
+  /// In en, this message translates to:
+  /// **'Supplier'**
+  String get supplier;
+
+  /// No description provided for @supplierDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Supplier Details'**
+  String get supplierDetails;
+
+  /// No description provided for @supplierId.
+  ///
+  /// In en, this message translates to:
+  /// **'Supplier ID'**
+  String get supplierId;
+
+  /// No description provided for @supplierProductSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Supplier Product Summary'**
+  String get supplierProductSummary;
+
+  /// No description provided for @supplierReports.
+  ///
+  /// In en, this message translates to:
+  /// **'Supplier Reports'**
+  String get supplierReports;
+
+  /// No description provided for @supplierSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Supplier Summary'**
+  String get supplierSummary;
+
+  /// No description provided for @taxManual.
+  ///
+  /// In en, this message translates to:
+  /// **'Tax % (manual)'**
+  String get taxManual;
+
+  /// No description provided for @taxAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Tax Amount'**
+  String get taxAmount;
+
+  /// No description provided for @taxRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Tax Rate'**
+  String get taxRate;
+
+  /// No description provided for @taxRateCreatedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Tax Rate Created Successfully!'**
+  String get taxRateCreatedSuccessfully;
+
+  /// No description provided for @taxRateInformation.
+  ///
+  /// In en, this message translates to:
+  /// **'Tax Rate Information'**
+  String get taxRateInformation;
+
+  /// No description provided for @taxRates.
+  ///
+  /// In en, this message translates to:
+  /// **'Tax Rates'**
+  String get taxRates;
+
+  /// No description provided for @thisPaymentTypeHasBeenDeletedAndCannotBeUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'This payment type has been deleted and cannot be updated.'**
+  String get thisPaymentTypeHasBeenDeletedAndCannotBeUpdated;
+
+  /// No description provided for @thisPurchaseHasBeenDeletedAndCannotBeUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'This purchase has been deleted and cannot be updated.'**
+  String get thisPurchaseHasBeenDeletedAndCannotBeUpdated;
+
+  /// No description provided for @thisSaleHasBeenDeletedAndCannotBeUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'This sale has been deleted and cannot be updated.'**
+  String get thisSaleHasBeenDeletedAndCannotBeUpdated;
+
+  /// No description provided for @thisSaleHasNoItems.
+  ///
+  /// In en, this message translates to:
+  /// **'This sale has no items.'**
+  String get thisSaleHasNoItems;
+
+  /// No description provided for @thisWarehouseHasBeenDeletedAndCannotBeUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'This warehouse has been deleted and cannot be updated.'**
+  String get thisWarehouseHasBeenDeletedAndCannotBeUpdated;
+
+  /// No description provided for @thisWeightLossRecordHasBeenDeletedAndCannotBeUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'This weight loss record has been deleted and cannot be updated.'**
+  String get thisWeightLossRecordHasBeenDeletedAndCannotBeUpdated;
+
+  /// No description provided for @thisWeightWastageRecordHasBeenDeletedAndCannotBeUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'This weight wastage record has been deleted and cannot be updated.'**
+  String get thisWeightWastageRecordHasBeenDeletedAndCannotBeUpdated;
+
+  /// No description provided for @tipSelectRolesFromDropdownToAssignToUser.
+  ///
+  /// In en, this message translates to:
+  /// **'Tip: Select roles from dropdown to assign to user'**
+  String get tipSelectRolesFromDropdownToAssignToUser;
+
+  /// No description provided for @toDate.
+  ///
+  /// In en, this message translates to:
+  /// **'To Date'**
+  String get toDate;
+
+  /// No description provided for @toOutlet.
+  ///
+  /// In en, this message translates to:
+  /// **'To Outlet'**
+  String get toOutlet;
+
+  /// No description provided for @todaySExpenses.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s Expenses'**
+  String get todaySExpenses;
+
+  /// No description provided for @todaySProfit.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s Profit'**
+  String get todaySProfit;
+
+  /// No description provided for @todaySSales.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s Sales'**
+  String get todaySSales;
+
+  /// No description provided for @topProducts.
+  ///
+  /// In en, this message translates to:
+  /// **'Top Products'**
+  String get topProducts;
+
+  /// No description provided for @totalAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Amount'**
+  String get totalAmount;
+
+  /// No description provided for @totalAmount2.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Amount:'**
+  String get totalAmount2;
+
+  /// No description provided for @totalCost.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Cost'**
+  String get totalCost;
+
+  /// No description provided for @totalCustomers.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Customers'**
+  String get totalCustomers;
+
+  /// No description provided for @totalExpenseAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Expense Amount'**
+  String get totalExpenseAmount;
+
+  /// No description provided for @totalExpenses.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Expenses'**
+  String get totalExpenses;
+
+  /// No description provided for @totalItems.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Items'**
+  String get totalItems;
+
+  /// No description provided for @totalItems2.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Items:'**
+  String get totalItems2;
+
+  /// No description provided for @totalOriginalQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Original Quantity:'**
+  String get totalOriginalQuantity;
+
+  /// No description provided for @totalPurchaseCost.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Purchase Cost'**
+  String get totalPurchaseCost;
+
+  /// No description provided for @totalPurchases.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Purchases'**
+  String get totalPurchases;
+
+  /// No description provided for @totalQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Quantity'**
+  String get totalQuantity;
+
+  /// No description provided for @totalReturnAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Return Amount'**
+  String get totalReturnAmount;
+
+  /// No description provided for @totalReturnAmount2.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Return Amount:'**
+  String get totalReturnAmount2;
+
+  /// No description provided for @totalReturnQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Return Quantity'**
+  String get totalReturnQuantity;
+
+  /// No description provided for @totalReturns.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Returns'**
+  String get totalReturns;
+
+  /// No description provided for @totalRows.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Rows'**
+  String get totalRows;
+
+  /// No description provided for @totalSales.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Sales'**
+  String get totalSales;
+
+  /// No description provided for @totalWeightLoss.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Weight Loss'**
+  String get totalWeightLoss;
+
+  /// No description provided for @totalWeightLoss2.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Weight Loss:'**
+  String get totalWeightLoss2;
+
+  /// No description provided for @totalWeightWastage.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Weight Wastage'**
+  String get totalWeightWastage;
+
+  /// No description provided for @totalWeightWastage2.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Weight Wastage:'**
+  String get totalWeightWastage2;
+
+  /// No description provided for @transferDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfer Details'**
+  String get transferDetails;
+
+  /// No description provided for @transferInformation.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfer Information'**
+  String get transferInformation;
+
+  /// No description provided for @transferItems.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfer Items'**
+  String get transferItems;
+
+  /// No description provided for @trash.
+  ///
+  /// In en, this message translates to:
+  /// **'Trash'**
+  String get trash;
+
+  /// No description provided for @type.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get type;
+
+  /// No description provided for @type2.
+  ///
+  /// In en, this message translates to:
+  /// **'Type *'**
+  String get type2;
+
+  /// No description provided for @unableToLoadUsers.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to load users'**
+  String get unableToLoadUsers;
+
+  /// No description provided for @unit.
+  ///
+  /// In en, this message translates to:
+  /// **'Unit'**
+  String get unit;
+
+  /// No description provided for @unitPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Unit Price'**
+  String get unitPrice;
+
+  /// No description provided for @unpaidAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Unpaid Amount'**
+  String get unpaidAmount;
+
+  /// No description provided for @unselectAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Unselect All'**
+  String get unselectAll;
+
+  /// No description provided for @updateBrand.
+  ///
+  /// In en, this message translates to:
+  /// **'Update Brand'**
+  String get updateBrand;
+
+  /// No description provided for @updateDeposit.
+  ///
+  /// In en, this message translates to:
+  /// **'Update Deposit'**
+  String get updateDeposit;
+
+  /// No description provided for @updateDepositCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Update Deposit Category'**
+  String get updateDepositCategory;
+
+  /// No description provided for @updateExpense.
+  ///
+  /// In en, this message translates to:
+  /// **'Update Expense'**
+  String get updateExpense;
+
+  /// No description provided for @updateExpenseCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Update Expense Category'**
+  String get updateExpenseCategory;
+
+  /// No description provided for @updateOutlet.
+  ///
+  /// In en, this message translates to:
+  /// **'Update Outlet'**
+  String get updateOutlet;
+
+  /// No description provided for @updatePaymentType.
+  ///
+  /// In en, this message translates to:
+  /// **'Update Payment Type'**
+  String get updatePaymentType;
+
+  /// No description provided for @updateProduct.
+  ///
+  /// In en, this message translates to:
+  /// **'Update Product'**
+  String get updateProduct;
+
+  /// No description provided for @updateProductCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Update Product Category'**
+  String get updateProductCategory;
+
+  /// No description provided for @updatePurchase.
+  ///
+  /// In en, this message translates to:
+  /// **'Update Purchase'**
+  String get updatePurchase;
+
+  /// No description provided for @updatePurchaseReturn.
+  ///
+  /// In en, this message translates to:
+  /// **'Update Purchase Return'**
+  String get updatePurchaseReturn;
+
+  /// No description provided for @updateRole.
+  ///
+  /// In en, this message translates to:
+  /// **'Update Role'**
+  String get updateRole;
+
+  /// No description provided for @updateSale.
+  ///
+  /// In en, this message translates to:
+  /// **'Update Sale'**
+  String get updateSale;
+
+  /// No description provided for @updateSaleReturn.
+  ///
+  /// In en, this message translates to:
+  /// **'Update Sale Return'**
+  String get updateSaleReturn;
+
+  /// No description provided for @updateUser.
+  ///
+  /// In en, this message translates to:
+  /// **'Update User'**
+  String get updateUser;
+
+  /// No description provided for @updateWarehouse.
+  ///
+  /// In en, this message translates to:
+  /// **'Update Warehouse'**
+  String get updateWarehouse;
+
+  /// No description provided for @updateWeightLess.
+  ///
+  /// In en, this message translates to:
+  /// **'Update Weight Less'**
+  String get updateWeightLess;
+
+  /// No description provided for @updateWeightWastage.
+  ///
+  /// In en, this message translates to:
+  /// **'Update Weight Wastage'**
+  String get updateWeightWastage;
+
+  /// No description provided for @updateRoleInformationAndPermissions.
+  ///
+  /// In en, this message translates to:
+  /// **'Update role information and permissions'**
+  String get updateRoleInformationAndPermissions;
+
+  /// No description provided for @updatedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated By'**
+  String get updatedBy;
+
+  /// No description provided for @user.
+  ///
+  /// In en, this message translates to:
+  /// **'User'**
+  String get user;
+
+  /// No description provided for @userCreatedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'User Created Successfully!'**
+  String get userCreatedSuccessfully;
+
+  /// No description provided for @userDeletedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'User Deleted Successfully!'**
+  String get userDeletedSuccessfully;
+
+  /// No description provided for @userDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'User Details'**
+  String get userDetails;
+
+  /// No description provided for @userProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'User Profile'**
+  String get userProfile;
+
+  /// No description provided for @userUpdatedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'User Updated Successfully'**
+  String get userUpdatedSuccessfully;
+
+  /// No description provided for @userUpdatedSuccessfully2.
+  ///
+  /// In en, this message translates to:
+  /// **'User Updated Successfully!'**
+  String get userUpdatedSuccessfully2;
+
+  /// No description provided for @userNotAuthenticated.
+  ///
+  /// In en, this message translates to:
+  /// **'User not authenticated'**
+  String get userNotAuthenticated;
+
+  /// No description provided for @users.
+  ///
+  /// In en, this message translates to:
+  /// **'Users'**
+  String get users;
+
+  /// No description provided for @viewAll.
+  ///
+  /// In en, this message translates to:
+  /// **'View All'**
+  String get viewAll;
+
+  /// No description provided for @viewBrand.
+  ///
+  /// In en, this message translates to:
+  /// **'View Brand'**
+  String get viewBrand;
+
+  /// No description provided for @viewCollections.
+  ///
+  /// In en, this message translates to:
+  /// **'View Collections'**
+  String get viewCollections;
+
+  /// No description provided for @viewCoupons.
+  ///
+  /// In en, this message translates to:
+  /// **'View Coupons'**
+  String get viewCoupons;
+
+  /// No description provided for @viewDeposit.
+  ///
+  /// In en, this message translates to:
+  /// **'View Deposit'**
+  String get viewDeposit;
+
+  /// No description provided for @viewDepositCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'View Deposit Category'**
+  String get viewDepositCategory;
+
+  /// No description provided for @viewExpense.
+  ///
+  /// In en, this message translates to:
+  /// **'View Expense'**
+  String get viewExpense;
+
+  /// No description provided for @viewExpenseCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'View Expense Category'**
+  String get viewExpenseCategory;
+
+  /// No description provided for @viewOutlet.
+  ///
+  /// In en, this message translates to:
+  /// **'View Outlet'**
+  String get viewOutlet;
+
+  /// No description provided for @viewPaymentType.
+  ///
+  /// In en, this message translates to:
+  /// **'View Payment Type'**
+  String get viewPaymentType;
+
+  /// No description provided for @viewProduct.
+  ///
+  /// In en, this message translates to:
+  /// **'View Product'**
+  String get viewProduct;
+
+  /// No description provided for @viewProductCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'View Product Category'**
+  String get viewProductCategory;
+
+  /// No description provided for @viewPurchase.
+  ///
+  /// In en, this message translates to:
+  /// **'View Purchase'**
+  String get viewPurchase;
+
+  /// No description provided for @viewRole.
+  ///
+  /// In en, this message translates to:
+  /// **'View Role'**
+  String get viewRole;
+
+  /// No description provided for @viewSale.
+  ///
+  /// In en, this message translates to:
+  /// **'View Sale'**
+  String get viewSale;
+
+  /// No description provided for @viewSaleReturn.
+  ///
+  /// In en, this message translates to:
+  /// **'View Sale Return'**
+  String get viewSaleReturn;
+
+  /// No description provided for @viewStockAdjustments.
+  ///
+  /// In en, this message translates to:
+  /// **'View Stock Adjustments'**
+  String get viewStockAdjustments;
+
+  /// No description provided for @viewStockTransfers.
+  ///
+  /// In en, this message translates to:
+  /// **'View Stock Transfers'**
+  String get viewStockTransfers;
+
+  /// No description provided for @viewTaxRates.
+  ///
+  /// In en, this message translates to:
+  /// **'View Tax Rates'**
+  String get viewTaxRates;
+
+  /// No description provided for @viewUser.
+  ///
+  /// In en, this message translates to:
+  /// **'View User'**
+  String get viewUser;
+
+  /// No description provided for @viewWarehouse.
+  ///
+  /// In en, this message translates to:
+  /// **'View Warehouse'**
+  String get viewWarehouse;
+
+  /// No description provided for @viewWeightLess.
+  ///
+  /// In en, this message translates to:
+  /// **'View Weight Less'**
+  String get viewWeightLess;
+
+  /// No description provided for @viewWeightWastage.
+  ///
+  /// In en, this message translates to:
+  /// **'View Weight Wastage'**
+  String get viewWeightWastage;
+
+  /// No description provided for @warehouse.
+  ///
+  /// In en, this message translates to:
+  /// **'Warehouse'**
+  String get warehouse;
+
+  /// No description provided for @warehouse2.
+  ///
+  /// In en, this message translates to:
+  /// **'Warehouse *'**
+  String get warehouse2;
+
+  /// No description provided for @warehouseAssignment.
+  ///
+  /// In en, this message translates to:
+  /// **'Warehouse Assignment'**
+  String get warehouseAssignment;
+
+  /// No description provided for @warehouseCreatedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Warehouse Created Successfully!'**
+  String get warehouseCreatedSuccessfully;
+
+  /// No description provided for @warehouseDeletedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Warehouse Deleted Successfully!'**
+  String get warehouseDeletedSuccessfully;
+
+  /// No description provided for @warehouseDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Warehouse Details'**
+  String get warehouseDetails;
+
+  /// No description provided for @warehouseInformation.
+  ///
+  /// In en, this message translates to:
+  /// **'Warehouse Information'**
+  String get warehouseInformation;
+
+  /// No description provided for @warehouseName.
+  ///
+  /// In en, this message translates to:
+  /// **'Warehouse Name *'**
+  String get warehouseName;
+
+  /// No description provided for @warehouseRestoredSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Warehouse Restored Successfully!'**
+  String get warehouseRestoredSuccessfully;
+
+  /// No description provided for @warehouseUpdatedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Warehouse Updated Successfully'**
+  String get warehouseUpdatedSuccessfully;
+
+  /// No description provided for @warehouseUpdatedSuccessfully2.
+  ///
+  /// In en, this message translates to:
+  /// **'Warehouse Updated Successfully!'**
+  String get warehouseUpdatedSuccessfully2;
+
+  /// No description provided for @warehouseIsDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Warehouse is Deleted'**
+  String get warehouseIsDeleted;
+
+  /// No description provided for @warehouses.
+  ///
+  /// In en, this message translates to:
+  /// **'Warehouses'**
+  String get warehouses;
+
+  /// No description provided for @weightLess.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight Less'**
+  String get weightLess;
+
+  /// No description provided for @weightLessDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight Less Details'**
+  String get weightLessDetails;
+
+  /// No description provided for @weightLessRecords.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight Less Records'**
+  String get weightLessRecords;
+
+  /// No description provided for @weightLoss.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight Loss'**
+  String get weightLoss;
+
+  /// No description provided for @weightLoss2.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight Loss *'**
+  String get weightLoss2;
+
+  /// No description provided for @weightLossDeletedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight Loss Deleted Successfully!'**
+  String get weightLossDeletedSuccessfully;
+
+  /// No description provided for @weightLossInformation.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight Loss Information'**
+  String get weightLossInformation;
+
+  /// No description provided for @weightLossItems.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight Loss Items'**
+  String get weightLossItems;
+
+  /// No description provided for @weightLossRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight Loss Record'**
+  String get weightLossRecord;
+
+  /// No description provided for @weightLossRestoredSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight Loss Restored Successfully!'**
+  String get weightLossRestoredSuccessfully;
+
+  /// No description provided for @weightLossUpdatedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight Loss Updated Successfully'**
+  String get weightLossUpdatedSuccessfully;
+
+  /// No description provided for @weightLossUpdatedSuccessfully2.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight Loss Updated Successfully!'**
+  String get weightLossUpdatedSuccessfully2;
+
+  /// No description provided for @weightLossIsDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight Loss is Deleted'**
+  String get weightLossIsDeleted;
+
+  /// No description provided for @weightWastage.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight Wastage'**
+  String get weightWastage;
+
+  /// No description provided for @weightWastage2.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight Wastage *'**
+  String get weightWastage2;
+
+  /// No description provided for @weightWastageDeletedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight Wastage Deleted Successfully!'**
+  String get weightWastageDeletedSuccessfully;
+
+  /// No description provided for @weightWastageDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight Wastage Details'**
+  String get weightWastageDetails;
+
+  /// No description provided for @weightWastageInformation.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight Wastage Information'**
+  String get weightWastageInformation;
+
+  /// No description provided for @weightWastageItems.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight Wastage Items'**
+  String get weightWastageItems;
+
+  /// No description provided for @weightWastageRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight Wastage Record'**
+  String get weightWastageRecord;
+
+  /// No description provided for @weightWastageRecords.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight Wastage Records'**
+  String get weightWastageRecords;
+
+  /// No description provided for @weightWastageRestoredSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight Wastage Restored Successfully!'**
+  String get weightWastageRestoredSuccessfully;
+
+  /// No description provided for @weightWastageUpdatedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight Wastage Updated Successfully'**
+  String get weightWastageUpdatedSuccessfully;
+
+  /// No description provided for @weightWastageUpdatedSuccessfully2.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight Wastage Updated Successfully!'**
+  String get weightWastageUpdatedSuccessfully2;
+
+  /// No description provided for @weightWastageIsDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight Wastage is Deleted'**
+  String get weightWastageIsDeleted;
+
+  /// No description provided for @weightLossCannotExceedOriginalQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight loss cannot exceed original quantity'**
+  String get weightLossCannotExceedOriginalQuantity;
+
+  /// No description provided for @weightLossMustBeGreaterThan0.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight loss must be greater than 0'**
+  String get weightLossMustBeGreaterThan0;
+
+  /// No description provided for @weightLossRecordedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight loss recorded successfully'**
+  String get weightLossRecordedSuccessfully;
+
+  /// No description provided for @weightWastageCannotExceedOriginalQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight wastage cannot exceed original quantity'**
+  String get weightWastageCannotExceedOriginalQuantity;
+
+  /// No description provided for @weightWastageMustBeGreaterThan0.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight wastage must be greater than 0'**
+  String get weightWastageMustBeGreaterThan0;
+
+  /// No description provided for @weightWastageRecordedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight wastage recorded successfully'**
+  String get weightWastageRecordedSuccessfully;
+
+  /// No description provided for @yyyyMmDd.
+  ///
+  /// In en, this message translates to:
+  /// **'YYYY-MM-DD'**
+  String get yyyyMmDd;
+
+  /// No description provided for @youCanStillUpdateOtherFields.
+  ///
+  /// In en, this message translates to:
+  /// **'You can still update other fields.'**
+  String get youCanStillUpdateOtherFields;
+
+  /// No description provided for @youDonTHaveAnyPermissionsAssignedYet.
+  ///
+  /// In en, this message translates to:
+  /// **'You don\'t have any permissions assigned yet'**
+  String get youDonTHaveAnyPermissionsAssignedYet;
+
+  /// No description provided for @eGSummer20.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. SUMMER20'**
+  String get eGSummer20;
+
+  /// No description provided for @eGVatGst.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. VAT, GST'**
+  String get eGVatGst;
+
+  /// No description provided for @eG90.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g., 90'**
+  String get eG90;
+
+  /// No description provided for @eGCashCreditCardBankTransfer.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g., Cash, Credit Card, Bank Transfer'**
+  String get eGCashCreditCardBankTransfer;
+
+  /// No description provided for @lossExceeds30OfOriginalQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'⚠️ Loss exceeds 30% of original quantity'**
+  String get lossExceeds30OfOriginalQuantity;
+
+  /// No description provided for @wastageExceeds30OfOriginalQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'⚠️ Wastage exceeds 30% of original quantity'**
+  String get wastageExceeds30OfOriginalQuantity;
+
+  /// No description provided for @thisActionCannotBeUndone.
+  ///
+  /// In en, this message translates to:
+  /// **'This action cannot be undone.'**
+  String get thisActionCannotBeUndone;
+}
+
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
+  const _AppLocalizationsDelegate();
+
+  @override
+  Future<AppLocalizations> load(Locale locale) {
+    return SynchronousFuture<AppLocalizations>(lookupAppLocalizations(locale));
+  }
+
+  @override
+  bool isSupported(Locale locale) =>
+      <String>['bn', 'en'].contains(locale.languageCode);
+
+  @override
+  bool shouldReload(_AppLocalizationsDelegate old) => false;
+}
+
+AppLocalizations lookupAppLocalizations(Locale locale) {
+  // Lookup logic when only language code is specified.
+  switch (locale.languageCode) {
+    case 'bn':
+      return AppLocalizationsBn();
+    case 'en':
+      return AppLocalizationsEn();
+  }
+
+  throw FlutterError(
+    'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+    'an issue with the localizations generation tool. Please file an issue '
+    'on GitHub with a reproducible sample app and the gen-l10n configuration '
+    'that was used.',
+  );
+}

@@ -1,3 +1,4 @@
+import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:deep_manage_app/Component/SafeArea/DetailScreenSafeArea.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -33,7 +34,7 @@ class _DepositDetailScreenState extends State<DepositDetailScreen> {
   @override
   Widget build(BuildContext context) {
     return GlobalScaffold(
-      title: "Deposit Details",
+      title: AppLocalizations.of(context).depositDetails,
       onBackPressed: () {
         final bloc = context.read<DepositBloc>();
         Navigator.of(context).pop();
@@ -42,13 +43,13 @@ class _DepositDetailScreenState extends State<DepositDetailScreen> {
       body: BlocConsumer<DepositBloc, DepositState>(
         listener: (context, state) {
           if (state is DepositDeleted) {
-            SuccessSnackBar.show(context, message: "Deposit Deleted Successfully!");
+            SuccessSnackBar.show(context, message: AppLocalizations.of(context).depositDeletedSuccessfully);
             context.read<DepositBloc>().add(LoadDeposit());
             Navigator.pop(context);
           }
 
           if (state is DepositUpdated) {
-            SuccessSnackBar.show(context, message: "Deposit Updated Successfully");
+            SuccessSnackBar.show(context, message: AppLocalizations.of(context).depositUpdatedSuccessfully);
             context.read<DepositBloc>().add(LoadDepositById(widget.depositId));
           }
 
@@ -162,30 +163,28 @@ class _DepositDetailScreenState extends State<DepositDetailScreen> {
                           const SizedBox(height: 28),
 
                           // Deposit Information Section
-                          Text(
-                            "Deposit Details",
+                          Text(AppLocalizations.of(context).depositDetails,
                             style: AppText.SubHeadingText(),
                           ),
                           const SizedBox(height: 16),
 
                           InfoCard(
                             icon: Icons.category_outlined,
-                            title: "Category",
+                            title: AppLocalizations.of(context).category,
                             value: deposit.categoryName ?? 'N/A',
                           ),
                           const SizedBox(height: 12),
 
                           InfoCard(
                             icon: Icons.description_outlined,
-                            title: "Description",
+                            title: AppLocalizations.of(context).description,
                             value: deposit.description.isNotEmpty ? deposit.description : 'No description',
                           ),
 
                           const SizedBox(height: 28),
 
                           // Related Information Section
-                          Text(
-                            "Related Information",
+                          Text(AppLocalizations.of(context).relatedInformation,
                             style: AppText.SubHeadingText(),
                           ),
                           const SizedBox(height: 16),
@@ -193,7 +192,7 @@ class _DepositDetailScreenState extends State<DepositDetailScreen> {
                           if (deposit.warehouseName != null && deposit.warehouseName!.isNotEmpty)
                             InfoCard(
                               icon: Icons.warehouse_outlined,
-                              title: "Warehouse",
+                              title: AppLocalizations.of(context).warehouse,
                               value: deposit.warehouseName!,
                             ),
                           const SizedBox(height: 12),
@@ -201,7 +200,7 @@ class _DepositDetailScreenState extends State<DepositDetailScreen> {
                           if (deposit.outletName != null && deposit.outletName!.isNotEmpty)
                             InfoCard(
                               icon: Icons.store_outlined,
-                              title: "Outlet",
+                              title: AppLocalizations.of(context).outlet,
                               value: deposit.outletName!,
                             ),
                           const SizedBox(height: 12),
@@ -209,29 +208,28 @@ class _DepositDetailScreenState extends State<DepositDetailScreen> {
                           if (deposit.userName != null && deposit.userName!.isNotEmpty)
                             InfoCard(
                               icon: Icons.person_outlined,
-                              title: "Created By",
+                              title: AppLocalizations.of(context).createdBy,
                               value: deposit.userName!,
                             ),
 
                           const SizedBox(height: 28),
 
                           // Audit Information
-                          Text(
-                            "Audit Information",
+                          Text(AppLocalizations.of(context).auditInformation,
                             style: AppText.SubHeadingText(),
                           ),
                           const SizedBox(height: 16),
 
                           InfoCard(
                             icon: Icons.calendar_today_outlined,
-                            title: "Created Date",
+                            title: AppLocalizations.of(context).createdDate,
                             value: "${deposit.created_date} at ${deposit.created_time}",
                           ),
                           const SizedBox(height: 12),
 
                           InfoCard(
                             icon: Icons.update_outlined,
-                            title: "Last Updated",
+                            title: AppLocalizations.of(context).lastUpdated,
                             value: "${deposit.updated_date} at ${deposit.updated_time}",
                           ),
 
@@ -285,8 +283,7 @@ class _DepositDetailScreenState extends State<DepositDetailScreen> {
                     color: Colors.red.shade300,
                   ),
                   const SizedBox(height: 16),
-                  Text(
-                    "Error Loading Deposit",
+                  Text(AppLocalizations.of(context).errorLoadingDeposit,
                     style: Theme.of(context).textTheme.titleMedium?.copyWith(
                       fontWeight: FontWeight.w600,
                     ),
@@ -302,15 +299,15 @@ class _DepositDetailScreenState extends State<DepositDetailScreen> {
                     onPressed: () {
                       context.read<DepositBloc>().add(LoadDepositById(widget.depositId));
                     },
-                    child: const Text("Retry"),
+                    child: Text(AppLocalizations.of(context).retry),
                   ),
                 ],
               ),
             );
           }
 
-          return const Center(
-            child: Text("No deposit information available"),
+          return Center(
+            child: Text(AppLocalizations.of(context).noDepositInformationAvailable),
           );
         },
       ),

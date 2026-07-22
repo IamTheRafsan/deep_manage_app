@@ -1,3 +1,4 @@
+import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:deep_manage_app/View/Profile/ProfileScreen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -32,12 +33,12 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
   @override
   Widget build(BuildContext context) {
     return GlobalScaffold(
-      title: "Change Password",
+      title: AppLocalizations.of(context).changePassword,
       body: BlocListener<UserBloc, UserState>(
         listener: (context, state) {
           if (state is UserPasswordChanged) {
             setState(() => _isLoading = false);
-            SuccessSnackBar.show(context, message: "Password changed successfully!");
+            SuccessSnackBar.show(context, message: AppLocalizations.of(context).passwordChangedSuccessfully);
 
             // Clear fields
             _currentPasswordController.clear();
@@ -93,13 +94,11 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(
-                            "Security",
+                          Text(AppLocalizations.of(context).security,
                             style: AppText.HeadingText(),
                           ),
                           const SizedBox(height: 4),
-                          Text(
-                            "Change your account password",
+                          Text(AppLocalizations.of(context).changeYourAccountPassword,
                             style: AppText.BodyText(),
                           ),
                         ],
@@ -112,8 +111,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
               const SizedBox(height: 28),
 
               // Password Change Form
-              Text(
-                "Password Information",
+              Text(AppLocalizations.of(context).passwordInformation,
                 style: AppText.SubHeadingText(),
               ),
               const SizedBox(height: 16),
@@ -121,7 +119,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
               // Current Password
               TextInputField(
                 controller: _currentPasswordController,
-                label: 'Current Password *',
+                label: AppLocalizations.of(context).currentPassword,
                 obscureText: _obscureCurrentPassword,
                 suffixIcon: IconButton(
                   icon: Icon(
@@ -140,7 +138,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
               // New Password
               TextInputField(
                 controller: _newPasswordController,
-                label: 'New Password *',
+                label: AppLocalizations.of(context).newPassword,
                 obscureText: _obscureNewPassword,
                 suffixIcon: IconButton(
                   icon: Icon(
@@ -159,7 +157,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
               // Confirm Password
               TextInputField(
                 controller: _confirmPasswordController,
-                label: 'Confirm New Password *',
+                label: AppLocalizations.of(context).confirmNewPassword,
                 obscureText: _obscureConfirmPassword,
                 suffixIcon: IconButton(
                   icon: Icon(
@@ -188,8 +186,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      "Password Requirements:",
+                    Text(AppLocalizations.of(context).passwordRequirements,
                       style: AppText.BodyText().copyWith(
                         fontWeight: FontWeight.bold,
                       ),
@@ -203,8 +200,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                           color: _newPasswordController.text.length >= 6 ? Colors.green : Colors.grey,
                         ),
                         const SizedBox(width: 8),
-                        Text(
-                          "At least 6 characters long",
+                        Text(AppLocalizations.of(context).atLeast6CharactersLong,
                           style: AppText.BodyText().copyWith(
                             fontSize: 12,
                             color: _newPasswordController.text.length >= 6 ? Colors.green : Colors.grey[600],
@@ -223,8 +219,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                               ? Colors.green : Colors.grey,
                         ),
                         const SizedBox(width: 8),
-                        Text(
-                          "Different from current password",
+                        Text(AppLocalizations.of(context).differentFromCurrentPassword,
                           style: AppText.BodyText().copyWith(
                             fontSize: 12,
                             color: _newPasswordController.text.isNotEmpty &&
@@ -246,8 +241,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                               ? Colors.green : Colors.grey,
                         ),
                         const SizedBox(width: 8),
-                        Text(
-                          "Passwords match",
+                        Text(AppLocalizations.of(context).passwordsMatch,
                           style: AppText.BodyText().copyWith(
                             fontSize: 12,
                             color: _newPasswordController.text.isNotEmpty &&
@@ -284,32 +278,32 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
   Future<void> _changePassword() async {
     // Validation
     if (_currentPasswordController.text.isEmpty) {
-      WarningSnackBar.show(context, message: "Please enter your current password");
+      WarningSnackBar.show(context, message: AppLocalizations.of(context).pleaseEnterYourCurrentPassword);
       return;
     }
 
     if (_newPasswordController.text.isEmpty) {
-      WarningSnackBar.show(context, message: "Please enter a new password");
+      WarningSnackBar.show(context, message: AppLocalizations.of(context).pleaseEnterANewPassword);
       return;
     }
 
     if (_confirmPasswordController.text.isEmpty) {
-      WarningSnackBar.show(context, message: "Please confirm your new password");
+      WarningSnackBar.show(context, message: AppLocalizations.of(context).pleaseConfirmYourNewPassword);
       return;
     }
 
     if (_newPasswordController.text.length < 6) {
-      WarningSnackBar.show(context, message: "Password must be at least 6 characters long");
+      WarningSnackBar.show(context, message: AppLocalizations.of(context).passwordMustBeAtLeast6CharactersLong);
       return;
     }
 
     if (_newPasswordController.text == _currentPasswordController.text) {
-      WarningSnackBar.show(context, message: "New password cannot be the same as current password");
+      WarningSnackBar.show(context, message: AppLocalizations.of(context).newPasswordCannotBeTheSameAsCurrentPassword);
       return;
     }
 
     if (_newPasswordController.text != _confirmPasswordController.text) {
-      WarningSnackBar.show(context, message: "New passwords do not match");
+      WarningSnackBar.show(context, message: AppLocalizations.of(context).newPasswordsDoNotMatch);
       return;
     }
 

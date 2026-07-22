@@ -1,3 +1,4 @@
+import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:deep_manage_app/Bloc/CustomerReport/CustomerReportBloc.dart';
 import 'package:deep_manage_app/Bloc/CustomerReport/CustomerReportEvent.dart';
 import 'package:deep_manage_app/Bloc/CustomerReport/CustomerReportState.dart';
@@ -25,41 +26,34 @@ import 'package:deep_manage_app/Styles/Color.dart';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import '../../../Utility/DateRangePresets.dart';
+import 'Widgets/ReportPeriodPresets.dart';
 
 class CustomerReportScreen extends StatefulWidget {
   const CustomerReportScreen({super.key});
 
   @override
-  State<CustomerReportScreen> createState() =>
-      _CustomerReportScreenState();
+  State<CustomerReportScreen> createState() => _CustomerReportScreenState();
 }
 
-class _CustomerReportScreenState
-    extends State<CustomerReportScreen> {
+class _CustomerReportScreenState extends State<CustomerReportScreen> {
+  final TextEditingController startDateController = TextEditingController();
 
-  final TextEditingController startDateController =
-  TextEditingController();
-
-  final TextEditingController endDateController =
-  TextEditingController();
+  final TextEditingController endDateController = TextEditingController();
 
   String selectedReportType = "Summary";
 
   String? selectedCustomerId;
+  PresetType selectedPreset = PresetType.custom;
 
-  final List<String> reportTypes = const [
-    "Summary",
-    "Details",
-  ];
+  final List<String> reportTypes = const ["Summary", "Details"];
 
   @override
   void initState() {
     super.initState();
 
     context.read<CustomerReportBloc>().add(
-      LoadCustomerReport(
-        reportType: selectedReportType,
-      ),
+      LoadCustomerReport(reportType: selectedReportType),
     );
 
     context.read<UserBloc>().add(LoadUser());
@@ -100,19 +94,15 @@ class _CustomerReportScreenState
     setState(() {
       selectedReportType = "Summary";
       selectedCustomerId = null;
+      selectedPreset = PresetType.custom;
     });
 
     context.read<CustomerReportBloc>().add(
-      LoadCustomerReport(
-        reportType: selectedReportType,
-      ),
+      LoadCustomerReport(reportType: selectedReportType),
     );
   }
 
-  Future<void> _pickDate(
-      TextEditingController controller,
-      ) async {
-
+  Future<void> _pickDate(TextEditingController controller) async {
     final now = DateTime.now();
 
     final pickedDate = await showDatePicker(
@@ -125,14 +115,15 @@ class _CustomerReportScreenState
     if (pickedDate == null) return;
 
     controller.text =
-    "${pickedDate.year.toString().padLeft(4, '0')}-"
+        "${pickedDate.year.toString().padLeft(4, '0')}-"
         "${pickedDate.month.toString().padLeft(2, '0')}-"
         "${pickedDate.day.toString().padLeft(2, '0')}";
+    setState(() {
+      selectedPreset = PresetType.custom;
+    });
   }
 
-  double _detailsTotalAmount(
-      List<CustomerReportModel> details,
-      ) {
+  double _detailsTotalAmount(List<CustomerReportModel> details) {
     double total = 0.0;
 
     for (final item in details) {
@@ -142,9 +133,7 @@ class _CustomerReportScreenState
     return total;
   }
 
-  double _summaryTotalAmount(
-      List<CustomerSummaryModel> summary,
-      ) {
+  double _summaryTotalAmount(List<CustomerSummaryModel> summary) {
     double total = 0.0;
 
     for (final item in summary) {
@@ -154,9 +143,7 @@ class _CustomerReportScreenState
     return total;
   }
 
-  int _summaryTotalSales(
-      List<CustomerSummaryModel> summary,
-      ) {
+  int _summaryTotalSales(List<CustomerSummaryModel> summary) {
     int total = 0;
 
     for (final item in summary) {
@@ -169,16 +156,13 @@ class _CustomerReportScreenState
   @override
   Widget build(BuildContext context) {
     return GlobalScaffold(
-      title: "Customer Reports",
+      title: AppLocalizations.of(context).customerReports,
       onBackPressed: () => Navigator.of(context).pop(),
 
       body: BlocBuilder<CustomerReportBloc, CustomerReportState>(
         builder: (context, state) {
-
           if (state is CustomerReportLoading) {
-            return const Center(
-              child: CustomCircularIndicator(),
-            );
+            return const Center(child: CustomCircularIndicator());
           }
 
           if (state is CustomerReportError) {
@@ -203,8 +187,7 @@ class _CustomerReportScreenState
           }
 
           return Center(
-            child: Text(
-              "No customer report available",
+            child: Text(AppLocalizations.of(context).noCustomerReportAvailable,
               style: AppText.BodyText(),
             ),
           );
@@ -213,10 +196,7 @@ class _CustomerReportScreenState
     );
   }
 
-  Widget _summaryBody(
-      List<CustomerSummaryModel> summary,
-      ) {
-
+  Widget _summaryBody(List<CustomerSummaryModel> summary) {
     final totalAmount = _summaryTotalAmount(summary);
 
     final totalSales = _summaryTotalSales(summary);
@@ -227,19 +207,16 @@ class _CustomerReportScreenState
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-
           ReportHeaderCard(
             icon: Icons.people_outline,
-            title: "Customer Summary",
+            title: AppLocalizations.of(context).customerSummary,
             value: _money(totalAmount),
             subtitle: "${summary.length} customers",
           ),
 
           const SizedBox(height: 28),
 
-          const ReportSectionTitle(
-            title: "Filter Reports",
-          ),
+          ReportSectionTitle(title: AppLocalizations.of(context).filterReports),
 
           const SizedBox(height: 12),
 
@@ -247,15 +224,13 @@ class _CustomerReportScreenState
 
           const SizedBox(height: 28),
 
-          const ReportSectionTitle(
-            title: "Summary",
-          ),
+          ReportSectionTitle(title: AppLocalizations.of(context).summary),
 
           const SizedBox(height: 16),
 
           InfoCard(
             icon: Icons.groups_outlined,
-            title: "Total Customers",
+            title: AppLocalizations.of(context).totalCustomers,
             value: summary.length.toString(),
           ),
 
@@ -263,7 +238,7 @@ class _CustomerReportScreenState
 
           InfoCard(
             icon: Icons.receipt_long_outlined,
-            title: "Total Sales",
+            title: AppLocalizations.of(context).totalSales,
             value: totalSales.toString(),
           ),
 
@@ -271,29 +246,25 @@ class _CustomerReportScreenState
 
           InfoCard(
             icon: Icons.attach_money_outlined,
-            title: "Total Amount",
+            title: AppLocalizations.of(context).totalAmount,
             value: _money(totalAmount),
           ),
 
           const SizedBox(height: 28),
 
-          const ReportSectionTitle(
-            title: "Customer Summary",
-          ),
+          ReportSectionTitle(title: AppLocalizations.of(context).customerSummary),
 
           const SizedBox(height: 12),
 
           if (summary.isEmpty)
-            const InfoCard(
+            InfoCard(
               icon: Icons.info_outline,
-              title: "Customer Summary",
+              title: AppLocalizations.of(context).customerSummary,
               value: "No data found",
             )
           else
             Column(
-              children: summary.map(
-                    (item) => _summaryCard(item),
-              ).toList(),
+              children: summary.map((item) => _summaryCard(item)).toList(),
             ),
 
           const SizedBox(height: 20),
@@ -302,12 +273,8 @@ class _CustomerReportScreenState
     );
   }
 
-  Widget _detailsBody(
-      List<CustomerReportModel> details,
-      ) {
-
-    final totalAmount =
-    _detailsTotalAmount(details);
+  Widget _detailsBody(List<CustomerReportModel> details) {
+    final totalAmount = _detailsTotalAmount(details);
 
     return SingleChildScrollView(
       padding: const EdgeInsets.all(20),
@@ -315,19 +282,16 @@ class _CustomerReportScreenState
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-
           ReportHeaderCard(
             icon: Icons.receipt_long_outlined,
-            title: "Customer Details",
+            title: AppLocalizations.of(context).customerDetails,
             value: _money(totalAmount),
             subtitle: "${details.length} sales",
           ),
 
           const SizedBox(height: 28),
 
-          const ReportSectionTitle(
-            title: "Filter Reports",
-          ),
+          ReportSectionTitle(title: AppLocalizations.of(context).filterReports),
 
           const SizedBox(height: 12),
 
@@ -335,15 +299,13 @@ class _CustomerReportScreenState
 
           const SizedBox(height: 28),
 
-          const ReportSectionTitle(
-            title: "Details Summary",
-          ),
+          ReportSectionTitle(title: AppLocalizations.of(context).detailsSummary),
 
           const SizedBox(height: 16),
 
           InfoCard(
             icon: Icons.receipt_long_outlined,
-            title: "Total Sales",
+            title: AppLocalizations.of(context).totalSales,
             value: details.length.toString(),
           ),
 
@@ -351,29 +313,25 @@ class _CustomerReportScreenState
 
           InfoCard(
             icon: Icons.attach_money_outlined,
-            title: "Total Amount",
+            title: AppLocalizations.of(context).totalAmount,
             value: _money(totalAmount),
           ),
 
           const SizedBox(height: 28),
 
-          const ReportSectionTitle(
-            title: "Sales Details",
-          ),
+          ReportSectionTitle(title: AppLocalizations.of(context).salesDetails),
 
           const SizedBox(height: 12),
 
           if (details.isEmpty)
-            const InfoCard(
+            InfoCard(
               icon: Icons.info_outline,
-              title: "Sales Details",
+              title: AppLocalizations.of(context).salesDetails,
               value: "No data found",
             )
           else
             Column(
-              children: details.map(
-                    (item) => _detailsCard(item),
-              ).toList(),
+              children: details.map((item) => _detailsCard(item)).toList(),
             ),
 
           const SizedBox(height: 20),
@@ -391,28 +349,21 @@ class _CustomerReportScreenState
       decoration: BoxDecoration(
         color: color.cardBackgroundColor,
         borderRadius: BorderRadius.circular(8),
-        border: Border.all(
-          color: color.primaryColor.withOpacity(0.3),
-        ),
+        border: Border.all(color: color.primaryColor.withOpacity(0.3)),
       ),
 
       child: Column(
         children: [
-
           DropDownInputField<String>(
             value: selectedReportType,
-            label: "Report Type",
-            hintText: "Select report type",
+            label: AppLocalizations.of(context).reportType,
+            hintText: AppLocalizations.of(context).selectReportType,
 
             items: reportTypes.map((type) {
-              return DropdownMenuItem<String>(
-                value: type,
-                child: Text(type),
-              );
+              return DropdownMenuItem<String>(value: type, child: Text(type));
             }).toList(),
 
             onChanged: (value) {
-
               if (value == null) return;
 
               setState(() {
@@ -429,39 +380,50 @@ class _CustomerReportScreenState
 
           const SizedBox(height: 12),
 
+          ReportPeriodPresets(
+            selectedPreset: selectedPreset,
+            onPresetSelected: (preset, range) {
+              setState(() {
+                selectedPreset = preset;
+              });
+              if (range != null) {
+                startDateController.text =
+                    "${range.start.year.toString().padLeft(4, '0')}-${range.start.month.toString().padLeft(2, '0')}-${range.start.day.toString().padLeft(2, '0')}";
+                endDateController.text =
+                    "${range.end.year.toString().padLeft(4, '0')}-${range.end.month.toString().padLeft(2, '0')}-${range.end.day.toString().padLeft(2, '0')}";
+                _loadReport();
+              }
+            },
+          ),
+
+          const SizedBox(height: 16),
+
           TextInputField(
             controller: startDateController,
-            label: "Start Date",
-            hintText: "YYYY-MM-DD",
+            label: AppLocalizations.of(context).startDate,
+            hintText: AppLocalizations.of(context).yyyyMmDd,
 
-            suffixIcon: const Icon(
-              Icons.calendar_today_outlined,
-            ),
+            suffixIcon: const Icon(Icons.calendar_today_outlined),
 
-            onSuffixPressed: () =>
-                _pickDate(startDateController),
+            onSuffixPressed: () => _pickDate(startDateController),
           ),
 
           const SizedBox(height: 12),
 
           TextInputField(
             controller: endDateController,
-            label: "End Date",
-            hintText: "YYYY-MM-DD",
+            label: AppLocalizations.of(context).endDate,
+            hintText: AppLocalizations.of(context).yyyyMmDd,
 
-            suffixIcon: const Icon(
-              Icons.calendar_today_outlined,
-            ),
+            suffixIcon: const Icon(Icons.calendar_today_outlined),
 
-            onSuffixPressed: () =>
-                _pickDate(endDateController),
+            onSuffixPressed: () => _pickDate(endDateController),
           ),
 
           const SizedBox(height: 16),
 
           Row(
             children: [
-
               Expanded(
                 child: SecondaryButton(
                   text: "Clear",
@@ -489,33 +451,24 @@ class _CustomerReportScreenState
   Widget _customerDropdown() {
     return BlocBuilder<UserBloc, UserState>(
       builder: (context, state) {
-
         if (state is UserLoading) {
-          return const CustomCircularIndicator(
-            size: 24,
-          );
+          return const CustomCircularIndicator(size: 24);
         }
 
         if (state is UserLoaded) {
-
           return DropDownInputField<String>(
             value: selectedCustomerId,
 
-            label: "Customer",
+            label: AppLocalizations.of(context).customer,
 
-            hintText: "Select customer",
+            hintText: AppLocalizations.of(context).selectCustomer,
 
-            items: state.users.map<
-                DropdownMenuItem<String>>((customer) {
-
+            items: state.users.map<DropdownMenuItem<String>>((customer) {
               return DropdownMenuItem<String>(
                 value: customer.userId,
 
-                child: Text(
-                  "${customer.firstName} ${customer.lastName}",
-                ),
+                child: Text("${customer.firstName} ${customer.lastName}"),
               );
-
             }).toList(),
 
             onChanged: (value) {
@@ -529,9 +482,9 @@ class _CustomerReportScreenState
         return DropDownInputField<String>(
           value: selectedCustomerId,
 
-          label: "Customer",
+          label: AppLocalizations.of(context).customer,
 
-          hintText: "No customer found",
+          hintText: AppLocalizations.of(context).noCustomerFound,
 
           items: const [],
 
@@ -543,10 +496,7 @@ class _CustomerReportScreenState
     );
   }
 
-  Widget _summaryCard(
-      CustomerSummaryModel item,
-      ) {
-
+  Widget _summaryCard(CustomerSummaryModel item) {
     return ReportItemCard(
       icon: Icons.person_outline,
 
@@ -555,10 +505,9 @@ class _CustomerReportScreenState
       subtitle: "Customer ID: ${item.customerId}",
 
       detailRows: [
-
         ReportDetailRow(
           icon: Icons.receipt_long_outlined,
-          title: "Total Sales",
+          title: AppLocalizations.of(context).totalSales,
           value: item.totalSales.toString(),
         ),
 
@@ -566,17 +515,14 @@ class _CustomerReportScreenState
 
         ReportDetailRow(
           icon: Icons.attach_money_outlined,
-          title: "Total Amount",
+          title: AppLocalizations.of(context).totalAmount,
           value: _money(item.totalAmount),
         ),
       ],
     );
   }
 
-  Widget _detailsCard(
-      CustomerReportModel item,
-      ) {
-
+  Widget _detailsCard(CustomerReportModel item) {
     return ReportItemCard(
       icon: Icons.receipt_long_outlined,
 
@@ -585,10 +531,9 @@ class _CustomerReportScreenState
       subtitle: "Ref: ${item.reference}",
 
       detailRows: [
-
         ReportDetailRow(
           icon: Icons.event_outlined,
-          title: "Sale Date",
+          title: AppLocalizations.of(context).saleDate,
           value: item.saleDate,
         ),
 
@@ -596,7 +541,7 @@ class _CustomerReportScreenState
 
         ReportDetailRow(
           icon: Icons.store_outlined,
-          title: "Outlet",
+          title: AppLocalizations.of(context).outlet,
           value: item.outletName,
         ),
 
@@ -604,7 +549,7 @@ class _CustomerReportScreenState
 
         ReportDetailRow(
           icon: Icons.credit_card_outlined,
-          title: "Payment Type",
+          title: AppLocalizations.of(context).paymentType,
           value: item.paymentTypeName,
         ),
 
@@ -612,7 +557,7 @@ class _CustomerReportScreenState
 
         ReportDetailRow(
           icon: Icons.attach_money_outlined,
-          title: "Total Amount",
+          title: AppLocalizations.of(context).totalAmount,
           value: _money(item.totalAmount),
         ),
       ],

@@ -1,3 +1,4 @@
+import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:deep_manage_app/Component/Buttons/PrimaryButton.dart';
 import 'package:deep_manage_app/Component/Buttons/RedButton.dart';
 import 'package:deep_manage_app/Component/Cards/InfoCard.dart';
@@ -39,7 +40,7 @@ class _SaleReturnDetailScreenState extends State<SaleReturnDetailScreen> {
   @override
   Widget build(BuildContext context) {
     return GlobalScaffold(
-      title: "Sale Return Details",
+      title: AppLocalizations.of(context).saleReturnDetails,
       onBackPressed: () {
         final bloc = context.read<SaleReturnBloc>();
         Navigator.of(context).pop();
@@ -48,13 +49,13 @@ class _SaleReturnDetailScreenState extends State<SaleReturnDetailScreen> {
       body: BlocConsumer<SaleReturnBloc, SaleReturnState>(
         listener: (context, state) {
           if (state is SaleReturnDeleted) {
-            SuccessSnackBar.show(context, message: "Sale Return Deleted Successfully!");
+            SuccessSnackBar.show(context, message: AppLocalizations.of(context).saleReturnDeletedSuccessfully);
             context.read<SaleReturnBloc>().add(LoadSaleReturns());
             Navigator.pop(context);
           }
 
           if (state is SaleReturnUpdated) {
-            SuccessSnackBar.show(context, message: "Sale Return Updated Successfully!");
+            SuccessSnackBar.show(context, message: AppLocalizations.of(context).saleReturnUpdatedSuccessfully);
             context.read<SaleReturnBloc>().add(LoadSaleReturnById(widget.saleReturnId));
           }
 
@@ -113,33 +114,33 @@ class _SaleReturnDetailScreenState extends State<SaleReturnDetailScreen> {
 
                         const SizedBox(height: 28),
 
-                        Text("Return Summary", style: AppText.SubHeadingText()),
+                        Text(AppLocalizations.of(context).returnSummary, style: AppText.SubHeadingText()),
                         const SizedBox(height: 16),
 
                         InfoCard(
                           icon: Icons.receipt_long_outlined,
-                          title: "Sale Reference",
+                          title: AppLocalizations.of(context).saleReference,
                           value: saleReturn.saleReference ?? saleReturn.saleId.toString(),
                         ),
                         const SizedBox(height: 12),
 
                         InfoCard(
                           icon: Icons.calendar_today_outlined,
-                          title: "Return Date",
+                          title: AppLocalizations.of(context).returnDate,
                           value: saleReturn.returnDate ?? "N/A",
                         ),
                         const SizedBox(height: 12),
 
                         InfoCard(
                           icon: Icons.inventory_2_outlined,
-                          title: "Total Return Quantity",
+                          title: AppLocalizations.of(context).totalReturnQuantity,
                           value: saleReturn.totalReturnQuantity.toStringAsFixed(2),
                         ),
                         const SizedBox(height: 12),
 
                         InfoCard(
                           icon: Icons.account_balance_wallet_outlined,
-                          title: "Total Return Amount",
+                          title: AppLocalizations.of(context).totalReturnAmount,
                           value: _money(saleReturn.totalReturnAmount),
                         ),
 
@@ -147,14 +148,14 @@ class _SaleReturnDetailScreenState extends State<SaleReturnDetailScreen> {
                           const SizedBox(height: 12),
                           InfoCard(
                             icon: Icons.notes_outlined,
-                            title: "Reason",
+                            title: AppLocalizations.of(context).reason,
                             value: saleReturn.reason!,
                           ),
                         ],
 
                         const SizedBox(height: 28),
 
-                        Text("Returned Items", style: AppText.SubHeadingText()),
+                        Text(AppLocalizations.of(context).returnedItems, style: AppText.SubHeadingText()),
                         const SizedBox(height: 12),
 
                         Column(
@@ -230,7 +231,7 @@ class _SaleReturnDetailScreenState extends State<SaleReturnDetailScreen> {
             );
           }
 
-          return const Center(child: Text("No sale return information available"));
+          return Center(child: Text(AppLocalizations.of(context).noSaleReturnInformationAvailable));
         },
       ),
     );

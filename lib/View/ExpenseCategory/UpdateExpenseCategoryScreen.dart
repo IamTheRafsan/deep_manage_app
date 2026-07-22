@@ -1,4 +1,5 @@
 // lib/Screens/ExpenseCategory/UpdateExpenseCategoryScreen.dart
+import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../Bloc/ExpenseCategory/ExpenseCategoryBloc.dart';
@@ -34,7 +35,7 @@ class _UpdateExpenseCategoryScreenState extends State<UpdateExpenseCategoryScree
   @override
   Widget build(BuildContext context) {
     return GlobalScaffold(
-      title: "Update Expense Category",
+      title: AppLocalizations.of(context).updateExpenseCategory,
       body: BlocConsumer<ExpenseCategoryBloc, ExpenseCategoryState>(
         listener: (context, state) {
           if (state is ExpenseCategoryLoadedSingle && !_initialDataLoaded) {
@@ -44,7 +45,7 @@ class _UpdateExpenseCategoryScreenState extends State<UpdateExpenseCategoryScree
           }
 
           if (state is ExpenseCategoryUpdated) {
-            SuccessSnackBar.show(context, message: "Expense Category Updated Successfully!");
+            SuccessSnackBar.show(context, message: AppLocalizations.of(context).expenseCategoryUpdatedSuccessfully2);
             Navigator.pop(context);
           }
 
@@ -55,14 +56,13 @@ class _UpdateExpenseCategoryScreenState extends State<UpdateExpenseCategoryScree
         },
         builder: (context, state) {
           if (state is ExpenseCategoryLoading && !_initialDataLoaded) {
-            return const Center(
+            return Center(
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   CircularProgressIndicator(),
                   SizedBox(height: 16),
-                  Text(
-                    "Loading category data...",
+                  Text(AppLocalizations.of(context).loadingCategoryData,
                     style: TextStyle(
                       fontSize: 16,
                       color: Colors.grey,
@@ -78,15 +78,14 @@ class _UpdateExpenseCategoryScreenState extends State<UpdateExpenseCategoryScree
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  "Expense Category Information",
+                Text(AppLocalizations.of(context).expenseCategoryInformation,
                   style: AppText.SubHeadingText(),
                 ),
                 const SizedBox(height: 16),
 
                 TextInputField(
                   controller: _nameController,
-                  label: 'Category Name *',
+                  label: AppLocalizations.of(context).categoryName,
                 ),
                 const SizedBox(height: 40),
 
@@ -109,7 +108,7 @@ class _UpdateExpenseCategoryScreenState extends State<UpdateExpenseCategoryScree
 
   Future<void> _updateExpenseCategory() async {
     if (_nameController.text.isEmpty) {
-      WarningSnackBar.show(context, message: "Please enter category name");
+      WarningSnackBar.show(context, message: AppLocalizations.of(context).pleaseEnterCategoryName);
       return;
     }
 

@@ -38,6 +38,12 @@ class HomeDashboardData {
   final double totalRevenue;
   final double totalExpenses;
   final double netProfit;
+  final double todayProfit;
+  final double monthlySales;
+  final double monthlyProfit;
+  final double salesDue;
+  final double purchaseDue;
+  final double todayDeposits;
   final int salesCount;
   final int expensesCount;
   final int inStockCount;
@@ -54,6 +60,12 @@ class HomeDashboardData {
     required this.totalRevenue,
     required this.totalExpenses,
     required this.netProfit,
+    required this.todayProfit,
+    required this.monthlySales,
+    required this.monthlyProfit,
+    required this.salesDue,
+    required this.purchaseDue,
+    this.todayDeposits = 0.0,
     required this.salesCount,
     required this.expensesCount,
     required this.inStockCount,

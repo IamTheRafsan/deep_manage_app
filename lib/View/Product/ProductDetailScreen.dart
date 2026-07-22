@@ -1,9 +1,14 @@
+import 'package:deep_manage_app/l10n/app_localizations.dart';
+import 'dart:io';
 import 'package:deep_manage_app/Component/SafeArea/DetailScreenSafeArea.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:image_picker/image_picker.dart';
 import '../../Bloc/Product/ProductBloc.dart';
 import '../../Bloc/Product/ProductEvent.dart';
 import '../../Bloc/Product/ProductState.dart';
+import '../../Model/Product/ProductModel.dart';
+import '../../Service/AppSetup.dart';
 import '../../Component/Buttons/PrimaryButton.dart';
 import '../../Component/Buttons/RedButton.dart';
 import '../../Component/GlobalScaffold/GlobalScaffold.dart';
@@ -24,16 +29,91 @@ class ProductDetailScreen extends StatefulWidget {
 }
 
 class _ProductDetailScreenState extends State<ProductDetailScreen> {
+  bool _uploadingImage = false;
+
   @override
   void initState() {
     super.initState();
     context.read<ProductBloc>().add(LoadProductById(widget.productId));
   }
 
+  Future<void> _pickAndUploadImage() async {
+    final picker = ImagePicker();
+    final XFile? picked =
+        await picker.pickImage(source: ImageSource.gallery, imageQuality: 80);
+    if (picked == null) return;
+
+    setState(() => _uploadingImage = true);
+    context
+        .read<ProductBloc>()
+        .add(UploadProductImage(widget.productId, File(picked.path)));
+  }
+
+  Widget _buildImageSection(ProductModel product) {
+    final String? imageUrl = product.imageUrl;
+    final bool hasImage = imageUrl != null && imageUrl.isNotEmpty;
+    final String fullUrl = hasImage
+        ? (imageUrl.startsWith('http')
+            ? imageUrl
+            : '${AppSetup.baseUrl}$imageUrl')
+        : '';
+
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: color.cardBackgroundColor,
+        borderRadius: BorderRadius.circular(8),
+        border: Border.all(color: color.borderColor),
+      ),
+      child: Column(
+        children: [
+          ClipRRect(
+            borderRadius: BorderRadius.circular(8),
+            child: hasImage
+                ? Image.network(
+                    fullUrl,
+                    height: 180,
+                    width: double.infinity,
+                    fit: BoxFit.cover,
+                    errorBuilder: (_, __, ___) => _imagePlaceholder(),
+                  )
+                : _imagePlaceholder(),
+          ),
+          const SizedBox(height: 12),
+          SizedBox(
+            width: double.infinity,
+            child: OutlinedButton.icon(
+              onPressed: _uploadingImage ? null : _pickAndUploadImage,
+              icon: const Icon(Icons.photo_camera_outlined, size: 18),
+              label: Text(_uploadingImage
+                  ? "Uploading..."
+                  : (hasImage ? "Change Image" : "Upload Image")),
+              style: OutlinedButton.styleFrom(
+                foregroundColor: color.primaryColor,
+                side: const BorderSide(color: color.primaryColor),
+                padding: const EdgeInsets.symmetric(vertical: 12),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _imagePlaceholder() {
+    return Container(
+      height: 180,
+      width: double.infinity,
+      color: color.inputBackgroundColor,
+      child: Icon(Icons.image_outlined, size: 56, color: Colors.grey[400]),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return GlobalScaffold(
-      title: "Product Details",
+      title: AppLocalizations.of(context).productDetails,
       onBackPressed: () {
         final bloc = context.read<ProductBloc>();
         Navigator.of(context).pop();
@@ -42,17 +122,23 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
       body: BlocConsumer<ProductBloc, ProductState>(
         listener: (context, state) {
           if (state is ProductDeleted) {
-            SuccessSnackBar.show(context, message: "Product Deleted Successfully!");
+            SuccessSnackBar.show(context, message: AppLocalizations.of(context).productDeletedSuccessfully);
             context.read<ProductBloc>().add(LoadProduct());
             Navigator.pop(context);
           }
 
           if (state is ProductUpdated) {
-            SuccessSnackBar.show(context, message: "Product Updated Successfully");
+            if (_uploadingImage) {
+              setState(() => _uploadingImage = false);
+              SuccessSnackBar.show(context, message: AppLocalizations.of(context).imageUploadedSuccessfully);
+            } else {
+              SuccessSnackBar.show(context, message: AppLocalizations.of(context).productUpdatedSuccessfully);
+            }
             context.read<ProductBloc>().add(LoadProductById(widget.productId));
           }
 
           if (state is ProductError) {
+            if (_uploadingImage) setState(() => _uploadingImage = false);
             WarningSnackBar.show(context, message: state.message);
           }
         },
@@ -90,6 +176,8 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
+                          _buildImageSection(product),
+                          const SizedBox(height: 16),
                           // Product Header Card
                           Container(
                             width: double.infinity,
@@ -197,8 +285,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                                           color: Colors.red.shade100,
                                           borderRadius: BorderRadius.circular(20),
                                         ),
-                                        child: Text(
-                                          "DELETED",
+                                        child: Text(AppLocalizations.of(context).deleted,
                                           style: AppText.BodyText().copyWith(
                                             color: Colors.red,
                                             fontWeight: FontWeight.w500,
@@ -214,8 +301,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                           const SizedBox(height: 28),
 
                           // Product Information Section
-                          Text(
-                            "Product Details",
+                          Text(AppLocalizations.of(context).productDetails,
                             style: AppText.SubHeadingText(),
                           ),
                           const SizedBox(height: 16),
@@ -223,7 +309,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                           if (product.description != null && product.description!.isNotEmpty)
                             InfoCard(
                               icon: Icons.description_outlined,
-                              title: "Description",
+                              title: AppLocalizations.of(context).description,
                               value: product.description!,
                             ),
                           const SizedBox(height: 12),
@@ -231,7 +317,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                           if (product.brandName != null && product.brandName!.isNotEmpty)
                             InfoCard(
                               icon: Icons.branding_watermark_outlined,
-                              title: "Brand",
+                              title: AppLocalizations.of(context).brand,
                               value: product.brandName!,
                             ),
                           const SizedBox(height: 12),
@@ -239,29 +325,28 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                           if (product.categoryName != null && product.categoryName!.isNotEmpty)
                             InfoCard(
                               icon: Icons.category_outlined,
-                              title: "Category",
+                              title: AppLocalizations.of(context).category,
                               value: product.categoryName!,
                             ),
 
                           const SizedBox(height: 28),
 
                           // Audit Information
-                          Text(
-                            "Audit Information",
+                          Text(AppLocalizations.of(context).auditInformation,
                             style: AppText.SubHeadingText(),
                           ),
                           const SizedBox(height: 16),
 
                           InfoCard(
                             icon: Icons.calendar_today_outlined,
-                            title: "Created Date",
+                            title: AppLocalizations.of(context).createdDate,
                             value: "${product.created_date} at ${product.created_time}",
                           ),
                           const SizedBox(height: 12),
 
                           InfoCard(
                             icon: Icons.update_outlined,
-                            title: "Last Updated",
+                            title: AppLocalizations.of(context).lastUpdated,
                             value: "${product.updated_date} at ${product.updated_time}",
                           ),
 
@@ -271,7 +356,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                                 const SizedBox(height: 12),
                                 InfoCard(
                                   icon: Icons.person_outlined,
-                                  title: "Created By",
+                                  title: AppLocalizations.of(context).createdBy,
                                   value: product.created_by_id!,
                                 ),
                               ],
@@ -283,7 +368,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                                 const SizedBox(height: 12),
                                 InfoCard(
                                   icon: Icons.update_outlined,
-                                  title: "Last Updated By",
+                                  title: AppLocalizations.of(context).lastUpdatedBy,
                                   value: product.updated_by_id!,
                                 ),
                               ],
@@ -342,8 +427,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                     color: Colors.red.shade300,
                   ),
                   const SizedBox(height: 16),
-                  Text(
-                    "Error Loading Product",
+                  Text(AppLocalizations.of(context).errorLoadingProduct,
                     style: Theme.of(context).textTheme.titleMedium?.copyWith(
                       fontWeight: FontWeight.w600,
                     ),
@@ -359,15 +443,15 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                     onPressed: () {
                       context.read<ProductBloc>().add(LoadProductById(widget.productId));
                     },
-                    child: const Text("Retry"),
+                    child: Text(AppLocalizations.of(context).retry),
                   ),
                 ],
               ),
             );
           }
 
-          return const Center(
-            child: Text("No product information available"),
+          return Center(
+            child: Text(AppLocalizations.of(context).noProductInformationAvailable),
           );
         },
       ),

@@ -1,8 +1,9 @@
 import 'package:deep_manage_app/Model/User/UserModel.dart';
 
 import '../ApiService/UserApi/UserApi.dart';
+import 'package:deep_manage_app/Model/PaginatedResponse.dart';
 
-class UserRepository{
+class UserRepository {
   final UserApi userApi;
 
   UserRepository({required this.userApi});
@@ -14,7 +15,7 @@ class UserRepository{
     required String email,
     required String password,
     required String gender,
-    required int mobile,
+    required String mobile,
     required String country,
     required String city,
     required String address,
@@ -41,10 +42,48 @@ class UserRepository{
   }
 
   //View all the users
-  Future<List<UserModel>> getUser(){
-    return userApi.getUser();
+  Future<PaginatedResponse<UserModel>> getUser({
+    int page = 0,
+    int size = 10,
+    String? searchQuery,
+    bool showDeleted = false,
+  }) async {
+    final response = await userApi.getUser(
+      page: page,
+      size: size,
+      searchQuery: searchQuery,
+      showDeleted: showDeleted,
+    );
+    return PaginatedResponse.fromJson(
+      response,
+      (json) => UserModel.fromJson(json),
+    );
   }
 
+  // Aggregates every page so the users list keeps showing all records
+  // against the now-paginated backend endpoint.
+  Future<List<UserModel>> getAllUsers({
+    String? searchQuery,
+    bool showDeleted = false,
+  }) async {
+    final List<UserModel> all = [];
+    int page = 0;
+    const int size = 100;
+    while (true) {
+      final response = await getUser(
+        page: page,
+        size: size,
+        searchQuery: searchQuery,
+        showDeleted: showDeleted,
+      );
+      all.addAll(response.content);
+      if (response.last || response.content.isEmpty) {
+        break;
+      }
+      page++;
+    }
+    return all;
+  }
 
   //View user by id
   Future<UserModel> getUserById(String id) {
@@ -56,7 +95,7 @@ class UserRepository{
     return userApi.deleteUser(id);
   }
 
-  Future<void> updateUser(String id, Map<String, dynamic> data){
+  Future<void> updateUser(String id, Map<String, dynamic> data) {
     return userApi.updateUser(id, data);
   }
 

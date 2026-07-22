@@ -27,4 +27,26 @@ class StockReportRepository {
       sort: sort,
     );
   }
+
+  Future<StockReportModel> getDeadStockReport({
+    int? warehouseId,
+    int? outletId,
+    int? categoryId,
+    String? status,
+    int? daysThreshold,
+    int? page,
+    int? size,
+    String? sort,
+  }) {
+    return stockReportApi.getDeadStockReport(
+      warehouseId: warehouseId,
+      outletId: outletId,
+      categoryId: categoryId,
+      status: status,
+      daysThreshold: daysThreshold,
+      page: page,
+      size: size,
+      sort: sort,
+    );
+  }
 }

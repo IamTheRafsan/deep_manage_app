@@ -1,4 +1,5 @@
 // lib/Screens/ExpenseCategory/ExpenseCategoryDetailScreen.dart
+import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../Bloc/ExpenseCategory/ExpenseCategoryBloc.dart';
@@ -33,7 +34,7 @@ class _ExpenseCategoryDetailScreenState extends State<ExpenseCategoryDetailScree
   @override
   Widget build(BuildContext context) {
     return GlobalScaffold(
-      title: "Expense Category Details",
+      title: AppLocalizations.of(context).expenseCategoryDetails,
       onBackPressed: () {
         final bloc = context.read<ExpenseCategoryBloc>();
         Navigator.of(context).pop();
@@ -42,13 +43,13 @@ class _ExpenseCategoryDetailScreenState extends State<ExpenseCategoryDetailScree
       body: BlocConsumer<ExpenseCategoryBloc, ExpenseCategoryState>(
         listener: (context, state) {
           if (state is ExpenseCategoryDeleted) {
-            SuccessSnackBar.show(context, message: "Expense Category Deleted Successfully!");
+            SuccessSnackBar.show(context, message: AppLocalizations.of(context).expenseCategoryDeletedSuccessfully);
             context.read<ExpenseCategoryBloc>().add(LoadExpenseCategory());
             Navigator.pop(context);
           }
 
           if (state is ExpenseCategoryUpdated) {
-            SuccessSnackBar.show(context, message: "Expense Category Updated Successfully");
+            SuccessSnackBar.show(context, message: AppLocalizations.of(context).expenseCategoryUpdatedSuccessfully);
             context.read<ExpenseCategoryBloc>().add(LoadExpenseCategoryById(widget.expenseCategoryId));
           }
 
@@ -120,22 +121,21 @@ class _ExpenseCategoryDetailScreenState extends State<ExpenseCategoryDetailScree
                   const SizedBox(height: 28),
 
                   // Category Information Section
-                  Text(
-                    "Category Information",
+                  Text(AppLocalizations.of(context).categoryInformation,
                     style: AppText.SubHeadingText(),
                   ),
                   const SizedBox(height: 16),
 
                   InfoCard(
                     icon: Icons.calendar_today_outlined,
-                    title: "Created Date",
+                    title: AppLocalizations.of(context).createdDate,
                     value: "${category.created_date} at ${category.created_time}",
                   ),
                   const SizedBox(height: 12),
 
                   InfoCard(
                     icon: Icons.update_outlined,
-                    title: "Last Updated",
+                    title: AppLocalizations.of(context).lastUpdated,
                     value: "${category.updated_date} at ${category.updated_time}",
                   ),
 
@@ -188,8 +188,7 @@ class _ExpenseCategoryDetailScreenState extends State<ExpenseCategoryDetailScree
                     color: Colors.red.shade300,
                   ),
                   const SizedBox(height: 16),
-                  Text(
-                    "Error Loading Category",
+                  Text(AppLocalizations.of(context).errorLoadingCategory,
                     style: Theme.of(context).textTheme.titleMedium?.copyWith(
                       fontWeight: FontWeight.w600,
                     ),
@@ -205,15 +204,15 @@ class _ExpenseCategoryDetailScreenState extends State<ExpenseCategoryDetailScree
                     onPressed: () {
                       context.read<ExpenseCategoryBloc>().add(LoadExpenseCategoryById(widget.expenseCategoryId));
                     },
-                    child: const Text("Retry"),
+                    child: Text(AppLocalizations.of(context).retry),
                   ),
                 ],
               ),
             );
           }
 
-          return const Center(
-            child: Text("No category information available"),
+          return Center(
+            child: Text(AppLocalizations.of(context).noCategoryInformationAvailable),
           );
         },
       ),

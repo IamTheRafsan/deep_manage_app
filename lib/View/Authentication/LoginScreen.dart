@@ -1,9 +1,9 @@
+import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:deep_manage_app/Component/Buttons/PrimaryButton.dart';
 import 'package:deep_manage_app/Component/Inputs/TextInputField.dart';
 import 'package:deep_manage_app/Component/NavigationBar/CustomBottomNavigationBar.dart';
 import 'package:deep_manage_app/Component/SnackBar/WarningSnackBar.dart';
 import 'package:deep_manage_app/Styles/Color.dart';
-import 'package:deep_manage_app/View/HomeScreen/HomeScreen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lottie/lottie.dart';
@@ -43,7 +43,6 @@ class _LoginScreenState extends State<LoginScreen> {
 
   void _handleLogin() {
     if (_formKey.currentState!.validate()) {
-      print('🟢 Login button pressed - calling bloc');
       _authBloc.add(
         LoginEvent(
           email: _emailController.text.trim(),
@@ -57,18 +56,15 @@ class _LoginScreenState extends State<LoginScreen> {
   Widget build(BuildContext context) {
     return BlocListener<AuthBloc, AuthState>(
       listener: (context, state) {
-        print('🎧 AuthBloc listener - State changed to: ${state.runtimeType}');
 
         if (state is AuthSuccess) {
-          print('✅ Login successful, navigating...');
           Navigator.of(context).pushAndRemoveUntil(
             MaterialPageRoute(builder: (_) => const CustomBottomNavigationBar()),
                 (route) => false,
           );
         }
         if (state is AuthFailure) {
-          print('❌ Login failed: ${state.error}');
-          WarningSnackBar.show(context, message: "Login Failed: Please enter correct Email and Password");
+          WarningSnackBar.show(context, message: AppLocalizations.of(context).loginFailedPleaseEnterCorrectEmailAndPassword);
         }
       },
       child: Scaffold(
@@ -83,8 +79,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   Lottie.asset('assets/lotties/cctv.json'),
                   const SizedBox(height: 20),
 
-                  Text(
-                    'Login',
+                  Text(AppLocalizations.of(context).login,
                     style: AppText.HeadingText(),
                   ),
                   const SizedBox(height: 40),
@@ -94,12 +89,19 @@ class _LoginScreenState extends State<LoginScreen> {
                     child: Column(
                       children: [
                         TextInputField(
-                          label: 'Email',
+                          label: AppLocalizations.of(context).email,
                           controller: _emailController,
                           prefixIcon: const Icon(Icons.email),
                           validator: (value) {
-                            if (value == null || value.isEmpty) {
-                              return 'Please enter email address';
+                            if (value == null || value.trim().isEmpty) {
+                              return 'Please enter email';
+                            }
+                            final emailRegex = RegExp(
+                              r'^[^@]+@[^@]+\.[^@]+',
+                            );
+
+                            if (!emailRegex.hasMatch(value.trim())) {
+                              return 'Invalid email';
                             }
                             return null;
                           },
@@ -107,7 +109,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         const SizedBox(height: 15),
 
                         TextInputField(
-                          label: 'Password',
+                          label: AppLocalizations.of(context).password,
                           controller: _passwordController,
                           prefixIcon: const Icon(Icons.lock),
                           obscureText: _obsecurePassword,
@@ -130,7 +132,6 @@ class _LoginScreenState extends State<LoginScreen> {
 
                         BlocBuilder<AuthBloc, AuthState>(
                           builder: (context, state) {
-                            print('🔵 BlocBuilder - Current state: ${state.runtimeType}');
 
                             return SizedBox(
                               width: double.infinity,

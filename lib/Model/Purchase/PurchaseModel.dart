@@ -13,7 +13,11 @@ class PurchaseModel {
   final String? paymentTypeId;
   final String? paymentTypeName;
   final List<Map<String, dynamic>> purchaseItems;
+  final String? paymentStatus;
+  final double? paidAmount;
   final double? totalAmount;
+  final double? totalDiscountPercent;
+  final double? totalDiscountAmount;
   final String? createdDate;
   final String? createdTime;
   final String? createdById;
@@ -38,7 +42,11 @@ class PurchaseModel {
     this.paymentTypeId,
     this.paymentTypeName,
     required this.purchaseItems,
+    this.paymentStatus,
+    this.paidAmount,
     this.totalAmount,
+    this.totalDiscountPercent,
+    this.totalDiscountAmount,
     this.createdDate,
     this.createdTime,
     this.createdById,
@@ -63,6 +71,10 @@ class PurchaseModel {
           'productName': product['name']?.toString() ?? 'Unknown Product',
           'quantity': (item['quantity'] ?? 0).toDouble(),
           'purchasePrice': (item['price'] ?? 0).toDouble(),
+          'discountPercent': double.tryParse((item['discountPercent'] ?? 0).toString()) ?? 0.0,
+          'discountAmount': double.tryParse((item['discountAmount'] ?? 0).toString()) ?? 0.0,
+          'taxPercent': double.tryParse((item['taxPercent'] ?? 0).toString()) ?? 0.0,
+          'taxAmount': double.tryParse((item['taxAmount'] ?? 0).toString()) ?? 0.0,
           'itemTotal': double.tryParse((item['itemTotal'] ?? 0).toString(),) ?? 0.0,
         };
       }).toList().cast<Map<String, dynamic>>();
@@ -118,7 +130,11 @@ class PurchaseModel {
       paymentTypeId: paymentTypeId,
       paymentTypeName: paymentTypeName,
       purchaseItems: items,
+      paymentStatus: json['paymentStatus']?.toString(),
+      paidAmount: double.tryParse((json['paidAmount'] ?? 0).toString()) ?? 0.0,
       totalAmount: double.tryParse((json['totalAmount'] ?? 0).toString(),) ?? 0.0,
+      totalDiscountPercent: double.tryParse((json['totalDiscountPercent'] ?? 0).toString()),
+      totalDiscountAmount: double.tryParse((json['totalDiscountAmount'] ?? 0).toString()),
       createdDate: json['created_date']?.toString(),
       createdTime: json['created_time']?.toString(),
       createdById: json['created_by_id']?.toString(),
@@ -145,7 +161,11 @@ class PurchaseModel {
       if (purchaseDate != null) 'purchaseDate': purchaseDate,
       if (paymentTypeId != null) 'paymentTypeId': paymentTypeId,
       'purchaseItem': purchaseItems,
+      if (paymentStatus != null) 'paymentStatus': paymentStatus,
+      'paidAmount': paidAmount,
       'totalAmount': totalAmount,
+      'totalDiscountPercent': totalDiscountPercent,
+      'totalDiscountAmount': totalDiscountAmount,
       if (createdDate != null) 'created_date': createdDate,
       if (createdTime != null) 'created_time': createdTime,
       if (createdById != null) 'created_by_id': createdById,
@@ -168,6 +188,10 @@ class PurchaseModel {
       'reference': reference,
       if (purchaseDate != null && purchaseDate!.isNotEmpty) 'purchaseDate': purchaseDate,
       if (paymentTypeId != null) 'paymentType': int.tryParse(paymentTypeId!),
+      if (paymentStatus != null) 'paymentStatus': paymentStatus,
+      'paidAmount': paidAmount ?? 0.0,
+      if (totalDiscountPercent != null) 'totalDiscountPercent': totalDiscountPercent,
+      if (totalDiscountAmount != null) 'totalDiscountAmount': totalDiscountAmount,
       'purchaseItem': purchaseItems.map((item) {
         return {
           if (item['id'] != null && item['id'].toString().isNotEmpty)
@@ -178,6 +202,10 @@ class PurchaseModel {
           },
           'price': item['purchasePrice'] ?? 0.0,
           'quantity': item['quantity'] ?? 0.0,
+          'discountPercent': item['discountPercent'] ?? 0.0,
+          'discountAmount': item['discountAmount'] ?? 0.0,
+          'taxPercent': item['taxPercent'] ?? 0.0,
+          'taxAmount': item['taxAmount'] ?? 0.0,
           'itemTotal': item['itemTotal'] ?? 0.0,
         };
       }).toList(),
