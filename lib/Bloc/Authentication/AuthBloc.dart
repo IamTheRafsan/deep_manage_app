@@ -40,7 +40,12 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
   }
 
   Future<void> _onLogout(LogoutEvent event, Emitter<AuthState> emit) async {
-    await authRepository.logout();
+    try {
+      await authRepository.logout();
+    } catch (e) {
+      print('❌ [AuthBloc] Logout error: $e');
+    }
+    // Always emit, even if clearing storage failed: the user asked to leave.
     emit(AuthLoggedOut());
   }
 

@@ -1,7 +1,6 @@
 import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:deep_manage_app/Component/Buttons/PrimaryButton.dart';
 import 'package:deep_manage_app/Component/Inputs/TextInputField.dart';
-import 'package:deep_manage_app/Component/NavigationBar/CustomBottomNavigationBar.dart';
 import 'package:deep_manage_app/Component/SnackBar/WarningSnackBar.dart';
 import 'package:deep_manage_app/Styles/Color.dart';
 import 'package:flutter/material.dart';
@@ -31,7 +30,10 @@ class _LoginScreenState extends State<LoginScreen> {
   void initState() {
     super.initState();
     _authBloc = context.read<AuthBloc>();
-    _authBloc.add(CheckLoginStatusEvent());
+    // No CheckLoginStatusEvent here. AuthBloc already runs it once at startup,
+    // and re-running it on mount creates a loop after logout:
+    // AuthLoggedOut -> LoginScreen mounts -> check -> AuthLoading -> SplashScreen
+    // -> AuthLoggedOut -> LoginScreen mounts -> ... (endless spinner).
   }
 
   @override
@@ -57,12 +59,9 @@ class _LoginScreenState extends State<LoginScreen> {
     return BlocListener<AuthBloc, AuthState>(
       listener: (context, state) {
 
-        if (state is AuthSuccess) {
-          Navigator.of(context).pushAndRemoveUntil(
-            MaterialPageRoute(builder: (_) => const CustomBottomNavigationBar()),
-                (route) => false,
-          );
-        }
+        // AuthSuccess is handled by AuthGate, which swaps this screen for the
+        // CustomBottomNavigationBar. Pushing it here instead would replace the
+        // AuthGate route itself, leaving nothing to react to a later logout.
         if (state is AuthFailure) {
           WarningSnackBar.show(context, message: AppLocalizations.of(context).loginFailedPleaseEnterCorrectEmailAndPassword);
         }

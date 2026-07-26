@@ -20,7 +20,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../Bloc/Authentication/AuthBloc.dart';
 import '../../Bloc/Authentication/AuthEvent.dart';
-import '../Authentication/LoginScreen.dart';
 
 class ProfileScreen extends StatefulWidget {
 
@@ -194,32 +193,12 @@ Future<bool> _showLogoutConfirmation(BuildContext context) async {
 void _handleLogout(BuildContext context) async {
   final shouldLogout = await _showLogoutConfirmation(context);
 
-  if (!shouldLogout) return;
+  if (!shouldLogout || !context.mounted) return;
 
-  // Show loading indicator
-  showDialog(
-    context: context,
-    barrierDismissible: false,
-    builder: (context) => const Center(
-      child: CircularProgressIndicator(),
-    ),
-  );
-
-  // Get AuthBloc and trigger logout
-  final authBloc = context.read<AuthBloc>();
-  authBloc.add(LogoutEvent());
-
-  // Wait for logout to process
-  await Future.delayed(const Duration(milliseconds: 500));
-
-  // Close loading dialog
-  if (context.mounted) {
-    Navigator.of(context).pop(); // Close loading dialog
-
-    // Navigate to login screen and clear all routes
-    Navigator.of(context).pushAndRemoveUntil(
-      MaterialPageRoute(builder: (_) => LoginScreen()),
-          (route) => false,
-    );
-  }
+  // Just fire the event. AuthGate listens on AuthState and swaps this screen
+  // out for the LoginScreen. Do not show a dialog or navigate from here: the
+  // moment AuthLoggedOut is emitted this widget is unmounted, so any follow-up
+  // work guarded by `context.mounted` would silently never run and would leave
+  // the dialog stuck on top of the login screen.
+  context.read<AuthBloc>().add(LogoutEvent());
 }

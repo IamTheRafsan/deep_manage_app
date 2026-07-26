@@ -21,11 +21,19 @@ class AuthGate extends StatelessWidget {
             message: AppLocalizations.of(context).loginFailedPleaseEnterCorrectEmailAndPassword,
           );
         }
+
+        if (state is AuthLoggedOut) {
+          // AuthGate lives in the first route, so swapping its child is not
+          // enough: any dialog or pushed screen still sits above it and would
+          // keep covering the LoginScreen. Clear the stack down to this route.
+          // Also covers logouts triggered by the 401 interceptor from any screen.
+          Navigator.of(context).popUntil((route) => route.isFirst);
+        }
       },
       child: BlocBuilder<AuthBloc, AuthState>(
         builder: (context, state) {
           if (state is AuthLoading || state is AuthInitial) {
-            return SplashScreen();
+            return const SplashScreen();
           }
 
           if (state is AuthSuccess) {
