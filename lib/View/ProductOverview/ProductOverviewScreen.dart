@@ -13,17 +13,25 @@ import '../../Model/StockReport/ProductStockModel.dart';
 
 import '../../Styles/AppText.dart';
 import '../../Styles/Color.dart';
+import '../../Utility/NumberFormatter.dart';
+
+/// Matches HomeScreen so the two tabs read as one app.
+const Color _kPageBackground = Color(0xFFF4F6F8);
+const Color _kCardBorder = Color(0x14000000);
+
+const double _kMaxTextScale = 1.3;
+
+/// Below this the metric row can't hold three columns legibly and stacks.
+const double _kMetricStackBreakpoint = 300;
 
 class ProductOverviewScreen extends StatefulWidget {
   const ProductOverviewScreen({super.key});
 
   @override
-  State<ProductOverviewScreen> createState() =>
-      _ProductOverviewScreenState();
+  State<ProductOverviewScreen> createState() => _ProductOverviewScreenState();
 }
 
-class _ProductOverviewScreenState
-    extends State<ProductOverviewScreen> {
+class _ProductOverviewScreenState extends State<ProductOverviewScreen> {
   final ScrollController _scrollController = ScrollController();
 
   List<ProductStockModel> _products = [];
@@ -36,27 +44,25 @@ class _ProductOverviewScreenState
   @override
   void initState() {
     super.initState();
-
     _loadProducts();
-
     _scrollController.addListener(_onScroll);
   }
 
   @override
   void dispose() {
+    _scrollController.removeListener(_onScroll);
     _scrollController.dispose();
     super.dispose();
   }
 
-  // =========================
+  // ===========================================================================
   // PAGINATION
-  // =========================
+  // ===========================================================================
 
   void _onScroll() {
     if (!_scrollController.hasClients) return;
 
-    final threshold =
-        _scrollController.position.maxScrollExtent - 200;
+    final threshold = _scrollController.position.maxScrollExtent - 200;
 
     if (_scrollController.position.pixels >= threshold) {
       if (!_isLoadingMore && _hasMore) {
@@ -71,11 +77,8 @@ class _ProductOverviewScreenState
     _hasMore = true;
 
     context.read<ProductOverviewBloc>().add(
-      const LoadOverviewProducts(
-        page: 0,
-        size: 50,
-      ),
-    );
+          const LoadOverviewProducts(page: 0, size: 50),
+        );
   }
 
   void _loadMore() {
@@ -87,347 +90,341 @@ class _ProductOverviewScreenState
     });
 
     context.read<ProductOverviewBloc>().add(
-      LoadOverviewProducts(
-        page: _currentPage,
-        size: 50,
-      ),
-    );
+          LoadOverviewProducts(page: _currentPage, size: 50),
+        );
   }
 
-  // =========================
+  // ===========================================================================
   // HELPERS
-  // =========================
+  // ===========================================================================
 
-  String _getStockStatusText(
-      double stock,
-      double minLevel,
-      ) {
+  String _getStockStatusText(double stock, double minLevel) {
     if (stock <= 0) return 'Out of Stock';
-
     if (stock < minLevel) return 'Low Stock';
-
     return 'In Stock';
   }
 
-  Color _getStockStatusColor(
-      double stock,
-      double minLevel,
-      ) {
-    if (stock <= 0) {
-      return Colors.red.shade400;
-    }
-
-    if (stock < minLevel) {
-      return Colors.orange.shade400;
-    }
-
-    return Colors.green.shade400;
+  Color _getStockStatusColor(double stock, double minLevel) {
+    if (stock <= 0) return Colors.red.shade400;
+    if (stock < minLevel) return Colors.orange.shade600;
+    return Colors.green.shade600;
   }
 
-  String _formatNumber(double value) {
-    if (value == value.toInt()) {
-      return value.toInt().toString();
-    }
+  double get _horizontalPadding =>
+      MediaQuery.of(context).size.width < 650 ? 16 : 24;
 
-    return value.toStringAsFixed(2);
-  }
-
-  // =========================
+  // ===========================================================================
   // BUILD
-  // =========================
+  // ===========================================================================
 
   @override
   Widget build(BuildContext context) {
     return GlobalScaffold(
       title: AppLocalizations.of(context).productOverview,
       showBackButton: false,
-      body: BlocConsumer<
-          ProductOverviewBloc,
-          ProductOverviewState>(
-        listener: (context, state) {
-          if (state is OverviewLoaded) {
-            setState(() {
-              if (_isLoadingMore) {
-                _products.addAll(state.products);
-              } else {
-                _products = state.products;
+      body: MediaQuery(
+        // Same clamp as HomeScreen: the metric row is a three-column layout
+        // that stops fitting well past ~1.3.
+        data: MediaQuery.of(context).copyWith(
+          textScaler: MediaQuery.textScalerOf(context)
+              .clamp(maxScaleFactor: _kMaxTextScale),
+        ),
+        child: ColoredBox(
+          color: _kPageBackground,
+          child: BlocConsumer<ProductOverviewBloc, ProductOverviewState>(
+            listener: (context, state) {
+              if (state is OverviewLoaded) {
+                setState(() {
+                  if (_isLoadingMore) {
+                    _products.addAll(state.products);
+                  } else {
+                    _products = state.products;
+                  }
+                  _hasMore = state.hasMore;
+                  _isLoadingMore = false;
+                });
               }
 
-              _hasMore = state.hasMore;
-              _isLoadingMore = false;
-            });
-          }
+              if (state is OverviewError) {
+                setState(() => _isLoadingMore = false);
 
-          if (state is OverviewError) {
-            setState(() {
-              _isLoadingMore = false;
-            });
-
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
-                content: Text(state.message),
-                backgroundColor: Colors.red,
-              ),
-            );
-          }
-        },
-        builder: (context, state) {
-          if (state is OverviewLoading &&
-              _products.isEmpty) {
-            return const Center(
-              child: CustomCircularIndicator(),
-            );
-          }
-
-          if (_products.isEmpty &&
-              state is! OverviewLoading) {
-            return _buildEmptyState();
-          }
-
-          return RefreshIndicator(
-            color: color.primaryColor,
-            onRefresh: () async {
-              _loadProducts();
-            },
-            child: CustomScrollView(
-              controller: _scrollController,
-              physics:
-              const AlwaysScrollableScrollPhysics(),
-              slivers: [
-                SliverToBoxAdapter(
-                  child: _buildSummaryHeader(),
-                ),
-
-                SliverPadding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 16,
-                    vertical: 8,
-                  ),
-                  sliver: SliverList(
-                    delegate: SliverChildBuilderDelegate(
-                          (context, index) {
-                        if (index == _products.length) {
-                          return const Padding(
-                            padding:
-                            EdgeInsets.symmetric(
-                              vertical: 24,
-                            ),
-                            child: Center(
-                              child:
-                              CustomCircularIndicator(),
-                            ),
-                          );
-                        }
-
-                        return _buildProductCard(
-                          _products[index],
-                        );
-                      },
-                      childCount: _products.length +
-                          (_hasMore ? 1 : 0),
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: Text(state.message),
+                    backgroundColor: color.warningColor,
+                    behavior: SnackBarBehavior.floating,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(10),
                     ),
+                  ),
+                );
+              }
+            },
+            builder: (context, state) {
+              if (state is OverviewLoading && _products.isEmpty) {
+                return const Center(child: CustomCircularIndicator());
+              }
+
+              if (_products.isEmpty && state is! OverviewLoading) {
+                return _buildEmptyState();
+              }
+
+              return _buildProductList();
+            },
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildProductList() {
+    return RefreshIndicator(
+      color: color.primaryColor,
+      onRefresh: () async => _loadProducts(),
+      child: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 1400),
+          child: CustomScrollView(
+            controller: _scrollController,
+            physics: const AlwaysScrollableScrollPhysics(),
+            slivers: [
+              SliverToBoxAdapter(child: _buildSummaryHeader()),
+              SliverPadding(
+                padding: EdgeInsets.fromLTRB(
+                  _horizontalPadding,
+                  8,
+                  _horizontalPadding,
+                  // Respect the gesture inset so the last card clears the
+                  // system navigation bar.
+                  16 + MediaQuery.of(context).padding.bottom,
+                ),
+                sliver: SliverList(
+                  delegate: SliverChildBuilderDelegate(
+                    (context, index) {
+                      if (index == _products.length) {
+                        return const Padding(
+                          padding: EdgeInsets.symmetric(vertical: 24),
+                          child: Center(child: CustomCircularIndicator()),
+                        );
+                      }
+                      return _buildProductCard(_products[index]);
+                    },
+                    childCount: _products.length + (_hasMore ? 1 : 0),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  // ===========================================================================
+  // EMPTY STATE
+  // ===========================================================================
+
+  Widget _buildEmptyState() {
+    // Wrapped in a scroll view so pull-to-refresh still works with no data,
+    // and so the column can't overflow a short screen in landscape.
+    return LayoutBuilder(
+      builder: (context, constraints) => RefreshIndicator(
+        color: color.primaryColor,
+        onRefresh: () async => _loadProducts(),
+        child: SingleChildScrollView(
+          physics: const AlwaysScrollableScrollPhysics(),
+          padding: const EdgeInsets.all(24),
+          child: ConstrainedBox(
+            constraints: BoxConstraints(minHeight: constraints.maxHeight - 48),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(
+                  Icons.inventory_2_outlined,
+                  size: 60,
+                  color: Colors.grey.shade300,
+                ),
+                const SizedBox(height: 16),
+                Text(
+                  AppLocalizations.of(context).noProductsFound,
+                  textAlign: TextAlign.center,
+                  style: AppText.HeadingText().copyWith(
+                    color: Colors.grey.shade600,
+                    fontSize: 18,
+                  ),
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  AppLocalizations.of(context).productsWillAppearHereOnceAdded,
+                  textAlign: TextAlign.center,
+                  style: AppText.BodyText().copyWith(
+                    color: Colors.grey.shade500,
+                    fontSize: 13,
                   ),
                 ),
               ],
             ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  // ===========================================================================
+  // SUMMARY HEADER
+  // ===========================================================================
+
+  Widget _buildSummaryHeader() {
+    final int totalProducts = _products.length;
+
+    final int lowStockCount = _products
+        .where((p) => p.currentStock > 0 && p.currentStock < p.minimumStockLevel)
+        .length;
+
+    final int outOfStockCount =
+        _products.where((p) => p.currentStock <= 0).length;
+
+    final double totalStockValue =
+        _products.fold(0.0, (sum, p) => sum + p.stockValue);
+
+    return Padding(
+      padding: EdgeInsets.fromLTRB(_horizontalPadding, 12, _horizontalPadding, 4),
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          const double spacing = 8;
+          // Two per row on phones, four across on wider screens. Fixed widths
+          // keep the chips aligned in a grid instead of the ragged staircase
+          // an intrinsic-width Wrap produces.
+          final int columns = constraints.maxWidth >= 620 ? 4 : 2;
+          final double chipWidth =
+              (constraints.maxWidth - spacing * (columns - 1)) / columns;
+
+          return Wrap(
+            spacing: spacing,
+            runSpacing: spacing,
+            children: [
+              SizedBox(
+                width: chipWidth,
+                child: _buildHeaderChip(
+                  AppLocalizations.of(context).products,
+                  NumberFormatter.quantity(totalProducts),
+                  Colors.blue.shade600,
+                ),
+              ),
+              SizedBox(
+                width: chipWidth,
+                child: _buildHeaderChip(
+                  "Low Stock",
+                  NumberFormatter.quantity(lowStockCount),
+                  Colors.orange.shade600,
+                ),
+              ),
+              SizedBox(
+                width: chipWidth,
+                child: _buildHeaderChip(
+                  "Out of Stock",
+                  NumberFormatter.quantity(outOfStockCount),
+                  Colors.red.shade600,
+                ),
+              ),
+              SizedBox(
+                width: chipWidth,
+                child: _buildHeaderChip(
+                  "Value",
+                  NumberFormatter.compactMoney(totalStockValue),
+                  Colors.green.shade600,
+                  exactValue: NumberFormatter.money(totalStockValue),
+                ),
+              ),
+            ],
           );
         },
       ),
     );
   }
 
-  // =========================
-  // EMPTY STATE
-  // =========================
-
-  Widget _buildEmptyState() {
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(24),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(
-              Icons.inventory_2_outlined,
-              size: 64,
-              color: Colors.grey.shade300,
-            ),
-
-            const SizedBox(height: 16),
-
-            Text(AppLocalizations.of(context).noProductsFound,
-              textAlign: TextAlign.center,
-              style: AppText.HeadingText().copyWith(
-                color: Colors.grey.shade600,
-                fontSize: 18,
-              ),
-            ),
-
-            const SizedBox(height: 6),
-
-            Text(AppLocalizations.of(context).productsWillAppearHereOnceAdded,
-              textAlign: TextAlign.center,
-              style: AppText.BodyText().copyWith(
-                color: Colors.grey.shade400,
-                fontSize: 13,
-              ),
-            ),
-          ],
-        ),
+  Widget _buildHeaderChip(
+    String label,
+    String value,
+    Color statusColor, {
+    String? exactValue,
+  }) {
+    // Label above value, not "Label: value" on one line. The inline form was
+    // the header's overflow source: with a fixed chip width, "Out of Stock: 12"
+    // has no room to ellipsise without losing the number, which is the part
+    // that matters.
+    final chip = Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(color: _kCardBorder),
       ),
-    );
-  }
-
-  // =========================
-  // SUMMARY HEADER
-  // =========================
-
-  Widget _buildSummaryHeader() {
-    final int totalProducts = _products.length;
-
-    final int lowStockCount = _products
-        .where(
-          (p) =>
-      p.currentStock > 0 &&
-          p.currentStock <
-              p.minimumStockLevel,
-    )
-        .length;
-
-    final int outOfStockCount = _products
-        .where((p) => p.currentStock <= 0)
-        .length;
-
-    final double totalStockValue = _products.fold(0.0, (sum, p) => sum + (p.stockValue),);
-
-
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(
-        16,
-        12,
-        16,
-        4,
-      ),
-      child: Wrap(
-        spacing: 8,
-        runSpacing: 8,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
         children: [
-          _buildHeaderChip(
-            "Products",
-            totalProducts.toString(),
-            Colors.blue.shade600,
+          Row(
+            children: [
+              Container(
+                width: 8,
+                height: 8,
+                decoration:
+                    BoxDecoration(color: statusColor, shape: BoxShape.circle),
+              ),
+              const SizedBox(width: 6),
+              Expanded(
+                child: Text(
+                  label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppText.BodyText().copyWith(
+                    color: Colors.grey.shade600,
+                    fontSize: 11.5,
+                  ),
+                ),
+              ),
+            ],
           ),
-
-          _buildHeaderChip(
-            "Low Stock",
-            lowStockCount.toString(),
-            Colors.orange.shade600,
-          ),
-
-          _buildHeaderChip(
-            "Out of Stock",
-            outOfStockCount.toString(),
-            Colors.red.shade600,
-          ),
-
-          _buildHeaderChip(
-            "Value",
-            "৳${_formatNumber(totalStockValue)}",
-            Colors.green.shade600,
+          const SizedBox(height: 4),
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: Alignment.centerLeft,
+            child: Text(
+              value,
+              maxLines: 1,
+              style: AppText.BodyText().copyWith(
+                fontWeight: FontWeight.w700,
+                fontSize: 15,
+                color: color.textPrimaryColor,
+              ),
+            ),
           ),
         ],
       ),
     );
+
+    if (exactValue == null) return chip;
+    return Tooltip(message: exactValue, child: chip);
   }
 
-  Widget _buildHeaderChip(
-      String label,
-      String value,
-      Color statusColor,
-      ) {
-    return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: 12,
-        vertical: 10,
-      ),
-      decoration: BoxDecoration(
-        color: color.cardBackgroundColor,
-        borderRadius: BorderRadius.circular(10),
-        border: Border.all(
-          color: Colors.grey.withOpacity(0.15),
-        ),
-      ),
-      child: IntrinsicWidth(
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Container(
-              width: 8,
-              height: 8,
-              decoration: BoxDecoration(
-                color: statusColor,
-                shape: BoxShape.circle,
-              ),
-            ),
-
-            const SizedBox(width: 8),
-
-            Flexible(
-              child: RichText(
-                overflow: TextOverflow.ellipsis,
-                text: TextSpan(
-                  children: [
-                    TextSpan(
-                      text: "$label: ",
-                      style: AppText.BodyText().copyWith(
-                        color: Colors.grey.shade500,
-                        fontSize: 12,
-                      ),
-                    ),
-                    TextSpan(
-                      text: value,
-                      style: AppText.BodyText().copyWith(
-                        fontWeight: FontWeight.w600,
-                        fontSize: 12,
-                        color: Colors.black87,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  // =========================
+  // ===========================================================================
   // PRODUCT CARD
-  // =========================
+  // ===========================================================================
 
-  Widget _buildProductCard(
-      ProductStockModel product,
-      ) {
-    final statusColor = _getStockStatusColor(
-      product.currentStock,
-      product.minimumStockLevel,
-    );
-
-    final statusText = _getStockStatusText(
-      product.currentStock,
-      product.minimumStockLevel,
-    );
+  Widget _buildProductCard(ProductStockModel product) {
+    final statusColor =
+        _getStockStatusColor(product.currentStock, product.minimumStockLevel);
+    final statusText =
+        _getStockStatusText(product.currentStock, product.minimumStockLevel);
 
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: color.cardBackgroundColor,
+        color: Colors.white,
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(
-          color: Colors.grey.withOpacity(0.10),
-        ),
+        border: Border.all(color: _kCardBorder),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withOpacity(0.02),
@@ -438,149 +435,117 @@ class _ProductOverviewScreenState
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment:
-        CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // ===================
-          // HEADER
-          // ===================
-
+          // The old header put the name (Expanded), the product code (an
+          // unconstrained Text) and the status pill in a single Row, so a long
+          // name plus a long code overflowed — and a stray `SizedBox(height: 4)`
+          // sat in that Row as horizontal space, which it silently ignored.
+          // Name and code now own a column; only the pill sits beside them.
           Row(
-            crossAxisAlignment:
-            CrossAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Expanded(
-                child: Text(
-                  product.productName ??
-                      "Unknown Product",
-                  maxLines: 2,
-                  overflow:
-                  TextOverflow.ellipsis,
-                  style: AppText.BodyText()
-                      .copyWith(
-                    fontWeight:
-                    FontWeight.w600,
-                    fontSize: 15,
-                  ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      product.productName,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppText.BodyText().copyWith(
+                        fontWeight: FontWeight.w700,
+                        fontSize: 15,
+                        color: color.textPrimaryColor,
+                        height: 1.25,
+                      ),
+                    ),
+                    const SizedBox(height: 3),
+                    Text(
+                      "Code: ${product.productCode}",
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppText.BodyText().copyWith(
+                        fontSize: 11.5,
+                        color: Colors.grey.shade600,
+                      ),
+                    ),
+                  ],
                 ),
               ),
-              const SizedBox(height: 4),
-
-              Text(
-                "Code: ${product.productCode}",
-                style: AppText.BodyText()
-              ),
-
               const SizedBox(width: 10),
-
-              Flexible(
+              // Never shrinks below its text, never grows past a third of the
+              // card: the status is short and fixed, the name is what varies.
+              ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 110),
                 child: Container(
                   padding:
-                  const EdgeInsets.symmetric(
-                    horizontal: 10,
-                    vertical: 5,
-                  ),
+                      const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
                   decoration: BoxDecoration(
-                    color: statusColor
-                        .withOpacity(0.10),
-                    borderRadius:
-                    BorderRadius.circular(
-                      8,
-                    ),
+                    color: statusColor.withOpacity(0.10),
+                    borderRadius: BorderRadius.circular(8),
                   ),
                   child: Text(
                     statusText,
-                    overflow:
-                    TextOverflow.ellipsis,
                     maxLines: 1,
-                    style: AppText.BodyText()
-                        .copyWith(
+                    overflow: TextOverflow.ellipsis,
+                    textAlign: TextAlign.center,
+                    style: AppText.BodyText().copyWith(
                       color: statusColor,
                       fontSize: 11,
-                      fontWeight:
-                      FontWeight.w600,
+                      fontWeight: FontWeight.w700,
                     ),
                   ),
                 ),
               ),
             ],
           ),
-
-          const SizedBox(height: 14),
-
-          Divider(
-            height: 1,
-            color:
-            Colors.grey.withOpacity(0.10),
-          ),
-
-          const SizedBox(height: 14),
-
-          // ===================
-          // METRICS
-          // ===================
-
+          const SizedBox(height: 12),
+          Divider(height: 1, color: Colors.grey.withOpacity(0.12)),
+          const SizedBox(height: 12),
           LayoutBuilder(
             builder: (context, constraints) {
-              if (constraints.maxWidth < 360) {
+              final tiles = <Widget>[
+                _buildMetricTile(
+                  title: AppLocalizations.of(context).currentStock,
+                  value: NumberFormatter.quantity(product.currentStock),
+                ),
+                _buildMetricTile(
+                  title: AppLocalizations.of(context).minimumLevel,
+                  value: NumberFormatter.quantity(product.minimumStockLevel),
+                ),
+                _buildMetricTile(
+                  title: AppLocalizations.of(context).stockValue,
+                  value: NumberFormatter.compactMoney(product.stockValue),
+                  exactValue: NumberFormatter.money(product.stockValue),
+                  isPrimary: true,
+                ),
+              ];
+
+              // The old breakpoint was 360, measured against the card's inner
+              // width — on a 360dp phone that inner width is ~296, so this
+              // branch fired on every mid-size phone and stacked the metrics
+              // into a tall column unnecessarily.
+              if (constraints.maxWidth < _kMetricStackBreakpoint) {
                 return Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    _buildMetricTile(
-                      title: AppLocalizations.of(context).currentStock,
-                      value: _formatNumber(
-                        product.currentStock,
-                      ),
-                    ),
-
-                    const SizedBox(height: 12),
-
-                    _buildMetricTile(
-                      title: AppLocalizations.of(context).minimumLevel,
-                      value: _formatNumber(
-                        product.minimumStockLevel,
-                      ),
-                    ),
-
-                    const SizedBox(height: 12),
-
-                    _buildMetricTile(
-                      title: AppLocalizations.of(context).stockValue,
-                      value:
-                      "৳${_formatNumber(product.stockValue)}",
-                      isPrimary: true,
-                    ),
+                    for (int i = 0; i < tiles.length; i++) ...[
+                      if (i > 0) const SizedBox(height: 10),
+                      tiles[i],
+                    ],
                   ],
                 );
               }
 
               return Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Expanded(
-                    child: _buildMetricTile(
-                      title: AppLocalizations.of(context).currentStock,
-                      value: _formatNumber(
-                        product.currentStock,
-                      ),
-                    ),
-                  ),
-
-                  Expanded(
-                    child: _buildMetricTile(
-                      title: AppLocalizations.of(context).minimumLevel,
-                      value: _formatNumber(
-                        product.minimumStockLevel,
-                      ),
-                    ),
-                  ),
-
-                  Expanded(
-                    child: _buildMetricTile(
-                      title: AppLocalizations.of(context).stockValue,
-                      value:
-                      "৳${_formatNumber(product.stockValue)}",
-                      isPrimary: true,
-                    ),
-                  ),
+                  for (int i = 0; i < tiles.length; i++) ...[
+                    if (i > 0) const SizedBox(width: 8),
+                    Expanded(child: tiles[i]),
+                  ],
                 ],
               );
             },
@@ -590,47 +555,49 @@ class _ProductOverviewScreenState
     );
   }
 
-  // =========================
+  // ===========================================================================
   // METRIC TILE
-  // =========================
+  // ===========================================================================
 
   Widget _buildMetricTile({
     required String title,
     required String value,
+    String? exactValue,
     bool isPrimary = false,
   }) {
-    return Column(
+    final tile = Column(
       mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment:
-      CrossAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
           title,
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
           style: AppText.BodyText().copyWith(
-            color: Colors.grey.shade500,
+            color: Colors.grey.shade600,
             fontSize: 11,
           ),
         ),
-
-        const SizedBox(height: 4),
-
-        Text(
-          value,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-          style: AppText.BodyText().copyWith(
-            fontWeight: isPrimary
-                ? FontWeight.w700
-                : FontWeight.w600,
-            fontSize: 13,
-            color: isPrimary
-                ? color.primaryColor
-                : Colors.black87,
+        const SizedBox(height: 3),
+        // In the three-column row each tile gets roughly a third of the card;
+        // scaleDown handles the values that still don't fit at that width.
+        FittedBox(
+          fit: BoxFit.scaleDown,
+          alignment: Alignment.centerLeft,
+          child: Text(
+            value,
+            maxLines: 1,
+            style: AppText.BodyText().copyWith(
+              fontWeight: isPrimary ? FontWeight.w700 : FontWeight.w600,
+              fontSize: 13.5,
+              color: isPrimary ? color.primaryColor : color.textPrimaryColor,
+            ),
           ),
         ),
       ],
     );
+
+    if (exactValue == null) return tile;
+    return Tooltip(message: exactValue, child: tile);
   }
 }

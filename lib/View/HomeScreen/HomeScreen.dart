@@ -14,7 +14,18 @@ import '../../Component/CircularIndicator/CustomCircularIndicator.dart';
 import '../../Component/GlobalScaffold/GlobalScaffold.dart';
 import '../../Styles/AppText.dart';
 import '../../Styles/Color.dart';
+import '../../Utility/NumberFormatter.dart';
 import '../../Component/Responsive/ResponsiveLayout.dart';
+
+/// Page background. Cards are white, so a plain white page makes them
+/// invisible apart from their shadow.
+const Color _kPageBackground = Color(0xFFF4F6F8);
+const Color _kCardBorder = Color(0x14000000);
+
+/// Upper bound applied to the OS font-scale setting. The dashboard is a
+/// density-driven layout: past ~1.3 the numbers stop fitting their cards no
+/// matter how the boxes are sized, so we cap the scale rather than overflow.
+const double _kMaxTextScale = 1.3;
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -30,166 +41,270 @@ class _HomeScreenState extends State<HomeScreen> {
     context.read<HomeScreenBloc>().add(const LoadHomeDashboard());
   }
 
-  String _formatMoney(double value) {
-    return "৳ ${value.toStringAsFixed(2)}";
-  }
+  // ===========================================================================
+  // LAYOUT METRICS
+  // ===========================================================================
 
-  String _formatNumber(double value) {
-    if (value == value.toInt()) {
-      return value.toInt().toString();
-    }
-    return value.toStringAsFixed(2);
-  }
+  /// Effective text scale after clamping, used to size fixed-height boxes so
+  /// they grow with the user's font setting instead of overflowing.
+  double get _textScale =>
+      MediaQuery.textScalerOf(context).clamp(maxScaleFactor: _kMaxTextScale).scale(1.0);
+
+  double get _horizontalPadding => ResponsiveLayout.isMobile(context) ? 16 : 24;
+
+  double get _chartHeight => ResponsiveLayout.isMobile(context) ? 200 : 240;
+
+  bool get _isWide =>
+      ResponsiveLayout.isDesktop(context) || ResponsiveLayout.isTablet(context);
+
+  BoxDecoration get _cardDecoration => BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: _kCardBorder),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.03),
+            blurRadius: 12,
+            offset: const Offset(0, 4),
+          ),
+        ],
+      );
+
+  // ===========================================================================
+  // BUILD
+  // ===========================================================================
 
   @override
   Widget build(BuildContext context) {
     return GlobalScaffold(
       title: AppLocalizations.of(context).shopintellInventory,
       showBackButton: false,
-      body: BlocBuilder<HomeScreenBloc, HomeScreenState>(
-        builder: (context, state) {
-          if (state is HomeLoading) {
-            return const Center(child: CustomCircularIndicator());
-          }
+      body: MediaQuery(
+        // Clamp once at the top so every descendant inherits the bounded scale.
+        data: MediaQuery.of(context).copyWith(
+          textScaler:
+              MediaQuery.textScalerOf(context).clamp(maxScaleFactor: _kMaxTextScale),
+        ),
+        child: ColoredBox(
+          color: _kPageBackground,
+          child: BlocBuilder<HomeScreenBloc, HomeScreenState>(
+            builder: (context, state) {
+              if (state is HomeLoading) {
+                return const Center(child: CustomCircularIndicator());
+              }
 
-          if (state is HomeError) {
-            return _buildErrorState(state.message);
-          }
+              if (state is HomeError) {
+                return _buildErrorState(state.message);
+              }
 
-          if (state is HomeLoaded) {
-            final data = state.data;
-            return RefreshIndicator(
-              onRefresh: () async {
-                context.read<HomeScreenBloc>().add(const LoadHomeDashboard());
-              },
-              child: SingleChildScrollView(
-                physics: const AlwaysScrollableScrollPhysics(),
-                padding: const EdgeInsets.all(16),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    _buildGreetingSection(),
-                    const SizedBox(height: 20),
-                    _buildStatsGrid(context, data),
-                    if (data.revenueTrend.isNotEmpty || data.expenseTrend.isNotEmpty) ...[
-                      const SizedBox(height: 20),
-                      if (ResponsiveLayout.isDesktop(context) || ResponsiveLayout.isTablet(context))
-                        Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Expanded(flex: 5, child: _buildRevenueExpenseChart(data)),
-                            const SizedBox(width: 20),
-                            Expanded(flex: 5, child: _buildSalesTrendChart(data)),
-                          ],
-                        )
-                      else
-                        Column(
-                          children: [
-                            _buildRevenueExpenseChart(data),
-                            const SizedBox(height: 20),
-                            _buildSalesTrendChart(data),
-                          ],
-                        ),
-                    ],
-                    const SizedBox(height: 20),
-                    if (ResponsiveLayout.isDesktop(context) || ResponsiveLayout.isTablet(context))
-                      Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Expanded(flex: 4, child: _buildStockStatusCard(data)),
-                          const SizedBox(width: 20),
-                          Expanded(flex: 6, child: _buildRecentActivitiesCard(data)),
-                        ],
-                      )
-                    else
-                      Column(
-                        children: [
-                          _buildStockStatusCard(data),
-                          const SizedBox(height: 20),
-                          _buildRecentActivitiesCard(data),
-                        ],
-                      ),
-                    const SizedBox(height: 20),
-                    _buildTopProductsCard(context, data),
-                    const SizedBox(height: 20),
-                    _buildQuickActionsCard(context),
-                  ],
-                ),
-              ),
-            );
-          }
+              if (state is HomeLoaded) {
+                return _buildDashboard(state.data);
+              }
 
-          return Center(child: Text(AppLocalizations.of(context).noDataAvailable));
-        },
+              return Center(
+                child: Text(AppLocalizations.of(context).noDataAvailable),
+              );
+            },
+          ),
+        ),
       ),
     );
   }
+
+  Widget _buildDashboard(HomeDashboardData data) {
+    final bool hasTrend =
+        data.revenueTrend.isNotEmpty || data.expenseTrend.isNotEmpty;
+
+    return RefreshIndicator(
+      color: color.primaryColor,
+      onRefresh: () async {
+        context.read<HomeScreenBloc>().add(const LoadHomeDashboard());
+      },
+      child: SingleChildScrollView(
+        physics: const AlwaysScrollableScrollPhysics(),
+        padding: EdgeInsets.fromLTRB(
+          _horizontalPadding,
+          16,
+          _horizontalPadding,
+          // Clear the system gesture inset so the last card is never cut off.
+          24 + MediaQuery.of(context).padding.bottom,
+        ),
+        child: Center(
+          child: ConstrainedBox(
+            // Stops cards stretching into unreadable bands on tablets/desktop.
+            constraints: const BoxConstraints(maxWidth: 1400),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                _buildGreetingSection(),
+                const SizedBox(height: 16),
+                _buildStatsGrid(data),
+                if (hasTrend) ...[
+                  const SizedBox(height: 16),
+                  _buildPair(
+                    first: _buildRevenueExpenseChart(data),
+                    second: _buildSalesTrendChart(data),
+                    firstFlex: 5,
+                    secondFlex: 5,
+                  ),
+                ],
+                const SizedBox(height: 16),
+                _buildPair(
+                  first: _buildStockStatusCard(data),
+                  second: _buildRecentActivitiesCard(data),
+                  firstFlex: 4,
+                  secondFlex: 6,
+                ),
+                const SizedBox(height: 16),
+                _buildTopProductsCard(data),
+                const SizedBox(height: 16),
+                _buildQuickActionsCard(),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  /// Side-by-side on tablet/desktop, stacked on phones.
+  Widget _buildPair({
+    required Widget first,
+    required Widget second,
+    required int firstFlex,
+    required int secondFlex,
+  }) {
+    if (_isWide) {
+      return IntrinsicHeight(
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Expanded(flex: firstFlex, child: first),
+            const SizedBox(width: 16),
+            Expanded(flex: secondFlex, child: second),
+          ],
+        ),
+      );
+    }
+
+    return Column(
+      children: [
+        first,
+        const SizedBox(height: 16),
+        second,
+      ],
+    );
+  }
+
+  // ===========================================================================
+  // ERROR STATE
+  // ===========================================================================
 
   Widget _buildErrorState(String message) {
-    return Center(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(Icons.error_outline, size: 64, color: Colors.grey.shade400),
-          const SizedBox(height: 16),
-          Text(message, style: AppText.BodyText()),
-          const SizedBox(height: 16),
-          ElevatedButton(
-            onPressed: () {
-              context.read<HomeScreenBloc>().add(const LoadHomeDashboard());
-            },
-            child: Text(AppLocalizations.of(context).retry),
+    // Scrollable so a long backend message can never overflow a short screen.
+    return LayoutBuilder(
+      builder: (context, constraints) => SingleChildScrollView(
+        padding: const EdgeInsets.all(24),
+        child: ConstrainedBox(
+          constraints: BoxConstraints(minHeight: constraints.maxHeight - 48),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(Icons.cloud_off_rounded, size: 56, color: Colors.grey.shade400),
+              const SizedBox(height: 16),
+              Text(
+                message,
+                textAlign: TextAlign.center,
+                style: AppText.BodyText().copyWith(color: Colors.grey.shade700),
+              ),
+              const SizedBox(height: 20),
+              ElevatedButton.icon(
+                onPressed: () {
+                  context.read<HomeScreenBloc>().add(const LoadHomeDashboard());
+                },
+                icon: const Icon(Icons.refresh_rounded, size: 18),
+                label: Text(AppLocalizations.of(context).retry),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: color.primaryColor,
+                  foregroundColor: Colors.white,
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                ),
+              ),
+            ],
           ),
-        ],
+        ),
       ),
     );
   }
+
+  // ===========================================================================
+  // GREETING
+  // ===========================================================================
 
   Widget _buildGreetingSection() {
     return Container(
-      padding: const EdgeInsets.all(20),
+      padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
         gradient: LinearGradient(
-          colors: [color.primaryColor, color.primaryColor.withOpacity(0.8)],
+          colors: [color.primaryColor, color.primaryColor.withOpacity(0.78)],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(16),
       ),
       child: Row(
         children: [
           Container(
-            padding: const EdgeInsets.all(12),
+            padding: const EdgeInsets.all(11),
             decoration: BoxDecoration(
-              color: Colors.white.withOpacity(0.2),
-              borderRadius: BorderRadius.circular(16),
+              color: Colors.white.withOpacity(0.18),
+              borderRadius: BorderRadius.circular(14),
             ),
-            child: const Icon(Icons.store_rounded, color: Colors.white, size: 32),
+            child: const Icon(Icons.store_rounded, color: Colors.white, size: 28),
           ),
-          const SizedBox(width: 16),
+          const SizedBox(width: 14),
+          // Expanded + ellipsis: long localized strings (Bangla runs longer
+          // than English here) shrink instead of pushing the date chip out.
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
               children: [
                 Text(
                   "Good ${_getTimeOfDay()}!",
-                  style: const TextStyle(color: Colors.white70, fontSize: 14),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(color: Colors.white70, fontSize: 13),
                 ),
-                const SizedBox(height: 4),
-                Text(AppLocalizations.of(context).businessDashboard,
-                  style: TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.bold),
+                const SizedBox(height: 2),
+                Text(
+                  AppLocalizations.of(context).businessDashboard,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 19,
+                    fontWeight: FontWeight.bold,
+                    height: 1.2,
+                  ),
                 ),
               ],
             ),
           ),
+          const SizedBox(width: 10),
           Container(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
             decoration: BoxDecoration(
-              color: Colors.white.withOpacity(0.2),
+              color: Colors.white.withOpacity(0.18),
               borderRadius: BorderRadius.circular(20),
             ),
             child: Text(
               _getFormattedDate(),
+              maxLines: 1,
               style: const TextStyle(color: Colors.white, fontSize: 12),
             ),
           ),
@@ -210,149 +325,349 @@ class _HomeScreenState extends State<HomeScreen> {
     return "${now.day}/${now.month}/${now.year}";
   }
 
-  Widget _buildStatsGrid(BuildContext context, HomeDashboardData data) {
-    final stats = [
+  // ===========================================================================
+  // STATS GRID
+  // ===========================================================================
+
+  Widget _buildStatsGrid(HomeDashboardData data) {
+    final l10n = AppLocalizations.of(context);
+
+    final stats = <_StatItem>[
       _StatItem(
-        title: AppLocalizations.of(context).todaySSales,
-        value: _formatMoney(data.totalRevenue),
+        title: l10n.todaySSales,
+        value: data.totalRevenue,
         change: "Today",
-        changeColor: Colors.green,
+        changeColor: Colors.green.shade600,
         icon: Icons.trending_up_rounded,
-        color: Colors.green,
+        color: Colors.green.shade600,
       ),
       _StatItem(
-        title: AppLocalizations.of(context).todaySExpenses,
-        value: _formatMoney(data.totalExpenses),
+        title: l10n.todaySExpenses,
+        value: data.totalExpenses,
         change: "Today",
-        changeColor: Colors.red,
+        changeColor: Colors.red.shade600,
         icon: Icons.trending_down_rounded,
-        color: Colors.red,
+        color: Colors.red.shade600,
       ),
       _StatItem(
-        title: AppLocalizations.of(context).todaySProfit,
-        value: _formatMoney(data.todayProfit),
+        title: l10n.todaySProfit,
+        value: data.todayProfit,
         change: "Today",
-        changeColor: data.todayProfit >= 0 ? Colors.green : Colors.red,
+        changeColor:
+            data.todayProfit >= 0 ? Colors.green.shade600 : Colors.red.shade600,
         icon: Icons.account_balance_wallet_rounded,
-        color: Colors.blue,
+        color: Colors.blue.shade600,
       ),
       _StatItem(
-        title: AppLocalizations.of(context).salesOrders,
-        value: data.salesCount.toString(),
-        change: "${data.salesCount} today",
-        changeColor: Colors.grey,
+        title: l10n.salesOrders,
+        value: data.salesCount.toDouble(),
+        change: "Today",
+        changeColor: Colors.blueGrey,
         icon: Icons.shopping_cart_rounded,
-        color: Colors.orange,
+        color: Colors.orange.shade700,
+        isCurrency: false,
       ),
       _StatItem(
-        title: AppLocalizations.of(context).monthlySales,
-        value: _formatMoney(data.monthlySales),
+        title: l10n.monthlySales,
+        value: data.monthlySales,
         change: "This Month",
-        changeColor: Colors.green,
+        changeColor: Colors.green.shade600,
         icon: Icons.auto_graph_rounded,
-        color: Colors.teal,
+        color: Colors.teal.shade600,
       ),
       _StatItem(
-        title: AppLocalizations.of(context).monthlyProfit,
-        value: _formatMoney(data.monthlyProfit),
+        title: l10n.monthlyProfit,
+        value: data.monthlyProfit,
         change: "This Month",
-        changeColor: data.monthlyProfit >= 0 ? Colors.green : Colors.red,
+        changeColor: data.monthlyProfit >= 0
+            ? Colors.green.shade600
+            : Colors.red.shade600,
         icon: Icons.monetization_on_rounded,
-        color: Colors.indigo,
+        color: Colors.indigo.shade500,
       ),
       _StatItem(
-        title: AppLocalizations.of(context).salesDue,
-        value: _formatMoney(data.salesDue),
+        title: l10n.salesDue,
+        value: data.salesDue,
         change: "Outstanding",
-        changeColor: Colors.orange,
+        changeColor: Colors.orange.shade700,
         icon: Icons.pending_actions_rounded,
-        color: Colors.deepOrange,
+        color: Colors.deepOrange.shade400,
       ),
       _StatItem(
-        title: AppLocalizations.of(context).purchaseDue,
-        value: _formatMoney(data.purchaseDue),
+        title: l10n.purchaseDue,
+        value: data.purchaseDue,
         change: "To Pay",
-        changeColor: Colors.red,
+        changeColor: Colors.red.shade600,
         icon: Icons.payment_rounded,
-        color: Colors.redAccent,
+        color: Colors.redAccent.shade200,
       ),
     ];
 
-    int crossAxisCount = 2;
-    if (ResponsiveLayout.isDesktop(context)) {
-      crossAxisCount = 4;
-    } else if (ResponsiveLayout.isTablet(context)) {
-      crossAxisCount = 3;
-    }
+    // A fixed mainAxisExtent instead of childAspectRatio is the core overflow
+    // fix here. With a ratio, card height is derived from the column width, so
+    // a narrow phone yields a short card that its own contents don't fit. This
+    // sizes the card from the content it actually has to hold.
+    //
+    //   padding 26 + icon row 34 + gap 10 + value 24 + gap 3 + title 15  ≈ 112
+    //
+    // ...then scaled by the (clamped) font setting, which is what actually
+    // grows the three text lines.
+    final double cardExtent = 112 + (34 * (_textScale - 1.0));
 
     return GridView.builder(
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
-      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: crossAxisCount,
+      padding: EdgeInsets.zero,
+      // maxCrossAxisExtent adapts the column count to any screen width on its
+      // own: 2 columns on a 320dp phone, 6 on a desktop, no breakpoint table.
+      gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
+        maxCrossAxisExtent: 210,
         crossAxisSpacing: 12,
         mainAxisSpacing: 12,
-        childAspectRatio: 1.2,
+        mainAxisExtent: cardExtent,
       ),
       itemCount: stats.length,
-      itemBuilder: (context, index) {
-        final stat = stats[index];
-        return _buildStatCard(stat);
-      },
+      itemBuilder: (context, index) => _buildStatCard(stats[index]),
     );
   }
 
   Widget _buildStatCard(_StatItem stat) {
+    final String display = stat.isCurrency
+        ? NumberFormatter.compactMoney(stat.value)
+        : NumberFormatter.quantity(stat.value);
+    final String exact = stat.isCurrency
+        ? NumberFormatter.money(stat.value)
+        : NumberFormatter.quantity(stat.value);
+
     return Container(
-      padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.grey.withOpacity(0.08),
-            blurRadius: 10,
-            offset: const Offset(0, 2),
-          ),
-        ],
-      ),
+      padding: const EdgeInsets.all(13),
+      decoration: _cardDecoration,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Container(
-            padding: const EdgeInsets.all(8),
-            decoration: BoxDecoration(
-              color: stat.color.withOpacity(0.1),
-              borderRadius: BorderRadius.circular(12),
-            ),
-            child: Icon(stat.icon, color: stat.color, size: 20),
-          ),
-          const Spacer(),
-          Text(
-            stat.value,
-            style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-          ),
-          const SizedBox(height: 4),
           Row(
             children: [
-              Text(
-                stat.title,
-                style: TextStyle(fontSize: 11, color: Colors.grey.shade500),
-              ),
-              const Spacer(),
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                padding: const EdgeInsets.all(7),
                 decoration: BoxDecoration(
-                  color: stat.changeColor.withOpacity(0.1),
+                  color: stat.color.withOpacity(0.12),
                   borderRadius: BorderRadius.circular(10),
                 ),
-                child: Text(
-                  stat.change,
-                  style: TextStyle(fontSize: 10, color: stat.changeColor, fontWeight: FontWeight.w500),
+                child: Icon(stat.icon, color: stat.color, size: 18),
+              ),
+              const Spacer(),
+              // Flexible + ellipsis so the period chip yields to the icon
+              // rather than overflowing the card on narrow columns.
+              Flexible(
+                child: Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
+                  decoration: BoxDecoration(
+                    color: stat.changeColor.withOpacity(0.10),
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  child: Text(
+                    stat.change,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontSize: 10,
+                      color: stat.changeColor,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
                 ),
               ),
+            ],
+          ),
+          const Spacer(),
+          // Compact text still can't fit every value at every scale, so let it
+          // shrink the last few pixels rather than clip.
+          Tooltip(
+            message: exact,
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: Alignment.centerLeft,
+              child: Text(
+                display,
+                maxLines: 1,
+                style: TextStyle(
+                  fontSize: 19,
+                  fontWeight: FontWeight.bold,
+                  color: color.textPrimaryColor,
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(height: 3),
+          Text(
+            stat.title,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(fontSize: 11.5, color: Colors.grey.shade600),
+          ),
+        ],
+      ),
+    );
+  }
+
+  // ===========================================================================
+  // CHARTS
+  // ===========================================================================
+
+  Widget _buildCard({required String title, Widget? action, required Widget child}) {
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: _cardDecoration,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Row(
+            children: [
+              // Expanded: card titles are localized and vary a lot in length.
+              Expanded(
+                child: Text(
+                  title,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.bold,
+                    color: color.textPrimaryColor,
+                  ),
+                ),
+              ),
+              if (action != null) action,
+            ],
+          ),
+          const SizedBox(height: 14),
+          child,
+        ],
+      ),
+    );
+  }
+
+  /// fl_chart renders nothing usable when maxY is 0 or non-finite (an all-zero
+  /// day for a new shop), so every axis gets a floor.
+  double _safeMaxY(double raw) {
+    if (!raw.isFinite || raw <= 0) return 100;
+    return raw;
+  }
+
+  Widget _buildRevenueExpenseChart(HomeDashboardData data) {
+    final double peak =
+        data.totalRevenue > data.totalExpenses ? data.totalRevenue : data.totalExpenses;
+    final double maxY = _safeMaxY(peak * 1.2);
+
+    return _buildCard(
+      title: AppLocalizations.of(context).revenueVsExpenses,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          SizedBox(
+            height: _chartHeight,
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                // Bars were a hard-coded 40px, which crowds a 320dp phone and
+                // looks lost on a desktop. Scale to the space available.
+                final double barWidth =
+                    (constraints.maxWidth / 8).clamp(18.0, 46.0);
+
+                return BarChart(
+                  BarChartData(
+                    alignment: BarChartAlignment.spaceAround,
+                    maxY: maxY,
+                    minY: 0,
+                    barTouchData: BarTouchData(enabled: true),
+                    gridData: FlGridData(
+                      show: true,
+                      drawVerticalLine: false,
+                      horizontalInterval: maxY / 4,
+                      getDrawingHorizontalLine: (value) => FlLine(
+                        color: Colors.grey.withOpacity(0.12),
+                        strokeWidth: 1,
+                      ),
+                    ),
+                    titlesData: FlTitlesData(
+                      leftTitles: AxisTitles(
+                        sideTitles: SideTitles(
+                          showTitles: true,
+                          // An interval keeps the axis from stacking a dozen
+                          // labels on top of each other on short charts.
+                          interval: maxY / 4,
+                          reservedSize: 46,
+                          getTitlesWidget: _leftAxisLabel,
+                        ),
+                      ),
+                      bottomTitles: AxisTitles(
+                        sideTitles: SideTitles(
+                          showTitles: true,
+                          reservedSize: 28,
+                          getTitlesWidget: (value, meta) {
+                            const titles = ['Revenue', 'Expenses'];
+                            final i = value.toInt();
+                            if (i < 0 || i >= titles.length) {
+                              return const SizedBox.shrink();
+                            }
+                            return Padding(
+                              padding: const EdgeInsets.only(top: 6),
+                              child: Text(
+                                titles[i],
+                                style: TextStyle(
+                                  fontSize: 11,
+                                  color: Colors.grey.shade700,
+                                ),
+                              ),
+                            );
+                          },
+                        ),
+                      ),
+                      rightTitles:
+                          const AxisTitles(sideTitles: SideTitles(showTitles: false)),
+                      topTitles:
+                          const AxisTitles(sideTitles: SideTitles(showTitles: false)),
+                    ),
+                    borderData: FlBorderData(show: false),
+                    barGroups: [
+                      BarChartGroupData(
+                        x: 0,
+                        barRods: [
+                          BarChartRodData(
+                            toY: data.totalRevenue.isFinite ? data.totalRevenue : 0,
+                            color: Colors.green.shade500,
+                            width: barWidth,
+                            borderRadius: BorderRadius.circular(6),
+                          ),
+                        ],
+                      ),
+                      BarChartGroupData(
+                        x: 1,
+                        barRods: [
+                          BarChartRodData(
+                            toY: data.totalExpenses.isFinite ? data.totalExpenses : 0,
+                            color: Colors.red.shade400,
+                            width: barWidth,
+                            borderRadius: BorderRadius.circular(6),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                );
+              },
+            ),
+          ),
+          const SizedBox(height: 12),
+          // Wrap, not Row: two legend chips plus a large font setting will not
+          // fit a 320dp card in one line.
+          Wrap(
+            alignment: WrapAlignment.center,
+            spacing: 20,
+            runSpacing: 8,
+            children: [
+              _buildLegendDot(Colors.green.shade500, "Revenue"),
+              _buildLegendDot(Colors.red.shade400, "Expenses"),
             ],
           ),
         ],
@@ -360,587 +675,644 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  Widget _buildRevenueExpenseChart(HomeDashboardData data) {
-    final maxY = (data.totalRevenue > data.totalExpenses ? data.totalRevenue : data.totalExpenses) * 1.2;
-
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(20),
-        boxShadow: [
-          BoxShadow(color: Colors.grey.withOpacity(0.08), blurRadius: 10, offset: const Offset(0, 2)),
-        ],
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(AppLocalizations.of(context).revenueVsExpenses, style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
-          const SizedBox(height: 16),
-          SizedBox(
-            height: 220,
-            child: BarChart(
-              BarChartData(
-                alignment: BarChartAlignment.spaceAround,
-                maxY: maxY,
-                titlesData: FlTitlesData(
-                  leftTitles: AxisTitles(
-                    sideTitles: SideTitles(
-                      showTitles: true,
-                      getTitlesWidget: (value, meta) {
-                        return Text(
-                          _formatNumber(value),
-                          style: const TextStyle(fontSize: 10),
-                        );
-                      },
-                      reservedSize: 40,
-                    ),
-                  ),
-                  bottomTitles: AxisTitles(
-                    sideTitles: SideTitles(
-                      showTitles: true,
-                      getTitlesWidget: (value, meta) {
-                        const titles = ['Revenue', 'Expenses'];
-                        if (value.toInt() < titles.length) {
-                          return Text(titles[value.toInt()], style: const TextStyle(fontSize: 12));
-                        }
-                        return const Text('');
-                      },
-                      reservedSize: 30,
-                    ),
-                  ),
-                  rightTitles: AxisTitles(sideTitles: SideTitles(showTitles: false)),
-                  topTitles: AxisTitles(sideTitles: SideTitles(showTitles: false)),
-                ),
-                borderData: FlBorderData(show: false),
-                barGroups: [
-                  BarChartGroupData(
-                    x: 0,
-                    barRods: [
-                      BarChartRodData(
-                        toY: data.totalRevenue,
-                        color: Colors.green,
-                        width: 40,
-                        borderRadius: BorderRadius.circular(6),
-                      ),
-                    ],
-                  ),
-                  BarChartGroupData(
-                    x: 1,
-                    barRods: [
-                      BarChartRodData(
-                        toY: data.totalExpenses,
-                        color: Colors.red,
-                        width: 40,
-                        borderRadius: BorderRadius.circular(6),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-            ),
-          ),
-          const SizedBox(height: 12),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              _buildLegendDot(Colors.green, "Revenue"),
-              const SizedBox(width: 24),
-              _buildLegendDot(Colors.red, "Expenses"),
-            ],
-          ),
-        ],
+  Widget _leftAxisLabel(double value, TitleMeta meta) {
+    if (value == meta.max) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.only(right: 6),
+      child: Text(
+        // Compact labels are what let reservedSize stay small: a raw
+        // "1284500" needs ~60px at 10sp and spills into the plot area.
+        NumberFormatter.compact(value),
+        textAlign: TextAlign.right,
+        maxLines: 1,
+        style: TextStyle(fontSize: 10, color: Colors.grey.shade600),
       ),
     );
   }
 
   Widget _buildSalesTrendChart(HomeDashboardData data) {
-    final spots = <FlSpot>[];
-    for (int i = 0; i < data.revenueTrend.length; i++) {
-      spots.add(FlSpot(i.toDouble(), data.revenueTrend[i]));
-    }
+    final trend = data.revenueTrend;
 
-    final maxY = data.revenueTrend.isEmpty
-        ? 100.0
-        : data.revenueTrend.reduce((a, b) => a > b ? a : b) * 1.2;
-
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(20),
-        boxShadow: [
-          BoxShadow(color: Colors.grey.withOpacity(0.08), blurRadius: 10, offset: const Offset(0, 2)),
-        ],
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(AppLocalizations.of(context).salesTrendLast7Days, style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
-          const SizedBox(height: 16),
-          SizedBox(
-            height: 220,
-            child: LineChart(
-              LineChartData(
-                gridData: FlGridData(show: true),
-                maxY: maxY,
-                titlesData: FlTitlesData(
-                  leftTitles: AxisTitles(
-                    sideTitles: SideTitles(
-                      showTitles: true,
-                      getTitlesWidget: (value, meta) {
-                        return Text(
-                          _formatNumber(value),
-                          style: const TextStyle(fontSize: 10),
-                        );
-                      },
-                      reservedSize: 45,
-                    ),
-                  ),
-                  bottomTitles: AxisTitles(
-                    sideTitles: SideTitles(
-                      showTitles: true,
-                      getTitlesWidget: (value, meta) {
-                        const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-                        if (value.toInt() >= 0 && value.toInt() < days.length) {
-                          return Text(days[value.toInt()], style: const TextStyle(fontSize: 11));
-                        }
-                        return const Text('');
-                      },
-                      reservedSize: 30,
-                    ),
-                  ),
-                  rightTitles: AxisTitles(sideTitles: SideTitles(showTitles: false)),
-                  topTitles: AxisTitles(sideTitles: SideTitles(showTitles: false)),
-                ),
-                borderData: FlBorderData(show: false),
-                lineBarsData: [
-                  LineChartBarData(
-                    spots: spots,
-                    isCurved: true,
-                    color: Colors.blue,
-                    barWidth: 3,
-                    dotData: FlDotData(show: true),
-                    belowBarData: BarAreaData(
-                      show: true,
-                      color: Colors.blue.withOpacity(0.1),
-                    ),
-                  ),
-                ],
-                lineTouchData: LineTouchData(enabled: true),
-              ),
+    if (trend.isEmpty) {
+      return _buildCard(
+        title: AppLocalizations.of(context).salesTrendLast7Days,
+        child: SizedBox(
+          height: _chartHeight,
+          child: Center(
+            child: Text(
+              AppLocalizations.of(context).noDataAvailable,
+              style: TextStyle(color: Colors.grey.shade500, fontSize: 13),
             ),
           ),
-        ],
+        ),
+      );
+    }
+
+    final spots = <FlSpot>[
+      for (int i = 0; i < trend.length; i++)
+        FlSpot(i.toDouble(), trend[i].isFinite ? trend[i] : 0),
+    ];
+
+    final double peak = trend.where((v) => v.isFinite).fold<double>(
+          0,
+          (max, v) => v > max ? v : max,
+        );
+    final double maxY = _safeMaxY(peak * 1.2);
+
+    return _buildCard(
+      title: AppLocalizations.of(context).salesTrendLast7Days,
+      child: SizedBox(
+        height: _chartHeight,
+        child: LineChart(
+          LineChartData(
+            minX: 0,
+            maxX: (trend.length - 1).toDouble(),
+            minY: 0,
+            maxY: maxY,
+            gridData: FlGridData(
+              show: true,
+              drawVerticalLine: false,
+              horizontalInterval: maxY / 4,
+              getDrawingHorizontalLine: (value) => FlLine(
+                color: Colors.grey.withOpacity(0.12),
+                strokeWidth: 1,
+              ),
+            ),
+            titlesData: FlTitlesData(
+              leftTitles: AxisTitles(
+                sideTitles: SideTitles(
+                  showTitles: true,
+                  interval: maxY / 4,
+                  reservedSize: 46,
+                  getTitlesWidget: _leftAxisLabel,
+                ),
+              ),
+              bottomTitles: AxisTitles(
+                sideTitles: SideTitles(
+                  showTitles: true,
+                  interval: 1,
+                  reservedSize: 28,
+                  getTitlesWidget: (value, meta) {
+                    final i = value.toInt();
+                    if (i < 0 || i >= trend.length || i != value) {
+                      return const SizedBox.shrink();
+                    }
+                    return Padding(
+                      padding: const EdgeInsets.only(top: 6),
+                      child: Text(
+                        _trendDayLabel(i, trend.length),
+                        style: TextStyle(fontSize: 10, color: Colors.grey.shade700),
+                      ),
+                    );
+                  },
+                ),
+              ),
+              rightTitles:
+                  const AxisTitles(sideTitles: SideTitles(showTitles: false)),
+              topTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
+            ),
+            borderData: FlBorderData(show: false),
+            lineBarsData: [
+              LineChartBarData(
+                spots: spots,
+                isCurved: true,
+                curveSmoothness: 0.25,
+                preventCurveOverShooting: true,
+                color: color.primaryColor,
+                barWidth: 3,
+                dotData: FlDotData(show: trend.length <= 10),
+                belowBarData: BarAreaData(
+                  show: true,
+                  color: color.primaryColor.withOpacity(0.10),
+                ),
+              ),
+            ],
+            lineTouchData: const LineTouchData(enabled: true),
+          ),
+        ),
       ),
     );
   }
 
-  Widget _buildLegendDot(Color color, String label) {
+  /// Labels the trend axis relative to today. The previous version indexed a
+  /// fixed `['Mon', 'Tue', ...]` list, so position 0 always read "Mon"
+  /// regardless of what day the series actually started on.
+  String _trendDayLabel(int index, int length) {
+    const names = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+    final day = DateTime.now().subtract(Duration(days: length - 1 - index));
+    return names[day.weekday - 1];
+  }
+
+  Widget _buildLegendDot(Color dotColor, String label) {
     return Row(
+      mainAxisSize: MainAxisSize.min,
       children: [
-        Container(width: 12, height: 12, decoration: BoxDecoration(color: color, shape: BoxShape.circle)),
-        const SizedBox(width: 4),
-        Text(label, style: const TextStyle(fontSize: 11)),
+        Container(
+          width: 10,
+          height: 10,
+          decoration: BoxDecoration(color: dotColor, shape: BoxShape.circle),
+        ),
+        const SizedBox(width: 6),
+        Text(label, style: TextStyle(fontSize: 11.5, color: Colors.grey.shade700)),
       ],
     );
   }
+
+  // ===========================================================================
+  // STOCK STATUS
+  // ===========================================================================
 
   Widget _buildStockStatusCard(HomeDashboardData data) {
-    final totalProducts = data.inStockCount + data.lowStockCount + data.outOfStockCount;
-    final inStockPercentage = totalProducts > 0 ? (data.inStockCount / totalProducts) * 100 : 0.0;
-    final lowStockPercentage = totalProducts > 0 ? (data.lowStockCount / totalProducts) * 100 : 0.0;
-    final outOfStockPercentage = totalProducts > 0 ? (data.outOfStockCount / totalProducts) * 100 : 0.0;
+    final total = data.inStockCount + data.lowStockCount + data.outOfStockCount;
 
-    final sections = <PieChartSectionData>[];
+    double pct(int count) => total > 0 ? (count / total) * 100 : 0.0;
 
-    if (inStockPercentage > 0) {
-      sections.add(
-        PieChartSectionData(
-          value: inStockPercentage,
-          title: "${inStockPercentage.toStringAsFixed(0)}%",
-          color: Colors.green,
-          radius: 70,
-          titleStyle: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Colors.white),
-        ),
-      );
-    }
+    final slices = <_StockSlice>[
+      _StockSlice("In Stock", data.inStockCount, pct(data.inStockCount),
+          Colors.green.shade500),
+      _StockSlice("Low Stock", data.lowStockCount, pct(data.lowStockCount),
+          Colors.orange.shade500),
+      _StockSlice("Out of Stock", data.outOfStockCount,
+          pct(data.outOfStockCount), Colors.red.shade400),
+    ];
 
-    if (lowStockPercentage > 0) {
-      sections.add(
-        PieChartSectionData(
-          value: lowStockPercentage,
-          title: "${lowStockPercentage.toStringAsFixed(0)}%",
-          color: Colors.orange,
-          radius: 70,
-          titleStyle: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Colors.white),
-        ),
-      );
-    }
-
-    if (outOfStockPercentage > 0) {
-      sections.add(
-        PieChartSectionData(
-          value: outOfStockPercentage,
-          title: "${outOfStockPercentage.toStringAsFixed(0)}%",
-          color: Colors.red,
-          radius: 70,
-          titleStyle: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Colors.white),
-        ),
-      );
-    }
-
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(20),
-        boxShadow: [
-          BoxShadow(color: Colors.grey.withOpacity(0.08), blurRadius: 10, offset: const Offset(0, 2)),
-        ],
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(AppLocalizations.of(context).inventoryStatus, style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
-          const SizedBox(height: 16),
-          SizedBox(
-            height: 180,
-            child: PieChart(
-              PieChartData(
-                sections: sections,
-                sectionsSpace: 2,
-                centerSpaceRadius: 40,
-                startDegreeOffset: -90,
-              ),
+    final sections = slices
+        .where((s) => s.percentage > 0)
+        .map(
+          (s) => PieChartSectionData(
+            value: s.percentage,
+            // Below ~8% the label doesn't fit inside the arc.
+            title: s.percentage >= 8 ? "${s.percentage.toStringAsFixed(0)}%" : "",
+            color: s.color,
+            radius: 58,
+            titleStyle: const TextStyle(
+              fontSize: 12,
+              fontWeight: FontWeight.bold,
+              color: Colors.white,
             ),
           ),
-          const SizedBox(height: 16),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-            children: [
-              _buildPieLegend(Colors.green, "In Stock", data.inStockCount),
-              _buildPieLegend(Colors.orange, "Low Stock", data.lowStockCount),
-              _buildPieLegend(Colors.red, "Out of Stock", data.outOfStockCount),
-            ],
+        )
+        .toList();
+
+    return _buildCard(
+      title: AppLocalizations.of(context).inventoryStatus,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          SizedBox(
+            height: 180,
+            child: sections.isEmpty
+                ? Center(
+                    child: Text(
+                      AppLocalizations.of(context).noDataAvailable,
+                      style: TextStyle(color: Colors.grey.shade500, fontSize: 13),
+                    ),
+                  )
+                : Stack(
+                    alignment: Alignment.center,
+                    children: [
+                      PieChart(
+                        PieChartData(
+                          sections: sections,
+                          sectionsSpace: 2,
+                          centerSpaceRadius: 44,
+                          startDegreeOffset: -90,
+                        ),
+                      ),
+                      // Total in the donut hole — reads better than a bare ring
+                      // and uses space that was previously empty.
+                      Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            NumberFormatter.quantity(total),
+                            style: TextStyle(
+                              fontSize: 20,
+                              fontWeight: FontWeight.bold,
+                              color: color.textPrimaryColor,
+                            ),
+                          ),
+                          Text(
+                            AppLocalizations.of(context).products,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              fontSize: 10,
+                              color: Colors.grey.shade600,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+          ),
+          const SizedBox(height: 14),
+          // Was a Row with spaceEvenly and three unconstrained labels — the
+          // single worst overflow on this screen. Wrap reflows instead.
+          Wrap(
+            alignment: WrapAlignment.center,
+            spacing: 16,
+            runSpacing: 8,
+            children: slices
+                .map((s) => _buildPieLegend(s.color, s.label, s.count))
+                .toList(),
           ),
         ],
       ),
     );
   }
 
-  Widget _buildPieLegend(Color color, String label, int count) {
+  Widget _buildPieLegend(Color dotColor, String label, int count) {
     return Row(
+      mainAxisSize: MainAxisSize.min,
       children: [
-        Container(width: 10, height: 10, decoration: BoxDecoration(color: color, shape: BoxShape.circle)),
+        Container(
+          width: 9,
+          height: 9,
+          decoration: BoxDecoration(color: dotColor, shape: BoxShape.circle),
+        ),
         const SizedBox(width: 6),
-        Text("$label: $count", style: TextStyle(fontSize: 11, color: Colors.grey.shade700)),
+        Text(
+          "$label: $count",
+          style: TextStyle(fontSize: 11.5, color: Colors.grey.shade700),
+        ),
       ],
     );
   }
 
+  // ===========================================================================
+  // RECENT ACTIVITY
+  // ===========================================================================
+
   Widget _buildRecentActivitiesCard(HomeDashboardData data) {
-    final allActivities = <Map<String, dynamic>>[];
+    final activities = <_Activity>[
+      for (final sale in data.recentSales)
+        _Activity(
+          isSale: true,
+          title: (sale.customerName as String?) ?? "Customer",
+          amount: _toDouble(sale.totalAmount),
+        ),
+      for (final purchase in data.recentPurchases)
+        _Activity(
+          isSale: false,
+          title: (purchase.supplierName as String?) ?? "Supplier",
+          amount: _toDouble(purchase.totalAmount),
+        ),
+    ]..sort((a, b) => b.amount.compareTo(a.amount));
 
-    for (final sale in data.recentSales) {
-      allActivities.add({
-        'type': 'sale',
-        'title': sale.customerName ?? "Customer",
-        'amount': sale.totalAmount,
-        'time': 'Just now',
-      });
-    }
+    final recent = activities.take(5).toList();
 
-    for (final purchase in data.recentPurchases) {
-      allActivities.add({
-        'type': 'purchase',
-        'title': purchase.supplierName ?? "Supplier",
-        'amount': purchase.totalAmount,
-        'time': 'Just now',
-      });
-    }
-
-    allActivities.sort((a, b) => b['amount'].compareTo(a['amount']));
-    final recentActivities = allActivities.take(5).toList();
-
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(20),
-        boxShadow: [
-          BoxShadow(color: Colors.grey.withOpacity(0.08), blurRadius: 10, offset: const Offset(0, 2)),
-        ],
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(AppLocalizations.of(context).recentActivity, style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
-              TextButton(
-                onPressed: () {},
-                child: Text(AppLocalizations.of(context).viewAll, style: TextStyle(fontSize: 12)),
+    return _buildCard(
+      title: AppLocalizations.of(context).recentActivity,
+      child: recent.isEmpty
+          ? Padding(
+              padding: const EdgeInsets.symmetric(vertical: 28),
+              child: Center(
+                child: Text(
+                  AppLocalizations.of(context).noRecentActivity,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(color: Colors.grey.shade500, fontSize: 13),
+                ),
               ),
-            ],
-          ),
-          const SizedBox(height: 12),
-          if (recentActivities.isEmpty)
-            Center(child: Text(AppLocalizations.of(context).noRecentActivity))
-          else
-            ...recentActivities.map((activity) => _buildActivityItem(activity)),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildActivityItem(Map<String, dynamic> activity) {
-    final isSale = activity['type'] == 'sale';
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 12),
-      child: Row(
-        children: [
-          Container(
-            padding: const EdgeInsets.all(8),
-            decoration: BoxDecoration(
-              color: isSale ? Colors.green.withOpacity(0.1) : Colors.blue.withOpacity(0.1),
-              borderRadius: BorderRadius.circular(12),
-            ),
-            child: Icon(
-              isSale ? Icons.sell_rounded : Icons.shopping_cart_rounded,
-              color: isSale ? Colors.green : Colors.blue,
-              size: 18,
-            ),
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+            )
+          : Column(
+              mainAxisSize: MainAxisSize.min,
               children: [
-                Text(
-                  activity['title'],
-                  style: const TextStyle(fontWeight: FontWeight.w500, fontSize: 13),
-                ),
-                Text(
-                  isSale ? "Sale completed" : "Purchase made",
-                  style: TextStyle(fontSize: 11, color: Colors.grey.shade500),
-                ),
+                for (int i = 0; i < recent.length; i++) ...[
+                  if (i > 0) const SizedBox(height: 14),
+                  _buildActivityItem(recent[i]),
+                ],
               ],
             ),
-          ),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.end,
-            children: [
-              Text(
-                _formatMoney(activity['amount']),
-                style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
-              ),
-              Text(
-                activity['time'],
-                style: TextStyle(fontSize: 10, color: Colors.grey.shade500),
-              ),
-            ],
-          ),
-        ],
-      ),
     );
   }
 
-  Widget _buildTopProductsCard(BuildContext context, HomeDashboardData data) {
+  double _toDouble(dynamic value) {
+    if (value is num) return value.toDouble();
+    return double.tryParse('$value') ?? 0;
+  }
+
+  Widget _buildActivityItem(_Activity activity) {
+    final accent = activity.isSale ? Colors.green.shade600 : Colors.blue.shade600;
+
+    return Row(
+      children: [
+        Container(
+          padding: const EdgeInsets.all(8),
+          decoration: BoxDecoration(
+            color: accent.withOpacity(0.10),
+            borderRadius: BorderRadius.circular(10),
+          ),
+          child: Icon(
+            activity.isSale ? Icons.sell_rounded : Icons.shopping_cart_rounded,
+            color: accent,
+            size: 17,
+          ),
+        ),
+        const SizedBox(width: 12),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                activity.title,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontWeight: FontWeight.w600,
+                  fontSize: 13,
+                  color: color.textPrimaryColor,
+                ),
+              ),
+              const SizedBox(height: 1),
+              Text(
+                activity.isSale ? "Sale completed" : "Purchase made",
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(fontSize: 11, color: Colors.grey.shade500),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(width: 8),
+        // The amount column was unconstrained: a seven-figure sale pushed the
+        // row past the card edge. Cap it and let the text shrink to fit.
+        ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 120),
+          child: Tooltip(
+            message: NumberFormatter.money(activity.amount),
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: Alignment.centerRight,
+              child: Text(
+                NumberFormatter.compactMoney(activity.amount),
+                maxLines: 1,
+                style: TextStyle(
+                  fontWeight: FontWeight.bold,
+                  fontSize: 13,
+                  color: accent,
+                ),
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  // ===========================================================================
+  // TOP PRODUCTS
+  // ===========================================================================
+
+  Widget _buildTopProductsCard(HomeDashboardData data) {
     final products = data.topProducts.take(5).toList();
 
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(20),
-        boxShadow: [
-          BoxShadow(color: Colors.grey.withOpacity(0.08), blurRadius: 10, offset: const Offset(0, 2)),
-        ],
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(AppLocalizations.of(context).topProducts, style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
-          const SizedBox(height: 12),
-          if (products.isEmpty)
-            Center(child: Text(AppLocalizations.of(context).noProductsFound2))
-          else if (ResponsiveLayout.isDesktop(context) || ResponsiveLayout.isTablet(context))
-            GridView.builder(
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: ResponsiveLayout.isDesktop(context) ? 2 : 1,
-                childAspectRatio: 5,
-                crossAxisSpacing: 16,
-                mainAxisSpacing: 8,
+    return _buildCard(
+      title: AppLocalizations.of(context).topProducts,
+      child: products.isEmpty
+          ? Padding(
+              padding: const EdgeInsets.symmetric(vertical: 28),
+              child: Center(
+                child: Text(
+                  AppLocalizations.of(context).noProductsFound2,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(color: Colors.grey.shade500, fontSize: 13),
+                ),
               ),
-              itemCount: products.length,
-              itemBuilder: (context, index) => _buildProductItem(index + 1, products[index]),
             )
-          else
-            ...List.generate(products.length, (index) {
-              return _buildProductItem(index + 1, products[index]);
-            }),
-        ],
-      ),
+          : LayoutBuilder(
+              builder: (context, constraints) {
+                // Two columns only when each still gets a usable width. The old
+                // code keyed this off screen size and gave tablets a
+                // childAspectRatio of 5, which squeezed the rows flat.
+                final bool twoColumns = constraints.maxWidth >= 720;
+                final double itemWidth = twoColumns
+                    ? (constraints.maxWidth - 16) / 2
+                    : constraints.maxWidth;
+
+                return Wrap(
+                  spacing: 16,
+                  runSpacing: 14,
+                  children: [
+                    for (int i = 0; i < products.length; i++)
+                      SizedBox(
+                        width: itemWidth,
+                        child: _buildProductItem(i + 1, products[i]),
+                      ),
+                  ],
+                );
+              },
+            ),
     );
   }
 
   Widget _buildProductItem(int rank, dynamic product) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 12),
-      child: Row(
-        children: [
-          Container(
-            width: 28,
-            height: 28,
-            decoration: BoxDecoration(
-              color: rank <= 3 ? Colors.amber.shade100 : Colors.grey.shade200,
-              borderRadius: BorderRadius.circular(14),
-            ),
-            child: Center(
-              child: Text(
-                rank.toString(),
-                style: TextStyle(
-                  fontWeight: FontWeight.bold,
-                  color: rank <= 3 ? Colors.amber.shade800 : Colors.grey.shade600,
-                ),
+    final bool isTop = rank <= 3;
+    final double sold = _toDouble(product.quantitySold);
+
+    return Row(
+      children: [
+        Container(
+          width: 26,
+          height: 26,
+          decoration: BoxDecoration(
+            color: isTop ? Colors.amber.shade100 : Colors.grey.shade200,
+            borderRadius: BorderRadius.circular(8),
+          ),
+          child: Center(
+            child: Text(
+              rank.toString(),
+              style: TextStyle(
+                fontSize: 12,
+                fontWeight: FontWeight.bold,
+                color: isTop ? Colors.amber.shade800 : Colors.grey.shade600,
               ),
             ),
           ),
-          const SizedBox(width: 12),
-          Container(
-            padding: const EdgeInsets.all(8),
-            decoration: BoxDecoration(
-              color: Colors.grey.shade100,
-              borderRadius: BorderRadius.circular(12),
-            ),
-            child: const Icon(Icons.inventory_2_rounded, size: 20, color: Colors.grey),
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  product.productName ?? "Unknown Product",
-                  style: const TextStyle(fontWeight: FontWeight.w500, fontSize: 13),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
+        ),
+        const SizedBox(width: 12),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                (product.productName as String?) ?? "Unknown Product",
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontWeight: FontWeight.w600,
+                  fontSize: 13,
+                  color: color.textPrimaryColor,
                 ),
-                Text(
-                  "Sold: ${product.quantitySold} units",
-                  style: TextStyle(fontSize: 11, color: Colors.grey.shade500),
-                ),
-              ],
+              ),
+              const SizedBox(height: 1),
+              Text(
+                "Sold: ${NumberFormatter.quantity(sold)} units",
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(fontSize: 11, color: Colors.grey.shade500),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(width: 8),
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
+          decoration: BoxDecoration(
+            color: Colors.green.withOpacity(0.10),
+            borderRadius: BorderRadius.circular(8),
+          ),
+          child: Text(
+            NumberFormatter.compact(sold),
+            maxLines: 1,
+            style: TextStyle(
+              fontSize: 12,
+              fontWeight: FontWeight.bold,
+              color: Colors.green.shade700,
             ),
           ),
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-            decoration: BoxDecoration(
-              color: Colors.green.withOpacity(0.1),
-              borderRadius: BorderRadius.circular(12),
-            ),
-            child: Text(
-              _formatNumber(product.quantitySold.toDouble()),
-              style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Colors.green),
-            ),
-          ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 
-  Widget _buildQuickActionsCard(BuildContext context) {
-    final actions = [
-      {"title": "New Sale", "icon": Icons.point_of_sale_rounded, "color": Colors.green, "screen": const AddSaleScreen()},
-      {"title": "New Purchase", "icon": Icons.shopping_bag_rounded, "color": Colors.blue, "screen": const AddPurchaseScreen()},
-      {"title": "Add Product", "icon": Icons.inventory_2_rounded, "color": Colors.orange, "screen": const AddProductScreen()},
-      {"title": "Reports", "icon": Icons.bar_chart_rounded, "color": Colors.purple, "screen": const ProfitLossReportScreen()},
+  // ===========================================================================
+  // QUICK ACTIONS
+  // ===========================================================================
+
+  Widget _buildQuickActionsCard() {
+    final actions = <_QuickAction>[
+      _QuickAction("New Sale", Icons.point_of_sale_rounded, Colors.green.shade600,
+          () => const AddSaleScreen()),
+      _QuickAction("New Purchase", Icons.shopping_bag_rounded,
+          Colors.blue.shade600, () => const AddPurchaseScreen()),
+      _QuickAction("Add Product", Icons.inventory_2_rounded,
+          Colors.orange.shade700, () => const AddProductScreen()),
+      _QuickAction("Reports", Icons.bar_chart_rounded, Colors.purple.shade400,
+          () => const ProfitLossReportScreen()),
     ];
 
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         gradient: LinearGradient(
-          colors: [color.primaryColor.withOpacity(0.1), color.primaryColor.withOpacity(0.05)],
+          colors: [
+            color.primaryColor.withOpacity(0.10),
+            color.primaryColor.withOpacity(0.04),
+          ],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: color.primaryColor.withOpacity(0.12)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
         children: [
-          Text(AppLocalizations.of(context).quickActions, style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
-          const SizedBox(height: 12),
-          Wrap(
-            spacing: 12,
-            runSpacing: 12,
-            children: actions.map((action) {
-              return SizedBox(
-                width: ResponsiveLayout.isMobile(context)
-                    ? (MediaQuery.of(context).size.width - 64) / 2
-                    : 150,
-                child: _buildActionButton(
-                  context,
-                  action["title"] as String,
-                  action["icon"] as IconData,
-                  action["color"] as Color,
-                  action["screen"] as Widget,
-                ),
+          Text(
+            AppLocalizations.of(context).quickActions,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(
+              fontSize: 15,
+              fontWeight: FontWeight.bold,
+              color: color.textPrimaryColor,
+            ),
+          ),
+          const SizedBox(height: 14),
+          // The old width was `(screenWidth - 64) / 2`, which ignored the 12px
+          // Wrap spacing: two items were 12px wider than the row, so the Wrap
+          // silently fell back to one button per line. Measure the actual
+          // parent instead of guessing from screen width.
+          LayoutBuilder(
+            builder: (context, constraints) {
+              const double spacing = 12;
+              final int columns =
+                  constraints.maxWidth >= 560 ? 4 : 2;
+              final double itemWidth =
+                  (constraints.maxWidth - spacing * (columns - 1)) / columns;
+
+              return Wrap(
+                spacing: spacing,
+                runSpacing: spacing,
+                children: [
+                  for (final action in actions)
+                    SizedBox(
+                      width: itemWidth,
+                      child: _buildActionButton(action),
+                    ),
+                ],
               );
-            }).toList(),
+            },
           ),
         ],
       ),
     );
   }
 
-  Widget _buildActionButton(BuildContext context, String title, IconData icon, Color iconColor, Widget screen) {
-    return GestureDetector(
-      onTap: () {
-        Navigator.push(context, MaterialPageRoute(builder: (_) => screen)).then((_) {
-          context.read<HomeScreenBloc>().add(const LoadHomeDashboard());
-        });
-      },
-      child: Column(
-        children: [
-          Container(
-            padding: const EdgeInsets.all(12),
-            decoration: BoxDecoration(
-              color: Colors.white,
-              shape: BoxShape.circle,
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.grey.withOpacity(0.1),
-                  blurRadius: 8,
-                  offset: const Offset(0, 2),
+  Widget _buildActionButton(_QuickAction action) {
+    return Material(
+      color: Colors.white,
+      borderRadius: BorderRadius.circular(12),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(12),
+        onTap: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(builder: (_) => action.builder()),
+          ).then((_) {
+            if (!mounted) return;
+            context.read<HomeScreenBloc>().add(const LoadHomeDashboard());
+          });
+        },
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 8),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                padding: const EdgeInsets.all(10),
+                decoration: BoxDecoration(
+                  color: action.color.withOpacity(0.12),
+                  shape: BoxShape.circle,
                 ),
-              ],
-            ),
-            child: Icon(icon, color: iconColor, size: 24),
+                child: Icon(action.icon, color: action.color, size: 22),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                action.title,
+                textAlign: TextAlign.center,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontSize: 11.5,
+                  fontWeight: FontWeight.w600,
+                  color: Colors.grey.shade800,
+                ),
+              ),
+            ],
           ),
-          const SizedBox(height: 6),
-          Text(
-            title,
-            style: TextStyle(fontSize: 11, fontWeight: FontWeight.w500, color: Colors.grey.shade700),
-          ),
-        ],
+        ),
       ),
     );
   }
 }
 
+// =============================================================================
+// VIEW MODELS
+// =============================================================================
+
 class _StatItem {
   final String title;
-  final String value;
+  final double value;
   final String change;
   final Color changeColor;
   final IconData icon;
   final Color color;
+  final bool isCurrency;
 
   _StatItem({
     required this.title,
@@ -949,5 +1321,32 @@ class _StatItem {
     required this.changeColor,
     required this.icon,
     required this.color,
+    this.isCurrency = true,
   });
+}
+
+class _StockSlice {
+  final String label;
+  final int count;
+  final double percentage;
+  final Color color;
+
+  _StockSlice(this.label, this.count, this.percentage, this.color);
+}
+
+class _Activity {
+  final bool isSale;
+  final String title;
+  final double amount;
+
+  _Activity({required this.isSale, required this.title, required this.amount});
+}
+
+class _QuickAction {
+  final String title;
+  final IconData icon;
+  final Color color;
+  final Widget Function() builder;
+
+  _QuickAction(this.title, this.icon, this.color, this.builder);
 }
