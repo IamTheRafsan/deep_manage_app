@@ -1,15 +1,13 @@
-
 import 'package:equatable/equatable.dart';
-import 'package:flutter/cupertino.dart';
 
-abstract class AuthEvent extends Equatable{
+abstract class AuthEvent extends Equatable {
   const AuthEvent();
 
   @override
   List<Object> get props => [];
 }
 
-class LoginEvent extends AuthEvent{
+class LoginEvent extends AuthEvent {
   final String email;
   final String password;
 
@@ -17,6 +15,24 @@ class LoginEvent extends AuthEvent{
 
   @override
   List<Object> get props => [email, password];
+}
+
+/// Creates a new business and signs its owner in.
+class RegisterEvent extends AuthEvent {
+  final String email;
+  final String password;
+  final String displayName;
+  final String businessName;
+
+  const RegisterEvent({
+    required this.email,
+    required this.password,
+    required this.displayName,
+    required this.businessName,
+  });
+
+  @override
+  List<Object> get props => [email, password, displayName, businessName];
 }
 
 class LogoutEvent extends AuthEvent {}

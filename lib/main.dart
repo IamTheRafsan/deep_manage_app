@@ -94,7 +94,6 @@ import 'package:deep_manage_app/View/HomeScreen/HomeScreen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import '../ApiService/AuthApi/AuthApi.dart';
 import '../Bloc/Authentication/AuthBloc.dart';
 import '../View/Authentication/LoginScreen.dart';
 import '../Repository/AuthRepository.dart';
@@ -140,7 +139,6 @@ class MyApp extends StatelessWidget {
 
     final dio = AppSetup.createDio();
 
-    final authApi = AuthApi(dio);
     final roleApi = RoleApi(dio);
     final userApi = UserApi(dio);
     final warehouseApi = WarehouseApi(dio);
@@ -177,7 +175,7 @@ class MyApp extends StatelessWidget {
     final purchaseReturnApi = PurchaseReturnApi(dio);
     final auditLogApi = AuditLogApi(dio);
 
-    final authRepository = AuthRepository(authApi);
+    final authRepository = AuthRepository(dio);
     final roleRepository = RoleRepository(roleApi);
     final userRepository = UserRepository(userApi: userApi);
     final warehouseRepository = WarehouseRepository(warehouseApi: warehouseApi);

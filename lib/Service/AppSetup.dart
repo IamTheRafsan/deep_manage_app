@@ -11,11 +11,11 @@ class AppSetup{
   // Exposed so screens can build absolute URLs (e.g. product images) from
   // relative paths returned by the backend.
   static const String baseUrl =
-      //"http://10.0.2.2:8083";
+      "http://10.0.2.2:8083";
       //"http://192.168.240.1:8083";//waydroid
       //"http://127.0.0.1:8083";//chrome
       //"http://192.168.0.108:8083";//physical phone
-      'http://151.158.159.18:8085';//Vps
+      //'http://151.158.159.18:8085';//Vps
 
   //Dio
   static Dio createDio(){
@@ -33,11 +33,18 @@ class AppSetup{
     dio.interceptors.add(
       InterceptorsWrapper(
         onRequest: (options, handler) async {
-          final prefs = await SharedPreferences.getInstance();
-          final token = prefs.getString('token');
+          // Only fill in the stored session token when the caller has not
+          // supplied its own. Assigning unconditionally overwrites a header the
+          // caller set deliberately with whatever prefs happen to hold, and the
+          // server answers a token it did not expect with a 401 — which the
+          // error handler below escalates into a forced logout.
+          if (!options.headers.containsKey('Authorization')) {
+            final prefs = await SharedPreferences.getInstance();
+            final token = prefs.getString('token');
 
-          if (token != null && token.isNotEmpty) {
-            options.headers['Authorization'] = 'Bearer $token';
+            if (token != null && token.isNotEmpty) {
+              options.headers['Authorization'] = 'Bearer $token';
+            }
           }
 
           print('🌐 Request: ${options.method} ${options.path}');

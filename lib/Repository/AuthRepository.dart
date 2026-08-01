@@ -1,40 +1,110 @@
-import 'package:deep_manage_app/Service/UserPreferences.dart';
+import 'package:dio/dio.dart';
 import 'package:jwt_decoder/jwt_decoder.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import '../ApiService/AuthApi/AuthApi.dart';
+import '../Model/LoginModel/AuthResponse.dart';
 import '../Model/LoginModel/LoginRequest.dart';
+import '../Model/LoginModel/RegisterRequest.dart';
 import '../Model/User/UserModel.dart';
 
 class AuthRepository {
-  final AuthApi authApi;
+  final Dio _dio;
 
-  AuthRepository(this.authApi);
+  AuthRepository(this._dio);
 
-  Future<String> login(String email, String password) async {
+  // ── Login ───────────────────────────────────────────────────────────────────
+
+  /// Calls `POST /auth/login`, which returns a token already scoped to this
+  /// account's business.
+  Future<AuthResponse> login(String email, String password) async {
+    // Drop whatever the last session left behind before asking for a new one.
+    // Signing in as a different person otherwise leaves the previous `tenantId`
+    // and cached profile in prefs, and a failed login would leave the device
+    // looking like the old session was still valid.
+    await logout();
     try {
-      final request = LoginRequest(email: email, password: password);
-      final response = await authApi.login(request);
+      final response = await _dio.post(
+        '/auth/login',
+        data: LoginRequest(email: email, password: password).toJson(),
+      );
+      final authResponse = AuthResponse.fromJson(response.data);
 
-      final jwt = response.token;
-      final user = response.user;
+      if (authResponse.isAuthenticated && authResponse.accessToken != null) {
+        await _saveToken(authResponse.accessToken!);
+        await _saveTenantIdFromToken(authResponse.accessToken!);
+        if (authResponse.user != null) {
+          await saveUserData(authResponse.user!);
+        }
+      }
 
-      await _saveToken(jwt);
-      await _saveUserData(user);
-
-      return jwt;
-    } catch (e) {
-      throw Exception('Login failed: $e');
+      return authResponse;
+    } on DioException catch (e) {
+      throw Exception(_messageFrom(e, 'Login failed'));
     }
   }
+
+  // ── Registration ────────────────────────────────────────────────────────────
+
+  /// Calls `POST /auth/register` to create a new business, then signs in.
+  ///
+  /// The register response carries a usable token but no `user` object, and the
+  /// app needs the profile for the header, the audit trail and the permission
+  /// checks on every screen. Rather than reconstruct half a session from the
+  /// token's claims, this hands straight over to [login], which already stores
+  /// the token, the tenant id and the full profile the same way it does for
+  /// everyone else. One extra round trip, once, in exchange for a signed-up
+  /// owner landing in exactly the state a returning owner does.
+  Future<AuthResponse> register(RegisterRequest request) async {
+    try {
+      await _dio.post('/auth/register', data: request.toJson());
+    } on DioException catch (e) {
+      throw Exception(_messageFrom(e, 'Registration failed'));
+    }
+    return login(request.email, request.password);
+  }
+
+  /// Pulls the human-readable reason out of an error response.
+  ///
+  /// The backend answers in two shapes. `AuthController` returns just
+  /// `{"error": "Registration could not be completed…"}`, while validation and
+  /// business-rule failures arrive as
+  /// `{"status":400,"error":"Bad Request","message":"password: size must be
+  /// between 8 and 100"}`.
+  ///
+  /// `message` is checked first for that reason: in the second shape `error`
+  /// holds the HTTP reason phrase, so reading it first would show the user
+  /// "Bad Request" and throw away the sentence that says what to change.
+  String _messageFrom(DioException e, String fallback) {
+    final data = e.response?.data;
+    if (data is Map) {
+      for (final reason in [data['message'], data['error']]) {
+        if (reason is String && reason.trim().isNotEmpty) return reason.trim();
+      }
+    }
+    return fallback;
+  }
+
+  // ── Token / user persistence ────────────────────────────────────────────────
 
   Future<void> _saveToken(String token) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString('token', token);
   }
 
-  Future<void> _saveUserData(UserModel user) async {
-    final prefs = await SharedPreferences.getInstance();
+  Future<void> _saveTenantIdFromToken(String token) async {
+    try {
+      final decoded = JwtDecoder.decode(token);
+      final tenantId = decoded['tenantId'];
+      if (tenantId != null) {
+        final prefs = await SharedPreferences.getInstance();
+        await prefs.setString('tenantId', tenantId.toString());
+      }
+    } catch (_) {
+      // Non-critical — the token still works without persisting tenantId.
+    }
+  }
 
+  Future<void> saveUserData(UserModel user) async {
+    final prefs = await SharedPreferences.getInstance();
     await prefs.setString('userId', user.userId);
     await prefs.setString('firstName', user.firstName);
     await prefs.setString('lastName', user.lastName);
@@ -49,7 +119,6 @@ class AuthRepository {
 
   Future<UserModel?> getUserData() async {
     final prefs = await SharedPreferences.getInstance();
-
     final userId = prefs.getString('userId');
     if (userId == null) return null;
 
@@ -80,6 +149,7 @@ class AuthRepository {
   Future<void> logout() async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.remove('token');
+    await prefs.remove('tenantId');
     await prefs.remove('userId');
     await prefs.remove('firstName');
     await prefs.remove('lastName');
@@ -95,28 +165,10 @@ class AuthRepository {
   Future<bool> validateToken() async {
     try {
       final token = await getToken();
-
-      if (token == null || token.isEmpty) {
-        print('❌ No token found');
-        return false;
-      }
-
-      // Check if token is expired
-      if (JwtDecoder.isExpired(token)) {
-        print('❌ Token expired');
-        return false;
-      }
-
-      print('✅ Token is valid (not expired)');
-
-      // Optional: Get token info
-      final expiryDate = JwtDecoder.getExpirationDate(token);
-      final timeLeft = expiryDate.difference(DateTime.now());
-      print('⏰ Token expires in: ${timeLeft.inHours}h ${timeLeft.inMinutes.remainder(60)}m');
-
+      if (token == null || token.isEmpty) return false;
+      if (JwtDecoder.isExpired(token)) return false;
       return true;
     } catch (e) {
-      print('❌ Token validation error: $e');
       return false;
     }
   }

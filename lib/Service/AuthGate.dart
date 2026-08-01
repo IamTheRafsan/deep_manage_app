@@ -4,12 +4,23 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../Bloc/Authentication/AuthBloc.dart';
 import '../Bloc/Authentication/AuthState.dart';
+import '../Bloc/Navigation/NavigationBloc.dart';
+import '../Bloc/Navigation/NavigationEvent.dart';
 import '../Component/NavigationBar/CustomBottomNavigationBar.dart';
 import '../Component/SnackBar/WarningSnackBar.dart';
 import '../View/Authentication/LoginScreen.dart';
 
-class AuthGate extends StatelessWidget {
+class AuthGate extends StatefulWidget {
   const AuthGate({super.key});
+
+  @override
+  State<AuthGate> createState() => _AuthGateState();
+}
+
+class _AuthGateState extends State<AuthGate> {
+  /// Replaced on each sign-in so the main tree re-mounts, discarding anything
+  /// the previous session cached.
+  Key _contentKey = UniqueKey();
 
   @override
   Widget build(BuildContext context) {
@@ -29,6 +40,15 @@ class AuthGate extends StatelessWidget {
           // Also covers logouts triggered by the 401 interceptor from any screen.
           Navigator.of(context).popUntil((route) => route.isFirst);
         }
+
+        if (state is AuthSuccess) {
+          // A different person may have just signed in on this device. Reset the
+          // nav to Home and force the tree to rebuild rather than letting the
+          // previous session's screens and cached lists show through.
+          Navigator.of(context).popUntil((route) => route.isFirst);
+          context.read<NavigationBloc>().add(NavigationTabChanged(0));
+          setState(() => _contentKey = UniqueKey());
+        }
       },
       child: BlocBuilder<AuthBloc, AuthState>(
         builder: (context, state) {
@@ -37,7 +57,7 @@ class AuthGate extends StatelessWidget {
           }
 
           if (state is AuthSuccess) {
-            return const CustomBottomNavigationBar();
+            return CustomBottomNavigationBar(key: _contentKey);
           }
 
           return const LoginScreen(); // AuthLoggedOut or AuthFailure

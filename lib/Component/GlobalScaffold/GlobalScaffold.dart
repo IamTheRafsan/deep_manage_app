@@ -212,7 +212,7 @@ class GlobalScaffold extends StatelessWidget{
                     }
                 ),
                 DrawerSubMenuItem(
-                    icon: Icons.menu_book,
+                    icon: Icons.remove_red_eye_outlined,
                     title: AppLocalizations.of(context).stockLedger,
                     onTap: (){
                       Navigator.push(

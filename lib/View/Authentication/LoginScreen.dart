@@ -11,6 +11,7 @@ import '../../Bloc/Authentication/AuthBloc.dart';
 import '../../Bloc/Authentication/AuthEvent.dart';
 import '../../Bloc/Authentication/AuthState.dart';
 import '../../Styles/AppText.dart';
+import 'RegisterScreen.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -142,6 +143,28 @@ class _LoginScreenState extends State<LoginScreen> {
                                 onPressed: state is AuthLoading
                                     ? null
                                     : _handleLogin,
+                              ),
+                            );
+                          },
+                        ),
+                        const SizedBox(height: 12),
+
+                        // Sign-up creates a whole business, so it is deliberately
+                        // the quieter of the two actions: most people opening this
+                        // screen already have a shop and are signing back in.
+                        BlocBuilder<AuthBloc, AuthState>(
+                          builder: (context, state) {
+                            return TextButton(
+                              onPressed: state is AuthLoading
+                                  ? null
+                                  : () => Navigator.of(context).push(
+                                        MaterialPageRoute(
+                                          builder: (_) => const RegisterScreen(),
+                                        ),
+                                      ),
+                              child: Text(
+                                "New here? Create your shop",
+                                style: AppText.BodyText(),
                               ),
                             );
                           },

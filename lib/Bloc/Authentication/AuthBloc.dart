@@ -1,5 +1,6 @@
 import 'package:deep_manage_app/Bloc/Authentication/AuthEvent.dart';
 import 'package:deep_manage_app/Bloc/Authentication/AuthState.dart';
+import 'package:deep_manage_app/Model/LoginModel/RegisterRequest.dart';
 import 'package:deep_manage_app/Repository/AuthRepository.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -8,64 +9,78 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
 
   AuthBloc({required this.authRepository}) : super(AuthInitial()) {
     on<LoginEvent>(_onLogin);
+    on<RegisterEvent>(_onRegister);
     on<LogoutEvent>(_onLogout);
     on<CheckLoginStatusEvent>(_onCheckLoginStatus);
   }
 
   Future<void> _onLogin(LoginEvent event, Emitter<AuthState> emit) async {
     emit(AuthLoading());
-    print('🟡 [AuthBloc] AuthLoading emitted');
-
     try {
-      print('📞 [AuthBloc] Calling authRepository.login()...');
-      final token = await authRepository.login(event.email, event.password);
-      print('✅ [AuthBloc] Login successful, token received');
+      final authResponse = await authRepository.login(event.email, event.password);
 
+      // Signing in lands in the one business this account belongs to; the token
+      // is already scoped to it.
       final user = await authRepository.getUserData();
-      print('getUserData result: ${user != null ? "User found" : "User is NULL"}');
+      if (user == null) throw Exception('User data not found after login');
 
-      if (user == null) {
-        print('getUserData returned null!');
-        throw Exception('User data not found after login');
-      }
-
-      print('🟢 [AuthBloc] Emitting AuthSuccess');
-
-      emit(AuthSuccess(token: token, user: user));
-      print('✅ [AuthBloc] AuthSuccess emitted');
+      emit(AuthSuccess(token: authResponse.accessToken!, user: user));
     } catch (e) {
-      print('❌ [AuthBloc] Error: $e');
       emit(AuthFailure(error: e.toString()));
     }
   }
 
+  /// Signs up a new business and lands the owner inside it.
+  ///
+  /// Ends in the same [AuthSuccess] a normal login produces, which is what lets
+  /// `AuthGate` treat sign-up and sign-in identically: it pops back to the root
+  /// route — discarding the pushed RegisterScreen — and shows the app.
+  Future<void> _onRegister(RegisterEvent event, Emitter<AuthState> emit) async {
+    emit(AuthLoading());
+    try {
+      final authResponse = await authRepository.register(
+        RegisterRequest(
+          email: event.email,
+          password: event.password,
+          displayName: event.displayName,
+          businessName: event.businessName,
+        ),
+      );
+
+      final user = await authRepository.getUserData();
+      if (user == null) throw Exception('User data not found after registration');
+
+      emit(AuthSuccess(token: authResponse.accessToken!, user: user));
+    } catch (e) {
+      emit(AuthRegistrationFailure(error: _reason(e)));
+    }
+  }
+
+  /// `Exception.toString()` prefixes everything with "Exception: ". Showing that
+  /// to the user leaks the implementation into the snackbar.
+  String _reason(Object error) =>
+      error.toString().replaceFirst(RegExp(r'^Exception:\s*'), '');
+
   Future<void> _onLogout(LogoutEvent event, Emitter<AuthState> emit) async {
     try {
       await authRepository.logout();
-    } catch (e) {
-      print('❌ [AuthBloc] Logout error: $e');
-    }
-    // Always emit, even if clearing storage failed: the user asked to leave.
+    } catch (_) {}
     emit(AuthLoggedOut());
   }
 
   Future<void> _onCheckLoginStatus(
-      CheckLoginStatusEvent event,
-      Emitter<AuthState> emit,
-      ) async {
+      CheckLoginStatusEvent event, Emitter<AuthState> emit) async {
     emit(AuthLoading());
 
     final token = await authRepository.getToken();
     final user = await authRepository.getUserData();
 
-    // No token or user → logged out
     if (token == null || token.isEmpty || user == null) {
       emit(AuthLoggedOut());
       return;
     }
 
     final isValid = await authRepository.validateToken();
-
     if (isValid) {
       emit(AuthSuccess(token: token, user: user));
     } else {
