@@ -172,6 +172,10 @@ class _LoginScreenState extends State<LoginScreen> {
                       ],
                     ),
                   ),
+
+                  // Add "Powered by" section here
+                  const SizedBox(height: 40),
+                  _buildPoweredBySection(),
                 ],
               ),
             ),
@@ -180,4 +184,57 @@ class _LoginScreenState extends State<LoginScreen> {
       ),
     );
   }
+}
+
+
+// Method to build the "Powered by" section
+Widget _buildPoweredBySection() {
+  return Column(
+    children: [
+      const Divider(
+        color: Colors.grey,
+        thickness: 0.5,
+      ),
+      const SizedBox(height: 16),
+      Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Column(
+            children: [
+              Text(
+                "Powered by -",
+                style: TextStyle(
+                  fontSize: 14,
+                  color: Colors.grey[600],
+                  fontWeight: FontWeight.w400,
+                ),
+              ),
+              Image.asset(
+                'assets/images/logo_aloq.png', // Replace with your logo path
+                height: 80,
+                width: 80,
+                fit: BoxFit.contain,
+              ),
+
+            ],
+          ),
+          Text(
+            "", // Replace with your company name
+            style: TextStyle(
+              fontSize: 14,
+              color: Colors.grey[800],
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+        ],
+      ),
+      Text(
+        "© ${DateTime.now().year} All Rights Reserved",
+        style: TextStyle(
+          fontSize: 12,
+          color: Colors.grey[400],
+        ),
+      ),
+    ],
+  );
 }
