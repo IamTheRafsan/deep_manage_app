@@ -19,15 +19,14 @@ class SplashScreen extends StatelessWidget {
             // App logo
             _buildAppLogo(),
             SizedBox(height: 20),
-            // App name
-            Text(AppLocalizations.of(context).inventoryManagementApp,
-              style: TextStyle(
-                fontSize: 24,
-                color: color.primaryColor,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-            SizedBox(height: 10),
+            // // App name
+            // Text(AppLocalizations.of(context).inventoryManagementApp,
+            //   style: TextStyle(
+            //     fontSize: 24,
+            //     color: color.primaryColor,
+            //     fontWeight: FontWeight.bold,
+            //   ),
+            // ),
             // Loading indicator
             CircularProgressIndicator(color: color.primaryColor),
           ],
@@ -40,10 +39,10 @@ class SplashScreen extends StatelessWidget {
 
 Widget _buildAppLogo() {
   return SizedBox(
-    width: 120,
-    height: 120,
+    width: 500,
+    height: 300,
     child: Image.asset(
-      "assets/images/logo_aloq.png",
+      "assets/images/shopaide_logo.png",
       fit: BoxFit.contain,
       // If image fails to load, show a placeholder
       errorBuilder: (context, error, stackTrace) {
@@ -53,7 +52,7 @@ Widget _buildAppLogo() {
             shape: BoxShape.circle,
           ),
           child: Icon(
-            Icons.person,
+            Icons.insights,
             size: 60,
             color: Colors.blue,
           ),
