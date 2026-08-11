@@ -1,6 +1,7 @@
 import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:deep_manage_app/Bloc/Authentication/AuthBloc.dart';
 import 'package:deep_manage_app/Bloc/Authentication/AuthEvent.dart';
+import 'package:deep_manage_app/Bloc/Authentication/AuthState.dart';
 import 'package:deep_manage_app/Component/DrawerTiles/CustomExpensionTile.dart';
 import 'package:deep_manage_app/Styles/Color.dart';
 import 'package:deep_manage_app/View/Brand/AddBrandScreen.dart';
@@ -86,6 +87,281 @@ class GlobalScaffold extends StatelessWidget{
 
   @override
   Widget build(BuildContext context) {
+    final authState = context.watch<AuthBloc>().state;
+    final Set<String> perms = (authState is AuthSuccess)
+        ? authState.user.permissions.toSet()
+        : <String>{};
+
+    DrawerSubMenuItem? subItem(String permission, IconData icon, String title, VoidCallback onTap) {
+      if (!perms.contains(permission)) return null;
+      return DrawerSubMenuItem(icon: icon, title: title, onTap: onTap);
+    }
+
+    DrawerSubMenuItem unGatedItem(IconData icon, String title, VoidCallback onTap) {
+      return DrawerSubMenuItem(icon: icon, title: title, onTap: onTap);
+    }
+
+    Widget? section(IconData icon, String title, List<DrawerSubMenuItem?> items) {
+      final validItems = items.whereType<DrawerSubMenuItem>().toList();
+      if (validItems.isEmpty) return null;
+      return DrawerExpansionTile(icon: icon, title: title, children: validItems);
+    }
+
+    final drawerItems = <Widget?>[
+      Container(
+        height: 150,
+        padding: const EdgeInsets.only(left: 16, bottom: 14),
+        alignment: Alignment.bottomLeft,
+        decoration: BoxDecoration(
+          color: color.primaryColor,
+        ),
+        child: Text(
+          AppLocalizations.of(context).menu,
+          style: AppText.HeadingTextWhite(),
+        ),
+      ),
+      // Reports
+      section(Icons.bar_chart_rounded, AppLocalizations.of(context).reports, [
+        subItem('VIEW_PURCHASE_REPORT', Icons.remove_red_eye_outlined, AppLocalizations.of(context).purchaseReports, () {
+          Navigator.push(context, MaterialPageRoute(builder: (_) => const PurchaseReport()));
+        }),
+        subItem('VIEW_SALE_REPORT', Icons.remove_red_eye_outlined, AppLocalizations.of(context).saleReports, () {
+          Navigator.push(context, MaterialPageRoute(builder: (_) => const SaleReportScreen()));
+        }),
+        subItem('VIEW_SUPPLIER_REPORT', Icons.remove_red_eye_outlined, AppLocalizations.of(context).supplierReports, () {
+          Navigator.push(context, MaterialPageRoute(builder: (_) => const SupplierReportScreen()));
+        }),
+        subItem('VIEW_CUSTOMER_SALE_REPORT', Icons.remove_red_eye_outlined, AppLocalizations.of(context).customerReports, () {
+          Navigator.push(context, MaterialPageRoute(builder: (_) => const CustomerReportScreen()));
+        }),
+        subItem('VIEW_EXPENSE_REPORT', Icons.remove_red_eye_outlined, AppLocalizations.of(context).expenseReports, () {
+          Navigator.push(context, MaterialPageRoute(builder: (_) => const ExpenseReport()));
+        }),
+        subItem('VIEW_PROFIT_LOSS_REPORT', Icons.remove_red_eye_outlined, AppLocalizations.of(context).profitLossReports, () {
+          Navigator.push(context, MaterialPageRoute(builder: (_) => const ProfitLossReportScreen()));
+        }),
+        subItem('VIEW_STOCK_REPORT', Icons.remove_red_eye_outlined, AppLocalizations.of(context).stockReports, () {
+          Navigator.push(context, MaterialPageRoute(builder: (_) => const StockReportScreen()));
+        }),
+        subItem('VIEW_STOCK_REPORT', Icons.remove_red_eye_outlined, AppLocalizations.of(context).deadStockReports, () {
+          Navigator.push(context, MaterialPageRoute(builder: (_) => const DeadStockReportScreen()));
+        }),
+        subItem('VIEW_STOCK', Icons.remove_red_eye_outlined, AppLocalizations.of(context).stockLedger, () {
+          Navigator.push(context, MaterialPageRoute(builder: (_) => const StockLedgerScreen()));
+        }),
+      ]),
+      // Role
+      section(Icons.security_update_good_outlined, AppLocalizations.of(context).role, [
+        subItem('VIEW_ROLE', Icons.remove_red_eye_outlined, AppLocalizations.of(context).viewRole, () {
+          Navigator.push(context, MaterialPageRoute(builder: (_) => const ViewRoleScreen()));
+        }),
+        subItem('CREATE_ROLE', Icons.add_box_outlined, AppLocalizations.of(context).addRole, () {
+          Navigator.push(context, MaterialPageRoute(builder: (_) => const AddRoleScreen()));
+        }),
+      ]),
+      // User
+      section(Icons.person_sharp, AppLocalizations.of(context).user, [
+        subItem('VIEW_USER', Icons.remove_red_eye_outlined, AppLocalizations.of(context).viewUser, () {
+          Navigator.push(context, MaterialPageRoute(builder: (_) => const ViewUserScreen()));
+        }),
+        subItem('CREATE_USER', Icons.add_box_outlined, AppLocalizations.of(context).addUser, () {
+          Navigator.push(context, MaterialPageRoute(builder: (_) => const AddUserScreen()));
+        }),
+      ]),
+      // Warehouse
+      section(Icons.warehouse, AppLocalizations.of(context).warehouse, [
+        subItem('VIEW_WAREHOUSE', Icons.remove_red_eye_outlined, AppLocalizations.of(context).viewWarehouse, () {
+          Navigator.push(context, MaterialPageRoute(builder: (_) => const ViewWarehouseScreen()));
+        }),
+        subItem('CREATE_WAREHOUSE', Icons.add_box_outlined, AppLocalizations.of(context).addWarehouse, () {
+          Navigator.push(context, MaterialPageRoute(builder: (_) => const AddWarehouseScreen()));
+        }),
+      ]),
+      // Outlet
+      section(Icons.shopping_basket_rounded, AppLocalizations.of(context).outlet, [
+        subItem('VIEW_OUTLET', Icons.remove_red_eye_outlined, AppLocalizations.of(context).viewOutlet, () {
+          Navigator.push(context, MaterialPageRoute(builder: (_) => const ViewOutletScreen()));
+        }),
+        subItem('CREATE_OUTLET', Icons.add_box_outlined, AppLocalizations.of(context).addOutlet, () {
+          Navigator.push(context, MaterialPageRoute(builder: (_) => const AddOutletScreen()));
+        }),
+      ]),
+      // Expense
+      section(Icons.money_rounded, AppLocalizations.of(context).expense, [
+        subItem('VIEW_EXPENSE', Icons.remove_red_eye_outlined, AppLocalizations.of(context).viewExpense, () {
+          Navigator.push(context, MaterialPageRoute(builder: (_) => const ViewExpenseScreen()));
+        }),
+        subItem('CREATE_EXPENSE', Icons.add_box_outlined, AppLocalizations.of(context).addExpense, () {
+          Navigator.push(context, MaterialPageRoute(builder: (_) => const AddExpenseScreen()));
+        }),
+      ]),
+      // Expense Category
+      section(Icons.category_rounded, AppLocalizations.of(context).expenseCategory, [
+        subItem('VIEW_EXPENSE_CATEGORY', Icons.remove_red_eye_outlined, AppLocalizations.of(context).viewExpenseCategory, () {
+          Navigator.push(context, MaterialPageRoute(builder: (_) => const ViewExpenseCategoryScreen()));
+        }),
+        subItem('CREATE_EXPENSE_CATEGORY', Icons.add_box_outlined, AppLocalizations.of(context).addExpenseCategory, () {
+          Navigator.push(context, MaterialPageRoute(builder: (_) => const AddExpenseCategoryScreen()));
+        }),
+      ]),
+      // Deposit
+      section(Icons.credit_card_sharp, AppLocalizations.of(context).deposit, [
+        subItem('VIEW_DEPOSIT', Icons.remove_red_eye_outlined, AppLocalizations.of(context).viewDeposit, () {
+          Navigator.push(context, MaterialPageRoute(builder: (_) => const ViewDepositScreen()));
+        }),
+        subItem('CREATE_DEPOSIT', Icons.add_box_outlined, AppLocalizations.of(context).addDeposit, () {
+          Navigator.push(context, MaterialPageRoute(builder: (_) => const AddDepositScreen()));
+        }),
+      ]),
+      // Deposit Category
+      section(Icons.category_rounded, AppLocalizations.of(context).depositCategory, [
+        subItem('VIEW_DEPOSIT_CATEGORY', Icons.remove_red_eye_outlined, AppLocalizations.of(context).viewDepositCategory, () {
+          Navigator.push(context, MaterialPageRoute(builder: (_) => const ViewDepositCategoryScreen()));
+        }),
+        subItem('CREATE_DEPOSIT_CATEGORY', Icons.add_box_outlined, AppLocalizations.of(context).addDepositCategory, () {
+          Navigator.push(context, MaterialPageRoute(builder: (_) => const AddDepositCategoryScreen()));
+        }),
+      ]),
+      // Brand
+      section(Icons.branding_watermark_rounded, AppLocalizations.of(context).brand, [
+        subItem('VIEW_BRAND', Icons.remove_red_eye_outlined, AppLocalizations.of(context).viewBrand, () {
+          Navigator.push(context, MaterialPageRoute(builder: (_) => const ViewBrandScreen()));
+        }),
+        subItem('CREATE_BRAND', Icons.add_box_outlined, AppLocalizations.of(context).addBrand, () {
+          Navigator.push(context, MaterialPageRoute(builder: (_) => const AddBrandScreen()));
+        }),
+      ]),
+      // Category
+      section(Icons.category, AppLocalizations.of(context).productCategory, [
+        subItem('VIEW_CATEGORY', Icons.remove_red_eye_outlined, AppLocalizations.of(context).viewProductCategory, () {
+          Navigator.push(context, MaterialPageRoute(builder: (_) => const ViewProductCategoryScreen()));
+        }),
+        subItem('CREATE_CATEGORY', Icons.add_box_outlined, AppLocalizations.of(context).addProductCategory, () {
+          Navigator.push(context, MaterialPageRoute(builder: (_) => const AddProductCategoryScreen()));
+        }),
+      ]),
+      // Product
+      section(Icons.card_giftcard_rounded, AppLocalizations.of(context).product, [
+        subItem('VIEW_PRODUCT', Icons.remove_red_eye_outlined, AppLocalizations.of(context).viewProduct, () {
+          Navigator.push(context, MaterialPageRoute(builder: (_) => const ViewProductScreen()));
+        }),
+        subItem('CREATE_PRODUCT', Icons.add_box_outlined, AppLocalizations.of(context).addProduct, () {
+          Navigator.push(context, MaterialPageRoute(builder: (_) => const AddProductScreen()));
+        }),
+      ]),
+      // Payment Type
+      section(Icons.credit_card_rounded, AppLocalizations.of(context).paymentType, [
+        subItem('VIEW_PAYMENT_TYPE', Icons.remove_red_eye_outlined, AppLocalizations.of(context).viewPaymentType, () {
+          Navigator.push(context, MaterialPageRoute(builder: (_) => const ViewPaymentTypeScreen()));
+        }),
+        subItem('CREATE_PAYMENT_TYPE', Icons.add_box_outlined, AppLocalizations.of(context).addPaymentType, () {
+          Navigator.push(context, MaterialPageRoute(builder: (_) => const AddPaymentTypeScreen()));
+        }),
+      ]),
+      // Purchase
+      section(Icons.attach_money_rounded, AppLocalizations.of(context).purchase, [
+        subItem('VIEW_PURCHASE', Icons.remove_red_eye_outlined, AppLocalizations.of(context).viewPurchase, () {
+          Navigator.push(context, MaterialPageRoute(builder: (_) => const ViewPurchaseScreen()));
+        }),
+        subItem('CREATE_PURCHASE', Icons.add_box_outlined, AppLocalizations.of(context).addPurchase, () {
+          Navigator.push(context, MaterialPageRoute(builder: (_) => const AddPurchaseScreen()));
+        }),
+        subItem('VIEW_PURCHASE', Icons.assignment_return_outlined, AppLocalizations.of(context).purchaseReturnList, () {
+          Navigator.push(context, MaterialPageRoute(builder: (_) => const ViewPurchaseReturnScreen()));
+        }),
+        subItem('CREATE_PURCHASE', Icons.add_box_outlined, AppLocalizations.of(context).addPurchaseReturn, () {
+          Navigator.push(context, MaterialPageRoute(builder: (_) => const AddPurchaseReturnScreen()));
+        }),
+      ]),
+      // Sale
+      section(Icons.attach_money_rounded, AppLocalizations.of(context).sale, [
+        subItem('VIEW_SALE', Icons.remove_red_eye_outlined, AppLocalizations.of(context).viewSale, () {
+          Navigator.push(context, MaterialPageRoute(builder: (_) => const ViewSaleScreen()));
+        }),
+        subItem('CREATE_SALE', Icons.add_box_outlined, AppLocalizations.of(context).addSale, () {
+          Navigator.push(context, MaterialPageRoute(builder: (_) => const AddSaleScreen()));
+        }),
+      ]),
+      // Sale Return
+      section(Icons.attach_money_rounded, AppLocalizations.of(context).saleReturn, [
+        subItem('VIEW_SALE', Icons.remove_red_eye_outlined, AppLocalizations.of(context).viewSaleReturn, () {
+          Navigator.push(context, MaterialPageRoute(builder: (_) => const ViewSaleReturnScreen()));
+        }),
+        subItem('CREATE_SALE', Icons.add_box_outlined, AppLocalizations.of(context).addSaleReturn, () {
+          Navigator.push(context, MaterialPageRoute(builder: (_) => const AddSaleReturnScreen()));
+        }),
+      ]),
+      // WeightLess
+      section(Icons.balance_rounded, AppLocalizations.of(context).weightLess, [
+        subItem('VIEW_WEIGHT_LESS', Icons.remove_red_eye_outlined, AppLocalizations.of(context).viewWeightLess, () {
+          Navigator.push(context, MaterialPageRoute(builder: (_) => const ViewWeightLessScreen()));
+        }),
+        subItem('CREATE_WEIGHT_LESS', Icons.add_box_outlined, AppLocalizations.of(context).addWeightLess, () {
+          Navigator.push(context, MaterialPageRoute(builder: (_) => const AddWeightLessScreen()));
+        }),
+      ]),
+      // WeightWastage
+      section(Icons.balance_rounded, AppLocalizations.of(context).weightWastage, [
+        subItem('VIEW_WEIGHT_WASTAGE', Icons.remove_red_eye_outlined, AppLocalizations.of(context).viewWeightWastage, () {
+          Navigator.push(context, MaterialPageRoute(builder: (_) => const ViewWeightWastageScreen()));
+        }),
+        subItem('CREATE_WEIGHT_WASTAGE', Icons.add_box_outlined, AppLocalizations.of(context).addWeightWastage, () {
+          Navigator.push(context, MaterialPageRoute(builder: (_) => const AddWeightWastageScreen()));
+        }),
+      ]),
+      // Tax Rate
+      section(Icons.percent_rounded, AppLocalizations.of(context).taxRate, [
+        unGatedItem(Icons.remove_red_eye_outlined, AppLocalizations.of(context).viewTaxRates, () {
+          Navigator.push(context, MaterialPageRoute(builder: (_) => const ViewTaxRateScreen()));
+        }),
+        unGatedItem(Icons.add_box_outlined, AppLocalizations.of(context).addTaxRate, () {
+          Navigator.push(context, MaterialPageRoute(builder: (_) => const AddTaxRateScreen()));
+        }),
+      ]),
+      // Coupon
+      section(Icons.local_offer_rounded, AppLocalizations.of(context).coupon, [
+        unGatedItem(Icons.remove_red_eye_outlined, AppLocalizations.of(context).viewCoupons, () {
+          Navigator.push(context, MaterialPageRoute(builder: (_) => const ViewCouponScreen()));
+        }),
+        unGatedItem(Icons.add_box_outlined, AppLocalizations.of(context).addCoupon, () {
+          Navigator.push(context, MaterialPageRoute(builder: (_) => const AddCouponScreen()));
+        }),
+      ]),
+      // Payment Collection
+      section(Icons.payments_rounded, AppLocalizations.of(context).paymentCollection, [
+        unGatedItem(Icons.remove_red_eye_outlined, AppLocalizations.of(context).viewCollections, () {
+          Navigator.push(context, MaterialPageRoute(builder: (_) => const ViewPaymentCollectionScreen()));
+        }),
+        unGatedItem(Icons.add_box_outlined, AppLocalizations.of(context).addCollection, () {
+          Navigator.push(context, MaterialPageRoute(builder: (_) => const AddPaymentCollectionScreen()));
+        }),
+      ]),
+      // Stock Adjustment
+      section(Icons.tune_rounded, AppLocalizations.of(context).stockAdjustment, [
+        subItem('VIEW_STOCK', Icons.remove_red_eye_outlined, AppLocalizations.of(context).viewStockAdjustments, () {
+          Navigator.push(context, MaterialPageRoute(builder: (_) => const ViewStockAdjustmentScreen()));
+        }),
+        subItem('CREATE_STOCK', Icons.add_box_outlined, AppLocalizations.of(context).addStockAdjustment, () {
+          Navigator.push(context, MaterialPageRoute(builder: (_) => const AddStockAdjustmentScreen()));
+        }),
+      ]),
+      // Stock Transfer
+      section(Icons.local_shipping_rounded, AppLocalizations.of(context).stockTransfer, [
+        subItem('VIEW_STOCK', Icons.remove_red_eye_outlined, AppLocalizations.of(context).viewStockTransfers, () {
+          Navigator.push(context, MaterialPageRoute(builder: (_) => const ViewStockTransferScreen()));
+        }),
+        subItem('CREATE_STOCK', Icons.add_box_outlined, AppLocalizations.of(context).addStockTransfer, () {
+          Navigator.push(context, MaterialPageRoute(builder: (_) => const AddStockTransferScreen()));
+        }),
+      ]),
+      // Trash
+      section(Icons.delete_outline_rounded, AppLocalizations.of(context).trash, [
+        unGatedItem(Icons.restore_from_trash_outlined, AppLocalizations.of(context).deletedRecords, () {
+          Navigator.push(context, MaterialPageRoute(builder: (_) => const TrashScreen()));
+        }),
+      ]),
+    ].whereType<Widget>().toList();
+
     return Scaffold(
       backgroundColor: color.backgroundColor,
       appBar: CustomAppBar(
@@ -98,883 +374,7 @@ class GlobalScaffold extends StatelessWidget{
         backgroundColor: color.backgroundColor,
         child: ListView(
           padding: EdgeInsets.zero,
-          children: [
-            Container(
-              height: 150,
-              padding: const EdgeInsets.only(left: 16, bottom: 14),
-              alignment: Alignment.bottomLeft,
-              decoration: BoxDecoration(
-                color: color.primaryColor,
-              ),
-              child: Text(AppLocalizations.of(context).menu,
-                style: AppText.HeadingTextWhite(),
-              ),
-            ),
-            // Report
-            DrawerExpansionTile(
-              icon: Icons.bar_chart_rounded,
-              title: AppLocalizations.of(context).reports,
-              children: [
-                DrawerSubMenuItem(
-                    icon: Icons.remove_red_eye_outlined,
-                    title: AppLocalizations.of(context).purchaseReports,
-                    onTap: (){
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => const PurchaseReport(),
-                        ),
-                      );
-                    }
-                ),
-                DrawerSubMenuItem(
-                    icon: Icons.remove_red_eye_outlined,
-                    title: AppLocalizations.of(context).saleReports,
-                    onTap: (){
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => const SaleReportScreen(),
-                        ),
-                      );
-                    }
-                ),
-                DrawerSubMenuItem(
-                    icon: Icons.remove_red_eye_outlined,
-                    title: AppLocalizations.of(context).supplierReports,
-                    onTap: (){
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => const SupplierReportScreen(),
-                        ),
-                      );
-                    }
-                ),
-                DrawerSubMenuItem(
-                    icon: Icons.remove_red_eye_outlined,
-                    title: AppLocalizations.of(context).customerReports,
-                    onTap: (){
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => const CustomerReportScreen(),
-                        ),
-                      );
-                    }
-                ),
-                DrawerSubMenuItem(
-                    icon: Icons.remove_red_eye_outlined,
-                    title: AppLocalizations.of(context).expenseReports,
-                    onTap: (){
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => const ExpenseReport(),
-                        ),
-                      );
-                    }
-                ),
-                DrawerSubMenuItem(
-                    icon: Icons.remove_red_eye_outlined,
-                    title: AppLocalizations.of(context).profitLossReports,
-                    onTap: (){
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => const ProfitLossReportScreen(),
-                        ),
-                      );
-                    }
-                ),
-                DrawerSubMenuItem(
-                    icon: Icons.remove_red_eye_outlined,
-                    title: AppLocalizations.of(context).stockReports,
-                    onTap: (){
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => const StockReportScreen(),
-                        ),
-                      );
-                    }
-                ),
-                DrawerSubMenuItem(
-                    icon: Icons.remove_red_eye_outlined,
-                    title: AppLocalizations.of(context).deadStockReports,
-                    onTap: (){
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => const DeadStockReportScreen(),
-                        ),
-                      );
-                    }
-                ),
-                DrawerSubMenuItem(
-                    icon: Icons.remove_red_eye_outlined,
-                    title: AppLocalizations.of(context).stockLedger,
-                    onTap: (){
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => const StockLedgerScreen(),
-                        ),
-                      );
-                    }
-                ),
-              ],
-            ),
-
-
-            //Role
-            DrawerExpansionTile(
-              icon: Icons.security_update_good_outlined,
-              title: AppLocalizations.of(context).role,
-              children: [
-                DrawerSubMenuItem(
-                    icon: Icons.remove_red_eye_outlined,
-                    title: AppLocalizations.of(context).viewRole,
-                  onTap: (){
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (_) => const ViewRoleScreen(),
-                      ),
-                    );
-                  }
-                ),
-                DrawerSubMenuItem(
-                    icon: Icons.add_box_outlined,
-                    title: AppLocalizations.of(context).addRole,
-                    onTap: (){
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => const AddRoleScreen(),
-                        ),
-                      );
-                    }
-                ),
-              ],
-            ),
-
-            //User
-            DrawerExpansionTile(
-              icon: Icons.person_sharp,
-              title: AppLocalizations.of(context).user,
-              children: [
-                DrawerSubMenuItem(
-                    icon: Icons.remove_red_eye_outlined,
-                    title: AppLocalizations.of(context).viewUser,
-                    onTap: (){
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => const ViewUserScreen(),
-                        ),
-                      );
-                    }
-                ),
-                DrawerSubMenuItem(
-                    icon: Icons.add_box_outlined,
-                    title: AppLocalizations.of(context).addUser,
-                    onTap: (){
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => const AddUserScreen(),
-                        ),
-                      );
-                    }
-                ),
-              ],
-            ),
-
-            //Warehouse
-            DrawerExpansionTile(
-              icon: Icons.warehouse,
-              title: AppLocalizations.of(context).warehouse,
-              children: [
-                DrawerSubMenuItem(
-                    icon: Icons.remove_red_eye_outlined,
-                    title: AppLocalizations.of(context).viewWarehouse,
-                    onTap: (){
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => const ViewWarehouseScreen(),
-                        ),
-                      );
-                    }
-                ),
-                DrawerSubMenuItem(
-                    icon: Icons.add_box_outlined,
-                    title: AppLocalizations.of(context).addWarehouse,
-                    onTap: (){
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => const AddWarehouseScreen(),
-                        ),
-                      );
-                    }
-                ),
-              ],
-            ),
-
-            //Outlet
-            DrawerExpansionTile(
-              icon: Icons.shopping_basket_rounded,
-              title: AppLocalizations.of(context).outlet,
-              children: [
-                DrawerSubMenuItem(
-                    icon: Icons.remove_red_eye_outlined,
-                    title: AppLocalizations.of(context).viewOutlet,
-                    onTap: (){
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => const ViewOutletScreen(),
-                        ),
-                      );
-                    }
-                ),
-                DrawerSubMenuItem(
-                    icon: Icons.add_box_outlined,
-                    title: AppLocalizations.of(context).addOutlet,
-                    onTap: (){
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => const AddOutletScreen(),
-                        ),
-                      );
-                    }
-                ),
-              ],
-            ),
-
-            //Expense
-            DrawerExpansionTile(
-              icon: Icons.money_rounded,
-              title: AppLocalizations.of(context).expense,
-              children: [
-                DrawerSubMenuItem(
-                    icon: Icons.remove_red_eye_outlined,
-                    title: AppLocalizations.of(context).viewExpense,
-                    onTap: (){
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => const ViewExpenseScreen(),
-                        ),
-                      );
-                    }
-                ),
-                DrawerSubMenuItem(
-                    icon: Icons.add_box_outlined,
-                    title: AppLocalizations.of(context).addExpense,
-                    onTap: (){
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => const AddExpenseScreen(),
-                        ),
-                      );
-                    }
-                ),
-              ],
-            ),
-
-            //Expense Category
-            DrawerExpansionTile(
-              icon: Icons.category_rounded,
-              title: AppLocalizations.of(context).expenseCategory,
-              children: [
-                DrawerSubMenuItem(
-                    icon: Icons.remove_red_eye_outlined,
-                    title: AppLocalizations.of(context).viewExpenseCategory,
-                    onTap: (){
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => const ViewExpenseCategoryScreen(),
-                        ),
-                      );
-                    }
-                ),
-                DrawerSubMenuItem(
-                    icon: Icons.add_box_outlined,
-                    title: AppLocalizations.of(context).addExpenseCategory,
-                    onTap: (){
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => const AddExpenseCategoryScreen(),
-                        ),
-                      );
-                    }
-                ),
-              ],
-            ),
-
-            //Deposit
-            DrawerExpansionTile(
-              icon: Icons.credit_card_sharp,
-              title: AppLocalizations.of(context).deposit,
-              children: [
-                DrawerSubMenuItem(
-                    icon: Icons.remove_red_eye_outlined,
-                    title: AppLocalizations.of(context).viewDeposit,
-                    onTap: (){
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => const ViewDepositScreen(),
-                        ),
-                      );
-                    }
-                ),
-                DrawerSubMenuItem(
-                    icon: Icons.add_box_outlined,
-                    title: AppLocalizations.of(context).addDeposit,
-                    onTap: (){
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => const AddDepositScreen(),
-                        ),
-                      );
-                    }
-                ),
-              ],
-            ),
-
-            //Deposit Category
-            DrawerExpansionTile(
-              icon: Icons.category_rounded,
-              title: AppLocalizations.of(context).depositCategory,
-              children: [
-                DrawerSubMenuItem(
-                    icon: Icons.remove_red_eye_outlined,
-                    title: AppLocalizations.of(context).viewDepositCategory,
-                    onTap: (){
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => const ViewDepositCategoryScreen(),
-                        ),
-                      );
-                    }
-                ),
-                DrawerSubMenuItem(
-                    icon: Icons.add_box_outlined,
-                    title: AppLocalizations.of(context).addDepositCategory,
-                    onTap: (){
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => const AddDepositCategoryScreen(),
-                        ),
-                      );
-                    }
-                ),
-              ],
-            ),
-
-            //Brand
-            DrawerExpansionTile(
-              icon: Icons.branding_watermark_rounded,
-              title: AppLocalizations.of(context).brand,
-              children: [
-                DrawerSubMenuItem(
-                    icon: Icons.remove_red_eye_outlined,
-                    title: AppLocalizations.of(context).viewBrand,
-                    onTap: (){
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => const ViewBrandScreen(),
-                        ),
-                      );
-                    }
-                ),
-                DrawerSubMenuItem(
-                    icon: Icons.add_box_outlined,
-                    title: AppLocalizations.of(context).addBrand,
-                    onTap: (){
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => const AddBrandScreen(),
-                        ),
-                      );
-                    }
-                ),
-              ],
-            ),
-
-            //Category
-            DrawerExpansionTile(
-              icon: Icons.category,
-              title: AppLocalizations.of(context).productCategory,
-              children: [
-                DrawerSubMenuItem(
-                    icon: Icons.remove_red_eye_outlined,
-                    title: AppLocalizations.of(context).viewProductCategory,
-                    onTap: (){
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => const ViewProductCategoryScreen(),
-                        ),
-                      );
-                    }
-                ),
-                DrawerSubMenuItem(
-                    icon: Icons.add_box_outlined,
-                    title: AppLocalizations.of(context).addProductCategory,
-                    onTap: (){
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => const AddProductCategoryScreen(),
-                        ),
-                      );
-                    }
-                ),
-              ],
-            ),
-
-            //Product
-            DrawerExpansionTile(
-              icon: Icons.card_giftcard_rounded,
-              title: AppLocalizations.of(context).product,
-              children: [
-                DrawerSubMenuItem(
-                    icon: Icons.remove_red_eye_outlined,
-                    title: AppLocalizations.of(context).viewProduct,
-                    onTap: (){
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => const ViewProductScreen(),
-                        ),
-                      );
-                    }
-                ),
-                DrawerSubMenuItem(
-                    icon: Icons.add_box_outlined,
-                    title: AppLocalizations.of(context).addProduct,
-                    onTap: (){
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => const AddProductScreen(),
-                        ),
-                      );
-                    }
-                ),
-              ],
-            ),
-
-            //Payment Type
-            DrawerExpansionTile(
-              icon: Icons.credit_card_rounded,
-              title: AppLocalizations.of(context).paymentType,
-              children: [
-                DrawerSubMenuItem(
-                    icon: Icons.remove_red_eye_outlined,
-                    title: AppLocalizations.of(context).viewPaymentType,
-                    onTap: (){
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => const ViewPaymentTypeScreen(),
-                        ),
-                      );
-                    }
-                ),
-                DrawerSubMenuItem(
-                    icon: Icons.add_box_outlined,
-                    title: AppLocalizations.of(context).addPaymentType,
-                    onTap: (){
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => const AddPaymentTypeScreen(),
-                        ),
-                      );
-                    }
-                ),
-              ],
-            ),
-
-            //Purchase
-            DrawerExpansionTile(
-              icon: Icons.attach_money_rounded,
-              title: AppLocalizations.of(context).purchase,
-              children: [
-                DrawerSubMenuItem(
-                    icon: Icons.remove_red_eye_outlined,
-                    title: AppLocalizations.of(context).viewPurchase,
-                    onTap: (){
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => const ViewPurchaseScreen(),
-                        ),
-                      );
-                    }
-                ),
-                DrawerSubMenuItem(
-                    icon: Icons.add_box_outlined,
-                    title: AppLocalizations.of(context).addPurchase,
-                    onTap: (){
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => const AddPurchaseScreen(),
-                        ),
-                      );
-                    }
-                ),
-                DrawerSubMenuItem(
-                    icon: Icons.assignment_return_outlined,
-                    title: AppLocalizations.of(context).purchaseReturnList,
-                    onTap: (){
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => const ViewPurchaseReturnScreen(),
-                        ),
-                      );
-                    }
-                ),
-                DrawerSubMenuItem(
-                    icon: Icons.add_box_outlined,
-                    title: AppLocalizations.of(context).addPurchaseReturn,
-                    onTap: (){
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => const AddPurchaseReturnScreen(),
-                        ),
-                      );
-                    }
-                ),
-              ],
-            ),
-
-            //Sale
-            DrawerExpansionTile(
-              icon: Icons.attach_money_rounded,
-              title: AppLocalizations.of(context).sale,
-              children: [
-                DrawerSubMenuItem(
-                    icon: Icons.remove_red_eye_outlined,
-                    title: AppLocalizations.of(context).viewSale,
-                    onTap: (){
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => const ViewSaleScreen(),
-                        ),
-                      );
-                    }
-                ),
-                DrawerSubMenuItem(
-                    icon: Icons.add_box_outlined,
-                    title: AppLocalizations.of(context).addSale,
-                    onTap: (){
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => const AddSaleScreen(),
-                        ),
-                      );
-                    }
-                ),
-              ],
-            ),
-
-            //Sale Return
-            DrawerExpansionTile(
-              icon: Icons.attach_money_rounded,
-              title: AppLocalizations.of(context).saleReturn,
-              children: [
-                DrawerSubMenuItem(
-                    icon: Icons.remove_red_eye_outlined,
-                    title: AppLocalizations.of(context).viewSaleReturn,
-                    onTap: (){
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => const ViewSaleReturnScreen(),
-                        ),
-                      );
-                    }
-                ),
-                DrawerSubMenuItem(
-                    icon: Icons.add_box_outlined,
-                    title: AppLocalizations.of(context).addSaleReturn,
-                    onTap: (){
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => const AddSaleReturnScreen(),
-                        ),
-                      );
-                    }
-                ),
-              ],
-            ),
-
-            //WeightLess
-            DrawerExpansionTile(
-              icon: Icons.balance_rounded,
-              title: AppLocalizations.of(context).weightLess,
-              children: [
-                DrawerSubMenuItem(
-                    icon: Icons.remove_red_eye_outlined,
-                    title: AppLocalizations.of(context).viewWeightLess,
-                    onTap: (){
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => const ViewWeightLessScreen(),
-                        ),
-                      );
-                    }
-                ),
-                DrawerSubMenuItem(
-                    icon: Icons.add_box_outlined,
-                    title: AppLocalizations.of(context).addWeightLess,
-                    onTap: (){
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => const AddWeightLessScreen(),
-                        ),
-                      );
-                    }
-                ),
-              ],
-            ),
-
-            //WeightWastage
-            DrawerExpansionTile(
-              icon: Icons.balance_rounded,
-              title: AppLocalizations.of(context).weightWastage,
-              children: [
-                DrawerSubMenuItem(
-                    icon: Icons.remove_red_eye_outlined,
-                    title: AppLocalizations.of(context).viewWeightWastage,
-                    onTap: (){
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => const ViewWeightWastageScreen(),
-                        ),
-                      );
-                    }
-                ),
-                DrawerSubMenuItem(
-                    icon: Icons.add_box_outlined,
-                    title: AppLocalizations.of(context).addWeightWastage,
-                    onTap: (){
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => const AddWeightWastageScreen(),
-                        ),
-                      );
-                    }
-                ),
-              ],
-            ),
-
-            //Tax Rate
-            DrawerExpansionTile(
-              icon: Icons.percent_rounded,
-              title: AppLocalizations.of(context).taxRate,
-              children: [
-                DrawerSubMenuItem(
-                    icon: Icons.remove_red_eye_outlined,
-                    title: AppLocalizations.of(context).viewTaxRates,
-                    onTap: (){
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => const ViewTaxRateScreen(),
-                        ),
-                      );
-                    }
-                ),
-                DrawerSubMenuItem(
-                    icon: Icons.add_box_outlined,
-                    title: AppLocalizations.of(context).addTaxRate,
-                    onTap: (){
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => const AddTaxRateScreen(),
-                        ),
-                      );
-                    }
-                ),
-              ],
-            ),
-
-            //Coupon
-            DrawerExpansionTile(
-              icon: Icons.local_offer_rounded,
-              title: AppLocalizations.of(context).coupon,
-              children: [
-                DrawerSubMenuItem(
-                    icon: Icons.remove_red_eye_outlined,
-                    title: AppLocalizations.of(context).viewCoupons,
-                    onTap: (){
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => const ViewCouponScreen(),
-                        ),
-                      );
-                    }
-                ),
-                DrawerSubMenuItem(
-                    icon: Icons.add_box_outlined,
-                    title: AppLocalizations.of(context).addCoupon,
-                    onTap: (){
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => const AddCouponScreen(),
-                        ),
-                      );
-                    }
-                ),
-              ],
-            ),
-
-            //Payment Collection
-            DrawerExpansionTile(
-              icon: Icons.payments_rounded,
-              title: AppLocalizations.of(context).paymentCollection,
-              children: [
-                DrawerSubMenuItem(
-                    icon: Icons.remove_red_eye_outlined,
-                    title: AppLocalizations.of(context).viewCollections,
-                    onTap: (){
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => const ViewPaymentCollectionScreen(),
-                        ),
-                      );
-                    }
-                ),
-                DrawerSubMenuItem(
-                    icon: Icons.add_box_outlined,
-                    title: AppLocalizations.of(context).addCollection,
-                    onTap: (){
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => const AddPaymentCollectionScreen(),
-                        ),
-                      );
-                    }
-                ),
-              ],
-            ),
-
-            //Stock Adjustment
-            DrawerExpansionTile(
-              icon: Icons.tune_rounded,
-              title: AppLocalizations.of(context).stockAdjustment,
-              children: [
-                DrawerSubMenuItem(
-                    icon: Icons.remove_red_eye_outlined,
-                    title: AppLocalizations.of(context).viewStockAdjustments,
-                    onTap: (){
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => const ViewStockAdjustmentScreen(),
-                        ),
-                      );
-                    }
-                ),
-                DrawerSubMenuItem(
-                    icon: Icons.add_box_outlined,
-                    title: AppLocalizations.of(context).addStockAdjustment,
-                    onTap: (){
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => const AddStockAdjustmentScreen(),
-                        ),
-                      );
-                    }
-                ),
-              ],
-            ),
-
-            //Stock Transfer
-            DrawerExpansionTile(
-              icon: Icons.local_shipping_rounded,
-              title: AppLocalizations.of(context).stockTransfer,
-              children: [
-                DrawerSubMenuItem(
-                    icon: Icons.remove_red_eye_outlined,
-                    title: AppLocalizations.of(context).viewStockTransfers,
-                    onTap: (){
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => const ViewStockTransferScreen(),
-                        ),
-                      );
-                    }
-                ),
-                DrawerSubMenuItem(
-                    icon: Icons.add_box_outlined,
-                    title: AppLocalizations.of(context).addStockTransfer,
-                    onTap: (){
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => const AddStockTransferScreen(),
-                        ),
-                      );
-                    }
-                ),
-              ],
-            ),
-
-            //Trash
-            DrawerExpansionTile(
-              icon: Icons.delete_outline_rounded,
-              title: AppLocalizations.of(context).trash,
-              children: [
-                DrawerSubMenuItem(
-                    icon: Icons.restore_from_trash_outlined,
-                    title: AppLocalizations.of(context).deletedRecords,
-                    onTap: (){
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => const TrashScreen(),
-                        ),
-                      );
-                    }
-                ),
-              ],
-            ),
-          ],
+          children: drawerItems,
         ),
       ),
       body: _constrainedBody(context),

@@ -25,8 +25,20 @@ class RoleRepository {
     return roleApi.getRoleById(id);
   }
 
-  Future<void> deleteRole(String id) {
-    return roleApi.deleteRole(id);
+  /// Surfaces the server's reason instead of the raw [DioException].
+  ///
+  /// Deleting a role that people still hold is refused with a sentence naming
+  /// them and saying what to do about it. Letting the exception through reached
+  /// the snackbar as `DioException [bad response]: … status code of 400 …`,
+  /// which tells the owner nothing about why the role would not delete.
+  Future<void> deleteRole(String id) async {
+    try {
+      await roleApi.deleteRole(id);
+    } on DioException catch (e) {
+      throw Exception(e.response?.data['message'] ??
+          e.response?.data['error'] ??
+          "Failed to delete role");
+    }
   }
 
   Future<void> updateRole(String id, Map<String, dynamic> data){

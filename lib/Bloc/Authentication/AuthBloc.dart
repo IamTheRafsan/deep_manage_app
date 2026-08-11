@@ -82,7 +82,10 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
 
     final isValid = await authRepository.validateToken();
     if (isValid) {
-      emit(AuthSuccess(token: token, user: user));
+      // Re-read rather than reusing the one above: validating an expired token
+      // now renews it, and the token read a moment ago is the expired one.
+      // Emitting that would hand every screen a token the server refuses.
+      emit(AuthSuccess(token: await authRepository.getToken() ?? token, user: user));
     } else {
       await authRepository.logout();
       emit(AuthLoggedOut());

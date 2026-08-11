@@ -1,4 +1,5 @@
 import 'package:deep_manage_app/Model/User/UserModel.dart';
+import 'package:dio/dio.dart';
 
 import '../ApiService/UserApi/UserApi.dart';
 import 'package:deep_manage_app/Model/PaginatedResponse.dart';
@@ -102,5 +103,22 @@ class UserRepository {
   //Change password for logged-in user
   Future<void> changePassword(Map<String, dynamic> passwordData) async {
     await userApi.changePassword(passwordData);
+  }
+
+  /// Sets another user's password, for an admin whose staff member is locked out.
+  ///
+  /// The server's message is what carries the reason — the password rules it
+  /// rejected, or that the person has been deleted. Letting the [DioException]
+  /// through would put `DioException [bad response]: … status code of 400` in
+  /// front of someone retyping a password, which says nothing about which rule
+  /// they missed.
+  Future<void> resetPassword(String id, String newPassword) async {
+    try {
+      await userApi.resetPassword(id, {"newPassword": newPassword});
+    } on DioException catch (e) {
+      throw Exception(e.response?.data['message'] ??
+          e.response?.data['error'] ??
+          "Failed to reset password");
+    }
   }
 }

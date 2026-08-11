@@ -90,10 +90,8 @@ import 'package:deep_manage_app/Repository/AuditLogRepository.dart';
 import 'package:deep_manage_app/Bloc/AuditLog/AuditLogBloc.dart';
 import 'package:deep_manage_app/Service/AppSetup.dart';
 import 'package:deep_manage_app/Styles/AppTheme.dart';
-import 'package:deep_manage_app/View/HomeScreen/HomeScreen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 import '../Bloc/Authentication/AuthBloc.dart';
 import '../View/Authentication/LoginScreen.dart';
 import '../Repository/AuthRepository.dart';
@@ -121,7 +119,6 @@ import 'Repository/StockReportRepository.dart';
 import 'Service/AuthGate.dart';
 import 'Service/GlobalBloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
-import 'l10n/app_localizations.dart';
 import 'Bloc/Language/LanguageCubit.dart';
 
 void main() async {

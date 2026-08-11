@@ -34,4 +34,12 @@ abstract class UserApi {
 
   @PUT("/user/change-password")
   Future<void> changePassword(@Body() Map<String, dynamic> data);
+
+  /// Sets someone else's password, for an admin. Separate from
+  /// [changePassword], which is your own and needs the current one.
+  @PUT("/user/reset-password/{id}")
+  Future<void> resetPassword(
+    @Path("id") String id,
+    @Body() Map<String, dynamic> data,
+  );
 }

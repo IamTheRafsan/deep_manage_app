@@ -14,6 +14,15 @@ class UserModel {
   final double? outstandingBalance;
   final String? userType;
   final List<String> roles;
+
+  /// What this person is allowed to do, flattened across all their roles.
+  ///
+  /// Sent by `/auth/login` and `/auth/refresh` only — the user-list and
+  /// user-detail endpoints return roles without permissions, so this is empty
+  /// for anyone but the signed-in user. Read it through [Permissions] rather
+  /// than off a `UserModel` picked out of a list.
+  final List<String> permissions;
+
   final List<String> warehouses;
   final List<String> outlets;
   final bool deleted;
@@ -39,6 +48,7 @@ class UserModel {
     this.outstandingBalance,
     this.userType,
     required this.roles,
+    this.permissions = const [],
     this.warehouses = const [],
     this.outlets = const [],
     this.deleted = false,
@@ -64,6 +74,11 @@ class UserModel {
       );
     }
     
+    List<String> permissionList = [];
+    if (json['permissions'] != null && json['permissions'] is List) {
+      permissionList = List<String>.from(json['permissions']);
+    }
+
     List<String> warehouseList = [];
     if (json['warehouse'] != null && json['warehouse'] is List) {
       warehouseList = List<String>.from(
@@ -94,6 +109,7 @@ class UserModel {
       outstandingBalance: double.tryParse((json['outstandingBalance'] ?? 0).toString()),
       userType: json['userType']?.toString(),
       roles: roleList,
+      permissions: permissionList,
       warehouses: warehouseList,
       outlets: outletList,
       deleted: json['deleted'] ?? false,
@@ -121,6 +137,7 @@ class UserModel {
       'outstandingBalance': outstandingBalance,
       if (userType != null) 'userType': userType,
       'role': roles.map((role) => {'name': role}).toList(),
+      'permissions': permissions,
       'warehouse': warehouses,
       'outlet': outlets,
       'deleted': deleted,

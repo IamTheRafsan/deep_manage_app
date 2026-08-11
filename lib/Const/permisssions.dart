@@ -1,3 +1,15 @@
+/// Every permission the server recognises, in the order the backend declares them.
+///
+/// Must match `Enum/Permission.java` exactly. Anything listed here that the
+/// server does not know is not ignored — Jackson refuses the whole request body,
+/// so the role cannot be saved at all and the owner gets an opaque 500 with no
+/// hint as to which checkbox caused it. This list had drifted fourteen entries
+/// ahead of the enum (tax rates, coupons, payment collections, shop settings),
+/// which meant "Select All" always produced a role that could not be saved.
+///
+/// Those four features do have controllers on the server; they simply have no
+/// permission checks on them yet, so there is nothing to grant. When the checks
+/// are added, add the enum values first and these entries second.
 const List<String> allPermissions = [
   "VIEW_USER","CREATE_USER","UPDATE_USER","DELETE_USER",
   "VIEW_ROLE","CREATE_ROLE","UPDATE_ROLE","DELETE_ROLE",
@@ -18,9 +30,5 @@ const List<String> allPermissions = [
   "VIEW_PAYMENT_TYPE","CREATE_PAYMENT_TYPE","UPDATE_PAYMENT_TYPE","DELETE_PAYMENT_TYPE",
   "VIEW_PURCHASE_REPORT","VIEW_SALE_REPORT","VIEW_CUSTOMER_SALE_REPORT",
   "VIEW_EXPENSE_REPORT","VIEW_SUPPLIER_REPORT","VIEW_STOCK_REPORT",
-  "VIEW_PROFIT_LOSS_REPORT","VIEW_DASHBOARD",
-  "VIEW_TAX_RATE","CREATE_TAX_RATE","UPDATE_TAX_RATE","DELETE_TAX_RATE",
-  "VIEW_COUPON","CREATE_COUPON","UPDATE_COUPON","DELETE_COUPON",
-  "VIEW_PAYMENT_COLLECTION","CREATE_PAYMENT_COLLECTION","UPDATE_PAYMENT_COLLECTION","DELETE_PAYMENT_COLLECTION",
-  "VIEW_SHOP_SETTINGS","UPDATE_SHOP_SETTINGS",
+  "VIEW_PROFIT_LOSS_REPORT","VIEW_DASHBOARD","VIEW_AUDIT_LOG",
 ];

@@ -7,13 +7,16 @@ import '../../Bloc/User/UserEvent.dart';
 import '../../Bloc/User/UserState.dart';
 import '../../Component/Buttons/PrimaryButton.dart';
 import '../../Component/Buttons/RedButton.dart';
+import '../../Component/Buttons/SecondaryButton.dart';
 import '../../Component/GlobalScaffold/GlobalScaffold.dart';
 import '../../Component/SnackBar/SuccessSnackBar.dart';
 import '../../Component/SnackBar/WarningSnackBar.dart';
 import '../../Styles/AppText.dart';
 import 'package:deep_manage_app/Component/Cards/InfoCard.dart';
 
+import '../../Model/User/UserModel.dart';
 import '../../Styles/Color.dart';
+import 'ResetPasswordDialog.dart';
 import 'UpdateUserScreen.dart';
 
 class UserDetailScreen extends StatefulWidget {
@@ -26,10 +29,34 @@ class UserDetailScreen extends StatefulWidget {
 }
 
 class _UserDetailScreenState extends State<UserDetailScreen> {
+  /// The last user this screen managed to load.
+  ///
+  /// Kept because every action on this screen shares one bloc and one state:
+  /// a refused reset or update emits [UserError], which carries no user, so the
+  /// builder had nothing left to draw and the whole page collapsed into an error
+  /// screen behind the snackbar. The refusal is worth a snackbar, not the loss
+  /// of the record being worked on.
+  UserModel? _user;
+
   @override
   void initState() {
     super.initState();
     context.read<UserBloc>().add(LoadUserById(widget.userId));
+  }
+
+  /// Collects the new password, then hands it to the bloc.
+  ///
+  /// The bloc is read before awaiting the dialog: this widget's context may be
+  /// gone by the time it closes, and reading it afterwards is what makes
+  /// "don't use BuildContext across an async gap" a real crash rather than a
+  /// lint.
+  Future<void> _resetPassword(String userId, String userName) async {
+    final userBloc = context.read<UserBloc>();
+    final newPassword = await showResetPasswordDialog(context, userName);
+    if (newPassword == null) {
+      return;
+    }
+    userBloc.add(ResetUserPassword(userId, newPassword));
   }
 
   @override
@@ -43,6 +70,10 @@ class _UserDetailScreenState extends State<UserDetailScreen> {
       },
       body: BlocConsumer<UserBloc, UserState>(
         listener: (context, state) {
+          if (state is UserLoadedSingle) {
+            _user = state.user;
+          }
+
           if (state is UserDeleted) {
             SuccessSnackBar.show(context, message: AppLocalizations.of(context).userDeletedSuccessfully);
             context.read<UserBloc>().add(LoadUser());
@@ -54,20 +85,32 @@ class _UserDetailScreenState extends State<UserDetailScreen> {
             context.read<UserBloc>().add(LoadUserById(widget.userId));
           }
 
+          if (state is UserPasswordReset) {
+            SuccessSnackBar.show(context,
+                message: 'Password reset. Give the new one to the user.');
+            // Back to the detail view: UserPasswordReset carries no user, so
+            // the builder below would otherwise fall through to "no user
+            // information available" and the screen would appear to break.
+            context.read<UserBloc>().add(LoadUserById(widget.userId));
+          }
+
           if (state is UserError) {
             WarningSnackBar.show(context, message: state.message);
           }
         },
         builder: (context, state) {
-          if (state is UserLoading) {
+          final user = state is UserLoadedSingle ? state.user : _user;
+
+          // Only spin before there is anything to show. Once there is, an
+          // in-flight action leaves the record on screen instead of replacing
+          // it with a spinner and then rebuilding it.
+          if (user == null && state is UserLoading) {
             return const Center(
               child: CircularProgressIndicator(),
             );
           }
 
-          if (state is UserLoadedSingle) {
-            final user = state.user;
-
+          if (user != null) {
             return Column(
               children: [
                 Expanded(
@@ -292,29 +335,44 @@ class _UserDetailScreenState extends State<UserDetailScreen> {
                     ),
 
                 CustomSafeArea(
-                    child: Row(
+                    child: Column(
                       children: [
-                        Expanded(
-                          child: RedButton(
-                            text: 'Delete User',
-                            onPressed: () => context
-                                .read<UserBloc>()
-                                .add(DeleteUser(user.userId)),
-                          ),
+                        // The only route back for a staff member who has
+                        // forgotten their password — there is no self-service
+                        // reset, because sending a link needs an email channel
+                        // this deployment does not have yet.
+                        SecondaryButton(
+                          text: 'Reset Password',
+                          icon: Icons.lock_reset,
+                          onPressed: () => _resetPassword(user.userId,
+                              '${user.firstName} ${user.lastName}'.trim()),
                         ),
-                        const SizedBox(width: 12),
-                        Expanded(
-                          child: PrimaryButton(
-                            text: 'Update User',
-                            onPressed: () {
-                              Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                  builder: (context) => UpdateUserScreen(userId: user.userId),
-                                ),
-                              );
-                            },
-                          ),
+                        const SizedBox(height: 12),
+                        Row(
+                          children: [
+                            Expanded(
+                              child: RedButton(
+                                text: 'Delete User',
+                                onPressed: () => context
+                                    .read<UserBloc>()
+                                    .add(DeleteUser(user.userId)),
+                              ),
+                            ),
+                            const SizedBox(width: 12),
+                            Expanded(
+                              child: PrimaryButton(
+                                text: 'Update User',
+                                onPressed: () {
+                                  Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (context) => UpdateUserScreen(userId: user.userId),
+                                    ),
+                                  );
+                                },
+                              ),
+                            ),
+                          ],
                         ),
                       ],
                     ),

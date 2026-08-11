@@ -31,3 +31,10 @@ class ChangeUserPassword extends UserEvent {
   final Map<String, dynamic> passwordData;
   ChangeUserPassword(this.passwordData);
 }
+
+/// An admin setting someone else's password, with no current one to supply.
+class ResetUserPassword extends UserEvent {
+  final String userId;
+  final String newPassword;
+  ResetUserPassword(this.userId, this.newPassword);
+}

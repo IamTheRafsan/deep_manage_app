@@ -5,6 +5,7 @@ import '../Model/LoginModel/AuthResponse.dart';
 import '../Model/LoginModel/LoginRequest.dart';
 import '../Model/LoginModel/RegisterRequest.dart';
 import '../Model/User/UserModel.dart';
+import '../Service/SessionRefresher.dart';
 
 class AuthRepository {
   final Dio _dio;
@@ -30,6 +31,7 @@ class AuthRepository {
 
       if (authResponse.isAuthenticated && authResponse.accessToken != null) {
         await _saveToken(authResponse.accessToken!);
+        await _saveRefreshToken(authResponse.refreshToken);
         await _saveTenantIdFromToken(authResponse.accessToken!);
         if (authResponse.user != null) {
           await saveUserData(authResponse.user!);
@@ -90,6 +92,21 @@ class AuthRepository {
     await prefs.setString('token', token);
   }
 
+  /// Keeps the refresh token, which is what lets a session outlive its access
+  /// token.
+  ///
+  /// The backend has issued one since the first day of multi-tenancy and this
+  /// app parsed it into [AuthResponse] and then dropped it on the floor, so the
+  /// hour-long access token was the whole session and every user was signed out
+  /// on the hour. Stored under a key of its own rather than beside `token`,
+  /// because [SessionRefresher] needs it precisely when `token` is being
+  /// replaced.
+  Future<void> _saveRefreshToken(String? refreshToken) async {
+    if (refreshToken == null || refreshToken.isEmpty) return;
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString('refreshToken', refreshToken);
+  }
+
   Future<void> _saveTenantIdFromToken(String token) async {
     try {
       final decoded = JwtDecoder.decode(token);
@@ -115,6 +132,7 @@ class AuthRepository {
     await prefs.setString('city', user.city);
     await prefs.setString('address', user.address);
     await prefs.setStringList('roles', user.roles);
+    await prefs.setStringList('permissions', user.permissions);
   }
 
   Future<UserModel?> getUserData() async {
@@ -133,6 +151,7 @@ class AuthRepository {
       city: prefs.getString('city') ?? '',
       address: prefs.getString('address') ?? '',
       roles: prefs.getStringList('roles') ?? [],
+      permissions: prefs.getStringList('permissions') ?? [],
       deleted: false,
       created_date: prefs.getString('created_date'),
       created_time: prefs.getString('created_time'),
@@ -149,6 +168,9 @@ class AuthRepository {
   Future<void> logout() async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.remove('token');
+    // Left behind, this outlives the sign-out by up to thirty days and the next
+    // 401 renews the session of whoever just signed out.
+    await prefs.remove('refreshToken');
     await prefs.remove('tenantId');
     await prefs.remove('userId');
     await prefs.remove('firstName');
@@ -160,14 +182,23 @@ class AuthRepository {
     await prefs.remove('city');
     await prefs.remove('address');
     await prefs.remove('roles');
+    await prefs.remove('permissions');
   }
 
+  /// Whether this device still has a usable session, renewing it if it can.
+  ///
+  /// Called when the app opens. An expired access token is not the end of a
+  /// session any more — that is the whole point of the refresh token — so
+  /// returning false here on expiry alone would put the login screen in front of
+  /// anyone who had not opened the app in the last hour, while a perfectly good
+  /// refresh token sat unused on the device.
   Future<bool> validateToken() async {
     try {
       final token = await getToken();
       if (token == null || token.isEmpty) return false;
-      if (JwtDecoder.isExpired(token)) return false;
-      return true;
+      if (!JwtDecoder.isExpired(token)) return true;
+
+      return await SessionRefresher.refresh();
     } catch (e) {
       return false;
     }
