@@ -78,13 +78,19 @@ class _UpdateWarehouseScreenState extends State<UpdateWarehouseScreen> {
         listener: (context, state) {
           if (state is WarehouseLoadedSingle && !_initialDataLoaded) {
             final warehouse = state.warehouse;
-            _nameController.text = warehouse.name;
-            _emailController.text = warehouse.email;
-            _mobileController.text = warehouse.mobile;
-            _selectedCountry = warehouse.country;
-            _cityController.text = warehouse.city;
-            _areaController.text = warehouse.area;
-            _selectedStatus = warehouse.status;
+            String _clean(String val) => (val.trim().toLowerCase() == 'null') ? '' : val.trim();
+
+            _nameController.text = _clean(warehouse.name);
+            _emailController.text = _clean(warehouse.email);
+            _mobileController.text = _clean(warehouse.mobile);
+            _cityController.text = _clean(warehouse.city);
+            _areaController.text = _clean(warehouse.area);
+
+            final c = _clean(warehouse.country);
+            _selectedCountry = _countryOptions.contains(c) ? c : 'Bangladesh';
+
+            final s = warehouse.status.trim().toUpperCase();
+            _selectedStatus = _statusOptions.contains(s) ? s : 'ACTIVE';
 
             _initialDataLoaded = true;
           }

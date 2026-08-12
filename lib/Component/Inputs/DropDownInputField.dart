@@ -25,8 +25,11 @@ class DropDownInputField<T> extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final bool valueExists = value != null && items.any((item) => item.value == value);
+    final T? effectiveValue = valueExists ? value : null;
+
     return DropdownButtonFormField<T>(
-      value: value,
+      value: effectiveValue,
       dropdownColor: color.cardBackgroundColor,
       items: items,
       onChanged: enabled ? onChanged : null,

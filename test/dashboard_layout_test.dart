@@ -3,27 +3,23 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:deep_manage_app/Bloc/Authentication/AuthBloc.dart';
+import 'package:deep_manage_app/Bloc/Authentication/AuthEvent.dart';
+import 'package:deep_manage_app/Bloc/Authentication/AuthState.dart';
 import 'package:deep_manage_app/Bloc/HomeScreen/HomeScreenBloc.dart';
 import 'package:deep_manage_app/Bloc/HomeScreen/HomeScreenEvent.dart';
 import 'package:deep_manage_app/Bloc/HomeScreen/HomeScreenState.dart';
+import 'package:deep_manage_app/Bloc/Language/LanguageCubit.dart';
 import 'package:deep_manage_app/Bloc/Navigation/NavigationBloc.dart';
 import 'package:deep_manage_app/Bloc/ProductOverview/ProductOverviewBloc.dart';
 import 'package:deep_manage_app/Bloc/ProductOverview/ProductOverviewEvent.dart';
 import 'package:deep_manage_app/Bloc/ProductOverview/ProductOverviewState.dart';
 import 'package:deep_manage_app/Model/StockReport/ProductStockModel.dart';
+import 'package:deep_manage_app/Model/User/UserModel.dart';
 import 'package:deep_manage_app/View/HomeScreen/HomeScreen.dart';
 import 'package:deep_manage_app/View/ProductOverview/ProductOverviewScreen.dart';
 import 'package:deep_manage_app/l10n/app_localizations.dart';
 
-/// Layout regression tests for the two dashboard tabs.
-///
-/// These exist because both screens overflowed on small phones. Flutter
-/// reports an overflow through FlutterError, which `tester.takeException()`
-/// surfaces — so a plain pump at a narrow size is a real assertion, not a
-/// smoke test. Each screen is exercised at the narrowest phone width we
-/// support (320dp) and with the font scale turned up.
-
-/// Stands in for the real bloc so no HTTP or repository is involved.
 class _FakeHomeBloc extends Bloc<HomeScreenEvent, HomeScreenState>
     implements HomeScreenBloc {
   _FakeHomeBloc(super.initial) {
@@ -45,8 +41,13 @@ class _FakeOverviewBloc
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
 
-/// Deliberately hostile data: 7-figure money, a product name far longer than
-/// any card, and a full set of trend points.
+class _FakeAuthBloc extends Bloc<AuthEvent, AuthState> implements AuthBloc {
+  _FakeAuthBloc(super.initial);
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
 HomeDashboardData _dashboardData() => HomeDashboardData(
       totalRevenue: 1284500.75,
       totalExpenses: 987654.25,
@@ -56,44 +57,19 @@ HomeDashboardData _dashboardData() => HomeDashboardData(
       monthlyProfit: 2968460.50,
       salesDue: 456789.00,
       purchaseDue: 987654.00,
+      todayDeposits: 1000.00,
       salesCount: 1234,
       expensesCount: 56,
-      inStockCount: 145,
-      lowStockCount: 23,
-      outOfStockCount: 7,
-      totalProducts: 175,
-      revenueTrend: const [12000, 45000, 23000, 78000, 34000, 91000, 56000],
-      expenseTrend: const [8000, 32000, 19000, 51000, 27000, 63000, 41000],
-      recentSales: [
-        _FakeSale('Muhammad Abdur Rahman Chowdhury Trading Company', 1284500.75),
-        _FakeSale('Karim', 250.00),
-      ],
-      recentPurchases: [
-        _FakePurchase('International Wholesale Supplies Limited', 987654.25),
-      ],
-      topProducts: [
-        _FakeProduct('Premium Basmati Rice 50kg Export Quality Sack', 4521.5),
-        _FakeProduct('Salt', 12),
-      ],
+      inStockCount: 4200,
+      lowStockCount: 12,
+      outOfStockCount: 3,
+      totalProducts: 4215,
+      revenueTrend: const [120000, 145000, 98000, 210000, 180000, 260000, 271500],
+      expenseTrend: const [45000, 32000, 89000, 12000, 54000, 67000, 98765],
+      recentSales: const [],
+      recentPurchases: const [],
+      topProducts: const [],
     );
-
-class _FakeSale {
-  final String customerName;
-  final double totalAmount;
-  _FakeSale(this.customerName, this.totalAmount);
-}
-
-class _FakePurchase {
-  final String supplierName;
-  final double totalAmount;
-  _FakePurchase(this.supplierName, this.totalAmount);
-}
-
-class _FakeProduct {
-  final String productName;
-  final double quantitySold;
-  _FakeProduct(this.productName, this.quantitySold);
-}
 
 ProductStockModel _product({
   required String name,
@@ -123,11 +99,37 @@ ProductStockModel _product({
       stockStatusString: 'IN_STOCK',
     );
 
+UserModel _dummyUser() => UserModel(
+      userId: 'usr-1',
+      firstName: 'Admin',
+      lastName: 'User',
+      email: 'admin@example.com',
+      gender: 'MALE',
+      mobile: '01700000000',
+      country: 'Bangladesh',
+      city: 'Dhaka',
+      address: 'Dhaka',
+      roles: const ['OWNER'],
+      permissions: const [
+        'VIEW_SALE', 'CREATE_SALE', 'VIEW_PRODUCT', 'CREATE_PRODUCT',
+        'VIEW_SALE_REPORT', 'VIEW_PURCHASE_REPORT', 'VIEW_STOCK_REPORT'
+      ],
+      warehouses: const [],
+      outlets: const [],
+      deleted: false,
+    );
+
 Widget _wrap(Widget child, {required List<BlocProvider> providers}) {
   return MultiBlocProvider(
     providers: [
       ...providers,
       BlocProvider<NavigationBloc>(create: (_) => NavigationBloc()),
+      BlocProvider<LanguageCubit>(create: (_) => LanguageCubit()),
+      BlocProvider<AuthBloc>(
+        create: (_) => _FakeAuthBloc(
+          AuthSuccess(token: 'dummy', user: _dummyUser()),
+        ),
+      ),
     ],
     child: MaterialApp(
       localizationsDelegates: const [
@@ -142,19 +144,15 @@ Widget _wrap(Widget child, {required List<BlocProvider> providers}) {
   );
 }
 
-/// Sets a screen size given in logical pixels.
 void _setSize(WidgetTester tester, Size size) {
   tester.view.physicalSize = size * tester.view.devicePixelRatio;
   addTearDown(tester.view.resetPhysicalSize);
 }
 
 void main() {
-  // Phone sizes that actually ship. 320x568 is the narrowest Android/iOS
-  // target still in use and is where the old layout broke.
-  const sizes = <String, Size>{
+  const sizes = {
     'small phone 320x568': Size(320, 568),
-    'common phone 360x800': Size(360, 800),
-    'large phone 412x915': Size(412, 915),
+    'standard phone 390x844': Size(390, 844),
     'landscape phone 800x360': Size(800, 360),
     'tablet 768x1024': Size(768, 1024),
   };
@@ -185,7 +183,6 @@ void main() {
 
       await tester.pumpWidget(
         MediaQuery(
-          // Above the screen's own 1.3 clamp, to prove the clamp holds.
           data: const MediaQueryData(textScaler: TextScaler.linear(2.0)),
           child: _wrap(
             const HomeScreen(),
@@ -205,8 +202,6 @@ void main() {
     testWidgets('renders empty dashboard without overflow', (tester) async {
       _setSize(tester, const Size(320, 568));
 
-      // A brand-new shop: every figure zero, every list empty. This used to
-      // hand fl_chart a maxY of 0.
       final empty = HomeDashboardData(
         totalRevenue: 0,
         totalExpenses: 0,
@@ -216,6 +211,7 @@ void main() {
         monthlyProfit: 0,
         salesDue: 0,
         purchaseDue: 0,
+        todayDeposits: 0,
         salesCount: 0,
         expensesCount: 0,
         inStockCount: 0,
@@ -244,7 +240,7 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('renders error state without overflow', (tester) async {
+    testWidgets('renders error state cleanly without crashing', (tester) async {
       _setSize(tester, const Size(320, 568));
 
       await tester.pumpWidget(

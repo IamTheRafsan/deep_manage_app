@@ -86,15 +86,21 @@ class _UpdateOutletScreenState extends State<UpdateOutletScreen> {
         listener: (context, state) {
           if (state is OutletLoadedSingle && !_initialDataLoaded) {
             final outlet = state.outlet;
-            _nameController.text = outlet.name;
-            _emailController.text = outlet.email;
-            _mobileController.text = outlet.mobile;
-            _selectedCountry = outlet.country;
-            _cityController.text = outlet.city;
-            _areaController.text = outlet.area;
-            _selectedStatus = outlet.status;
-            _selectedWarehouseId = outlet.warehouseId;
+            String _clean(String val) => (val.trim().toLowerCase() == 'null') ? '' : val.trim();
 
+            _nameController.text = _clean(outlet.name);
+            _emailController.text = _clean(outlet.email);
+            _mobileController.text = _clean(outlet.mobile);
+            _cityController.text = _clean(outlet.city);
+            _areaController.text = _clean(outlet.area);
+
+            final c = _clean(outlet.country);
+            _selectedCountry = _countryOptions.contains(c) ? c : 'Bangladesh';
+
+            final s = outlet.status.trim().toUpperCase();
+            _selectedStatus = _statusOptions.contains(s) ? s : 'ACTIVE';
+
+            _selectedWarehouseId = outlet.warehouseId;
             _initialDataLoaded = true;
           }
 

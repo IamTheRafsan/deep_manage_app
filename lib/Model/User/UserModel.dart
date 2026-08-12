@@ -93,18 +93,24 @@ class UserModel {
       );
     }
 
+    String _sanitizeStr(dynamic val) {
+      if (val == null) return '';
+      final str = val.toString().trim();
+      return str.toLowerCase() == 'null' ? '' : str;
+    }
+
     return UserModel(
-      userId: json['user_id'] ?? json['userId'] ?? '',
-      firstName: json['firstName'] ?? '',
-      lastName: json['lastName'] ?? '',
-      email: json['email'] ?? '',
-      gender: json['gender'] ?? '',
-      mobile: json['mobile']?.toString() ?? '',
-      country: json['country'] ?? '',
-      city: json['city'] ?? '',
-      address: json['address'] ?? '',
-      companyName: json['companyName']?.toString(),
-      taxId: json['taxId']?.toString(),
+      userId: json['user_id']?.toString() ?? json['userId']?.toString() ?? '',
+      firstName: _sanitizeStr(json['firstName']),
+      lastName: _sanitizeStr(json['lastName']),
+      email: _sanitizeStr(json['email']),
+      gender: _sanitizeStr(json['gender']),
+      mobile: _sanitizeStr(json['mobile']),
+      country: _sanitizeStr(json['country']),
+      city: _sanitizeStr(json['city']),
+      address: _sanitizeStr(json['address']),
+      companyName: json['companyName'] != null ? _sanitizeStr(json['companyName']) : null,
+      taxId: json['taxId'] != null ? _sanitizeStr(json['taxId']) : null,
       creditLimit: double.tryParse((json['creditLimit'] ?? 0).toString()),
       outstandingBalance: double.tryParse((json['outstandingBalance'] ?? 0).toString()),
       userType: json['userType']?.toString(),

@@ -84,17 +84,23 @@ class _UpdateUserScreenState extends State<UpdateUserScreen> {
             listener: (context, state) {
               if (state is UserLoadedSingle && !_isUserLoaded) {
                 final user = state.user;
-                _firstNameController.text = user.firstName;
-                _lastNameController.text = user.lastName;
-                _emailController.text = user.email;
-                _mobileController.text = user.mobile;
-                _genderController.text = user.gender;
-                _countryController.text = user.country;
-                _cityController.text = user.city;
-                _addressController.text = user.address;
+                String _clean(String val) => (val.trim().toLowerCase() == 'null') ? '' : val.trim();
 
-                _selectedGender = user.gender;
-                _selectedCountry = user.country;
+                _firstNameController.text = _clean(user.firstName);
+                _lastNameController.text = _clean(user.lastName);
+                _emailController.text = _clean(user.email);
+                _mobileController.text = _clean(user.mobile);
+                _genderController.text = _clean(user.gender);
+                _countryController.text = _clean(user.country);
+                _cityController.text = _clean(user.city);
+                _addressController.text = _clean(user.address);
+
+                final g = _clean(user.gender).toUpperCase();
+                _selectedGender = _genderOptions.contains(g) ? g : 'MALE';
+
+                final c = _clean(user.country);
+                _selectedCountry = _countryOptions.contains(c) ? c : 'Bangladesh';
+
                 _userRoleIds = List<String>.from(user.roles);
                 _isUserLoaded = true;
 

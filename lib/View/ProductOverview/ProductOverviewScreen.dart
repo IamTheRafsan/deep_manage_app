@@ -235,7 +235,7 @@ class _ProductOverviewScreenState extends State<ProductOverviewScreen> {
           physics: const AlwaysScrollableScrollPhysics(),
           padding: const EdgeInsets.all(24),
           child: ConstrainedBox(
-            constraints: BoxConstraints(minHeight: constraints.maxHeight - 48),
+            constraints: BoxConstraints(minHeight: (constraints.maxHeight - 48).clamp(0.0, double.infinity)),
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [

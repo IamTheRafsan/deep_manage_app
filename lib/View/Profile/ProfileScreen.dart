@@ -66,29 +66,44 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<UserBloc, UserState>(
-        builder:(context, state) {
-          if (state is UserLoading) {
-            return const Scaffold(
-              body: Center(
-                child: CustomCircularIndicator(),
-              ),
-            );
-          }
-
-          if (state is UserLoadedSingle) {
-            final user = state.user;
-            return _buildProfileScreen(context, user);
-          };
-
+    return BlocConsumer<UserBloc, UserState>(
+      listener: (context, state) {
+        if (state is UserUpdated && _userId != null) {
+          context.read<UserBloc>().add(LoadUserById(_userId!));
+        }
+      },
+      builder: (context, state) {
+        if (state is UserLoading) {
           return const Scaffold(
             body: Center(
-              child: CircularProgressIndicator(),
+              child: CustomCircularIndicator(),
             ),
           );
         }
-    );
 
+        if (state is UserLoadedSingle) {
+          final user = state.user;
+          return _buildProfileScreen(context, user);
+        }
+
+        if (state is UserUpdated) {
+          if (_userId != null) {
+            context.read<UserBloc>().add(LoadUserById(_userId!));
+          }
+          return const Scaffold(
+            body: Center(
+              child: CustomCircularIndicator(),
+            ),
+          );
+        }
+
+        return const Scaffold(
+          body: Center(
+            child: CircularProgressIndicator(),
+          ),
+        );
+      },
+    );
   }
 }
 

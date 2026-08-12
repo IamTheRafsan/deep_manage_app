@@ -55,6 +55,10 @@ class UserBloc extends Bloc<UserEvent, UserState> {
       try {
         await userRepository.updateUser(event.userId, event.updatedData);
         emit(UserUpdated());
+        try {
+          final updatedUser = await userRepository.getUserById(event.userId);
+          emit(UserLoadedSingle(updatedUser));
+        } catch (_) {}
       } catch (e) {
         emit(UserError(e.toString()));
       }
