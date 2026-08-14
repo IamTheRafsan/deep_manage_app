@@ -33,6 +33,7 @@ class ProfileScreen extends StatefulWidget {
 class _ProfileScreenState extends State<ProfileScreen> {
 
   String? _userId;
+  UserModel? _cachedUser;
   bool _isLoadingUserId = true;
 
   @override
@@ -68,38 +69,81 @@ class _ProfileScreenState extends State<ProfileScreen> {
   Widget build(BuildContext context) {
     return BlocConsumer<UserBloc, UserState>(
       listener: (context, state) {
-        if (state is UserUpdated && _userId != null) {
+        if (state is UserLoadedSingle && state.user.userId == _userId) {
+          setState(() {
+            _cachedUser = state.user;
+          });
+        } else if (state is UserLoaded && _userId != null) {
+          final user = state.users.where((u) => u.userId == _userId).firstOrNull;
+          if (user != null) {
+            setState(() {
+              _cachedUser = user;
+            });
+          } else {
+            context.read<UserBloc>().add(LoadUserById(_userId!));
+          }
+        } else if (state is UserUpdated && _userId != null) {
           context.read<UserBloc>().add(LoadUserById(_userId!));
         }
       },
       builder: (context, state) {
-        if (state is UserLoading) {
-          return const Scaffold(
-            body: Center(
-              child: CustomCircularIndicator(),
-            ),
-          );
+        if (state is UserLoadedSingle && state.user.userId == _userId) {
+          _cachedUser = state.user;
+          return _buildProfileScreen(context, state.user);
         }
 
-        if (state is UserLoadedSingle) {
-          final user = state.user;
-          return _buildProfileScreen(context, user);
-        }
-
-        if (state is UserUpdated) {
-          if (_userId != null) {
-            context.read<UserBloc>().add(LoadUserById(_userId!));
+        if (state is UserLoaded && _userId != null) {
+          final user = state.users.where((u) => u.userId == _userId).firstOrNull;
+          if (user != null) {
+            _cachedUser = user;
+            return _buildProfileScreen(context, user);
           }
+        }
+
+        if (_cachedUser != null) {
+          return _buildProfileScreen(context, _cachedUser!);
+        }
+
+        if (state is UserLoading || _isLoadingUserId) {
           return const Scaffold(
             body: Center(
               child: CustomCircularIndicator(),
             ),
           );
+        }
+
+        if (state is UserError) {
+          return Scaffold(
+            body: Center(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(state.message, style: const TextStyle(color: Colors.red)),
+                  const SizedBox(height: 16),
+                  if (_userId != null)
+                    ElevatedButton(
+                      onPressed: () {
+                        context.read<UserBloc>().add(LoadUserById(_userId!));
+                      },
+                      child: const Text('Retry'),
+                    ),
+                ],
+              ),
+            ),
+          );
+        }
+
+        if (_userId != null && !_isLoadingUserId) {
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            if (mounted) {
+              context.read<UserBloc>().add(LoadUserById(_userId!));
+            }
+          });
         }
 
         return const Scaffold(
           body: Center(
-            child: CircularProgressIndicator(),
+            child: CustomCircularIndicator(),
           ),
         );
       },
