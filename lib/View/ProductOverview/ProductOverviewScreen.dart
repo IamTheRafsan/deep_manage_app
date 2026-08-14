@@ -129,9 +129,10 @@ class _ProductOverviewScreenState extends State<ProductOverviewScreen> {
           textScaler: MediaQuery.textScalerOf(context)
               .clamp(maxScaleFactor: _kMaxTextScale),
         ),
-        child: ColoredBox(
-          color: _kPageBackground,
-          child: BlocConsumer<ProductOverviewBloc, ProductOverviewState>(
+        child: SizedBox.expand(
+          child: ColoredBox(
+            color: _kPageBackground,
+            child: BlocConsumer<ProductOverviewBloc, ProductOverviewState>(
             listener: (context, state) {
               if (state is OverviewLoaded) {
                 setState(() {
@@ -174,8 +175,9 @@ class _ProductOverviewScreenState extends State<ProductOverviewScreen> {
           ),
         ),
       ),
-    );
-  }
+    ),
+  );
+}
 
   Widget _buildProductList() {
     return RefreshIndicator(
@@ -234,35 +236,41 @@ class _ProductOverviewScreenState extends State<ProductOverviewScreen> {
         child: SingleChildScrollView(
           physics: const AlwaysScrollableScrollPhysics(),
           padding: const EdgeInsets.all(24),
-          child: ConstrainedBox(
-            constraints: BoxConstraints(minHeight: (constraints.maxHeight - 48).clamp(0.0, double.infinity)),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Icon(
-                  Icons.inventory_2_outlined,
-                  size: 60,
-                  color: Colors.grey.shade300,
-                ),
-                const SizedBox(height: 16),
-                Text(
-                  AppLocalizations.of(context).noProductsFound,
-                  textAlign: TextAlign.center,
-                  style: AppText.HeadingText().copyWith(
-                    color: Colors.grey.shade600,
-                    fontSize: 18,
+          child: SizedBox(
+            width: double.infinity,
+            child: ConstrainedBox(
+              constraints: BoxConstraints(
+                minHeight: (constraints.maxHeight - 48).clamp(0.0, double.infinity),
+              ),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  Icon(
+                    Icons.inventory_2_outlined,
+                    size: 60,
+                    color: Colors.grey.shade300,
                   ),
-                ),
-                const SizedBox(height: 6),
-                Text(
-                  AppLocalizations.of(context).productsWillAppearHereOnceAdded,
-                  textAlign: TextAlign.center,
-                  style: AppText.BodyText().copyWith(
-                    color: Colors.grey.shade500,
-                    fontSize: 13,
+                  const SizedBox(height: 16),
+                  Text(
+                    AppLocalizations.of(context).noProductsFound,
+                    textAlign: TextAlign.center,
+                    style: AppText.HeadingText().copyWith(
+                      color: Colors.grey.shade600,
+                      fontSize: 18,
+                    ),
                   ),
-                ),
-              ],
+                  const SizedBox(height: 6),
+                  Text(
+                    AppLocalizations.of(context).productsWillAppearHereOnceAdded,
+                    textAlign: TextAlign.center,
+                    style: AppText.BodyText().copyWith(
+                      color: Colors.grey.shade500,
+                      fontSize: 13,
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
         ),

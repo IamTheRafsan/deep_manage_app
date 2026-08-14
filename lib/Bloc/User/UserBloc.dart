@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:deep_manage_app/Bloc/User/UserEvent.dart';
 import 'package:deep_manage_app/Bloc/User/UserState.dart';
 import 'package:deep_manage_app/Repository/UserRepository.dart';
@@ -16,7 +17,7 @@ class UserBloc extends Bloc<UserEvent, UserState> {
         );
         emit(UserLoaded(users));
       } catch (e) {
-        emit(UserError(e.toString()));
+        emit(UserError(_cleanError(e)));
       }
     });
 
@@ -26,7 +27,7 @@ class UserBloc extends Bloc<UserEvent, UserState> {
         final user = await userRepository.getUserById(event.userId);
         emit(UserLoadedSingle(user));
       } catch (e) {
-        emit(UserError(e.toString()));
+        emit(UserError(_cleanError(e)));
       }
     });
 
@@ -36,7 +37,7 @@ class UserBloc extends Bloc<UserEvent, UserState> {
         await userRepository.userApi.addUser(event.data);
         emit(UserCreated());
       } catch (e) {
-        emit(UserError(e.toString()));
+        emit(UserError(_cleanError(e)));
       }
     });
 
@@ -46,7 +47,7 @@ class UserBloc extends Bloc<UserEvent, UserState> {
         await userRepository.deleteUser(event.userId);
         emit(UserDeleted());
       } catch (e) {
-        emit(UserError(e.toString()));
+        emit(UserError(_cleanError(e)));
       }
     });
 
@@ -60,7 +61,7 @@ class UserBloc extends Bloc<UserEvent, UserState> {
           emit(UserLoadedSingle(updatedUser));
         } catch (_) {}
       } catch (e) {
-        emit(UserError(e.toString()));
+        emit(UserError(_cleanError(e)));
       }
     });
 
@@ -70,7 +71,7 @@ class UserBloc extends Bloc<UserEvent, UserState> {
         await userRepository.changePassword(event.passwordData);
         emit(UserPasswordChanged());
       } catch (e) {
-        emit(UserError(e.toString()));
+        emit(UserError(_cleanError(e)));
       }
     });
 
@@ -80,8 +81,25 @@ class UserBloc extends Bloc<UserEvent, UserState> {
         await userRepository.resetPassword(event.userId, event.newPassword);
         emit(UserPasswordReset());
       } catch (e) {
-        emit(UserError(e.toString()));
+        emit(UserError(_cleanError(e)));
       }
     });
+  }
+
+  String _cleanError(dynamic e) {
+    if (e is DioException) {
+      if (e.response?.statusCode == 403) {
+        return 'You do not have permission to view or manage user details.';
+      }
+      if (e.response?.data is Map && e.response?.data['message'] != null) {
+        return e.response?.data['message'].toString() ?? 'An error occurred';
+      }
+      return 'Failed to connect to server. Please try again.';
+    }
+    String message = e.toString();
+    if (message.startsWith('Exception: ')) {
+      message = message.substring('Exception: '.length).trim();
+    }
+    return message;
   }
 }

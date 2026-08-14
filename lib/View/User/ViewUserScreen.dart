@@ -71,24 +71,43 @@ class _ViewUserScreenState extends State<ViewUserScreen> {
           },
         )
       ],
-      body: BlocBuilder<UserBloc, UserState>(
-        builder: (context, state) {
-          if (state is UserLoading) {
-            return const Center(child: CustomCircularIndicator());
-          } else if (state is UserLoaded) {
-            final List<UserModel> activeUsers =
-                state.users.where((user) => _showDeleted ? user.deleted == 1 : user.deleted == 0).toList()
-                  ..sort((a, b) => b.userId.compareTo(a.userId));
+      body: Column(
+        children: [
+          _buildSearchBar(),
+          Expanded(
+            child: BlocBuilder<UserBloc, UserState>(
+              builder: (context, state) {
+                if (state is UserLoading) {
+                  return const Center(child: CustomCircularIndicator());
+                } else if (state is UserLoaded) {
+                  final String query = _searchController.text.trim().toLowerCase();
+                  final List<UserModel> activeUsers = state.users.where((user) {
+                    final isCorrectStatus = _showDeleted ? user.deleted : !user.deleted;
+                    if (!isCorrectStatus) return false;
 
-            if (activeUsers.isEmpty) {
-              return _buildEmptyState();
-            }
+                    if (query.isEmpty) return true;
 
-            return Column(
-              children: [
-                _buildSearchBar(),
-                Expanded(
-                  child: RefreshIndicator(
+                    final firstName = user.firstName.toLowerCase();
+                    final lastName = user.lastName.toLowerCase();
+                    final fullName = '$firstName $lastName'.trim();
+                    final email = user.email.toLowerCase();
+                    final mobile = user.mobile.toLowerCase();
+                    final roles = user.roles.join(' ').toLowerCase();
+
+                    return firstName.contains(query) ||
+                        lastName.contains(query) ||
+                        fullName.contains(query) ||
+                        email.contains(query) ||
+                        mobile.contains(query) ||
+                        roles.contains(query);
+                  }).toList()
+                    ..sort((a, b) => b.userId.compareTo(a.userId));
+
+                  if (activeUsers.isEmpty) {
+                    return _buildEmptyState();
+                  }
+
+                  return RefreshIndicator(
                     onRefresh: () async {
                       context.read<UserBloc>().add(
                         LoadUser(
@@ -114,17 +133,17 @@ class _ViewUserScreenState extends State<ViewUserScreen> {
                             padding: const EdgeInsets.all(16),
                             gridDelegate:
                                 SliverGridDelegateWithFixedCrossAxisCount(
-                                  crossAxisCount:
-                                      ResponsiveLayout.isDesktop(context)
+                              crossAxisCount:
+                                  ResponsiveLayout.isDesktop(context)
                                       ? 3
                                       : 2,
-                                  childAspectRatio:
-                                      ResponsiveLayout.isDesktop(context)
+                              childAspectRatio:
+                                  ResponsiveLayout.isDesktop(context)
                                       ? 3
                                       : 2.5,
-                                  crossAxisSpacing: 16,
-                                  mainAxisSpacing: 16,
-                                ),
+                              crossAxisSpacing: 16,
+                              mainAxisSpacing: 16,
+                            ),
                             itemCount: activeUsers.length,
                             itemBuilder: (context, index) {
                               return _buildUserCard(
@@ -133,51 +152,54 @@ class _ViewUserScreenState extends State<ViewUserScreen> {
                               );
                             },
                           ),
-                  ),
-                ),
-              ],
-            );
-          } else if (state is UserError) {
-            return Center(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Icon(
-                    Icons.error_outline,
-                    size: 64,
-                    color: Colors.red.shade300,
-                  ),
-                  const SizedBox(height: 16),
-                  Text(AppLocalizations.of(context).errorLoadingUsers,
-                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    state.message,
-                    textAlign: TextAlign.center,
-                    style: TextStyle(color: Colors.grey[600]),
-                  ),
-                  const SizedBox(height: 24),
-                  ElevatedButton(
-                    onPressed: () {
-                      context.read<UserBloc>().add(
-                        LoadUser(
-                          showDeleted: _showDeleted,
-                          searchQuery: _searchController.text.trim().isEmpty ? null : _searchController.text.trim(),
+                  );
+                } else if (state is UserError) {
+                  return Center(
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Icon(
+                          Icons.error_outline,
+                          size: 64,
+                          color: Colors.red.shade300,
                         ),
-                      );
-                    },
-                    child: Text(AppLocalizations.of(context).retry),
-                  ),
-                ],
-              ),
-            );
-          }
+                        const SizedBox(height: 16),
+                        Text(
+                          AppLocalizations.of(context).errorLoadingUsers,
+                          style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                        const SizedBox(height: 8),
+                        Text(
+                          state.message,
+                          textAlign: TextAlign.center,
+                          style: TextStyle(color: Colors.grey[600]),
+                        ),
+                        const SizedBox(height: 24),
+                        ElevatedButton(
+                          onPressed: () {
+                            context.read<UserBloc>().add(
+                              LoadUser(
+                                showDeleted: _showDeleted,
+                                searchQuery: _searchController.text.trim().isEmpty
+                                    ? null
+                                    : _searchController.text.trim(),
+                              ),
+                            );
+                          },
+                          child: Text(AppLocalizations.of(context).retry),
+                        ),
+                      ],
+                    ),
+                  );
+                }
 
-          return Center(child: Text(AppLocalizations.of(context).noUsersAvailable));
-        },
+                return Center(child: Text(AppLocalizations.of(context).noUsersAvailable));
+              },
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -229,21 +251,6 @@ class _ViewUserScreenState extends State<ViewUserScreen> {
   }
 
   Widget _buildUserCard(UserModel user, BuildContext context) {
-    // Determine status color
-    Color statusColor;
-    IconData statusIcon;
-    String statusText;
-
-    if (user.deleted == 1) {
-      statusColor = Colors.red;
-      statusIcon = Icons.block;
-      statusText = "Inactive";
-    } else {
-      statusColor = Colors.green;
-      statusIcon = Icons.check_circle;
-      statusText = "Active";
-    }
-
     return ViewCard(
       title: "${user.firstName} ${user.lastName}",
       subtitle: "${user.email}\n${user.roles.join(', ')}",
@@ -256,6 +263,7 @@ class _ViewUserScreenState extends State<ViewUserScreen> {
             builder: (_) => UserDetailScreen(userId: user.userId),
           ),
         );
+        if (!context.mounted) return;
         context.read<UserBloc>().add(LoadUser());
       },
     );
