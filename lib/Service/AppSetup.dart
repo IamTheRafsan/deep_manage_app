@@ -66,35 +66,30 @@ class AppSetup{
           print('❌ Error: ${error.response?.statusCode} ${error.requestOptions.path}');
           print('📥 Error Data: ${error.response?.data}');
 
-          // A 401 used to mean one thing: throw the session away and send the
-          // user back to the login screen. Since access tokens expire after an
-          // hour, that happened to everyone, every hour, in the middle of
-          // whatever they were doing. It is now the first question, not the
-          // answer — try to renew the session, and only sign out if that fails.
-          if (error.response?.statusCode == 401 &&
+          // A 401 or 403 on an authenticated endpoint means the session is either
+          // expired or invalid. Attempt to refresh the session first, and if
+          // refresh fails or is refused, log out and redirect to LoginScreen.
+          final statusCode = error.response?.statusCode;
+          if ((statusCode == 401 || statusCode == 403) &&
               !_isAuthRoute(error.requestOptions.path)) {
 
             if (await SessionRefresher.refresh()) {
               try {
                 return handler.resolve(await _retry(dio, error.requestOptions));
               } on DioException catch (retryError) {
-                // Refused again with a token minted seconds ago. The problem is
-                // not the session, so signing the user out would be the wrong
-                // diagnosis — unless it is another 401, which leaves nothing
-                // else it could be.
-                if (retryError.response?.statusCode == 401) {
+                final retryCode = retryError.response?.statusCode;
+                if (retryCode == 401 || retryCode == 403) {
+                  print("⚠️ Session refused after refresh ($retryCode). Signing out.");
                   await _endSession();
+                  return; // Don't propagate error to screen UI on logout
                 }
                 return handler.next(retryError);
               }
             }
 
-            print("⚠️ Session could not be renewed. Signing out.");
+            print("⚠️ Session expired/invalid and could not be renewed. Signing out.");
             await _endSession();
-          }
-
-          if (error.response?.statusCode == 403) {
-            print("?? Access forbidden - User doesn't have permission for ${error.requestOptions.path}");
+            return; // Don't propagate error to screen UI on logout
           }
 
           return handler.next(error);
