@@ -147,28 +147,7 @@ class _RoleDetailScreenState extends State<RoleDetailScreen> {
                         Text(AppLocalizations.of(context).permissions, style: AppText.SubHeadingText()),
                         const SizedBox(height: 12),
 
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: role.permission.map(
-                                (perm) => Padding(
-                              padding: const EdgeInsets.only(bottom: 8),
-                              child: Chip(
-                                label: Text(perm),
-                                backgroundColor: color.cardBackgroundColor,
-                                labelStyle: AppText.BodyText(),
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(8),
-                                  side: BorderSide(
-                                    color: Theme.of(context)
-                                        .primaryColor
-                                        .withOpacity(0.3),
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ).toList(),
-                        ),
-
+                        ..._buildCategorizedPermissions(context, role.permission),
 
                         const SizedBox(height: 20),
                       ],
@@ -217,5 +196,103 @@ class _RoleDetailScreenState extends State<RoleDetailScreen> {
         },
       ),
     );
+  }
+
+  List<Widget> _buildCategorizedPermissions(BuildContext context, List<String> permissions) {
+    final Map<String, List<String>> grouped = {};
+
+    for (final perm in permissions) {
+      String category = 'Other';
+
+      if (perm.contains('_REPORT')) {
+        category = 'Reports';
+      } else {
+        String clean = perm.replaceAll(RegExp(r'^(VIEW_|CREATE_|UPDATE_|DELETE_)'), '');
+        category = clean
+            .split('_')
+            .map((w) => w.isEmpty ? '' : '${w[0].toUpperCase()}${w.substring(1).toLowerCase()}')
+            .join(' ');
+      }
+
+      grouped.putIfAbsent(category, () => []).add(perm);
+    }
+
+    return grouped.entries.map((entry) {
+      return Container(
+        width: double.infinity,
+        margin: const EdgeInsets.only(bottom: 12),
+        padding: const EdgeInsets.all(14),
+        decoration: BoxDecoration(
+          color: color.cardBackgroundColor,
+          borderRadius: BorderRadius.circular(10),
+          border: Border.all(
+            color: color.primaryColor.withOpacity(0.2),
+          ),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Icon(
+                  Icons.folder_special_outlined,
+                  size: 18,
+                  color: color.primaryColor,
+                ),
+                const SizedBox(width: 8),
+                Text(
+                  entry.key,
+                  style: AppText.SubHeadingText().copyWith(
+                    fontSize: 15,
+                    fontWeight: FontWeight.bold,
+                    color: color.primaryColor,
+                  ),
+                ),
+                const Spacer(),
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                  decoration: BoxDecoration(
+                    color: color.primaryColor.withOpacity(0.1),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Text(
+                    "${entry.value.length}",
+                    style: TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.bold,
+                      color: color.primaryColor,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 10),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: entry.value.map((perm) {
+                return Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(6),
+                    border: Border.all(
+                      color: color.primaryColor.withOpacity(0.25),
+                    ),
+                  ),
+                  child: Text(
+                    perm,
+                    style: AppText.BodyText().copyWith(
+                      fontSize: 12,
+                      color: color.textPrimaryColor,
+                    ),
+                  ),
+                );
+              }).toList(),
+            ),
+          ],
+        ),
+      );
+    }).toList();
   }
 }

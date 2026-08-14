@@ -11,6 +11,7 @@ import '../../Bloc/Role/RoleBloc.dart';
 import '../../Bloc/Role/RoleEvent.dart';
 import '../../Const/permisssions.dart';
 import '../../Styles/AppText.dart';
+import '../../Component/Permission/CategorizedPermissionSelector.dart';
 
 class AddRoleScreen extends StatefulWidget {
   const AddRoleScreen({super.key});
@@ -112,59 +113,14 @@ class _AddRoleScreenState extends State<AddRoleScreen> {
 
             // Permissions List
             Expanded(
-              child: Container(
-                decoration: BoxDecoration(
-                  color: color.cardBackgroundColor,
-                  borderRadius: BorderRadius.circular(8),
-                  border: Border.all(color: color.primaryColor),
-                ),
-                child: ListView.builder(
-                  padding: const EdgeInsets.all(8),
-                  itemCount: allPermissions.length,
-                  itemBuilder: (context, index) {
-                    final perm = allPermissions[index];
-                    final isSelected = selectedPermissions.contains(perm);
-
-                    return Container(
-                      margin: const EdgeInsets.only(bottom: 8),
-                      decoration: BoxDecoration(
-                        color: isSelected
-                            ? Theme.of(context).primaryColor.withOpacity(0.1)
-                            : Colors.white,
-                        borderRadius: BorderRadius.circular(8),
-                        border: Border.all(
-                          color: isSelected
-                              ? Theme.of(context).primaryColor
-                              : Colors.grey[200]!,
-                          width: isSelected ? 1.5 : 1,
-                        ),
-                      ),
-                      child: CheckboxListTile(
-                        title: Text(
-                          perm,
-                          style: AppText.BodyText()
-                        ),
-                        value: isSelected,
-                        onChanged: (value) {
-                          setState(() {
-                            if (value == true) {
-                              selectedPermissions.add(perm);
-                            } else {
-                              selectedPermissions.remove(perm);
-                            }
-                          });
-                        },
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(8),
-                        ),
-                        secondary: Icon(
-                          Icons.control_point_sharp,
-                          color: isSelected
-                              ? color.primaryColor
-                              : Colors.grey,
-                        ),
-                      ),
-                    );
+              child: SingleChildScrollView(
+                child: CategorizedPermissionSelector(
+                  allPermissions: allPermissions,
+                  selectedPermissions: selectedPermissions,
+                  onChanged: (updated) {
+                    setState(() {
+                      selectedPermissions = updated;
+                    });
                   },
                 ),
               ),
