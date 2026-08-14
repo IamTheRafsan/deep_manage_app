@@ -5,7 +5,7 @@ class ErrorSnackBar {
   static void show(
     BuildContext context, {
     required String message,
-    Color backgroundColor = color.dangerColor,
+    Color backgroundColor = color.warningColor,
     Duration duration = const Duration(seconds: 4),
   }) {
     ScaffoldMessenger.of(context).clearSnackBars();

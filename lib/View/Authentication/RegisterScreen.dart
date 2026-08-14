@@ -169,11 +169,17 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           if (value == null || value.isEmpty) {
                             return 'Please enter password';
                           }
-                          // Matches the server's own rule for this endpoint
-                          // (8–100 characters). Checking it here turns a round
-                          // trip and a red snackbar into inline feedback.
                           if (value.length < 8) {
                             return 'Password must be at least 8 characters';
+                          }
+                          if (!RegExp(r'[A-Z]').hasMatch(value)) {
+                            return 'Password must contain at least one uppercase letter';
+                          }
+                          if (!RegExp(r'[a-z]').hasMatch(value)) {
+                            return 'Password must contain at least one lowercase letter';
+                          }
+                          if (!RegExp(r'[0-9]').hasMatch(value)) {
+                            return 'Password must contain at least one number';
                           }
                           if (value.length > 100) {
                             return 'Password must be 100 characters or fewer';
