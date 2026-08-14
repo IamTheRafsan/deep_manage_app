@@ -14,6 +14,7 @@ import '../../Component/Buttons/RedButton.dart';
 import '../../Component/GlobalScaffold/GlobalScaffold.dart';
 import 'UpdateRoleScreen.dart';
 import 'package:deep_manage_app/Component/Cards/InfoCard.dart';
+import '../../Model/RoleModel/RoleModel.dart';
 
 class RoleDetailScreen extends StatefulWidget {
   final String roleId;
@@ -25,10 +26,36 @@ class RoleDetailScreen extends StatefulWidget {
 }
 
 class _RoleDetailScreenState extends State<RoleDetailScreen> {
+  RoleModel? _cachedRole;
+
   @override
   void initState() {
     super.initState();
     context.read<RoleBloc>().add(LoadRoleById(widget.roleId));
+  }
+
+  void _confirmDeleteRole(BuildContext context, String roleId, String roleName) {
+    showDialog(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('Delete Role'),
+        content: Text('Are you sure you want to delete "$roleName"?'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext),
+            child: const Text('Cancel'),
+          ),
+          TextButton(
+            onPressed: () {
+              Navigator.pop(dialogContext);
+              context.read<RoleBloc>().add(DeleteRoleById(roleId));
+            },
+            style: TextButton.styleFrom(foregroundColor: color.warningColor),
+            child: const Text('Delete'),
+          ),
+        ],
+      ),
+    );
   }
 
   @override
@@ -58,16 +85,14 @@ class _RoleDetailScreenState extends State<RoleDetailScreen> {
           }
         },
         builder: (context, state) {
-          if (state is RoleLoading) {
-            return const Center(
-              child: CircularProgressIndicator(),
-            );
+          if (state is RoleLoadedSingle) {
+            _cachedRole = state.role;
           }
 
-          if (state is RoleLoadedSingle) {
-            final role = state.role;
+          final role = (state is RoleLoadedSingle) ? state.role : _cachedRole;
 
-            return  Column(
+          if (role != null) {
+            return Column(
               children: [
                 Expanded(
                   child: SingleChildScrollView(
@@ -104,8 +129,6 @@ class _RoleDetailScreenState extends State<RoleDetailScreen> {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(role.name, style: AppText.HeadingText()),
-                                    // const SizedBox(height: 4),
-                                    // Text("ID: ${role.role_id}", style: AppText.BodyText()),
                                   ],
                                 ),
                               ),
@@ -117,16 +140,6 @@ class _RoleDetailScreenState extends State<RoleDetailScreen> {
 
                         Text(AppLocalizations.of(context).roleDetails, style: AppText.SubHeadingText()),
                         const SizedBox(height: 16),
-
-                        // if (role.created_by_id != null &&
-                        //     role.created_by_id!.isNotEmpty)
-                        //   InfoCard(
-                        //     icon: Icons.person_outline,
-                        //     title: AppLocalizations.of(context).createdBy,
-                        //     value: role.created_by_id!,
-                        //   ),
-                        //
-                        // const SizedBox(height: 12),
 
                         InfoCard(
                           icon: Icons.calendar_today_outlined,
@@ -162,9 +175,7 @@ class _RoleDetailScreenState extends State<RoleDetailScreen> {
                         Expanded(
                           child: RedButton(
                             text: 'Delete Role',
-                            onPressed: () => context
-                                .read<RoleBloc>()
-                                .add(DeleteRoleById(role.role_id)),
+                            onPressed: () => _confirmDeleteRole(context, role.role_id, role.name),
                           ),
                         ),
                         const SizedBox(width: 12),
@@ -187,7 +198,12 @@ class _RoleDetailScreenState extends State<RoleDetailScreen> {
                 )
               ],
             );
+          }
 
+          if (state is RoleLoading) {
+            return const Center(
+              child: CircularProgressIndicator(),
+            );
           }
 
           return Center(

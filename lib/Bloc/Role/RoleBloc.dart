@@ -56,6 +56,10 @@ class RoleBloc extends Bloc<RoleEvent, RoleState> {
       }
       return 'Failed to connect to server. Please try again.';
     }
-    return e.toString();
+    String message = e.toString();
+    if (message.startsWith('Exception: ')) {
+      message = message.substring('Exception: '.length).trim();
+    }
+    return message;
   }
 }
