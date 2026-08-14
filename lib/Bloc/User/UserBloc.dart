@@ -51,6 +51,16 @@ class UserBloc extends Bloc<UserEvent, UserState> {
       }
     });
 
+    on<RestoreUser>((event, emit) async {
+      emit(UserLoading());
+      try {
+        await userRepository.restoreUser(event.userId);
+        emit(UserRestored());
+      } catch (e) {
+        emit(UserError(_cleanError(e)));
+      }
+    });
+
     on<UpdateUser>((event, emit) async {
       emit(UserLoading());
       try {

@@ -85,6 +85,11 @@ class _UserDetailScreenState extends State<UserDetailScreen> {
             context.read<UserBloc>().add(LoadUserById(widget.userId));
           }
 
+          if (state is UserRestored) {
+            SuccessSnackBar.show(context, message: 'User restored successfully');
+            context.read<UserBloc>().add(LoadUserById(widget.userId));
+          }
+
           if (state is UserPasswordReset) {
             SuccessSnackBar.show(context,
                 message: 'Password reset. Give the new one to the user.');
@@ -348,32 +353,40 @@ class _UserDetailScreenState extends State<UserDetailScreen> {
                               '${user.firstName} ${user.lastName}'.trim()),
                         ),
                         const SizedBox(height: 12),
-                        Row(
-                          children: [
-                            Expanded(
-                              child: RedButton(
-                                text: 'Delete User',
-                                onPressed: () => context
-                                    .read<UserBloc>()
-                                    .add(DeleteUser(user.userId)),
+                        if (user.deleted)
+                          PrimaryButton(
+                            text: 'Restore User',
+                            onPressed: () => context
+                                .read<UserBloc>()
+                                .add(RestoreUser(user.userId)),
+                          )
+                        else
+                          Row(
+                            children: [
+                              Expanded(
+                                child: RedButton(
+                                  text: 'Delete User',
+                                  onPressed: () => context
+                                      .read<UserBloc>()
+                                      .add(DeleteUser(user.userId)),
+                                ),
                               ),
-                            ),
-                            const SizedBox(width: 12),
-                            Expanded(
-                              child: PrimaryButton(
-                                text: 'Update User',
-                                onPressed: () {
-                                  Navigator.push(
-                                    context,
-                                    MaterialPageRoute(
-                                      builder: (context) => UpdateUserScreen(userId: user.userId),
-                                    ),
-                                  );
-                                },
+                              const SizedBox(width: 12),
+                              Expanded(
+                                child: PrimaryButton(
+                                  text: 'Update User',
+                                  onPressed: () {
+                                    Navigator.push(
+                                      context,
+                                      MaterialPageRoute(
+                                        builder: (context) => UpdateUserScreen(userId: user.userId),
+                                      ),
+                                    );
+                                  },
+                                ),
                               ),
-                            ),
-                          ],
-                        ),
+                            ],
+                          ),
                       ],
                     ),
                 ),

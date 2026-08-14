@@ -38,3 +38,8 @@ class ResetUserPassword extends UserEvent {
   final String newPassword;
   ResetUserPassword(this.userId, this.newPassword);
 }
+
+class RestoreUser extends UserEvent {
+  final String userId;
+  RestoreUser(this.userId);
+}

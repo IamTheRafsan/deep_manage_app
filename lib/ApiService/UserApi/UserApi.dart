@@ -42,4 +42,7 @@ abstract class UserApi {
     @Path("id") String id,
     @Body() Map<String, dynamic> data,
   );
+
+  @PUT("/trash/user/{id}/restore")
+  Future<void> restoreUser(@Path("id") String id);
 }

@@ -121,4 +121,8 @@ class UserRepository {
           "Failed to reset password");
     }
   }
+
+  Future<void> restoreUser(String id) async {
+    await userApi.restoreUser(id);
+  }
 }

@@ -32,3 +32,5 @@ class UserPasswordChanged extends UserState {}
 /// Distinct from [UserPasswordChanged] so the two screens don't react to each
 /// other's success — the change-password screen navigates away on it.
 class UserPasswordReset extends UserState {}
+
+class UserRestored extends UserState {}

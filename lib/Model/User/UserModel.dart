@@ -118,7 +118,11 @@ class UserModel {
       permissions: permissionList,
       warehouses: warehouseList,
       outlets: outletList,
-      deleted: json['deleted'] ?? false,
+      deleted: json['deleted'] == true ||
+          json['isDeleted'] == true ||
+          json['deleted'] == 1 ||
+          json['deleted'].toString().toLowerCase() == 'true' ||
+          json['isDeleted'].toString().toLowerCase() == 'true',
       created_date: json['created_date'] ?? '',
       created_time: json['created_time'] ?? '',
       updated_date: json['updated_date'] ?? '',
