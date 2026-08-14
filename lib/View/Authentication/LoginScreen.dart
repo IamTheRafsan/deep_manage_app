@@ -64,7 +64,13 @@ class _LoginScreenState extends State<LoginScreen> {
         // CustomBottomNavigationBar. Pushing it here instead would replace the
         // AuthGate route itself, leaving nothing to react to a later logout.
         if (state is AuthFailure) {
-          WarningSnackBar.show(context, message: AppLocalizations.of(context).loginFailedPleaseEnterCorrectEmailAndPassword);
+          final cleanError = state.error.replaceFirst(RegExp(r'^Exception:\s*'), '').trim();
+          WarningSnackBar.show(
+            context,
+            message: cleanError.isNotEmpty
+                ? cleanError
+                : AppLocalizations.of(context).loginFailedPleaseEnterCorrectEmailAndPassword,
+          );
         }
       },
       child: Scaffold(
