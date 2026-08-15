@@ -309,6 +309,7 @@ class _AddOutletScreenState extends State<AddOutletScreen> {
       "city": _cityController.text.trim(),
       "area": _areaController.text.trim(),
       "status": _selectedStatus,
+      "warehouse_id": _selectedWarehouseId,
       "warehouseId": _selectedWarehouseId,
       "created_date": "${now.year}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}",
       "created_time": "${now.hour.toString().padLeft(2, '0')}:${now.minute.toString().padLeft(2, '0')}:${now.second.toString().padLeft(2, '0')}",

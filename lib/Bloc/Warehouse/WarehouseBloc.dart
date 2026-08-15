@@ -1,6 +1,7 @@
 import 'package:deep_manage_app/Bloc/Warehouse/WarehouseEvent.dart';
 import 'package:deep_manage_app/Bloc/Warehouse/WarehouseState.dart';
 import 'package:deep_manage_app/Repository/WarehouseRepository.dart';
+import 'package:deep_manage_app/Utility/ErrorHandler.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class WarehouseBloc extends Bloc<WarehouseEvent, WarehouseState> {
@@ -17,7 +18,7 @@ class WarehouseBloc extends Bloc<WarehouseEvent, WarehouseState> {
             : warehouses.where((w) => !w.deleted).toList();
         emit(WarehouseLoaded(filteredWarehouses));
       } catch (e) {
-        emit(WarehouseError(e.toString()));
+        emit(WarehouseError(ErrorHandler.parseErrorMessage(e)));
       }
     });
 
@@ -27,7 +28,7 @@ class WarehouseBloc extends Bloc<WarehouseEvent, WarehouseState> {
         final warehouse = await warehouseRepository.getWarehouseById(event.warehouseId);
         emit(WarehouseLoadedSingle(warehouse));
       } catch (e) {
-        emit(WarehouseError(e.toString()));
+        emit(WarehouseError(ErrorHandler.parseErrorMessage(e)));
       }
     });
 
@@ -46,7 +47,7 @@ class WarehouseBloc extends Bloc<WarehouseEvent, WarehouseState> {
         );
         emit(WarehouseCreated());
       } catch (e) {
-        emit(WarehouseError(e.toString()));
+        emit(WarehouseError(ErrorHandler.parseErrorMessage(e)));
       }
     });
 
@@ -58,7 +59,7 @@ class WarehouseBloc extends Bloc<WarehouseEvent, WarehouseState> {
         );
         emit(WarehouseDeleted());
       } catch (e) {
-        emit(WarehouseError(e.toString()));
+        emit(WarehouseError(ErrorHandler.parseErrorMessage(e)));
       }
     });
 
@@ -72,7 +73,7 @@ class WarehouseBloc extends Bloc<WarehouseEvent, WarehouseState> {
         );
         emit(WarehouseUpdated());
       } catch (e) {
-        emit(WarehouseError(e.toString()));
+        emit(WarehouseError(ErrorHandler.parseErrorMessage(e)));
       }
     });
 
@@ -82,7 +83,7 @@ class WarehouseBloc extends Bloc<WarehouseEvent, WarehouseState> {
         await warehouseRepository.restoreWarehouse(event.warehouseId);
         emit(WarehouseRestored());
       } catch (e) {
-        emit(WarehouseError(e.toString()));
+        emit(WarehouseError(ErrorHandler.parseErrorMessage(e)));
       }
     });
   }

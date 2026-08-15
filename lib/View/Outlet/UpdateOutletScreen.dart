@@ -315,6 +315,7 @@ class _UpdateOutletScreenState extends State<UpdateOutletScreen> {
       "city": _cityController.text.trim(),
       "area": _areaController.text.trim(),
       "status": _selectedStatus,
+      "warehouse_id": _selectedWarehouseId,
       "warehouseId": _selectedWarehouseId,
       "updated_date": "${now.year}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}",
       "updated_time": "${now.hour.toString().padLeft(2, '0')}:${now.minute.toString().padLeft(2, '0')}:${now.second.toString().padLeft(2, '0')}",

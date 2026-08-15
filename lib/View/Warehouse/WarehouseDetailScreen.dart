@@ -29,6 +29,7 @@ class WarehouseDetailScreen extends StatefulWidget {
 class _WarehouseDetailScreenState extends State<WarehouseDetailScreen> {
   String _currentUserId = '';
   String _currentUserName = '';
+  WarehouseModel? _currentWarehouse;
 
   @override
   void initState() {
@@ -81,14 +82,18 @@ class _WarehouseDetailScreenState extends State<WarehouseDetailScreen> {
           }
         },
         builder: (context, state) {
-          if (state is WarehouseLoading) {
+          if (state is WarehouseLoading && _currentWarehouse == null) {
             return const Center(
               child: CircularProgressIndicator(),
             );
           }
 
           if (state is WarehouseLoadedSingle) {
-            final warehouse = state.warehouse;
+            _currentWarehouse = state.warehouse;
+          }
+
+          if (_currentWarehouse != null) {
+            final warehouse = _currentWarehouse!;
 
             return Column(
               children: [

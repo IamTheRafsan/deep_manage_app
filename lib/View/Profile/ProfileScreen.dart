@@ -177,7 +177,7 @@ Widget _buildProfileScreen(BuildContext context, UserModel user){
               style: AppText.BodyText(),
             ),
             SizedBox(height: 16,),
-            ProfileScreenCard(icon: Icons.edit, header: "Edit Profile", onTap: (){
+            ProfileScreenCard(icon: Icons.supervised_user_circle_outlined, header: "User Information", onTap: (){
               Navigator.push(
                   context,
                   MaterialPageRoute(builder: (context) => UpdateUserScreen(userId: user.userId))

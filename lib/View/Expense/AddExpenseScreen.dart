@@ -192,10 +192,13 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
                       if (state is UserLoading) {
                         return const Center(child: CircularProgressIndicator());
                       }
-                      if (state is UserError) {
-                        return Text("Error loading users: ${state.message}");
-                      }
-                      return Text(AppLocalizations.of(context).unableToLoadUsers);
+                      return DropDownInputField<String>(
+                        label: AppLocalizations.of(context).assignedUserOptional,
+                        value: null,
+                        items: const [],
+                        enabled: false,
+                        onChanged: (_) {},
+                      );
                     },
                   ),
                   const SizedBox(height: 16),

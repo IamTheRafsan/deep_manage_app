@@ -166,6 +166,10 @@ class _ProductOverviewScreenState extends State<ProductOverviewScreen> {
                 return const Center(child: CustomCircularIndicator());
               }
 
+              if (state is OverviewError && _products.isEmpty) {
+                return _buildPermissionDeniedState(state.message);
+              }
+
               if (_products.isEmpty && state is! OverviewLoading) {
                 return _buildEmptyState();
               }
@@ -223,8 +227,59 @@ class _ProductOverviewScreenState extends State<ProductOverviewScreen> {
   }
 
   // ===========================================================================
-  // EMPTY STATE
+  // PERMISSION DENIED & EMPTY STATE
   // ===========================================================================
+
+  Widget _buildPermissionDeniedState(String message) {
+    return LayoutBuilder(
+      builder: (context, constraints) => RefreshIndicator(
+        color: color.primaryColor,
+        onRefresh: () async => _loadProducts(),
+        child: SingleChildScrollView(
+          physics: const AlwaysScrollableScrollPhysics(),
+          padding: const EdgeInsets.all(24),
+          child: SizedBox(
+            width: double.infinity,
+            child: ConstrainedBox(
+              constraints: BoxConstraints(
+                minHeight: (constraints.maxHeight - 48).clamp(0.0, double.infinity),
+              ),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  Icon(
+                    Icons.lock_outline_rounded,
+                    size: 64,
+                    color: Colors.grey.shade400,
+                  ),
+                  const SizedBox(height: 16),
+                  Text(
+                    'Permission Required',
+                    style: AppText.SubHeadingText().copyWith(
+                      color: color.textPrimaryColor,
+                      fontWeight: FontWeight.w600,
+                    ),
+                    textAlign: TextAlign.center,
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    message.contains('403') || message.contains('permission')
+                        ? 'You do not have permission to view product stock reports. Please contact your administrator.'
+                        : message,
+                    textAlign: TextAlign.center,
+                    style: AppText.BodyText().copyWith(
+                      color: Colors.grey.shade600,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
 
   Widget _buildEmptyState() {
     // Wrapped in a scroll view so pull-to-refresh still works with no data,
