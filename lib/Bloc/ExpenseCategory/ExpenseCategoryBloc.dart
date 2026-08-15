@@ -1,5 +1,6 @@
 // lib/Bloc/ExpenseCategory/ExpenseCategoryBloc.dart
 import 'package:deep_manage_app/Repository/ExpenseCategoryRepository.dart';
+import 'package:deep_manage_app/Utility/ErrorHandler.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'ExpenseCategoryEventBloc.dart';
@@ -18,7 +19,7 @@ class ExpenseCategoryBloc extends Bloc<ExpenseCategoryEvent, ExpenseCategoryStat
             : categories.where((c) => !c.deleted).toList();
         emit(ExpenseCategoryLoaded(filteredCategories));
       } catch (e) {
-        emit(ExpenseCategoryError(e.toString()));
+        emit(ExpenseCategoryError(ErrorHandler.parseErrorMessage(e)));
       }
     });
 
@@ -28,7 +29,7 @@ class ExpenseCategoryBloc extends Bloc<ExpenseCategoryEvent, ExpenseCategoryStat
         final category = await expenseCategoryRepository.getExpenseCategoryById(event.expenseCategoryId);
         emit(ExpenseCategoryLoadedSingle(category));
       } catch (e) {
-        emit(ExpenseCategoryError(e.toString()));
+        emit(ExpenseCategoryError(ErrorHandler.parseErrorMessage(e)));
       }
     });
 
@@ -38,7 +39,7 @@ class ExpenseCategoryBloc extends Bloc<ExpenseCategoryEvent, ExpenseCategoryStat
         await expenseCategoryRepository.addExpenseCategory(event.data);
         emit(ExpenseCategoryCreated());
       } catch (e) {
-        emit(ExpenseCategoryError(e.toString()));
+        emit(ExpenseCategoryError(ErrorHandler.parseErrorMessage(e)));
       }
     });
 
@@ -48,7 +49,7 @@ class ExpenseCategoryBloc extends Bloc<ExpenseCategoryEvent, ExpenseCategoryStat
         await expenseCategoryRepository.deleteExpenseCategory(event.expenseCategoryId);
         emit(ExpenseCategoryDeleted());
       } catch (e) {
-        emit(ExpenseCategoryError(e.toString()));
+        emit(ExpenseCategoryError(ErrorHandler.parseErrorMessage(e)));
       }
     });
 
@@ -61,7 +62,7 @@ class ExpenseCategoryBloc extends Bloc<ExpenseCategoryEvent, ExpenseCategoryStat
         );
         emit(ExpenseCategoryUpdated());
       } catch (e) {
-        emit(ExpenseCategoryError(e.toString()));
+        emit(ExpenseCategoryError(ErrorHandler.parseErrorMessage(e)));
       }
     });
   }

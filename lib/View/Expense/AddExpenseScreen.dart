@@ -337,49 +337,41 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
     }
 
     if (_categories.isEmpty) {
-      return Text(AppLocalizations.of(context).noCategoriesAvailable);
+      return DropDownInputField<String>(
+        value: null,
+        label: AppLocalizations.of(context).category2,
+        items: const [],
+        hintText: 'No category created. Create first.',
+        enabled: false,
+        onChanged: (_) {},
+      );
     }
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(AppLocalizations.of(context).category2,
-          style: AppText.BodyText(),
-        ),
-        const SizedBox(height: 8),
-        DropdownButtonFormField<String>(
-          value: _selectedCategoryId,
-          decoration: InputDecoration(
-            labelText: AppLocalizations.of(context).selectCategory,
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(8),
-            ),
-            filled: true,
-            fillColor: Colors.white,
-          ),
-          items: _categories.map((category) {
-            return DropdownMenuItem<String>(
-              value: category.id,
-              child: Text(category.name),
-            );
-          }).toList(),
-          onChanged: (String? newValue) {
-            setState(() {
-              _selectedCategoryId = newValue;
-              if (newValue != null) {
-                final selected = _categories.firstWhere((c) => c.id == newValue);
-                _selectedCategoryName = selected.name;
-              }
-            });
-          },
-          validator: (value) {
-            if (value == null || value.isEmpty) {
-              return 'Please select category';
-            }
-            return null;
-          },
-        ),
-      ],
+    return DropDownInputField<String>(
+      value: _selectedCategoryId,
+      label: AppLocalizations.of(context).category2,
+      hintText: AppLocalizations.of(context).selectCategory,
+      items: _categories.map((category) {
+        return DropdownMenuItem<String>(
+          value: category.id,
+          child: Text(category.name),
+        );
+      }).toList(),
+      onChanged: (String? newValue) {
+        setState(() {
+          _selectedCategoryId = newValue;
+          if (newValue != null) {
+            final selected = _categories.firstWhere((c) => c.id == newValue);
+            _selectedCategoryName = selected.name;
+          }
+        });
+      },
+      validator: (value) {
+        if (value == null || value.isEmpty) {
+          return 'Please select category';
+        }
+        return null;
+      },
     );
   }
 

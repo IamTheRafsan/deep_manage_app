@@ -478,24 +478,13 @@ class _UpdateExpenseScreenState extends State<UpdateExpenseScreen> {
     }
 
     if (_categories.isEmpty) {
-      return Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(AppLocalizations.of(context).category2,
-            style: AppText.BodyText(),
-          ),
-          const SizedBox(height: 8),
-          Container(
-            padding: const EdgeInsets.all(12),
-            decoration: BoxDecoration(
-              border: Border.all(color: Colors.orange),
-              borderRadius: BorderRadius.circular(8),
-            ),
-            child: Text(AppLocalizations.of(context).noExpenseCategoriesAvailable,
-              style: TextStyle(color: Colors.orange),
-            ),
-          ),
-        ],
+      return DropDownInputField<String>(
+        value: null,
+        label: AppLocalizations.of(context).category2,
+        items: const [],
+        hintText: 'No category created. Create first.',
+        enabled: false,
+        onChanged: (_) {},
       );
     }
 
