@@ -40,3 +40,8 @@ class UploadProductImage extends ProductEvent {
   final File file;
   UploadProductImage(this.productId, this.file);
 }
+
+class RestoreProduct extends ProductEvent {
+  final String productId;
+  RestoreProduct(this.productId);
+}

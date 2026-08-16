@@ -491,8 +491,8 @@ class _UpdateProductScreenState extends State<UpdateProductScreen> {
   }
 
   Future<void> _updateProduct() async {
-    if (_nameController.text.isEmpty || _codeController.text.isEmpty) {
-      WarningSnackBar.show(context, message: AppLocalizations.of(context).pleaseFillAllRequiredFields);
+    if (_nameController.text.trim().isEmpty) {
+      WarningSnackBar.show(context, message: 'Product name is required.');
       return;
     }
 
@@ -502,28 +502,38 @@ class _UpdateProductScreenState extends State<UpdateProductScreen> {
     }
 
     final price = double.tryParse(_priceController.text);
-    if (price == null || price < 0) {
+    if (_priceController.text.trim().isEmpty || price == null || price < 0) {
       WarningSnackBar.show(context, message: AppLocalizations.of(context).pleaseEnterAValidPrice);
       return;
     }
 
     final stock = double.tryParse(_stockController.text);
-    if (stock == null || stock < 0) {
+    if (_stockController.text.trim().isEmpty || stock == null || stock < 0) {
       WarningSnackBar.show(context, message: AppLocalizations.of(context).pleaseEnterAValidStockQuantity);
+      return;
+    }
+
+    if (_selectedCategoryId == null) {
+      WarningSnackBar.show(context, message: 'Category is required. Please select a category.');
+      return;
+    }
+
+    final costPrice = double.tryParse(_costPriceController.text.trim());
+    if (_costPriceController.text.trim().isEmpty || costPrice == null || costPrice < 0) {
+      WarningSnackBar.show(context, message: 'Cost price is required. Please enter a valid cost price.');
       return;
     }
 
     setState(() => _isLoading = true);
 
     final now = DateTime.now();
-    final costPrice = double.tryParse(_costPriceController.text.trim());
     final updatedData = {
       "name": _nameController.text.trim(),
       "code": _codeController.text.trim(),
       if (_barcodeController.text.trim().isNotEmpty)
         "barcode": _barcodeController.text.trim(),
       "price": price,
-      if (costPrice != null) "costPrice": costPrice,
+      "costPrice": costPrice,
       "unitOfMeasure": _selectedUnit,
       "stock": stock,
       "description": _descriptionController.text.trim(),

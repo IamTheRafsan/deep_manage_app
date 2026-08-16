@@ -1,6 +1,7 @@
 import 'package:deep_manage_app/Bloc/Brand/BrandEvent.dart';
 import 'package:deep_manage_app/Bloc/Brand/BrandState.dart';
 import 'package:deep_manage_app/Repository/BrandRepository.dart';
+import 'package:deep_manage_app/Utility/ErrorHandler.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class BrandBloc extends Bloc<BrandEvent, BrandState> {
@@ -13,7 +14,7 @@ class BrandBloc extends Bloc<BrandEvent, BrandState> {
         final brands = await brandRepository.getBrand();
         emit(BrandLoaded(brands));
       } catch (e) {
-        emit(BrandError(e.toString()));
+        emit(BrandError(ErrorHandler.parseErrorMessage(e)));
       }
     });
 
@@ -23,7 +24,7 @@ class BrandBloc extends Bloc<BrandEvent, BrandState> {
         final brand = await brandRepository.getBrandById(event.brandId);
         emit(BrandLoadedSingle(brand));
       } catch (e) {
-        emit(BrandError(e.toString()));
+        emit(BrandError(ErrorHandler.parseErrorMessage(e)));
       }
     });
 
@@ -33,7 +34,7 @@ class BrandBloc extends Bloc<BrandEvent, BrandState> {
         await brandRepository.addBrand(event.data);
         emit(BrandCreated());
       } catch (e) {
-        emit(BrandError(e.toString()));
+        emit(BrandError(ErrorHandler.parseErrorMessage(e)));
       }
     });
 
@@ -43,7 +44,7 @@ class BrandBloc extends Bloc<BrandEvent, BrandState> {
         await brandRepository.deleteBrand(event.brandId);
         emit(BrandDeleted());
       } catch (e) {
-        emit(BrandError(e.toString()));
+        emit(BrandError(ErrorHandler.parseErrorMessage(e)));
       }
     });
 
@@ -56,7 +57,7 @@ class BrandBloc extends Bloc<BrandEvent, BrandState> {
         );
         emit(BrandUpdated());
       } catch (e) {
-        emit(BrandError(e.toString()));
+        emit(BrandError(ErrorHandler.parseErrorMessage(e)));
       }
     });
   }

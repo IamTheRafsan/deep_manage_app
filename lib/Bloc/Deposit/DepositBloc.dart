@@ -1,6 +1,7 @@
 import 'package:deep_manage_app/Bloc/Deposit/DepositEvent.dart';
 import 'package:deep_manage_app/Bloc/Deposit/DepositState.dart';
 import 'package:deep_manage_app/Repository/DepositRepository.dart';
+import 'package:deep_manage_app/Utility/ErrorHandler.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class DepositBloc extends Bloc<DepositEvent, DepositState> {
@@ -17,7 +18,7 @@ class DepositBloc extends Bloc<DepositEvent, DepositState> {
             : deposits.where((d) => !d.deleted).toList();
         emit(DepositLoaded(filteredDeposits));
       } catch (e) {
-        emit(DepositError(e.toString()));
+        emit(DepositError(ErrorHandler.parseErrorMessage(e)));
       }
     });
 
@@ -27,7 +28,7 @@ class DepositBloc extends Bloc<DepositEvent, DepositState> {
         final deposit = await depositRepository.getDepositById(event.depositId);
         emit(DepositLoadedSingle(deposit));
       } catch (e) {
-        emit(DepositError(e.toString()));
+        emit(DepositError(ErrorHandler.parseErrorMessage(e)));
       }
     });
 
@@ -37,7 +38,7 @@ class DepositBloc extends Bloc<DepositEvent, DepositState> {
         await depositRepository.addDeposit(event.data);
         emit(DepositCreated());
       } catch (e) {
-        emit(DepositError(e.toString()));
+        emit(DepositError(ErrorHandler.parseErrorMessage(e)));
       }
     });
 
@@ -47,7 +48,7 @@ class DepositBloc extends Bloc<DepositEvent, DepositState> {
         await depositRepository.deleteDeposit(event.depositId);
         emit(DepositDeleted());
       } catch (e) {
-        emit(DepositError(e.toString()));
+        emit(DepositError(ErrorHandler.parseErrorMessage(e)));
       }
     });
 
@@ -60,7 +61,7 @@ class DepositBloc extends Bloc<DepositEvent, DepositState> {
         );
         emit(DepositUpdated());
       } catch (e) {
-        emit(DepositError(e.toString()));
+        emit(DepositError(ErrorHandler.parseErrorMessage(e)));
       }
     });
   }

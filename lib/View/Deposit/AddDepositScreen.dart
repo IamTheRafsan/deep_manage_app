@@ -7,6 +7,18 @@ import '../../Bloc/Deposit/DepositState.dart';
 import '../../Bloc/DepositCategory/DepositCategoryBloc.dart';
 import '../../Bloc/DepositCategory/DepositCategoryEvent.dart';
 import '../../Bloc/DepositCategory/DepositCategoryState.dart';
+import '../../Bloc/Outlet/OutletBloc.dart';
+import '../../Bloc/Outlet/OutletEvent.dart';
+import '../../Bloc/Outlet/OutletState.dart';
+import '../../Bloc/PaymentType/PaymentTypeBloc.dart';
+import '../../Bloc/PaymentType/PaymentTypeEvent.dart';
+import '../../Bloc/PaymentType/PaymentTypeState.dart';
+import '../../Bloc/User/UserBloc.dart';
+import '../../Bloc/User/UserEvent.dart';
+import '../../Bloc/User/UserState.dart';
+import '../../Bloc/Warehouse/WarehouseBloc.dart';
+import '../../Bloc/Warehouse/WarehouseEvent.dart';
+import '../../Bloc/Warehouse/WarehouseState.dart';
 import '../../Component/Buttons/PrimaryButton.dart';
 import '../../Component/GlobalScaffold/GlobalScaffold.dart';
 import '../../Component/Inputs/DropDownInputField.dart';
@@ -36,9 +48,15 @@ class _AddDepositScreenState extends State<AddDepositScreen> {
   final List<String> _statusOptions = ['PAID', 'UNPAID', 'DUE'];
   String _selectedStatus = 'PAID';
 
-  // FIXED: Use String? instead of int? to match DropdownMenuItem<String>
   String? _selectedCategoryId;
   String? _selectedCategoryName;
+  String? userId;
+  String? warehouseId;
+  String? warehouseName;
+  String? outletId;
+  String? outletName;
+  String? paymentTypeId;
+  String? paymentTypeName;
 
   late final List<DropdownMenuItem<String>> statusMenuItems = _statusOptions
       .map((String value) => DropdownMenuItem<String>(
@@ -52,6 +70,10 @@ class _AddDepositScreenState extends State<AddDepositScreen> {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       context.read<DepositCategoryBloc>().add(LoadDepositCategory());
+      context.read<UserBloc>().add(LoadUser());
+      context.read<WarehouseBloc>().add(LoadWarehouse(showDeleted: false));
+      context.read<OutletBloc>().add(LoadOutlet(showDeleted: false));
+      context.read<PaymentTypeBloc>().add(LoadPaymentTypes());
     });
   }
 
@@ -127,7 +149,6 @@ class _AddDepositScreenState extends State<AddDepositScreen> {
                   _buildCategoryDropdown(),
                   const SizedBox(height: 16),
 
-                  // FIXED: Explicitly specify type <String> for DropDownInputField
                   DropDownInputField<String>(
                     value: _selectedStatus,
                     label: AppLocalizations.of(context).status2,
@@ -144,6 +165,149 @@ class _AddDepositScreenState extends State<AddDepositScreen> {
                         return 'Please select status';
                       }
                       return null;
+                    },
+                  ),
+                  const SizedBox(height: 16),
+
+                  // User Selector
+                  BlocBuilder<UserBloc, UserState>(
+                    builder: (context, state) {
+                      if (state is UserLoaded) {
+                        final users = state.users.where((u) => !u.deleted).toList();
+
+                        String? validUserId = userId;
+                        if (userId != null && !users.any((u) => u.userId == userId)) {
+                          validUserId = null;
+                        }
+
+                        return DropDownInputField<String>(
+                          label: AppLocalizations.of(context).assignedUserOptional,
+                          value: validUserId,
+                          items: users
+                              .map((u) => DropdownMenuItem<String>(
+                            value: u.userId,
+                            child: Text("${u.firstName} ${u.lastName}"),
+                          ))
+                              .toList(),
+                          onChanged: (v) {
+                            setState(() {
+                              userId = v;
+                            });
+                          },
+                        );
+                      }
+                      if (state is UserLoading) {
+                        return const Center(child: CircularProgressIndicator());
+                      }
+                      return DropDownInputField<String>(
+                        label: AppLocalizations.of(context).assignedUserOptional,
+                        value: null,
+                        items: const [],
+                        enabled: false,
+                        onChanged: (_) {},
+                      );
+                    },
+                  ),
+                  const SizedBox(height: 16),
+
+                  // Warehouse Selector
+                  BlocBuilder<WarehouseBloc, WarehouseState>(
+                    builder: (context, state) {
+                      if (state is WarehouseLoaded) {
+                        return DropDownInputField<String>(
+                          label: AppLocalizations.of(context).warehouse2,
+                          value: warehouseId,
+                          items: state.warehouses
+                              .where((w) => !w.deleted)
+                              .map((w) => DropdownMenuItem<String>(
+                            value: w.id,
+                            child: Text(w.name),
+                          ))
+                              .toList(),
+                          onChanged: (v) {
+                            if (v != null) {
+                              final selectedWarehouse = state.warehouses
+                                  .firstWhere((w) => w.id == v);
+                              setState(() {
+                                warehouseId = v;
+                                warehouseName = selectedWarehouse.name;
+                              });
+                            }
+                          },
+                        );
+                      }
+                      if (state is WarehouseLoading) {
+                        return const Center(child: CircularProgressIndicator());
+                      }
+                      return Text(AppLocalizations.of(context).errorLoadingWarehouses2);
+                    },
+                  ),
+                  const SizedBox(height: 16),
+
+                  // Outlet Selector
+                  BlocBuilder<OutletBloc, OutletState>(
+                    builder: (context, state) {
+                      if (state is OutletLoaded) {
+                        return DropDownInputField<String>(
+                          label: AppLocalizations.of(context).outlet2,
+                          value: outletId,
+                          items: state.outlets
+                              .where((o) => !o.deleted)
+                              .map((o) => DropdownMenuItem<String>(
+                            value: o.id,
+                            child: Text(o.name),
+                          ))
+                              .toList(),
+                          onChanged: (v) {
+                            if (v != null) {
+                              final selectedOutlet = state.outlets
+                                  .firstWhere((o) => o.id == v);
+                              setState(() {
+                                outletId = v;
+                                outletName = selectedOutlet.name;
+                              });
+                            }
+                          },
+                        );
+                      }
+                      if (state is OutletLoading) {
+                        return const Center(child: CircularProgressIndicator());
+                      }
+                      return Text(AppLocalizations.of(context).errorLoadingOutlets2);
+                    },
+                  ),
+                  const SizedBox(height: 16),
+
+                  // Payment Type Selector
+                  BlocBuilder<PaymentTypeBloc, PaymentTypeState>(
+                    builder: (context, state) {
+                      if (state is PaymentTypeLoaded) {
+                        return DropDownInputField<String>(
+                          label: AppLocalizations.of(context).paymentType,
+                          value: paymentTypeId,
+                          items: state.paymentTypes
+                              .where((p) => !p.deleted)
+                              .map((p) => DropdownMenuItem<String>(
+                            value: p.id,
+                            child: Text(p.name),
+                          ))
+                              .toList(),
+                          onChanged: (v) {
+                            if (v != null) {
+                              final selectedPaymentType = state.paymentTypes
+                                  .firstWhere((p) => p.id == v);
+                              setState(() {
+                                paymentTypeId = v;
+                                paymentTypeName = selectedPaymentType.name;
+                              });
+                            }
+                          },
+                        );
+                      }
+                      if (state is PaymentTypeLoading) {
+                        return const Center(child: CircularProgressIndicator());
+                      }
+                      return Text(AppLocalizations.of(context).errorLoadingPaymentTypes2);
                     },
                   ),
                   const SizedBox(height: 16),
@@ -179,52 +343,45 @@ class _AddDepositScreenState extends State<AddDepositScreen> {
     }
 
     if (_categories.isEmpty) {
-      return Text(AppLocalizations.of(context).noCategoriesAvailable);
+      return DropDownInputField<String>(
+        value: null,
+        label: '${AppLocalizations.of(context).category2} *',
+        items: const [],
+        onChanged: (value) {},
+        enabled: false,
+        hintText: 'No category created. Create first.',
+      );
     }
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(AppLocalizations.of(context).category2,
-          style: AppText.BodyText(),
-        ),
-        const SizedBox(height: 8),
-        DropdownButtonFormField<String>(
-          value: _selectedCategoryId,
-          decoration: InputDecoration(
-            labelText: AppLocalizations.of(context).selectCategory,
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(8),
-            ),
-            filled: true,
-            fillColor: Colors.white,
-          ),
-          items: _categories.map((category) {
-            return DropdownMenuItem<String>(
-              value: category.id.toString(), // Convert to string
-              child: Text(category.name),
+    final categoryItems = _categories.map((category) {
+      return DropdownMenuItem<String>(
+        value: category.id.toString(),
+        child: Text(category.name),
+      );
+    }).toList();
+
+    return DropDownInputField<String>(
+      value: _selectedCategoryId,
+      label: '${AppLocalizations.of(context).category2} *',
+      items: categoryItems,
+      onChanged: (String? newValue) {
+        setState(() {
+          _selectedCategoryId = newValue;
+          if (newValue != null) {
+            final selected = _categories.firstWhere(
+                  (c) => c.id.toString() == newValue,
+              orElse: () => _categories.first,
             );
-          }).toList(),
-          onChanged: (String? newValue) {
-            setState(() {
-              _selectedCategoryId = newValue;
-              if (newValue != null) {
-                final selected = _categories.firstWhere(
-                      (c) => c.id.toString() == newValue,
-                  orElse: () => _categories.first,
-                );
-                _selectedCategoryName = selected.name;
-              }
-            });
-          },
-          validator: (String? value) {
-            if (value == null || value.isEmpty) {
-              return 'Please select category';
-            }
-            return null;
-          },
-        ),
-      ],
+            _selectedCategoryName = selected.name;
+          }
+        });
+      },
+      validator: (String? value) {
+        if (value == null || value.isEmpty) {
+          return 'Please select category';
+        }
+        return null;
+      },
     );
   }
 
@@ -255,8 +412,12 @@ class _AddDepositScreenState extends State<AddDepositScreen> {
       "name": _nameController.text.trim(),
       "amount": amount,
       "description": _descriptionController.text.trim(),
+      "userId": userId,
+      "warehouseId": warehouseId != null ? int.tryParse(warehouseId!) : null,
+      "outletId": outletId != null ? int.tryParse(outletId!) : null,
+      "paymentType": paymentTypeId != null ? int.tryParse(paymentTypeId!) : null,
       "status": _selectedStatus,
-      "category": _selectedCategoryId, // This is now a string
+      "category": {"id": int.parse(_selectedCategoryId!)},
       "created_date": "${now.year}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}",
       "created_time": "${now.hour.toString().padLeft(2, '0')}:${now.minute.toString().padLeft(2, '0')}:${now.second.toString().padLeft(2, '0')}",
     };

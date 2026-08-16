@@ -1,6 +1,7 @@
 import 'package:deep_manage_app/Bloc/ProductCategory/ProductCategoryEvent.dart';
 import 'package:deep_manage_app/Bloc/ProductCategory/ProductCategoryState.dart';
 import 'package:deep_manage_app/Repository/ProductCategoryRepository.dart';
+import 'package:deep_manage_app/Utility/ErrorHandler.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class ProductCategoryBloc extends Bloc<ProductCategoryEvent, ProductCategoryState> {
@@ -17,7 +18,7 @@ class ProductCategoryBloc extends Bloc<ProductCategoryEvent, ProductCategoryStat
             : categories.where((c) => !c.deleted).toList();
         emit(ProductCategoryLoaded(filteredCategories));
       } catch (e) {
-        emit(ProductCategoryError(e.toString()));
+        emit(ProductCategoryError(ErrorHandler.parseErrorMessage(e)));
       }
     });
 
@@ -27,7 +28,7 @@ class ProductCategoryBloc extends Bloc<ProductCategoryEvent, ProductCategoryStat
         final category = await productCategoryRepository.getProductCategoryById(event.productCategoryId);
         emit(ProductCategoryLoadedSingle(category));
       } catch (e) {
-        emit(ProductCategoryError(e.toString()));
+        emit(ProductCategoryError(ErrorHandler.parseErrorMessage(e)));
       }
     });
 
@@ -37,7 +38,7 @@ class ProductCategoryBloc extends Bloc<ProductCategoryEvent, ProductCategoryStat
         await productCategoryRepository.addProductCategory(event.data);
         emit(ProductCategoryCreated());
       } catch (e) {
-        emit(ProductCategoryError(e.toString()));
+        emit(ProductCategoryError(ErrorHandler.parseErrorMessage(e)));
       }
     });
 
@@ -47,7 +48,7 @@ class ProductCategoryBloc extends Bloc<ProductCategoryEvent, ProductCategoryStat
         await productCategoryRepository.deleteProductCategory(event.productCategoryId);
         emit(ProductCategoryDeleted());
       } catch (e) {
-        emit(ProductCategoryError(e.toString()));
+        emit(ProductCategoryError(ErrorHandler.parseErrorMessage(e)));
       }
     });
 
@@ -60,7 +61,7 @@ class ProductCategoryBloc extends Bloc<ProductCategoryEvent, ProductCategoryStat
         );
         emit(ProductCategoryUpdated());
       } catch (e) {
-        emit(ProductCategoryError(e.toString()));
+        emit(ProductCategoryError(ErrorHandler.parseErrorMessage(e)));
       }
     });
   }

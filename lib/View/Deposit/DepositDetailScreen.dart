@@ -189,6 +189,13 @@ class _DepositDetailScreenState extends State<DepositDetailScreen> {
                           ),
                           const SizedBox(height: 16),
 
+                          InfoCard(
+                            icon: Icons.payment_outlined,
+                            title: AppLocalizations.of(context).paymentType,
+                            value: deposit.paymentTypeName ?? 'N/A',
+                          ),
+                          const SizedBox(height: 12),
+
                           if (deposit.warehouseName != null && deposit.warehouseName!.isNotEmpty)
                             InfoCard(
                               icon: Icons.warehouse_outlined,

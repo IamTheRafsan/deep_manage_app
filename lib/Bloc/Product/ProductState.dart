@@ -29,6 +29,8 @@ class ProductCreatedImageFailed extends ProductState {
 
 class ProductDeleted extends ProductState {}
 
+class ProductRestored extends ProductState {}
+
 class ProductUpdated extends ProductState {}
 
 class ProductError extends ProductState {

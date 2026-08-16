@@ -2,6 +2,8 @@ import 'package:deep_manage_app/Model/Product/ProductModel.dart';
 import 'package:deep_manage_app/Bloc/Product/ProductEvent.dart';
 import 'package:deep_manage_app/Bloc/Product/ProductState.dart';
 import 'package:deep_manage_app/Repository/ProductRepository.dart';
+import 'package:deep_manage_app/Service/AppSetup.dart';
+import 'package:deep_manage_app/Utility/ErrorHandler.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class ProductBloc extends Bloc<ProductEvent, ProductState> {
@@ -21,7 +23,7 @@ class ProductBloc extends Bloc<ProductEvent, ProductState> {
             : products.where((p) => !p.deleted).toList();
         emit(ProductLoaded(filteredProducts));
       } catch (e) {
-        emit(ProductError(e.toString()));
+        emit(ProductError(ErrorHandler.parseErrorMessage(e)));
       }
     });
 
@@ -31,7 +33,7 @@ class ProductBloc extends Bloc<ProductEvent, ProductState> {
         final product = await productRepository.getProductById(event.productId);
         emit(ProductLoadedSingle(product));
       } catch (e) {
-        emit(ProductError(e.toString()));
+        emit(ProductError(ErrorHandler.parseErrorMessage(e)));
       }
     });
 
@@ -41,7 +43,7 @@ class ProductBloc extends Bloc<ProductEvent, ProductState> {
       try {
         created = await productRepository.addProduct(event.data);
       } catch (e) {
-        emit(ProductError(e.toString()));
+        emit(ProductError(ErrorHandler.parseErrorMessage(e)));
         return;
       }
       if (event.imageFile != null) {
@@ -69,7 +71,7 @@ class ProductBloc extends Bloc<ProductEvent, ProductState> {
         await productRepository.deleteProduct(event.productId);
         emit(ProductDeleted());
       } catch (e) {
-        emit(ProductError(e.toString()));
+        emit(ProductError(ErrorHandler.parseErrorMessage(e)));
       }
     });
 
@@ -82,7 +84,7 @@ class ProductBloc extends Bloc<ProductEvent, ProductState> {
         );
         emit(ProductUpdated());
       } catch (e) {
-        emit(ProductError(e.toString()));
+        emit(ProductError(ErrorHandler.parseErrorMessage(e)));
       }
     });
 
@@ -94,7 +96,7 @@ class ProductBloc extends Bloc<ProductEvent, ProductState> {
         );
         emit(ProductLoadedSingle(product));
       } catch (e) {
-        emit(ProductError(e.toString()));
+        emit(ProductError(ErrorHandler.parseErrorMessage(e)));
       }
     });
 
@@ -102,9 +104,20 @@ class ProductBloc extends Bloc<ProductEvent, ProductState> {
       emit(ProductLoading());
       try {
         await productRepository.uploadImage(event.productId, event.file);
-        emit(ProductUpdated()); // Or a new ProductImageUploaded state
+        emit(ProductUpdated());
       } catch (e) {
-        emit(ProductError(e.toString()));
+        emit(ProductError(ErrorHandler.parseErrorMessage(e)));
+      }
+    });
+
+    on<RestoreProduct>((event, emit) async {
+      emit(ProductLoading());
+      try {
+        final dio = AppSetup.createDio();
+        await dio.put('/trash/product/${event.productId}/restore');
+        emit(ProductRestored());
+      } catch (e) {
+        emit(ProductError(ErrorHandler.parseErrorMessage(e)));
       }
     });
   }

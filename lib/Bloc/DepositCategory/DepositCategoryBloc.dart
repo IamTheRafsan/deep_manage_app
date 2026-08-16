@@ -1,5 +1,6 @@
 import 'package:deep_manage_app/Bloc/DepositCategory/DepositCategoryEvent.dart';
 import 'package:deep_manage_app/Bloc/DepositCategory/DepositCategoryState.dart';
+import 'package:deep_manage_app/Utility/ErrorHandler.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../Repository/DepositCategoryRespository.dart';
@@ -18,7 +19,7 @@ class DepositCategoryBloc extends Bloc<DepositCategoryEvent, DepositCategoryStat
             : categories.where((c) => !c.deleted).toList();
         emit(DepositCategoryLoaded(filteredCategories));
       } catch (e) {
-        emit(DepositCategoryError(e.toString()));
+        emit(DepositCategoryError(ErrorHandler.parseErrorMessage(e)));
       }
     });
 
@@ -28,7 +29,7 @@ class DepositCategoryBloc extends Bloc<DepositCategoryEvent, DepositCategoryStat
         final category = await depositCategoryRepository.getDepositCategoryById(event.depositCategoryId);
         emit(DepositCategoryLoadedSingle(category));
       } catch (e) {
-        emit(DepositCategoryError(e.toString()));
+        emit(DepositCategoryError(ErrorHandler.parseErrorMessage(e)));
       }
     });
 
@@ -38,7 +39,7 @@ class DepositCategoryBloc extends Bloc<DepositCategoryEvent, DepositCategoryStat
         await depositCategoryRepository.addDepositCategory(event.data);
         emit(DepositCategoryCreated());
       } catch (e) {
-        emit(DepositCategoryError(e.toString()));
+        emit(DepositCategoryError(ErrorHandler.parseErrorMessage(e)));
       }
     });
 
@@ -48,7 +49,7 @@ class DepositCategoryBloc extends Bloc<DepositCategoryEvent, DepositCategoryStat
         await depositCategoryRepository.deleteDepositCategory(event.depositCategoryId);
         emit(DepositCategoryDeleted());
       } catch (e) {
-        emit(DepositCategoryError(e.toString()));
+        emit(DepositCategoryError(ErrorHandler.parseErrorMessage(e)));
       }
     });
 
@@ -61,7 +62,7 @@ class DepositCategoryBloc extends Bloc<DepositCategoryEvent, DepositCategoryStat
         );
         emit(DepositCategoryUpdated());
       } catch (e) {
-        emit(DepositCategoryError(e.toString()));
+        emit(DepositCategoryError(ErrorHandler.parseErrorMessage(e)));
       }
     });
   }
