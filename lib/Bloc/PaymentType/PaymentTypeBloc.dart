@@ -1,6 +1,7 @@
 import 'package:deep_manage_app/Bloc/PaymentType/PaymentTypeEvent.dart';
 import 'package:deep_manage_app/Bloc/PaymentType/PaymentTypeState.dart';
 import 'package:deep_manage_app/Repository/PaymentTypeRepository.dart';
+import 'package:deep_manage_app/Utility/ErrorHandler.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class PaymentTypeBloc extends Bloc<PaymentTypeEvent, PaymentTypeState> {
@@ -11,13 +12,12 @@ class PaymentTypeBloc extends Bloc<PaymentTypeEvent, PaymentTypeState> {
       emit(PaymentTypeLoading());
       try {
         final paymentTypes = await paymentTypeRepository.getPaymentTypes();
-        // Filter deleted payment types if needed
         final filteredPaymentTypes = event.showDeleted
             ? paymentTypes
             : paymentTypes.where((pt) => !pt.deleted).toList();
         emit(PaymentTypeLoaded(filteredPaymentTypes));
       } catch (e) {
-        emit(PaymentTypeError(e.toString()));
+        emit(PaymentTypeError(ErrorHandler.parseErrorMessage(e)));
       }
     });
 
@@ -27,7 +27,7 @@ class PaymentTypeBloc extends Bloc<PaymentTypeEvent, PaymentTypeState> {
         final paymentType = await paymentTypeRepository.getPaymentTypeById(event.paymentTypeId);
         emit(PaymentTypeLoadedSingle(paymentType));
       } catch (e) {
-        emit(PaymentTypeError(e.toString()));
+        emit(PaymentTypeError(ErrorHandler.parseErrorMessage(e)));
       }
     });
 
@@ -40,19 +40,17 @@ class PaymentTypeBloc extends Bloc<PaymentTypeEvent, PaymentTypeState> {
         );
         emit(PaymentTypeCreated());
       } catch (e) {
-        emit(PaymentTypeError(e.toString()));
+        emit(PaymentTypeError(ErrorHandler.parseErrorMessage(e)));
       }
     });
 
     on<DeletePaymentType>((event, emit) async {
       emit(PaymentTypeLoading());
       try {
-        await paymentTypeRepository.deletePaymentType(
-          id: event.paymentTypeId
-        );
+        await paymentTypeRepository.deletePaymentType(id: event.paymentTypeId);
         emit(PaymentTypeDeleted());
       } catch (e) {
-        emit(PaymentTypeError(e.toString()));
+        emit(PaymentTypeError(ErrorHandler.parseErrorMessage(e)));
       }
     });
 
@@ -66,7 +64,7 @@ class PaymentTypeBloc extends Bloc<PaymentTypeEvent, PaymentTypeState> {
         );
         emit(PaymentTypeUpdated());
       } catch (e) {
-        emit(PaymentTypeError(e.toString()));
+        emit(PaymentTypeError(ErrorHandler.parseErrorMessage(e)));
       }
     });
 
@@ -76,7 +74,7 @@ class PaymentTypeBloc extends Bloc<PaymentTypeEvent, PaymentTypeState> {
         await paymentTypeRepository.restorePaymentType(event.paymentTypeId);
         emit(PaymentTypeRestored());
       } catch (e) {
-        emit(PaymentTypeError(e.toString()));
+        emit(PaymentTypeError(ErrorHandler.parseErrorMessage(e)));
       }
     });
   }
