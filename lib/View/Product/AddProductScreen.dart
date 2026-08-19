@@ -204,30 +204,15 @@ class _AddProductScreenState extends State<AddProductScreen> {
                     ],
                   ),
                   const SizedBox(height: 16),
-
-                  Row(
-                    children: [
-                      Expanded(
-                        child: TextInputField(
-                          controller: _costPriceController,
-                          label: AppLocalizations.of(context).costPrice,
-                          keyboardType: TextInputType.number,
-                        ),
-                      ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: DropDownInputField<String>(
-                          value: _selectedUnit,
-                          label: AppLocalizations.of(context).unit,
-                          items: _unitOptions
-                              .map((u) => DropdownMenuItem(value: u, child: Text(u)))
-                              .toList(),
-                          onChanged: (value) {
-                            if (value != null) setState(() => _selectedUnit = value);
-                          },
-                        ),
-                      ),
-                    ],
+                  DropDownInputField<String>(
+                    value: _selectedUnit,
+                    label: AppLocalizations.of(context).unit,
+                    items: _unitOptions
+                        .map((u) => DropdownMenuItem(value: u, child: Text(u)))
+                        .toList(),
+                    onChanged: (value) {
+                      if (value != null) setState(() => _selectedUnit = value);
+                    },
                   ),
                   const SizedBox(height: 16),
 
@@ -457,12 +442,6 @@ class _AddProductScreenState extends State<AddProductScreen> {
       return;
     }
 
-    final costPrice = double.tryParse(_costPriceController.text.trim());
-    if (_costPriceController.text.trim().isEmpty || costPrice == null || costPrice < 0) {
-      WarningSnackBar.show(context, message: 'Cost price is required. Please enter a valid cost price.');
-      return;
-    }
-
     setState(() => _isLoading = true);
 
     final now = DateTime.now();
@@ -472,7 +451,7 @@ class _AddProductScreenState extends State<AddProductScreen> {
       if (_barcodeController.text.trim().isNotEmpty)
         "barcode": _barcodeController.text.trim(),
       "price": price,
-      "costPrice": costPrice,
+      "costPrice": price, // Defaults to selling price until updated by purchases via AVCO
       "unitOfMeasure": _selectedUnit,
       "stock": stock,
       "description": _descriptionController.text.trim(),

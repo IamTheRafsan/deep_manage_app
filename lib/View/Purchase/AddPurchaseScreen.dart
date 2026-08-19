@@ -243,26 +243,11 @@ class _AddPurchaseScreenState extends State<AddPurchaseScreen> {
                 // Cart Discount UI
                 if (purchaseItems.isNotEmpty) ...[
                   const SizedBox(height: 16),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: TextInputField(
-                          controller: _cartDiscountPercentController,
-                          label: AppLocalizations.of(context).cartDiscount,
-                          keyboardType: TextInputType.number,
-                          onChanged: (v) => setState(() {}),
-                        ),
-                      ),
-                      const SizedBox(width: 16),
-                      Expanded(
-                        child: TextInputField(
-                          controller: _cartDiscountAmountController,
-                          label: 'Cart Discount \$',
-                          keyboardType: TextInputType.number,
-                          onChanged: (v) => setState(() {}),
-                        ),
-                      ),
-                    ],
+                  TextInputField(
+                    controller: _cartDiscountPercentController,
+                    label: AppLocalizations.of(context).cartDiscount,
+                    keyboardType: TextInputType.number,
+                    onChanged: (v) => setState(() {}),
                   ),
                   const SizedBox(height: 16),
                   Card(
@@ -666,16 +651,6 @@ class _ProductDialogState extends State<_ProductDialog> {
                     },
                   ),
                   const SizedBox(height: 16),
-                  TextInputField(
-                    label: AppLocalizations.of(context).discountAmount,
-                    keyboardType: TextInputType.number,
-                    hintText: discountAmount.toString(),
-                    onChanged: (v) {
-                      final parsed = double.tryParse(v) ?? 0.0;
-                      setState(() => discountAmount = parsed >= 0 ? parsed : 0.0);
-                    },
-                  ),
-                  const SizedBox(height: 16),
                   BlocBuilder<TaxRateBloc, TaxRateState>(
                     builder: (context, state) {
                       if (state is TaxRateLoaded) {
@@ -718,16 +693,6 @@ class _ProductDialogState extends State<_ProductDialog> {
                         taxPercent = parsed >= 0 ? parsed : 0.0;
                         selectedTaxRateId = null; // Clear dropdown selection
                       });
-                    },
-                  ),
-                  const SizedBox(height: 16),
-                  TextInputField(
-                    label: AppLocalizations.of(context).taxAmount,
-                    keyboardType: TextInputType.number,
-                    hintText: taxAmount.toString(),
-                    onChanged: (v) {
-                      final parsed = double.tryParse(v) ?? 0.0;
-                      setState(() => taxAmount = parsed >= 0 ? parsed : 0.0);
                     },
                   ),
                   const SizedBox(height: 16),

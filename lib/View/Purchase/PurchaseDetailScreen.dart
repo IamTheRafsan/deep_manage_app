@@ -1,12 +1,9 @@
 import 'package:deep_manage_app/l10n/app_localizations.dart';
-import 'package:deep_manage_app/Component/SafeArea/DetailScreenSafeArea.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../Bloc/Purchase/PurchaseBloc.dart';
 import '../../Bloc/Purchase/PurchaseEvent.dart';
 import '../../Bloc/Purchase/PurchaseState.dart';
-import '../../Component/Buttons/PrimaryButton.dart';
-import '../../Component/Buttons/RedButton.dart';
 import '../../Component/GlobalScaffold/GlobalScaffold.dart';
 import '../../Component/SnackBar/SuccessSnackBar.dart';
 import '../../Component/SnackBar/WarningSnackBar.dart';
@@ -14,7 +11,6 @@ import '../../Model/Purchase/PurchaseModel.dart';
 import '../../Styles/AppText.dart';
 import '../../Component/Cards/InfoCard.dart';
 import '../../Styles/Color.dart';
-import 'UpdatePurchaseScreen.dart';
 
 class PurchaseDetailScreen extends StatefulWidget {
   final String purchaseId;
@@ -414,35 +410,8 @@ class _PurchaseDetailScreenState extends State<PurchaseDetailScreen> {
                       ),
                     )
                 ),
-                CustomSafeArea(
-                    child: Row(
-                      children: [
-                        Expanded(
-                          child: RedButton(
-                            text: 'Delete Purchase',
-                            onPressed: () => context
-                                .read<PurchaseBloc>()
-                                .add(DeletePurchase(purchase.id)),
-                          ),
-                        ),
-                        const SizedBox(width: 12),
-                        Expanded(
-                          child: PrimaryButton(
-                            text: 'Update Purchase',
-                            onPressed: () {
-                              Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                  builder: (context) => UpdatePurchaseScreen(
-                                      purchaseId: purchase.id),
-                                ),
-                              );
-                            },
-                          ),
-                        ),
-                      ],
-                    ),
-                )
+                // Purchases cannot be directly edited or deleted to preserve Weighted Average Costing and stock integrity.
+                // Adjustments can be done via Purchase Return, Weight Loss/Wastage, or Stock Adjustments.
               ],
             );
           }

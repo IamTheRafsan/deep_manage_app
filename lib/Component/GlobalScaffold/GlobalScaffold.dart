@@ -259,13 +259,16 @@ class GlobalScaffold extends StatelessWidget{
         }),
       ]),
       // Purchase
-      section(Icons.attach_money_rounded, AppLocalizations.of(context).purchase, [
+      section(Icons.production_quantity_limits, AppLocalizations.of(context).purchase, [
         subItem('VIEW_PURCHASE', Icons.remove_red_eye_outlined, AppLocalizations.of(context).viewPurchase, () {
           Navigator.push(context, MaterialPageRoute(builder: (_) => const ViewPurchaseScreen()));
         }),
         subItem('CREATE_PURCHASE', Icons.add_box_outlined, AppLocalizations.of(context).addPurchase, () {
           Navigator.push(context, MaterialPageRoute(builder: (_) => const AddPurchaseScreen()));
         }),
+      ]),
+      //Purchase return
+      section(Icons.production_quantity_limits, AppLocalizations.of(context).purchaseReturns, [
         subItem('VIEW_PURCHASE', Icons.assignment_return_outlined, AppLocalizations.of(context).purchaseReturnList, () {
           Navigator.push(context, MaterialPageRoute(builder: (_) => const ViewPurchaseReturnScreen()));
         }),
@@ -309,6 +312,24 @@ class GlobalScaffold extends StatelessWidget{
           Navigator.push(context, MaterialPageRoute(builder: (_) => const AddWeightWastageScreen()));
         }),
       ]),
+      // Stock Adjustment
+      section(Icons.tune_rounded, AppLocalizations.of(context).stockAdjustment, [
+        subItem('VIEW_STOCK', Icons.remove_red_eye_outlined, AppLocalizations.of(context).viewStockAdjustments, () {
+          Navigator.push(context, MaterialPageRoute(builder: (_) => const ViewStockAdjustmentScreen()));
+        }),
+        subItem('CREATE_STOCK', Icons.add_box_outlined, AppLocalizations.of(context).addStockAdjustment, () {
+          Navigator.push(context, MaterialPageRoute(builder: (_) => const AddStockAdjustmentScreen()));
+        }),
+      ]),
+      // Stock Transfer
+      section(Icons.local_shipping_rounded, AppLocalizations.of(context).stockTransfer, [
+        subItem('VIEW_STOCK', Icons.remove_red_eye_outlined, AppLocalizations.of(context).viewStockTransfers, () {
+          Navigator.push(context, MaterialPageRoute(builder: (_) => const ViewStockTransferScreen()));
+        }),
+        subItem('CREATE_STOCK', Icons.add_box_outlined, AppLocalizations.of(context).addStockTransfer, () {
+          Navigator.push(context, MaterialPageRoute(builder: (_) => const AddStockTransferScreen()));
+        }),
+      ]),
       // Tax Rate
       section(Icons.percent_rounded, AppLocalizations.of(context).taxRate, [
         unGatedItem(Icons.remove_red_eye_outlined, AppLocalizations.of(context).viewTaxRates, () {
@@ -334,24 +355,6 @@ class GlobalScaffold extends StatelessWidget{
         }),
         unGatedItem(Icons.add_box_outlined, AppLocalizations.of(context).addCollection, () {
           Navigator.push(context, MaterialPageRoute(builder: (_) => const AddPaymentCollectionScreen()));
-        }),
-      ]),
-      // Stock Adjustment
-      section(Icons.tune_rounded, AppLocalizations.of(context).stockAdjustment, [
-        subItem('VIEW_STOCK', Icons.remove_red_eye_outlined, AppLocalizations.of(context).viewStockAdjustments, () {
-          Navigator.push(context, MaterialPageRoute(builder: (_) => const ViewStockAdjustmentScreen()));
-        }),
-        subItem('CREATE_STOCK', Icons.add_box_outlined, AppLocalizations.of(context).addStockAdjustment, () {
-          Navigator.push(context, MaterialPageRoute(builder: (_) => const AddStockAdjustmentScreen()));
-        }),
-      ]),
-      // Stock Transfer
-      section(Icons.local_shipping_rounded, AppLocalizations.of(context).stockTransfer, [
-        subItem('VIEW_STOCK', Icons.remove_red_eye_outlined, AppLocalizations.of(context).viewStockTransfers, () {
-          Navigator.push(context, MaterialPageRoute(builder: (_) => const ViewStockTransferScreen()));
-        }),
-        subItem('CREATE_STOCK', Icons.add_box_outlined, AppLocalizations.of(context).addStockTransfer, () {
-          Navigator.push(context, MaterialPageRoute(builder: (_) => const AddStockTransferScreen()));
         }),
       ]),
       // Trash
