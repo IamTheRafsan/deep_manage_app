@@ -5,7 +5,6 @@ import '../../Bloc/PurchaseReturn/PurchaseReturnBloc.dart';
 import '../../Bloc/PurchaseReturn/PurchaseReturnEvent.dart';
 import '../../Bloc/PurchaseReturn/PurchaseReturnState.dart';
 import '../../Component/GlobalScaffold/GlobalScaffold.dart';
-import 'UpdatePurchaseReturnScreen.dart';
 
 class PurchaseReturnDetailScreen extends StatefulWidget {
   final int id;
@@ -27,37 +26,7 @@ class _PurchaseReturnDetailScreenState extends State<PurchaseReturnDetailScreen>
   Widget build(BuildContext context) {
     return GlobalScaffold(
       title: AppLocalizations.of(context).purchaseReturnDetail,
-      actions: [
-        BlocBuilder<PurchaseReturnBloc, PurchaseReturnState>(
-          builder: (context, state) {
-            if (state is PurchaseReturnLoadedSingle) {
-              return Row(
-                children: [
-                  IconButton(
-                    icon: const Icon(Icons.edit),
-                    onPressed: () async {
-                      await Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => UpdatePurchaseReturnScreen(model: state.purchaseReturn),
-                        ),
-                      );
-                      if (mounted) {
-                        context.read<PurchaseReturnBloc>().add(LoadPurchaseReturnById(widget.id));
-                      }
-                    },
-                  ),
-                  IconButton(
-                    icon: const Icon(Icons.delete, color: Colors.redAccent),
-                    onPressed: () => _confirmDelete(context),
-                  ),
-                ],
-              );
-            }
-            return const SizedBox();
-          },
-        ),
-      ],
+      actions: const [],
       body: BlocConsumer<PurchaseReturnBloc, PurchaseReturnState>(
         listener: (context, state) {
           if (state is PurchaseReturnDeleted) {

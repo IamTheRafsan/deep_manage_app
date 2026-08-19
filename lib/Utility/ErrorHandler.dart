@@ -5,14 +5,29 @@ class ErrorHandler {
     if (error is DioException) {
       if (error.response?.data != null) {
         final data = error.response!.data;
-        if (data is Map && data.containsKey('message') && data['message'] != null && data['message'].toString().isNotEmpty) {
-          return data['message'].toString();
+        if (data is Map) {
+          if (data.containsKey('message') && data['message'] != null && data['message'].toString().isNotEmpty) {
+            final msg = data['message'].toString();
+            if (msg.contains('uk_purchase_tenant_reference') || msg.contains('Duplicate entry')) {
+              return "Purchase reference already exists. Please enter a unique reference number.";
+            }
+            return msg;
+          }
+          if (data.containsKey('error') && data['error'] != null && data['error'].toString().isNotEmpty) {
+            return data['error'].toString();
+          }
         }
-        if (data is String && data.isNotEmpty) {
+        if (data is String && data.isNotEmpty && !data.contains('<!DOCTYPE html>')) {
           return data;
         }
       }
-      if (error.message != null && error.message!.isNotEmpty) {
+      if (error.response?.statusCode == 400) {
+        return "Invalid request data or duplicate reference. Please check your purchase details.";
+      }
+      if (error.response?.statusMessage != null && error.response!.statusMessage!.isNotEmpty) {
+        return error.response!.statusMessage!;
+      }
+      if (error.message != null && error.message!.isNotEmpty && !error.message!.startsWith('DioException')) {
         return error.message!;
       }
     }

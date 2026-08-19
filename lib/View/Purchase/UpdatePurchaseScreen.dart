@@ -276,7 +276,7 @@ class _UpdatePurchaseScreenState extends State<UpdatePurchaseScreen> {
                           ),
                         ),
                         Text(
-                          '\$${_purchaseItems.fold<double>(
+                          '৳${_purchaseItems.fold<double>(
                             0,
                                 (sum, item) =>
                             sum + ((item['itemTotal'] ?? 0).toDouble()),
@@ -343,8 +343,8 @@ class _UpdatePurchaseScreenState extends State<UpdatePurchaseScreen> {
             Row(
               children: [
                 Expanded(child: Text('Quantity: $quantity', style: TextStyle(color: Colors.grey.shade600))),
-                Expanded(child: Text('Price: \$${price.toStringAsFixed(2)}', style: TextStyle(color: Colors.grey.shade600))),
-                Expanded(child: Text('Total: \$${total.toStringAsFixed(2)}', style: const TextStyle(fontWeight: FontWeight.bold))),
+                Expanded(child: Text('Price: ৳${price.toStringAsFixed(2)}', style: TextStyle(color: Colors.grey.shade600))),
+                Expanded(child: Text('Total: ৳${total.toStringAsFixed(2)}', style: const TextStyle(fontWeight: FontWeight.bold))),
               ],
             ),
           ],
@@ -644,7 +644,7 @@ class _ProductDialogState extends State<_ProductDialog> {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text(AppLocalizations.of(context).itemTotal, style: TextStyle(fontWeight: FontWeight.bold)),
-                          Text("\${_computeItemTotal().toStringAsFixed(2)}", style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+                          Text("৳${_computeItemTotal().toStringAsFixed(2)}", style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
                         ],
                       ),
                     ),

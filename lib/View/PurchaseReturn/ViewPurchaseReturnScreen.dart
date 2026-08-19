@@ -1,4 +1,6 @@
 import 'package:deep_manage_app/l10n/app_localizations.dart';
+import 'dart:async';
+import 'package:deep_manage_app/Styles/Color.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../Bloc/PurchaseReturn/PurchaseReturnBloc.dart';
@@ -20,10 +22,36 @@ class ViewPurchaseReturnScreen extends StatefulWidget {
 }
 
 class _ViewPurchaseReturnScreenState extends State<ViewPurchaseReturnScreen> {
+  final TextEditingController _searchController = TextEditingController();
+  Timer? _debounce;
+  bool _searchPending = false;
+  List<PurchaseReturnModel> _cachedReturns = [];
+  bool _initialLoad = true;
+
   @override
   void initState() {
     super.initState();
     context.read<PurchaseReturnBloc>().add(LoadPurchaseReturns());
+  }
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    _debounce?.cancel();
+    super.dispose();
+  }
+
+  void _onSearchChanged(String query) {
+    setState(() => _searchPending = true);
+    _debounce?.cancel();
+    _debounce = Timer(const Duration(milliseconds: 600), () {
+      setState(() => _searchPending = false);
+      context.read<PurchaseReturnBloc>().add(
+        LoadPurchaseReturns(
+          searchQuery: query.trim().isEmpty ? null : query.trim(),
+        ),
+      );
+    });
   }
 
   @override
@@ -44,43 +72,125 @@ class _ViewPurchaseReturnScreenState extends State<ViewPurchaseReturnScreen> {
           },
         ),
       ],
-      body: BlocBuilder<PurchaseReturnBloc, PurchaseReturnState>(
-        builder: (context, state) {
-          if (state is PurchaseReturnLoading) {
-            return const Center(child: CustomCircularIndicator());
-          } else if (state is PurchaseReturnLoaded) {
-            final returns = state.purchaseReturns;
-            if (returns.isEmpty) {
-              return _buildEmptyState();
-            }
-
-            return RefreshIndicator(
-              onRefresh: () async {
-                context.read<PurchaseReturnBloc>().add(LoadPurchaseReturns());
-              },
-              child: ResponsiveLayout.isMobile(context)
-                  ? ListView.builder(
-                      padding: const EdgeInsets.all(16),
-                      itemCount: returns.length,
-                      itemBuilder: (context, index) => _buildCard(returns[index]),
-                    )
-                  : GridView.builder(
-                      padding: const EdgeInsets.all(16),
-                      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                        crossAxisCount: ResponsiveLayout.isDesktop(context) ? 3 : 2,
-                        childAspectRatio: 2.2,
-                        crossAxisSpacing: 16,
-                        mainAxisSpacing: 16,
-                      ),
-                      itemCount: returns.length,
-                      itemBuilder: (context, index) => _buildCard(returns[index]),
-                    ),
-            );
-          } else if (state is PurchaseReturnError) {
-            return Center(child: Text(state.message, style: const TextStyle(color: Colors.red)));
+      body: BlocConsumer<PurchaseReturnBloc, PurchaseReturnState>(
+        listener: (context, state) {
+          if (state is PurchaseReturnLoaded) {
+            setState(() {
+              _cachedReturns = state.purchaseReturns;
+              _initialLoad = false;
+            });
           }
-          return Center(child: Text(AppLocalizations.of(context).noPurchaseReturnsAvailable));
+          if (state is PurchaseReturnError) {
+            setState(() => _initialLoad = false);
+          }
         },
+        builder: (context, state) {
+          if (state is PurchaseReturnLoading && _initialLoad) {
+            return const Center(child: CustomCircularIndicator());
+          }
+
+          final returns = _cachedReturns;
+          final bool isRefreshing = state is PurchaseReturnLoading;
+
+          return Column(
+            children: [
+              _buildSearchBar(isRefreshing: isRefreshing || _searchPending),
+              Expanded(
+                child: returns.isEmpty
+                    ? (isRefreshing || _searchPending)
+                        ? const Center(child: CustomCircularIndicator())
+                        : _buildEmptyState()
+                    : RefreshIndicator(
+                        onRefresh: () async {
+                          context.read<PurchaseReturnBloc>().add(
+                            LoadPurchaseReturns(
+                              searchQuery: _searchController.text.trim().isEmpty
+                                  ? null
+                                  : _searchController.text.trim(),
+                            ),
+                          );
+                        },
+                        child: ResponsiveLayout.isMobile(context)
+                            ? ListView.builder(
+                                padding: const EdgeInsets.all(16),
+                                itemCount: returns.length,
+                                itemBuilder: (context, index) => _buildCard(returns[index]),
+                              )
+                            : GridView.builder(
+                                padding: const EdgeInsets.all(16),
+                                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                                  crossAxisCount: ResponsiveLayout.isDesktop(context) ? 3 : 2,
+                                  childAspectRatio: 2.2,
+                                  crossAxisSpacing: 16,
+                                  mainAxisSpacing: 16,
+                                ),
+                                itemCount: returns.length,
+                                itemBuilder: (context, index) => _buildCard(returns[index]),
+                              ),
+                      ),
+              ),
+            ],
+          );
+        },
+      ),
+    );
+  }
+
+  Widget _buildSearchBar({required bool isRefreshing}) {
+    return Container(
+      decoration: BoxDecoration(
+        color: color.cardBackgroundColor,
+        border: Border(bottom: BorderSide(color: color.borderColor)),
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
+            child: TextField(
+              controller: _searchController,
+              onChanged: _onSearchChanged,
+              textInputAction: TextInputAction.search,
+              decoration: InputDecoration(
+                hintText: AppLocalizations.of(context).searchByNameOrCode,
+                hintStyle: TextStyle(color: color.textSecondaryColor, fontSize: 14),
+                prefixIcon: Icon(Icons.search, color: color.primaryColor),
+                suffixIcon: _searchController.text.isNotEmpty
+                    ? IconButton(
+                        icon: Icon(Icons.clear, color: color.textSecondaryColor),
+                        onPressed: () {
+                          _searchController.clear();
+                          _onSearchChanged('');
+                        },
+                      )
+                    : null,
+                filled: true,
+                fillColor: color.backgroundColor,
+                contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12),
+                  borderSide: BorderSide(color: color.borderColor),
+                ),
+                enabledBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12),
+                  borderSide: BorderSide(color: color.borderColor),
+                ),
+                focusedBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12),
+                  borderSide: BorderSide(color: color.primaryColor, width: 1.5),
+                ),
+              ),
+            ),
+          ),
+          if (isRefreshing)
+            const LinearProgressIndicator(
+              backgroundColor: Colors.transparent,
+              color: color.primaryColor,
+              minHeight: 2,
+            )
+          else
+            const SizedBox(height: 2),
+        ],
       ),
     );
   }

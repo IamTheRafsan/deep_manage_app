@@ -184,24 +184,10 @@ class _AddProductScreenState extends State<AddProductScreen> {
                   ),
                   const SizedBox(height: 16),
 
-                  Row(
-                    children: [
-                      Expanded(
-                        child: TextInputField(
-                          controller: _priceController,
-                          label: AppLocalizations.of(context).price2,
-                          keyboardType: TextInputType.number,
-                        ),
-                      ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: TextInputField(
-                          controller: _stockController,
-                          label: AppLocalizations.of(context).stock,
-                          keyboardType: TextInputType.number,
-                        ),
-                      ),
-                    ],
+                  TextInputField(
+                    controller: _priceController,
+                    label: AppLocalizations.of(context).price2,
+                    keyboardType: TextInputType.number,
                   ),
                   const SizedBox(height: 16),
                   DropDownInputField<String>(
@@ -431,11 +417,7 @@ class _AddProductScreenState extends State<AddProductScreen> {
       return;
     }
 
-    final stock = double.tryParse(_stockController.text);
-    if (_stockController.text.trim().isEmpty || stock == null || stock < 0) {
-      WarningSnackBar.show(context, message: AppLocalizations.of(context).pleaseEnterAValidStockQuantity);
-      return;
-    }
+    final stock = 0.0;
 
     if (_selectedCategoryId == null) {
       WarningSnackBar.show(context, message: 'Category is required. Please select a category.');

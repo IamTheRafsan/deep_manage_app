@@ -8,8 +8,13 @@ import '../../Bloc/PurchaseReturn/PurchaseReturnState.dart';
 import '../../Bloc/Purchase/PurchaseBloc.dart';
 import '../../Bloc/Purchase/PurchaseEvent.dart';
 import '../../Bloc/Purchase/PurchaseState.dart';
+import '../../Bloc/Product/ProductBloc.dart';
+import '../../Bloc/Product/ProductEvent.dart';
 import '../../Component/Buttons/CustomButton.dart';
 import '../../Component/GlobalScaffold/GlobalScaffold.dart';
+import '../../Component/SnackBar/ErrorSnackBar.dart';
+import '../../Component/SnackBar/SuccessSnackBar.dart';
+import '../../Component/SnackBar/WarningSnackBar.dart';
 
 class AddPurchaseReturnScreen extends StatefulWidget {
   const AddPurchaseReturnScreen({super.key});
@@ -45,11 +50,11 @@ class _AddPurchaseReturnScreenState extends State<AddPurchaseReturnScreen> {
   void _submitForm() {
     if (!_formKey.currentState!.validate()) return;
     if (_selectedPurchaseId == null) {
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(AppLocalizations.of(context).pleaseSelectAPurchase)));
+      WarningSnackBar.show(context, message: AppLocalizations.of(context).pleaseSelectAPurchase);
       return;
     }
     if (_returnItems.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(AppLocalizations.of(context).pleaseAddAtLeastOneItemToReturn)));
+      WarningSnackBar.show(context, message: AppLocalizations.of(context).pleaseAddAtLeastOneItemToReturn);
       return;
     }
 
@@ -69,10 +74,11 @@ class _AddPurchaseReturnScreenState extends State<AddPurchaseReturnScreen> {
     return BlocListener<PurchaseReturnBloc, PurchaseReturnState>(
       listener: (context, state) {
         if (state is PurchaseReturnCreated) {
-          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(state.message)));
+          SuccessSnackBar.show(context, message: state.message);
+          context.read<ProductBloc>().add(LoadProduct());
           Navigator.pop(context);
         } else if (state is PurchaseReturnError) {
-          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(state.message)));
+          ErrorSnackBar.show(context, message: state.message);
         }
       },
       child: GlobalScaffold(
@@ -114,7 +120,7 @@ class _AddPurchaseReturnScreenState extends State<AddPurchaseReturnScreen> {
           children: [
             TextFormField(
               controller: _referenceController,
-              decoration: InputDecoration(labelText: AppLocalizations.of(context).referenceOptional, border: OutlineInputBorder()),
+              decoration: InputDecoration(labelText: AppLocalizations.of(context).reference, border: OutlineInputBorder()),
             ),
             const SizedBox(height: 16),
             BlocConsumer<PurchaseBloc, PurchaseState>(

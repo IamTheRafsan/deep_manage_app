@@ -84,6 +84,7 @@ class _AddPurchaseScreenState extends State<AddPurchaseScreen> {
         listener: (context, state) {
           if (state is PurchaseCreated) {
             SuccessSnackBar.show(context, message: AppLocalizations.of(context).purchaseCreatedSuccessfully);
+            context.read<ProductBloc>().add(LoadProduct());
             Navigator.pop(context);
           }
           if (state is PurchaseError) {
@@ -264,6 +265,22 @@ class _AddPurchaseScreenState extends State<AddPurchaseScreen> {
                     ),
                   ),
                   Card(
+                    color: Colors.purple.shade50,
+                    child: Padding(
+                      padding: const EdgeInsets.all(16),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(AppLocalizations.of(context).totalQuantity, style: TextStyle(fontWeight: FontWeight.bold, color: Colors.purple.shade800)),
+                          Text(
+                            purchaseItems.fold<double>(0.0, (sum, item) => sum + (double.tryParse(item['quantity']?.toString() ?? '0') ?? 0.0)).toStringAsFixed(2),
+                            style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18, color: Colors.purple.shade800),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  Card(
                     color: Colors.orange.shade50,
                     child: Padding(
                       padding: const EdgeInsets.all(16),
@@ -271,7 +288,7 @@ class _AddPurchaseScreenState extends State<AddPurchaseScreen> {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text(AppLocalizations.of(context).subTotal, style: TextStyle(fontWeight: FontWeight.bold, color: Colors.orange.shade800)),
-                          Text("\$${(purchaseItems.fold(0.0, (sum, item) => sum + (double.tryParse(item['itemTotal']?.toString() ?? '0') ?? 0.0))).toStringAsFixed(2)}", style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18, color: Colors.orange.shade800)),
+                          Text("৳${(purchaseItems.fold(0.0, (sum, item) => sum + (double.tryParse(item['itemTotal']?.toString() ?? '0') ?? 0.0))).toStringAsFixed(2)}", style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18, color: Colors.orange.shade800)),
                         ],
                       ),
                     ),
@@ -284,7 +301,7 @@ class _AddPurchaseScreenState extends State<AddPurchaseScreen> {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text(AppLocalizations.of(context).totalAmount2, style: TextStyle(fontWeight: FontWeight.bold, color: Colors.blue.shade800)),
-                          Text("\$${_calculateTotalAmount().toStringAsFixed(2)}", style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18, color: Colors.blue.shade800)),
+                          Text("৳${_calculateTotalAmount().toStringAsFixed(2)}", style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18, color: Colors.blue.shade800)),
                         ],
                       ),
                     ),
@@ -360,21 +377,21 @@ class _AddPurchaseScreenState extends State<AddPurchaseScreen> {
                   style: TextStyle(color: Colors.grey.shade600),
                 ),
                 Text(
-                  'Price: \$${price.toStringAsFixed(2)}',
+                  'Price: ৳${price.toStringAsFixed(2)}',
                   style: TextStyle(color: Colors.grey.shade600),
                 ),
                 if (discountPercent > 0 || discountAmount > 0)
                   Text(
-                    'Disc: ${discountPercent > 0 ? '$discountPercent%' : '\$$discountAmount'}',
+                    'Disc: ${discountPercent > 0 ? '$discountPercent%' : '৳$discountAmount'}',
                     style: TextStyle(color: Colors.orange.shade700),
                   ),
                 if (taxPercent > 0 || taxAmount > 0)
                   Text(
-                    'Tax: ${taxPercent > 0 ? '$taxPercent%' : '\$$taxAmount'}',
+                    'Tax: ${taxPercent > 0 ? '$taxPercent%' : '৳$taxAmount'}',
                     style: TextStyle(color: Colors.red.shade700),
                   ),
                 Text(
-                  'Total: \$${total.toStringAsFixed(2)}',
+                  'Total: ৳${total.toStringAsFixed(2)}',
                   style: const TextStyle(fontWeight: FontWeight.bold),
                 ),
               ],
@@ -630,6 +647,18 @@ class _ProductDialogState extends State<_ProductDialog> {
                   ),
                   const SizedBox(height: 16),
                   TextInputField(
+                    label: AppLocalizations.of(context).quantity,
+                    keyboardType: TextInputType.number,
+                    hintText: quantity.toString(),
+                    onChanged: (v) {
+                      final parsed = double.tryParse(v) ?? 1.0;
+                      if (parsed > 0) {
+                        setState(() => quantity = parsed);
+                      }
+                    },
+                  ),
+                  const SizedBox(height: 16),
+                  TextInputField(
                     label: AppLocalizations.of(context).price2,
                     keyboardType: TextInputType.number,
                     hintText: price.toString(),
@@ -704,7 +733,7 @@ class _ProductDialogState extends State<_ProductDialog> {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text(AppLocalizations.of(context).itemTotal, style: TextStyle(fontWeight: FontWeight.bold)),
-                          Text("\$${_computeItemTotal().toStringAsFixed(2)}", style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+                          Text("৳${_computeItemTotal().toStringAsFixed(2)}", style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
                         ],
                       ),
                     ),

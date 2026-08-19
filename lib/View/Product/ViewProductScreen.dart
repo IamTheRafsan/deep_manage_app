@@ -41,7 +41,18 @@ class _ViewProductScreenState extends State<ViewProductScreen> {
   @override
   void initState() {
     super.initState();
-    context.read<ProductBloc>().add(LoadProduct(showDeleted: _showDeleted));
+    _fetchProducts();
+  }
+
+  void _fetchProducts() {
+    context.read<ProductBloc>().add(
+      LoadProduct(
+        showDeleted: _showDeleted,
+        searchQuery: _searchController.text.trim().isEmpty
+            ? null
+            : _searchController.text.trim(),
+      ),
+    );
   }
 
   @override
@@ -107,11 +118,11 @@ class _ViewProductScreenState extends State<ViewProductScreen> {
     return GlobalScaffold(
       title: AppLocalizations.of(context).products,
       actions: [
-        IconButton(
-          icon: Icon(_showDeleted ? Icons.inventory_2_outlined : Icons.delete_outline),
-          tooltip: _showDeleted ? 'Show Active Products' : 'Show Deleted Products',
-          onPressed: _toggleDeletedView,
-        )
+        // IconButton(
+        //   icon: Icon(_showDeleted ? Icons.inventory_2_outlined : Icons.delete_outline),
+        //   tooltip: _showDeleted ? 'Show Active Products' : 'Show Deleted Products',
+        //   onPressed: _toggleDeletedView,
+        // )
       ],
       body: BlocConsumer<ProductBloc, ProductState>(
         listener: (context, state) {
@@ -337,7 +348,7 @@ class _ViewProductScreenState extends State<ViewProductScreen> {
 
     return ViewCard(
       title: product.name,
-      subtitle: "Code: ${product.code} | Price: ${product.price}",
+      subtitle: "Code: ${product.code}\nPrice: ৳${product.price} | Stock: ${product.stock}",
       icon: Icons.shopping_bag_rounded,
       dateText: "Created: ${product.created_date}",
       onTap: () {

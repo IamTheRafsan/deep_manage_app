@@ -237,24 +237,10 @@ class _UpdateProductScreenState extends State<UpdateProductScreen> {
                   ),
                   const SizedBox(height: 16),
 
-                  Row(
-                    children: [
-                      Expanded(
-                        child: TextInputField(
-                          controller: _priceController,
-                          label: AppLocalizations.of(context).price2,
-                          keyboardType: TextInputType.number,
-                        ),
-                      ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: TextInputField(
-                          controller: _stockController,
-                          label: AppLocalizations.of(context).stock,
-                          keyboardType: TextInputType.number,
-                        ),
-                      ),
-                    ],
+                  TextInputField(
+                    controller: _priceController,
+                    label: AppLocalizations.of(context).price2,
+                    keyboardType: TextInputType.number,
                   ),
                   const SizedBox(height: 16),
 
@@ -507,12 +493,6 @@ class _UpdateProductScreenState extends State<UpdateProductScreen> {
       return;
     }
 
-    final stock = double.tryParse(_stockController.text);
-    if (_stockController.text.trim().isEmpty || stock == null || stock < 0) {
-      WarningSnackBar.show(context, message: AppLocalizations.of(context).pleaseEnterAValidStockQuantity);
-      return;
-    }
-
     if (_selectedCategoryId == null) {
       WarningSnackBar.show(context, message: 'Category is required. Please select a category.');
       return;
@@ -535,7 +515,6 @@ class _UpdateProductScreenState extends State<UpdateProductScreen> {
       "price": price,
       "costPrice": costPrice,
       "unitOfMeasure": _selectedUnit,
-      "stock": stock,
       "description": _descriptionController.text.trim(),
       "status": _selectedStatus,
       "brandId": _selectedBrandId,

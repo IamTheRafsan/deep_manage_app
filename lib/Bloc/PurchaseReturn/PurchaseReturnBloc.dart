@@ -1,5 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../Repository/PurchaseReturnRepository.dart';
+import '../../Utility/ErrorHandler.dart';
 import 'PurchaseReturnEvent.dart';
 import 'PurchaseReturnState.dart';
 
@@ -18,10 +19,18 @@ class PurchaseReturnBloc extends Bloc<PurchaseReturnEvent, PurchaseReturnState> 
       LoadPurchaseReturns event, Emitter<PurchaseReturnState> emit) async {
     emit(PurchaseReturnLoading());
     try {
-      final returns = await purchaseReturnRepository.getPurchaseReturns();
+      var returns = await purchaseReturnRepository.getPurchaseReturns();
+      if (event.searchQuery != null && event.searchQuery!.isNotEmpty) {
+        final query = event.searchQuery!.toLowerCase();
+        returns = returns.where((r) {
+          final refMatch = r.reference != null && r.reference!.toLowerCase().contains(query);
+          final reasonMatch = r.reason != null && r.reason!.toLowerCase().contains(query);
+          return refMatch || reasonMatch;
+        }).toList();
+      }
       emit(PurchaseReturnLoaded(returns));
     } catch (e) {
-      emit(PurchaseReturnError(e.toString()));
+      emit(PurchaseReturnError(ErrorHandler.parseErrorMessage(e)));
     }
   }
 
@@ -32,7 +41,7 @@ class PurchaseReturnBloc extends Bloc<PurchaseReturnEvent, PurchaseReturnState> 
       final returnModel = await purchaseReturnRepository.getPurchaseReturnById(event.id);
       emit(PurchaseReturnLoadedSingle(returnModel));
     } catch (e) {
-      emit(PurchaseReturnError(e.toString()));
+      emit(PurchaseReturnError(ErrorHandler.parseErrorMessage(e)));
     }
   }
 
@@ -43,7 +52,7 @@ class PurchaseReturnBloc extends Bloc<PurchaseReturnEvent, PurchaseReturnState> 
       await purchaseReturnRepository.addPurchaseReturn(event.data);
       emit(PurchaseReturnCreated("Purchase return created successfully."));
     } catch (e) {
-      emit(PurchaseReturnError(e.toString()));
+      emit(PurchaseReturnError(ErrorHandler.parseErrorMessage(e)));
     }
   }
 
@@ -54,7 +63,7 @@ class PurchaseReturnBloc extends Bloc<PurchaseReturnEvent, PurchaseReturnState> 
       await purchaseReturnRepository.updatePurchaseReturn(event.id, event.data);
       emit(PurchaseReturnUpdated("Purchase return updated successfully."));
     } catch (e) {
-      emit(PurchaseReturnError(e.toString()));
+      emit(PurchaseReturnError(ErrorHandler.parseErrorMessage(e)));
     }
   }
 
@@ -65,7 +74,7 @@ class PurchaseReturnBloc extends Bloc<PurchaseReturnEvent, PurchaseReturnState> 
       await purchaseReturnRepository.deletePurchaseReturn(event.id);
       emit(PurchaseReturnDeleted("Purchase return deleted successfully."));
     } catch (e) {
-      emit(PurchaseReturnError(e.toString()));
+      emit(PurchaseReturnError(ErrorHandler.parseErrorMessage(e)));
     }
   }
 }

@@ -215,7 +215,7 @@ class _PurchaseDetailScreenState extends State<PurchaseDetailScreen> {
                                       ),
                                       const SizedBox(height: 4),
                                       Text(
-                                        "\$${(purchase.totalAmount ?? 0).toStringAsFixed(2)}",
+                                        "৳${(purchase.totalAmount ?? 0).toStringAsFixed(2)}",
                                         style: const TextStyle(
                                           fontSize: 20,
                                           fontWeight: FontWeight.bold,
@@ -336,11 +336,11 @@ class _PurchaseDetailScreenState extends State<PurchaseDetailScreen> {
                                               style: TextStyle(color: Colors.grey.shade600),
                                             ),
                                             Text(
-                                              'Price: \$$purchasePrice',
+                                              'Price: ৳$purchasePrice',
                                               style: TextStyle(color: Colors.grey.shade600),
                                             ),
                                             Text(
-                                              'Total: \$$totalPrice',
+                                              'Total: ৳$totalPrice',
                                               style: const TextStyle(
                                                 fontWeight: FontWeight.bold,
                                                 color: Colors.green,

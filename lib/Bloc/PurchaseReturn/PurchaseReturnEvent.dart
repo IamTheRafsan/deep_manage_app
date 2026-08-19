@@ -1,6 +1,9 @@
 abstract class PurchaseReturnEvent {}
 
-class LoadPurchaseReturns extends PurchaseReturnEvent {}
+class LoadPurchaseReturns extends PurchaseReturnEvent {
+  final String? searchQuery;
+  LoadPurchaseReturns({this.searchQuery});
+}
 
 class LoadPurchaseReturnById extends PurchaseReturnEvent {
   final int id;

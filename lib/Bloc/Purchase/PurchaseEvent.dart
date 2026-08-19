@@ -4,7 +4,8 @@ abstract class PurchaseEvent {}
 
 class LoadPurchases extends PurchaseEvent {
   final bool showDeleted;
-  LoadPurchases({this.showDeleted = false});
+  final String? searchQuery;
+  LoadPurchases({this.showDeleted = false, this.searchQuery});
 }
 
 class LoadPurchaseById extends PurchaseEvent {
