@@ -67,17 +67,20 @@ class AppSetup{
           print('📥 Error Data: ${error.response?.data}');
 
           // A 401 on an authenticated endpoint means the access token is expired
-          // or unauthenticated. Attempt to refresh the session first. If refresh
+          // A 401 or 403 status code on an authenticated endpoint means the access token is expired
+          // or missing valid authorization claims. Attempt to refresh the session first. If refresh
           // fails, log out and redirect to LoginScreen.
-          if (error.response?.statusCode == 401 &&
+          final statusCode = error.response?.statusCode;
+          if ((statusCode == 401 || statusCode == 403) &&
               !_isAuthRoute(error.requestOptions.path)) {
 
             if (await SessionRefresher.refresh()) {
               try {
                 return handler.resolve(await _retry(dio, error.requestOptions));
               } on DioException catch (retryError) {
-                if (retryError.response?.statusCode == 401) {
-                  print("⚠️ Session refused after refresh (401). Signing out.");
+                final retryStatus = retryError.response?.statusCode;
+                if (retryStatus == 401 || retryStatus == 403) {
+                  print("⚠️ Session refused after refresh ($retryStatus). Signing out.");
                   await _endSession();
                   return; // Don't propagate error to screen UI on logout
                 }
@@ -88,12 +91,6 @@ class AppSetup{
             print("⚠️ Session expired and could not be renewed. Signing out.");
             await _endSession();
             return; // Don't propagate error to screen UI on logout
-          }
-
-          // A 403 means the user is authenticated, but lacks permission/role
-          // for this endpoint. Do NOT refresh tokens or logout.
-          if (error.response?.statusCode == 403) {
-            print("🚫 Access forbidden (403): User lacks permission for ${error.requestOptions.path}");
           }
 
           return handler.next(error);
