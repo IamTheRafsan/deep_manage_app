@@ -598,36 +598,11 @@ class _WeightLessItemDialogState extends State<_WeightLessItemDialog> {
                     value: purchaseItemId,
                     child: SizedBox(
                       width: MediaQuery.of(context).size.width * 0.6,
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            productName,
-                            overflow: TextOverflow.ellipsis,
-                            maxLines: 1,
-                            style: const TextStyle(fontWeight: FontWeight.w500),
-                          ),
-                          const SizedBox(height: 2),
-                          Text(
-                            "${productCode.isNotEmpty ? '($productCode) ' : ''}ID: $purchaseItemId",
-                            style: TextStyle(
-                              fontSize: 11,
-                              color: Colors.blue.shade600,
-                            ),
-                            overflow: TextOverflow.ellipsis,
-                            maxLines: 1,
-                          ),
-                          Text(
-                            "Qty: ${quantity.toStringAsFixed(2)} | Price: \$${price.toStringAsFixed(2)}",
-                            style: TextStyle(
-                              fontSize: 10,
-                              color: Colors.grey.shade600,
-                            ),
-                            overflow: TextOverflow.ellipsis,
-                            maxLines: 1,
-                          ),
-                        ],
+                      child: Text(
+                        "$productName ${productCode.isNotEmpty ? '($productCode)' : ''} - Qty: ${quantity.toStringAsFixed(0)}",
+                        overflow: TextOverflow.ellipsis,
+                        maxLines: 1,
+                        style: const TextStyle(fontWeight: FontWeight.w500, fontSize: 13),
                       ),
                     ),
                   );

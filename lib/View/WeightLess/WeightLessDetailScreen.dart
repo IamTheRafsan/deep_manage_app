@@ -583,61 +583,6 @@ class _WeightLessDetailScreenState extends State<WeightLessDetailScreen> {
                       ),
                     )
                 ),
-                CustomSafeArea(
-                    child: Row(
-                      children: [
-                        Expanded(
-                          child: RedButton(
-                            text: 'Delete Weight Loss',
-                            onPressed: () {
-                              showDialog(
-                                context: context,
-                                builder: (context) => AlertDialog(
-                                  title: Text(AppLocalizations.of(context).deleteWeightLoss),
-                                  content: Text(
-                                    "${AppLocalizations.of(context).areYouSureYouWantToDeleteThisWeightLossRecord} ${AppLocalizations.of(context).thisActionCannotBeUndone}",
-                                  ),
-                                  actions: [
-                                    TextButton(
-                                      onPressed: () => Navigator.pop(context),
-                                      child: Text(AppLocalizations.of(context).cancel),
-                                    ),
-                                    ElevatedButton(
-                                      style: ElevatedButton.styleFrom(
-                                        backgroundColor: Colors.red,
-                                      ),
-                                      onPressed: () {
-                                        Navigator.pop(context);
-                                        context.read<WeightLessBloc>()
-                                            .add(DeleteWeightLess(weightLess.id));
-                                      },
-                                      child: Text(AppLocalizations.of(context).delete, style: TextStyle(color: Colors.white)),
-                                    ),
-                                  ],
-                                ),
-                              );
-                            },
-                          ),
-                        ),
-                        const SizedBox(width: 12),
-                        Expanded(
-                          child: PrimaryButton(
-                            text: 'Update Weight Loss',
-                            onPressed: () {
-                              Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                  builder: (context) => UpdateWeightLessScreen(
-                                    weightLessId: weightLess.id,
-                                  ),
-                                ),
-                              );
-                            },
-                          ),
-                        ),
-                      ],
-                    ),
-                )
               ],
             );
           }
