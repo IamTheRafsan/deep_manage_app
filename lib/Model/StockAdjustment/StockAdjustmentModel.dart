@@ -30,11 +30,12 @@ class StockAdjustmentModel {
     if (json['stockItems'] != null && json['stockItems'] is List) {
       items = (json['stockItems'] as List).map((item) {
         final product = item['product'] ?? {};
+        final qty = item['adjustQuantity'] ?? item['quantity'] ?? 0;
         return {
           'id': item['id']?.toString() ?? '',
           'productId': product['id']?.toString() ?? '',
           'productName': product['name']?.toString() ?? 'Unknown Product',
-          'quantity': (item['quantity'] ?? 0).toDouble(),
+          'quantity': (qty as num).toDouble(),
           'type': item['type']?.toString() ?? '',
         };
       }).toList().cast<Map<String, dynamic>>();
@@ -64,8 +65,8 @@ class StockAdjustmentModel {
   Map<String, dynamic> toApiJson() {
     return {
       'reference': reference,
-      'warehouse': int.tryParse(warehouseId) ?? 0,
-      'outlet': int.tryParse(outletId) ?? 0,
+      'warehouse': (warehouseId.isNotEmpty && warehouseId != '0') ? int.tryParse(warehouseId) : null,
+      'outlet': (outletId.isNotEmpty && outletId != '0') ? int.tryParse(outletId) : null,
       'reason': reason,
       'adjustmentType': adjustmentType,
       'adjustedBy': adjustedById != null ? int.tryParse(adjustedById!) : null,
@@ -74,7 +75,7 @@ class StockAdjustmentModel {
           'product': {
             'id': int.tryParse(item['productId'].toString()) ?? 0,
           },
-          'quantity': item['quantity'] ?? 0.0,
+          'adjustQuantity': item['quantity'] ?? 0.0,
           'type': item['type'],
         };
       }).toList(),

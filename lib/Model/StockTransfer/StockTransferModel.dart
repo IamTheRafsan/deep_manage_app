@@ -16,6 +16,18 @@ class StockTransferModel {
   @JsonKey(name: 'fromWarehouseName')
   final String? fromWarehouseName;
 
+  @JsonKey(name: 'fromOutletId')
+  final int? fromOutletId;
+
+  @JsonKey(name: 'fromOutletName')
+  final String? fromOutletName;
+
+  @JsonKey(name: 'toWarehouseId')
+  final int? toWarehouseId;
+
+  @JsonKey(name: 'toWarehouseName')
+  final String? toWarehouseName;
+
   @JsonKey(name: 'toOutletId')
   final int? toOutletId;
 
@@ -45,6 +57,10 @@ class StockTransferModel {
     this.reference,
     this.fromWarehouseId,
     this.fromWarehouseName,
+    this.fromOutletId,
+    this.fromOutletName,
+    this.toWarehouseId,
+    this.toWarehouseName,
     this.toOutletId,
     this.toOutletName,
     this.transferDate,
@@ -65,6 +81,8 @@ class StockTransferModel {
       if (id != null) 'id': id,
       if (reference != null) 'reference': reference,
       if (fromWarehouseId != null) 'fromWarehouseId': fromWarehouseId,
+      if (fromOutletId != null) 'fromOutletId': fromOutletId,
+      if (toWarehouseId != null) 'toWarehouseId': toWarehouseId,
       if (toOutletId != null) 'toOutletId': toOutletId,
       if (transferDate != null) 'transferDate': transferDate,
       if (reason != null) 'reason': reason,

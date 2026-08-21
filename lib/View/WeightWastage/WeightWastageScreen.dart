@@ -5,9 +5,15 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../Bloc/WeightWastage/WeightWastageBloc.dart';
 import '../../Bloc/WeightWastage/WeightWastageEvent.dart';
 import '../../Bloc/WeightWastage/WeightWastageState.dart';
-import '../../Bloc/Purchase/PurchaseBloc.dart';
-import '../../Bloc/Purchase/PurchaseEvent.dart';
-import '../../Bloc/Purchase/PurchaseState.dart';
+import '../../Bloc/Product/ProductBloc.dart';
+import '../../Bloc/Product/ProductEvent.dart';
+import '../../Bloc/Product/ProductState.dart';
+import '../../Bloc/Warehouse/WarehouseBloc.dart';
+import '../../Bloc/Warehouse/WarehouseEvent.dart';
+import '../../Bloc/Warehouse/WarehouseState.dart';
+import '../../Bloc/Outlet/OutletBloc.dart';
+import '../../Bloc/Outlet/OutletEvent.dart';
+import '../../Bloc/Outlet/OutletState.dart';
 import '../../Component/Buttons/PrimaryButton.dart';
 import '../../Component/GlobalScaffold/GlobalScaffold.dart';
 import '../../Component/Inputs/DropDownInputField.dart';
@@ -17,7 +23,6 @@ import '../../Component/SnackBar/WarningSnackBar.dart';
 import '../../Model/WeightWastage/WeightWastageItemModel.dart';
 import '../../Styles/AppText.dart';
 import '../../Model/WeightWastage/WeightWastageModel.dart';
-import '../../Model/Purchase/PurchaseModel.dart';
 
 class AddWeightWastageScreen extends StatefulWidget {
   const AddWeightWastageScreen({super.key});
@@ -29,27 +34,25 @@ class AddWeightWastageScreen extends StatefulWidget {
 class _AddWeightWastageScreenState extends State<AddWeightWastageScreen> {
   final TextEditingController _reasonController = TextEditingController();
 
-  String? _selectedPurchaseId;
-  String? _selectedPurchaseReference;
-  PurchaseModel? _selectedPurchase;
+  String? _selectedWarehouseId;
+  String? _selectedOutletId;
   List<Map<String, dynamic>> _weightWastageItems = [];
 
   bool _isLoading = false;
   String _currentUserId = '';
-  String _currentUserName = '';
 
   @override
   void initState() {
     super.initState();
     _loadUser();
-    context.read<PurchaseBloc>().add(LoadPurchases(showDeleted: false));
+    context.read<WarehouseBloc>().add(LoadWarehouse(showDeleted: false));
+    context.read<OutletBloc>().add(LoadOutlet(showDeleted: false));
   }
 
   Future<void> _loadUser() async {
     final prefs = await SharedPreferences.getInstance();
     setState(() {
       _currentUserId = prefs.getString('userId') ?? '';
-      _currentUserName = prefs.getString('userName') ?? '';
     });
   }
 
@@ -74,45 +77,66 @@ class _AddWeightWastageScreenState extends State<AddWeightWastageScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                /// Purchase Selection
-                BlocBuilder<PurchaseBloc, PurchaseState>(
+                /// Optional Warehouse Selection
+                BlocBuilder<WarehouseBloc, WarehouseState>(
                   builder: (context, state) {
-                    if (state is PurchaseLoaded) {
+                    if (state is WarehouseLoaded) {
+                      final items = [
+                        DropdownMenuItem<String>(
+                          value: null,
+                          child: Text("${AppLocalizations.of(context).warehouse} (None / Optional)"),
+                        ),
+                        ...state.warehouses
+                            .where((w) => !w.deleted)
+                            .map((w) => DropdownMenuItem<String>(
+                                  value: w.id,
+                                  child: Text(w.name),
+                                )),
+                      ];
                       return DropDownInputField<String>(
-                        label: AppLocalizations.of(context).purchase2,
-                        value: _selectedPurchaseId,
-                        items: state.purchases
-                            .where((p) => !p.deleted)
-                            .map((p) => DropdownMenuItem<String>(
-                          value: p.id,
-                          child: SizedBox(
-                            width: MediaQuery.of(context).size.width * 0.7,
-                            child: Text(
-                              "${p.reference} - ${p.purchaseDate ?? ''}",
-                              overflow: TextOverflow.ellipsis,
-                              maxLines: 1,
-                            ),
-                          ),
-                        ))
-                            .toList(),
+                        label: "${AppLocalizations.of(context).warehouse} (Optional)",
+                        value: _selectedWarehouseId,
+                        items: items,
                         onChanged: (v) {
-                          if (v != null) {
-                            final selectedPurchase = state.purchases
-                                .firstWhere((p) => p.id == v);
-                            setState(() {
-                              _selectedPurchaseId = v;
-                              _selectedPurchaseReference = selectedPurchase.reference;
-                              _selectedPurchase = selectedPurchase;
-                              _weightWastageItems.clear(); // Clear items when purchase changes
-                            });
-                          }
+                          setState(() {
+                            _selectedWarehouseId = v;
+                          });
                         },
                       );
                     }
-                    if (state is PurchaseLoading) {
-                      return const Center(child: CircularProgressIndicator());
+                    return const SizedBox.shrink();
+                  },
+                ),
+                const SizedBox(height: 16),
+
+                /// Optional Outlet Selection
+                BlocBuilder<OutletBloc, OutletState>(
+                  builder: (context, state) {
+                    if (state is OutletLoaded) {
+                      final items = [
+                        DropdownMenuItem<String>(
+                          value: null,
+                          child: Text("${AppLocalizations.of(context).outlet} (None / Optional)"),
+                        ),
+                        ...state.outlets
+                            .where((o) => !o.deleted)
+                            .map((o) => DropdownMenuItem<String>(
+                                  value: o.id,
+                                  child: Text(o.name),
+                                )),
+                      ];
+                      return DropDownInputField<String>(
+                        label: "${AppLocalizations.of(context).outlet} (Optional)",
+                        value: _selectedOutletId,
+                        items: items,
+                        onChanged: (v) {
+                          setState(() {
+                            _selectedOutletId = v;
+                          });
+                        },
+                      );
                     }
-                    return Text(AppLocalizations.of(context).errorLoadingPurchases2);
+                    return const SizedBox.shrink();
                   },
                 ),
                 const SizedBox(height: 16),
@@ -127,105 +151,90 @@ class _AddWeightWastageScreenState extends State<AddWeightWastageScreen> {
                 const SizedBox(height: 24),
 
                 /// Weight Wastage Items
-                if (_selectedPurchase != null) ...[
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text(AppLocalizations.of(context).weightWastageItems, style: AppText.SubHeadingText()),
-                      IconButton(
-                        icon: const Icon(Icons.add_circle_outline),
-                        onPressed: _addItem,
-                        color: Theme.of(context).primaryColor,
-                      ),
-                    ],
-                  ),
-
-                  if (_selectedPurchase!.purchaseItems.isEmpty)
-                    Container(
-                      padding: const EdgeInsets.all(20),
-                      decoration: BoxDecoration(
-                        border: Border.all(color: Colors.grey.shade300),
-                        borderRadius: BorderRadius.circular(8),
-                      ),
-                      child: Center(
-                        child: Text(AppLocalizations.of(context).noItemsAvailableInThisPurchase,
-                          style: TextStyle(color: Colors.grey),
-                        ),
-                      ),
-                    ),
-
-                  if (_selectedPurchase!.purchaseItems.isNotEmpty && _weightWastageItems.isEmpty)
-                    Container(
-                      padding: const EdgeInsets.all(20),
-                      decoration: BoxDecoration(
-                        border: Border.all(color: Colors.grey.shade300),
-                        borderRadius: BorderRadius.circular(8),
-                      ),
-                      child: Center(
-                        child: Text(AppLocalizations.of(context).noItemsAddedClickTheButtonToAddWeightWastageItems,
-                          style: TextStyle(color: Colors.grey),
-                        ),
-                      ),
-                    ),
-
-                  ..._weightWastageItems.asMap().entries.map(
-                        (e) => _itemCard(e.key, e.value),
-                  ),
-
-                  // Display totals
-                  if (_weightWastageItems.isNotEmpty) ...[
-                    const SizedBox(height: 16),
-                    Card(
-                      color: Colors.blue.shade50,
-                      child: Padding(
-                        padding: const EdgeInsets.all(16),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Text(AppLocalizations.of(context).totalItems2,
-                              style: TextStyle(
-                                fontWeight: FontWeight.bold,
-                                color: Colors.blue.shade800,
-                              ),
-                            ),
-                            Text(
-                              _weightWastageItems.length.toString(),
-                              style: TextStyle(
-                                fontWeight: FontWeight.bold,
-                                fontSize: 18,
-                                color: Colors.blue.shade800,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                    Card(
-                      color: Colors.orange.shade50,
-                      child: Padding(
-                        padding: const EdgeInsets.all(16),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Text(AppLocalizations.of(context).totalWeightWastage2,
-                              style: TextStyle(
-                                fontWeight: FontWeight.bold,
-                                color: Colors.orange.shade800,
-                              ),
-                            ),
-                            Text(
-                              "${_calculateTotalWeightWastage().toStringAsFixed(2)} units",
-                              style: TextStyle(
-                                fontWeight: FontWeight.bold,
-                                fontSize: 18,
-                                color: Colors.orange.shade800,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(AppLocalizations.of(context).weightWastageItems, style: AppText.SubHeadingText()),
+                    IconButton(
+                      icon: const Icon(Icons.add_circle_outline),
+                      onPressed: _addItem,
+                      color: Theme.of(context).primaryColor,
                     ),
                   ],
+                ),
+
+                if (_weightWastageItems.isEmpty)
+                  Container(
+                    padding: const EdgeInsets.all(20),
+                    decoration: BoxDecoration(
+                      border: Border.all(color: Colors.grey.shade300),
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    child: Center(
+                      child: Text(
+                        AppLocalizations.of(context).noItemsAddedClickTheButtonToAddWeightWastageItems,
+                        style: const TextStyle(color: Colors.grey),
+                      ),
+                    ),
+                  ),
+
+                ..._weightWastageItems.asMap().entries.map(
+                      (e) => _itemCard(e.key, e.value),
+                ),
+
+                // Display totals
+                if (_weightWastageItems.isNotEmpty) ...[
+                  const SizedBox(height: 16),
+                  Card(
+                    color: Colors.blue.shade50,
+                    child: Padding(
+                      padding: const EdgeInsets.all(16),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(AppLocalizations.of(context).totalItems2,
+                            style: TextStyle(
+                              fontWeight: FontWeight.bold,
+                              color: Colors.blue.shade800,
+                            ),
+                          ),
+                          Text(
+                            _weightWastageItems.length.toString(),
+                            style: TextStyle(
+                              fontWeight: FontWeight.bold,
+                              fontSize: 18,
+                              color: Colors.blue.shade800,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  Card(
+                    color: Colors.orange.shade50,
+                    child: Padding(
+                      padding: const EdgeInsets.all(16),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(AppLocalizations.of(context).totalWeightWastage2,
+                            style: TextStyle(
+                              fontWeight: FontWeight.bold,
+                              color: Colors.orange.shade800,
+                            ),
+                          ),
+                          Text(
+                            "${_calculateTotalWeightWastage().toStringAsFixed(2)} units",
+                            style: TextStyle(
+                              fontWeight: FontWeight.bold,
+                              fontSize: 18,
+                              color: Colors.orange.shade800,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
                 ],
 
                 const SizedBox(height: 30),
@@ -242,15 +251,12 @@ class _AddWeightWastageScreenState extends State<AddWeightWastageScreen> {
     );
   }
 
-  /// ITEM CARD WITH EDIT + DELETE
+  /// ITEM CARD
   Widget _itemCard(int index, Map<String, dynamic> item) {
     final productName = item['productName'] ?? 'Unknown Product';
     final productCode = item['productCode'] ?? '';
-    final purchaseItemId = item['purchaseItemId'] ?? '';
     final quantity = item['quantity'] ?? 0.0;
-    final originalQuantity = item['originalQuantity'] ?? 0.0;
     final reason = item['reason'] ?? '';
-    final maxWastage = originalQuantity * 0.3; // Maximum 30% wastage allowed
 
     return Card(
       margin: const EdgeInsets.only(bottom: 12),
@@ -263,31 +269,15 @@ class _AddWeightWastageScreenState extends State<AddWeightWastageScreen> {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        '$productName ${productCode.isNotEmpty ? '($productCode)' : ''}',
-                        style: const TextStyle(fontWeight: FontWeight.bold),
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                      Text(
-                        'Purchase Item ID: $purchaseItemId',
-                        style: TextStyle(
-                          fontSize: 10,
-                          color: Colors.blue.shade600,
-                        ),
-                      ),
-                    ],
+                  child: Text(
+                    '$productName ${productCode.isNotEmpty ? '($productCode)' : ''}',
+                    style: const TextStyle(fontWeight: FontWeight.bold),
+                    overflow: TextOverflow.ellipsis,
                   ),
                 ),
                 Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    IconButton(
-                      icon: const Icon(Icons.edit, color: Colors.blue, size: 20),
-                      onPressed: () => _editItem(index),
-                    ),
                     IconButton(
                       icon: const Icon(Icons.delete, color: Colors.red, size: 20),
                       onPressed: () => _deleteItem(index),
@@ -298,50 +288,14 @@ class _AddWeightWastageScreenState extends State<AddWeightWastageScreen> {
             ),
             const SizedBox(height: 8),
             Text(
-              'Original Quantity: ${originalQuantity.toStringAsFixed(2)} units',
-              style: TextStyle(color: Colors.grey.shade600),
-            ),
-            const SizedBox(height: 4),
-            Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    'Weight Wastage: ${quantity.toStringAsFixed(2)} units',
-                    style: const TextStyle(
-                      color: Colors.orange,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                ),
-                Expanded(
-                  child: Text(
-                    'Remaining: ${(originalQuantity - quantity).toStringAsFixed(2)} units',
-                    style: const TextStyle(
-                      color: Colors.green,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                ),
-              ],
+              'Wastage Amount: ${quantity.toStringAsFixed(2)} units',
+              style: const TextStyle(color: Colors.orange, fontWeight: FontWeight.bold),
             ),
             if (reason.isNotEmpty) ...[
               const SizedBox(height: 4),
               Text(
                 'Reason: $reason',
-                style: TextStyle(
-                  color: Colors.orange.shade800,
-                  fontSize: 12,
-                ),
-              ),
-            ],
-            if (quantity > maxWastage) ...[
-              const SizedBox(height: 4),
-              Text(AppLocalizations.of(context).wastageExceeds30OfOriginalQuantity,
-                style: TextStyle(
-                  color: Colors.orange.shade800,
-                  fontSize: 12,
-                  fontWeight: FontWeight.bold,
-                ),
+                style: TextStyle(color: Colors.orange.shade800, fontSize: 12),
               ),
             ],
           ],
@@ -354,24 +308,10 @@ class _AddWeightWastageScreenState extends State<AddWeightWastageScreen> {
     setState(() => _weightWastageItems.removeAt(index));
   }
 
-  void _editItem(int index) {
-    showDialog(
-      context: context,
-      builder: (_) => _WeightWastageItemDialog(
-        purchase: _selectedPurchase!,
-        existingItem: _weightWastageItems[index],
-        onSave: (item) {
-          setState(() => _weightWastageItems[index] = item);
-        },
-      ),
-    );
-  }
-
   void _addItem() {
     showDialog(
       context: context,
       builder: (_) => _WeightWastageItemDialog(
-        purchase: _selectedPurchase!,
         onSave: (item) {
           setState(() => _weightWastageItems.add(item));
         },
@@ -388,12 +328,6 @@ class _AddWeightWastageScreenState extends State<AddWeightWastageScreen> {
 
   /// SUBMIT
   void _submit() async {
-    // Validation
-    if (_selectedPurchaseId == null) {
-      WarningSnackBar.show(context, message: AppLocalizations.of(context).pleaseSelectAPurchase);
-      return;
-    }
-
     if (_reasonController.text.isEmpty) {
       WarningSnackBar.show(context, message: AppLocalizations.of(context).pleaseEnterAReason);
       return;
@@ -409,33 +343,14 @@ class _AddWeightWastageScreenState extends State<AddWeightWastageScreen> {
       return;
     }
 
-    // Validate weight wastage doesn't exceed 30% per item
-    for (var item in _weightWastageItems) {
-      final quantity = item['quantity'] ?? 0.0;
-      final originalQuantity = item['originalQuantity'] ?? 0.0;
-      final maxWastage = originalQuantity * 0.3;
-
-      if (quantity > maxWastage) {
-        WarningSnackBar.show(context,
-            message: "Weight wastage for ${item['productName']} exceeds 30% of original quantity. Maximum allowed: ${maxWastage.toStringAsFixed(2)} units");
-        return;
-      }
-
-      if (quantity <= 0) {
-        WarningSnackBar.show(context,
-            message: "Weight wastage for ${item['productName']} must be greater than 0");
-        return;
-      }
-    }
-
     setState(() => _isLoading = true);
 
-    // Create WeightWastageModel object
     final weightWastageItems = _weightWastageItems.map((item) {
       return WeightWastageItemModel(
         id: '',
         weightWastageId: '',
-        purchaseItemId: item['purchaseItemId'].toString(),
+        productId: item['productId']?.toString(),
+        purchaseItemId: item['purchaseItemId']?.toString(),
         quantity: item['quantity'],
         reason: item['reason']?.toString(),
       );
@@ -443,13 +358,13 @@ class _AddWeightWastageScreenState extends State<AddWeightWastageScreen> {
 
     final weightWastage = WeightWastageModel(
       id: '',
-      purchaseId: _selectedPurchaseId!,
+      warehouseId: _selectedWarehouseId,
+      outletId: _selectedOutletId,
       userId: _currentUserId,
       reason: _reasonController.text.trim(),
       weightWastageItems: weightWastageItems,
     );
 
-    // Pass WeightWastageModel to the event
     context.read<WeightWastageBloc>().add(CreateWeightWastage(weightWastage));
   }
 
@@ -463,12 +378,10 @@ class _AddWeightWastageScreenState extends State<AddWeightWastageScreen> {
 /// ================= WEIGHT WASTAGE ITEM DIALOG =================
 
 class _WeightWastageItemDialog extends StatefulWidget {
-  final PurchaseModel purchase;
   final Map<String, dynamic>? existingItem;
   final Function(Map<String, dynamic>) onSave;
 
   const _WeightWastageItemDialog({
-    required this.purchase,
     this.existingItem,
     required this.onSave,
   });
@@ -478,21 +391,20 @@ class _WeightWastageItemDialog extends StatefulWidget {
 }
 
 class _WeightWastageItemDialogState extends State<_WeightWastageItemDialog> {
-  String? _selectedPurchaseItemId;
+  String? _selectedProductId;
   String? _productName;
   String? _productCode;
-  double _originalQuantity = 0.0;
   double _weightWastage = 0.0;
   final TextEditingController _itemReasonController = TextEditingController();
 
   @override
   void initState() {
     super.initState();
+    context.read<ProductBloc>().add(LoadProduct());
     if (widget.existingItem != null) {
-      _selectedPurchaseItemId = widget.existingItem!['purchaseItemId'].toString();
+      _selectedProductId = widget.existingItem!['productId']?.toString();
       _productName = widget.existingItem!['productName']?.toString();
       _productCode = widget.existingItem!['productCode']?.toString();
-      _originalQuantity = widget.existingItem!['originalQuantity'] ?? 0.0;
       _weightWastage = widget.existingItem!['quantity'] ?? 0.0;
       _itemReasonController.text = widget.existingItem!['reason']?.toString() ?? '';
     }
@@ -500,26 +412,6 @@ class _WeightWastageItemDialogState extends State<_WeightWastageItemDialog> {
 
   @override
   Widget build(BuildContext context) {
-    // Get available purchase items
-    final availableItems = widget.purchase.purchaseItems;
-
-    // Auto-select first item if not selected
-    if (_selectedPurchaseItemId == null && availableItems.isNotEmpty) {
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        final firstItem = availableItems.first;
-        setState(() {
-          // Use 'id' field which contains purchase item ID
-          _selectedPurchaseItemId = firstItem['id']?.toString() ?? '';
-          _productName = firstItem['productName'] ?? 'Unknown Product';
-          _productCode = firstItem['productCode'] ?? '';
-          _originalQuantity = firstItem['quantity'] ?? 0.0;
-          _weightWastage = 0.0;
-        });
-      });
-    }
-
-    final maxWastage = _originalQuantity * 0.3;
-
     return AlertDialog(
       title: Text(widget.existingItem == null ? "Add Weight Wastage Item" : "Edit Weight Wastage Item"),
       content: SingleChildScrollView(
@@ -527,99 +419,44 @@ class _WeightWastageItemDialogState extends State<_WeightWastageItemDialog> {
           mainAxisSize: MainAxisSize.min,
           children: [
             // Product Selection
-            if (availableItems.isNotEmpty)
-              DropDownInputField<String>(
-                label: AppLocalizations.of(context).product2,
-                value: _selectedPurchaseItemId,
-                items: availableItems
-                    .map((item) {
-                  // Use 'id' field for value (purchase item ID)
-                  final purchaseItemId = item['id']?.toString() ?? '';
-                  final productName = item['productName'] ?? 'Unknown Product';
-                  final productCode = item['productCode'] ?? '';
-                  final quantity = item['quantity'] ?? 0.0;
-                  final price = item['purchasePrice'] ?? 0.0;
-
-                  return DropdownMenuItem<String>(
-                    value: purchaseItemId,
-                    child: SizedBox(
-                      width: MediaQuery.of(context).size.width * 0.6,
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            productName,
-                            overflow: TextOverflow.ellipsis,
-                            maxLines: 1,
-                            style: const TextStyle(fontWeight: FontWeight.w500),
-                          ),
-                          const SizedBox(height: 2),
-                          Text(
-                            "${productCode.isNotEmpty ? '($productCode) ' : ''}ID: $purchaseItemId",
-                            style: TextStyle(
-                              fontSize: 11,
-                              color: Colors.blue.shade600,
-                            ),
-                            overflow: TextOverflow.ellipsis,
-                            maxLines: 1,
-                          ),
-                          Text(
-                            "Qty: ${quantity.toStringAsFixed(2)} | Price: \$${price.toStringAsFixed(2)}",
-                            style: TextStyle(
-                              fontSize: 10,
-                              color: Colors.grey.shade600,
-                            ),
-                            overflow: TextOverflow.ellipsis,
-                            maxLines: 1,
-                          ),
-                        ],
+            BlocBuilder<ProductBloc, ProductState>(
+              builder: (context, state) {
+                if (state is ProductLoaded) {
+                  return DropDownInputField<String>(
+                    label: AppLocalizations.of(context).product2,
+                    value: _selectedProductId,
+                    items: state.products
+                        .where((p) => !p.deleted)
+                        .map((product) => DropdownMenuItem<String>(
+                      value: product.id,
+                      child: SizedBox(
+                        width: MediaQuery.of(context).size.width * 0.6,
+                        child: Text(
+                          "${product.name} ${product.code.isNotEmpty ? '(${product.code})' : ''}",
+                          overflow: TextOverflow.ellipsis,
+                          maxLines: 1,
+                          style: const TextStyle(fontWeight: FontWeight.w500, fontSize: 13),
+                        ),
                       ),
-                    ),
+                    ))
+                        .toList(),
+                    onChanged: (v) {
+                      if (v != null) {
+                        final selectedProduct = state.products.firstWhere((p) => p.id == v);
+                        setState(() {
+                          _selectedProductId = v;
+                          _productName = selectedProduct.name;
+                          _productCode = selectedProduct.code;
+                        });
+                      }
+                    },
                   );
-                })
-                    .toList(),
-                onChanged: (v) {
-                  if (v != null) {
-                    // Compare with 'id' field
-                    final selectedItem = availableItems.firstWhere(
-                          (item) => item['id']?.toString() == v,
-                    );
-                    setState(() {
-                      _selectedPurchaseItemId = v;
-                      _productName = selectedItem['productName'] ?? 'Unknown Product';
-                      _productCode = selectedItem['productCode'] ?? '';
-                      _originalQuantity = selectedItem['quantity'] ?? 0.0;
-                      _weightWastage = 0.0;
-                    });
-                  }
-                },
-              ),
-
-            if (availableItems.isEmpty)
-              Text(AppLocalizations.of(context).noItemsAvailableFromThisPurchase,
-                style: TextStyle(color: Colors.red),
-              ),
-
-            const SizedBox(height: 16),
-
-            // Original Quantity (read-only)
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-              decoration: BoxDecoration(
-                border: Border.all(color: Colors.grey.shade300),
-                borderRadius: BorderRadius.circular(8),
-              ),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(AppLocalizations.of(context).originalQuantity),
-                  Text(
-                    "${_originalQuantity.toStringAsFixed(2)} units",
-                    style: const TextStyle(fontWeight: FontWeight.bold),
-                  ),
-                ],
-              ),
+                }
+                if (state is ProductLoading) {
+                  return const Center(child: CircularProgressIndicator());
+                }
+                return Text(AppLocalizations.of(context).errorLoadingProducts2);
+              },
             ),
 
             const SizedBox(height: 16),
@@ -634,19 +471,6 @@ class _WeightWastageItemDialogState extends State<_WeightWastageItemDialog> {
                 setState(() => _weightWastage = parsed);
               },
             ),
-
-            // Max wastage warning
-            if (_weightWastage > maxWastage)
-              Padding(
-                padding: const EdgeInsets.only(top: 8.0),
-                child: Text(
-                  "⚠️ Maximum allowed wastage: ${maxWastage.toStringAsFixed(2)} units (30% of original)",
-                  style: TextStyle(
-                    color: Colors.orange.shade800,
-                    fontSize: 12,
-                  ),
-                ),
-              ),
 
             const SizedBox(height: 16),
 
@@ -667,7 +491,7 @@ class _WeightWastageItemDialogState extends State<_WeightWastageItemDialog> {
         ),
         ElevatedButton(
           onPressed: () {
-            if (_selectedPurchaseItemId == null || _selectedPurchaseItemId!.isEmpty) {
+            if (_selectedProductId == null || _selectedProductId!.isEmpty) {
               WarningSnackBar.show(context, message: AppLocalizations.of(context).pleaseSelectAProduct);
               return;
             }
@@ -677,23 +501,10 @@ class _WeightWastageItemDialogState extends State<_WeightWastageItemDialog> {
               return;
             }
 
-            if (_weightWastage > maxWastage) {
-              WarningSnackBar.show(context,
-                  message: "Weight wastage cannot exceed 30% of original quantity. Maximum allowed: ${maxWastage.toStringAsFixed(2)} units");
-              return;
-            }
-
-            if (_weightWastage > _originalQuantity) {
-              WarningSnackBar.show(context,
-                  message: AppLocalizations.of(context).weightWastageCannotExceedOriginalQuantity);
-              return;
-            }
-
             widget.onSave({
-              'purchaseItemId': _selectedPurchaseItemId!,
+              'productId': _selectedProductId!,
               'productName': _productName ?? 'Unknown Product',
               'productCode': _productCode ?? '',
-              'originalQuantity': _originalQuantity,
               'quantity': _weightWastage,
               'reason': _itemReasonController.text.trim(),
             });

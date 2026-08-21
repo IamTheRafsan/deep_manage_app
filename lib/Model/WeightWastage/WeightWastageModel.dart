@@ -4,7 +4,11 @@ import 'WeightWastageItemModel.dart';
 
 class WeightWastageModel {
   final String id;
-  final String purchaseId;
+  final String? warehouseId;
+  final String? warehouseName;
+  final String? outletId;
+  final String? outletName;
+  final String? purchaseId;
   final String? purchaseReference;
   final String userId;
   final String? userName;
@@ -22,7 +26,11 @@ class WeightWastageModel {
 
   WeightWastageModel({
     required this.id,
-    required this.purchaseId,
+    this.warehouseId,
+    this.warehouseName,
+    this.outletId,
+    this.outletName,
+    this.purchaseId,
     this.purchaseReference,
     required this.userId,
     this.userName,
@@ -40,10 +48,20 @@ class WeightWastageModel {
   });
 
   factory WeightWastageModel.fromJson(Map<String, dynamic> json) {
+    // Warehouse info
+    final warehouse = json['warehouse'];
+    final String? warehouseId = warehouse != null ? warehouse['id']?.toString() : null;
+    final String? warehouseName = warehouse != null ? warehouse['name']?.toString() : null;
+
+    // Outlet info
+    final outlet = json['outlet'];
+    final String? outletId = outlet != null ? outlet['id']?.toString() : null;
+    final String? outletName = outlet != null ? outlet['name']?.toString() : null;
+
     // Parse purchase info
     final purchase = json['purchase'];
-    final String purchaseId = purchase != null ? purchase['id']?.toString() ?? '' : '';
-    final String? purchaseReference = purchase != null ? purchase['reference']?.toString() : '';
+    final String? purchaseId = purchase != null ? purchase['id']?.toString() : null;
+    final String? purchaseReference = purchase != null ? purchase['reference']?.toString() : null;
 
     // Parse user info
     final user = json['user'];
@@ -62,6 +80,10 @@ class WeightWastageModel {
 
     return WeightWastageModel(
       id: json['id']?.toString() ?? '',
+      warehouseId: warehouseId,
+      warehouseName: warehouseName,
+      outletId: outletId,
+      outletName: outletName,
       purchaseId: purchaseId,
       purchaseReference: purchaseReference,
       userId: userId,
@@ -83,7 +105,9 @@ class WeightWastageModel {
   Map<String, dynamic> toJson() {
     return {
       if (id.isNotEmpty) 'id': id,
-      'purchaseId': purchaseId,
+      if (warehouseId != null) 'warehouseId': warehouseId,
+      if (outletId != null) 'outletId': outletId,
+      if (purchaseId != null) 'purchaseId': purchaseId,
       'userId': userId,
       'reason': reason,
       'weightWastageItem': weightWastageItems.map((item) => item.toJson()).toList(),
@@ -102,7 +126,9 @@ class WeightWastageModel {
   // Method to create JSON for API requests
   Map<String, dynamic> toApiJson() {
     return {
-      'purchaseId': int.tryParse(purchaseId) ?? 0,
+      if (warehouseId != null && warehouseId!.isNotEmpty) 'warehouseId': int.tryParse(warehouseId!),
+      if (outletId != null && outletId!.isNotEmpty) 'outletId': int.tryParse(outletId!),
+      if (purchaseId != null && purchaseId!.isNotEmpty) 'purchaseId': int.tryParse(purchaseId!),
       'userId': userId,
       'reason': reason,
       'weightWastageItem': weightWastageItems.map((item) => item.toApiJson()).toList(),

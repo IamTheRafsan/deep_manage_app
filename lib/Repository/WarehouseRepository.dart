@@ -81,4 +81,13 @@ class WarehouseRepository {
 
     return warehouseApi.updateWarehouse(id, data);
   }
+
+  // Get stock breakdown per product for warehouse
+  Future<List<dynamic>> getWarehouseStockBreakdown(String id) async {
+    final res = await warehouseApi.getWarehouseStockBreakdown(id);
+    if (res is List) {
+      return res;
+    }
+    return [];
+  }
 }

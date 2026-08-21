@@ -1,6 +1,7 @@
 import 'package:deep_manage_app/Bloc/WeightLess/WeightLessEvent.dart';
 import 'package:deep_manage_app/Bloc/WeightLess/WeightLessState.dart';
 import 'package:deep_manage_app/Repository/WeightLessRepository.dart';
+import 'package:deep_manage_app/Utility/ErrorHandler.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class WeightLessBloc extends Bloc<WeightLessEvent, WeightLessState> {
@@ -17,7 +18,7 @@ class WeightLessBloc extends Bloc<WeightLessEvent, WeightLessState> {
             : weightLesses.where((wl) => !wl.deleted).toList();
         emit(WeightLessLoaded(filteredWeightLesses));
       } catch (e) {
-        emit(WeightLessError(e.toString()));
+        emit(WeightLessError(ErrorHandler.parseErrorMessage(e)));
       }
     });
 
@@ -27,7 +28,7 @@ class WeightLessBloc extends Bloc<WeightLessEvent, WeightLessState> {
         final weightLess = await weightLessRepository.getWeightLessById(event.weightLessId);
         emit(WeightLessLoadedSingle(weightLess));
       } catch (e) {
-        emit(WeightLessError(e.toString()));
+        emit(WeightLessError(ErrorHandler.parseErrorMessage(e)));
       }
     });
 
@@ -37,7 +38,7 @@ class WeightLessBloc extends Bloc<WeightLessEvent, WeightLessState> {
         await weightLessRepository.addWeightLess(event.weightLess);
         emit(WeightLessCreated());
       } catch (e) {
-        emit(WeightLessError(e.toString()));
+        emit(WeightLessError(ErrorHandler.parseErrorMessage(e)));
       }
     });
 
@@ -47,7 +48,7 @@ class WeightLessBloc extends Bloc<WeightLessEvent, WeightLessState> {
         await weightLessRepository.deleteWeightLess(event.weightLessId);
         emit(WeightLessDeleted());
       } catch (e) {
-        emit(WeightLessError(e.toString()));
+        emit(WeightLessError(ErrorHandler.parseErrorMessage(e)));
       }
     });
 
@@ -57,7 +58,7 @@ class WeightLessBloc extends Bloc<WeightLessEvent, WeightLessState> {
         await weightLessRepository.updateWeightLess(event.weightLessId, event.weightLess);
         emit(WeightLessUpdated());
       } catch (e) {
-        emit(WeightLessError(e.toString()));
+        emit(WeightLessError(ErrorHandler.parseErrorMessage(e)));
       }
     });
 
@@ -67,7 +68,7 @@ class WeightLessBloc extends Bloc<WeightLessEvent, WeightLessState> {
         await weightLessRepository.restoreWeightLess(event.weightLessId);
         emit(WeightLessRestored());
       } catch (e) {
-        emit(WeightLessError(e.toString()));
+        emit(WeightLessError(ErrorHandler.parseErrorMessage(e)));
       }
     });
   }

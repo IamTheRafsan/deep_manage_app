@@ -209,7 +209,13 @@ class MyApp extends StatelessWidget {
     final purchaseReturnRepository = PurchaseReturnRepository(purchaseReturnApi: purchaseReturnApi);
     final auditLogRepository = AuditLogRepository(auditLogApi: auditLogApi);
 
-    return MultiBlocProvider(
+    return MultiRepositoryProvider(
+      providers: [
+        RepositoryProvider<ProductRepository>.value(value: productRepository),
+        RepositoryProvider<WarehouseRepository>.value(value: warehouseRepository),
+        RepositoryProvider<OutletRepository>.value(value: outletRepository),
+      ],
+      child: MultiBlocProvider(
       providers: [
         BlocProvider(
           create: (context){
@@ -361,6 +367,7 @@ class MyApp extends StatelessWidget {
             },
           ),
         ),
+      ),
     );
   }
 }

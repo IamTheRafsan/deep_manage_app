@@ -23,4 +23,7 @@ abstract class WarehouseApi {
 
   @PUT("/warehouse/update/{id}")
   Future<void> updateWarehouse(@Path("id") String id, @Body() Map<String, dynamic> data);
+
+  @GET("/warehouse/{id}/products-stock")
+  Future<dynamic> getWarehouseStockBreakdown(@Path("id") String id);
 }

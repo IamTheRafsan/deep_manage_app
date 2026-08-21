@@ -12,6 +12,8 @@ import '../../Component/GlobalScaffold/GlobalScaffold.dart';
 import '../../Component/SnackBar/SuccessSnackBar.dart';
 import '../../Component/SnackBar/WarningSnackBar.dart';
 import '../../Model/Warehouse/WarehouseModel.dart';
+import '../../Model/Warehouse/WarehouseStockModel.dart';
+import '../../Repository/WarehouseRepository.dart';
 import '../../Styles/AppText.dart';
 import '../../Component/Cards/InfoCard.dart';
 import '../../Styles/Color.dart';
@@ -207,6 +209,55 @@ class _WarehouseDetailScreenState extends State<WarehouseDetailScreen> {
                                 ],
                               ],
                             ),
+                          ),
+
+                          const SizedBox(height: 28),
+
+                          // Available Products Breakdown Section
+                          Text(
+                            "Available Products in Warehouse",
+                            style: AppText.SubHeadingText(),
+                          ),
+                          const SizedBox(height: 16),
+
+                          FutureBuilder<List<dynamic>>(
+                            future: context.read<WarehouseRepository>().getWarehouseStockBreakdown(warehouse.id),
+                            builder: (context, snapshot) {
+                              if (snapshot.connectionState == ConnectionState.waiting) {
+                                return const Center(child: Padding(padding: EdgeInsets.all(12.0), child: CircularProgressIndicator()));
+                              }
+                              if (snapshot.hasError || !snapshot.hasData || snapshot.data!.isEmpty) {
+                                return InfoCard(
+                                  icon: Icons.inventory_2_outlined,
+                                  title: "No Products",
+                                  value: "No stock records found for this warehouse",
+                                );
+                              }
+                              final list = snapshot.data!
+                                  .map((item) => WarehouseStockModel.fromJson(Map<String, dynamic>.from(item)))
+                                  .toList();
+
+                              if (list.isEmpty) {
+                                return InfoCard(
+                                  icon: Icons.inventory_2_outlined,
+                                  title: "No Products",
+                                  value: "No stock records found for this warehouse",
+                                );
+                              }
+
+                              return Column(
+                                children: list.map((item) {
+                                  return Padding(
+                                    padding: const EdgeInsets.only(bottom: 12.0),
+                                    child: InfoCard(
+                                      icon: Icons.shopping_bag_outlined,
+                                      title: "${item.productName} (${item.productCode})",
+                                      value: "${item.stock.toStringAsFixed(item.stock.truncateToDouble() == item.stock ? 0 : 2)} units",
+                                    ),
+                                  );
+                                }).toList(),
+                              );
+                            },
                           ),
 
                           const SizedBox(height: 28),

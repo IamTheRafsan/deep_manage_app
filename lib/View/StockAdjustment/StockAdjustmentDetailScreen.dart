@@ -77,22 +77,18 @@ class _StockAdjustmentDetailScreenState
             value: adjustment.adjustmentType,
           ),
           const SizedBox(height: 12),
-          if ((adjustment.warehouseName ?? '').isNotEmpty) ...[
-            InfoCard(
-              icon: Icons.warehouse_outlined,
-              title: AppLocalizations.of(context).warehouse,
-              value: adjustment.warehouseName!,
-            ),
-            const SizedBox(height: 12),
-          ],
-          if ((adjustment.outletName ?? '').isNotEmpty) ...[
-            InfoCard(
-              icon: Icons.store_outlined,
-              title: AppLocalizations.of(context).outlet,
-              value: adjustment.outletName!,
-            ),
-            const SizedBox(height: 12),
-          ],
+          InfoCard(
+            icon: Icons.warehouse_outlined,
+            title: AppLocalizations.of(context).warehouse,
+            value: (adjustment.warehouseName ?? '').isNotEmpty ? adjustment.warehouseName! : 'N/A',
+          ),
+          const SizedBox(height: 12),
+          InfoCard(
+            icon: Icons.store_outlined,
+            title: AppLocalizations.of(context).outlet,
+            value: (adjustment.outletName ?? '').isNotEmpty ? adjustment.outletName! : 'N/A',
+          ),
+          const SizedBox(height: 12),
           if ((adjustment.adjustedByName ?? '').isNotEmpty) ...[
             InfoCard(
               icon: Icons.person_outline,

@@ -24,6 +24,9 @@ abstract class ProductApi {
   @GET("/product/view/{id}")
   Future<ProductModel> getProductById(@Path("id") String id);
 
+  @GET("/product/{id}/stock-breakdown")
+  Future<dynamic> getProductStockBreakdown(@Path("id") String id);
+
   @DELETE("/product/delete/{id}")
   Future<void> deleteProduct(@Path("id") String id);
 

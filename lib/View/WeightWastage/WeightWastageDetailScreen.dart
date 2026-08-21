@@ -589,60 +589,28 @@ class _WeightWastageDetailScreenState extends State<WeightWastageDetailScreen> {
                       ),
                     )
                 ),
+                // Audit lock note - Weight wastage records are immutable
                 CustomSafeArea(
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                    decoration: BoxDecoration(
+                      color: Colors.grey.shade100,
+                      borderRadius: BorderRadius.circular(8),
+                      border: Border.all(color: Colors.grey.shade300),
+                    ),
                     child: Row(
                       children: [
-                        Expanded(
-                          child: RedButton(
-                            text: 'Delete Weight Wastage',
-                            onPressed: () {
-                              showDialog(
-                                context: context,
-                                builder: (context) => AlertDialog(
-                                  title: Text(AppLocalizations.of(context).deleteWeightWastage),
-                                  content: Text(
-                                    "${AppLocalizations.of(context).areYouSureYouWantToDeleteThisWeightWastageRecord} ${AppLocalizations.of(context).thisActionCannotBeUndone}",
-                                  ),
-                                  actions: [
-                                    TextButton(
-                                      onPressed: () => Navigator.pop(context),
-                                      child: Text(AppLocalizations.of(context).cancel),
-                                    ),
-                                    ElevatedButton(
-                                      style: ElevatedButton.styleFrom(
-                                        backgroundColor: Colors.red,
-                                      ),
-                                      onPressed: () {
-                                        Navigator.pop(context);
-                                        context.read<WeightWastageBloc>()
-                                            .add(DeleteWeightWastage(weightWastage.id));
-                                      },
-                                      child: Text(AppLocalizations.of(context).delete, style: TextStyle(color: Colors.white)),
-                                    ),
-                                  ],
-                                ),
-                              );
-                            },
-                          ),
-                        ),
+                        const Icon(Icons.lock_outline, size: 20, color: Colors.grey),
                         const SizedBox(width: 12),
-                        Expanded(
-                          child: PrimaryButton(
-                            text: 'Update Weight Wastage',
-                            onPressed: () {
-                              Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                  builder: (context) => UpdateWeightWastageScreen(
-                                    weightWastageId: weightWastage.id,
-                                  ),
-                                ),
-                              );
-                            },
+                        const Expanded(
+                          child: Text(
+                            "Completed Weight Wastage records are locked and immutable for audit integrity.",
+                            style: TextStyle(fontSize: 12, color: Colors.grey, fontWeight: FontWeight.w500),
                           ),
                         ),
                       ],
                     ),
+                  ),
                 )
               ],
             );

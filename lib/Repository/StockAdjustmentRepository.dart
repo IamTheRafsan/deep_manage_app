@@ -12,26 +12,15 @@ class StockAdjustmentRepository {
     await stockAdjustmentApi.addStockAdjustment(data);
   }
 
-  Future<PaginatedResponse<StockAdjustmentModel>> getStockAdjustments({int page = 0, int size = 10}) async {
-    final response = await stockAdjustmentApi.getStockAdjustments(page: page, size: size);
-    return PaginatedResponse.fromJson(response, (json) => StockAdjustmentModel.fromJson(json));
-  }
-
-  // Aggregates every page so the list keeps showing all records against the
-  // now-paginated backend endpoint.
   Future<List<StockAdjustmentModel>> getAllStockAdjustments() async {
-    final List<StockAdjustmentModel> all = [];
-    int page = 0;
-    const int size = 100;
-    while (true) {
-      final response = await getStockAdjustments(page: page, size: size);
-      all.addAll(response.content);
-      if (response.last || response.content.isEmpty) {
-        break;
-      }
-      page++;
+    final response = await stockAdjustmentApi.getStockAdjustments();
+    if (response is List) {
+      return response.map((json) => StockAdjustmentModel.fromJson(json as Map<String, dynamic>)).toList();
+    } else if (response is Map<String, dynamic> && response['content'] != null) {
+      final paginated = PaginatedResponse.fromJson(response, (json) => StockAdjustmentModel.fromJson(json));
+      return paginated.content;
     }
-    return all;
+    return [];
   }
 
   Future<StockAdjustmentModel> getStockAdjustmentById(String id) {

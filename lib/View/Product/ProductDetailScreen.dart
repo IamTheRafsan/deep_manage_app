@@ -16,6 +16,8 @@ import '../../Component/SnackBar/SuccessSnackBar.dart';
 import '../../Component/SnackBar/WarningSnackBar.dart';
 import '../../Styles/AppText.dart';
 import '../../Component/Cards/InfoCard.dart';
+import '../../Model/Product/LocationStockModel.dart';
+import '../../Repository/ProductRepository.dart';
 import '../../Styles/Color.dart';
 import 'UpdateProductScreen.dart';
 
@@ -91,7 +93,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                   : (hasImage ? "Change Image" : "Upload Image")),
               style: OutlinedButton.styleFrom(
                 foregroundColor: color.primaryColor,
-                side: const BorderSide(color: color.primaryColor),
+                side: BorderSide(color: color.primaryColor),
                 padding: const EdgeInsets.symmetric(vertical: 12),
               ),
             ),
@@ -151,6 +153,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
 
           if (state is ProductLoadedSingle) {
             final product = state.product;
+            final l10n = AppLocalizations.of(context);
 
             // Determine status color
             Color statusColor;
@@ -285,7 +288,8 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                                           color: Colors.red.shade100,
                                           borderRadius: BorderRadius.circular(20),
                                         ),
-                                        child: Text(AppLocalizations.of(context).deleted,
+                                        child: Text(
+                                          l10n.deleted,
                                           style: AppText.BodyText().copyWith(
                                             color: Colors.red,
                                             fontWeight: FontWeight.w500,
@@ -297,11 +301,61 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                               ],
                             ),
                           ),
+                          const SizedBox(height: 28),
+
+                          // Location Stock Breakdown Section
+                          Text(
+                            "Stock Breakdown by Location",
+                            style: AppText.SubHeadingText(),
+                          ),
+                          const SizedBox(height: 16),
+
+                          FutureBuilder<List<dynamic>>(
+                            future: context.read<ProductRepository>().getProductStockBreakdown(product.id),
+                            builder: (context, snapshot) {
+                              if (snapshot.connectionState == ConnectionState.waiting) {
+                                return const Center(child: Padding(padding: EdgeInsets.all(12.0), child: CircularProgressIndicator()));
+                              }
+                              if (snapshot.hasError || !snapshot.hasData || snapshot.data!.isEmpty) {
+                                return InfoCard(
+                                  icon: Icons.inventory_2_outlined,
+                                  title: "Warehouse Stock",
+                                  value: "${product.stock} units (Default/Global)",
+                                );
+                              }
+                              final list = snapshot.data!
+                                  .map((item) => LocationStockModel.fromJson(Map<String, dynamic>.from(item)))
+                                  .toList();
+                              
+                              if (list.isEmpty) {
+                                return InfoCard(
+                                  icon: Icons.inventory_2_outlined,
+                                  title: "Warehouse Stock",
+                                  value: "${product.stock} units (Default/Global)",
+                                );
+                              }
+
+                              return Column(
+                                children: list.map((loc) {
+                                  final isWarehouse = loc.locationType == 'WAREHOUSE';
+                                  return Padding(
+                                    padding: const EdgeInsets.only(bottom: 12.0),
+                                    child: InfoCard(
+                                      icon: isWarehouse ? Icons.warehouse_outlined : Icons.store_outlined,
+                                      title: "${loc.locationName} (${isWarehouse ? 'Warehouse' : 'Outlet'})",
+                                      value: "${loc.stock.toStringAsFixed(loc.stock.truncateToDouble() == loc.stock ? 0 : 2)} units",
+                                    ),
+                                  );
+                                }).toList(),
+                              );
+                            },
+                          ),
 
                           const SizedBox(height: 28),
 
                           // Product Information Section
-                          Text(AppLocalizations.of(context).productDetails,
+                          Text(
+                            l10n.productDetails,
                             style: AppText.SubHeadingText(),
                           ),
                           const SizedBox(height: 16),
@@ -309,7 +363,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                           if (product.description != null && product.description!.isNotEmpty)
                             InfoCard(
                               icon: Icons.description_outlined,
-                              title: AppLocalizations.of(context).description,
+                              title: l10n.description,
                               value: product.description!,
                             ),
                           const SizedBox(height: 12),
@@ -317,7 +371,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                           if (product.brandName != null && product.brandName!.isNotEmpty)
                             InfoCard(
                               icon: Icons.branding_watermark_outlined,
-                              title: AppLocalizations.of(context).brand,
+                              title: l10n.brand,
                               value: product.brandName!,
                             ),
                           const SizedBox(height: 12),
@@ -325,28 +379,29 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                           if (product.categoryName != null && product.categoryName!.isNotEmpty)
                             InfoCard(
                               icon: Icons.category_outlined,
-                              title: AppLocalizations.of(context).category,
+                              title: l10n.category,
                               value: product.categoryName!,
                             ),
 
                           const SizedBox(height: 28),
 
                           // Audit Information
-                          Text(AppLocalizations.of(context).auditInformation,
+                          Text(
+                            l10n.auditInformation,
                             style: AppText.SubHeadingText(),
                           ),
                           const SizedBox(height: 16),
 
                           InfoCard(
                             icon: Icons.calendar_today_outlined,
-                            title: AppLocalizations.of(context).createdDate,
+                            title: l10n.createdDate,
                             value: "${product.created_date} at ${product.created_time}",
                           ),
                           const SizedBox(height: 12),
 
                           InfoCard(
                             icon: Icons.update_outlined,
-                            title: AppLocalizations.of(context).lastUpdated,
+                            title: l10n.lastUpdated,
                             value: "${product.updated_date} at ${product.updated_time}",
                           ),
 
@@ -356,7 +411,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                                 const SizedBox(height: 12),
                                 InfoCard(
                                   icon: Icons.person_outlined,
-                                  title: AppLocalizations.of(context).createdBy,
+                                  title: l10n.createdBy,
                                   value: product.created_by_id!,
                                 ),
                               ],
@@ -368,7 +423,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                                 const SizedBox(height: 12),
                                 InfoCard(
                                   icon: Icons.update_outlined,
-                                  title: AppLocalizations.of(context).lastUpdatedBy,
+                                  title: l10n.lastUpdatedBy,
                                   value: product.updated_by_id!,
                                 ),
                               ],

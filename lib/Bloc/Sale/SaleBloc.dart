@@ -1,6 +1,7 @@
 import 'package:deep_manage_app/Bloc/Sale/SaleEvent.dart';
 import 'package:deep_manage_app/Bloc/Sale/SaleState.dart';
 import 'package:deep_manage_app/Repository/SaleRepository.dart';
+import 'package:deep_manage_app/Utility/ErrorHandler.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class SaleBloc extends Bloc<SaleEvent, SaleState> {
@@ -17,7 +18,7 @@ class SaleBloc extends Bloc<SaleEvent, SaleState> {
             : sales.where((s) => !s.deleted).toList();
         emit(SaleLoaded(filteredSales));
       } catch (e) {
-        emit(SaleError(e.toString()));
+        emit(SaleError(ErrorHandler.parseErrorMessage(e)));
       }
     });
 
@@ -27,7 +28,7 @@ class SaleBloc extends Bloc<SaleEvent, SaleState> {
         final sale = await saleRepository.getSaleById(event.saleId);
         emit(SaleLoadedSingle(sale));
       } catch (e) {
-        emit(SaleError(e.toString()));
+        emit(SaleError(ErrorHandler.parseErrorMessage(e)));
       }
     });
 
@@ -37,7 +38,7 @@ class SaleBloc extends Bloc<SaleEvent, SaleState> {
         await saleRepository.addSale(event.sale);
         emit(SaleCreated());
       } catch (e) {
-        emit(SaleError(e.toString()));
+        emit(SaleError(ErrorHandler.parseErrorMessage(e)));
       }
     });
 
@@ -47,7 +48,7 @@ class SaleBloc extends Bloc<SaleEvent, SaleState> {
         await saleRepository.deleteSale(event.saleId);
         emit(SaleDeleted());
       } catch (e) {
-        emit(SaleError(e.toString()));
+        emit(SaleError(ErrorHandler.parseErrorMessage(e)));
       }
     });
 
@@ -57,7 +58,7 @@ class SaleBloc extends Bloc<SaleEvent, SaleState> {
         await saleRepository.updateSale(event.saleId, event.sale);
         emit(SaleUpdated());
       } catch (e) {
-        emit(SaleError(e.toString()));
+        emit(SaleError(ErrorHandler.parseErrorMessage(e)));
       }
     });
 
@@ -67,7 +68,7 @@ class SaleBloc extends Bloc<SaleEvent, SaleState> {
         await saleRepository.restoreSale(event.saleId);
         emit(SaleRestored());
       } catch (e) {
-        emit(SaleError(e.toString()));
+        emit(SaleError(ErrorHandler.parseErrorMessage(e)));
       }
     });
   }

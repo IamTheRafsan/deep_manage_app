@@ -36,7 +36,7 @@ class _AddStockTransferScreenState extends State<AddStockTransferScreen> {
   final _referenceController = TextEditingController();
 
   WarehouseModel? _selectedWarehouse;
-  OutletModel? _selectedOutlet;
+  WarehouseModel? _selectedDestinationWarehouse;
 
   List<StockTransferItemModel> _transferItems = [];
 
@@ -45,7 +45,6 @@ class _AddStockTransferScreenState extends State<AddStockTransferScreen> {
     super.initState();
     context.read<ProductBloc>().add(LoadProduct());
     context.read<WarehouseBloc>().add(LoadWarehouse());
-    context.read<OutletBloc>().add(LoadOutlet());
   }
 
   @override
@@ -76,8 +75,12 @@ class _AddStockTransferScreenState extends State<AddStockTransferScreen> {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(AppLocalizations.of(context).pleaseSelectASourceWarehouse)));
       return;
     }
-    if (_selectedOutlet == null) {
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(AppLocalizations.of(context).pleaseSelectADestinationOutlet)));
+    if (_selectedDestinationWarehouse == null) {
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("Please select a destination warehouse")));
+      return;
+    }
+    if (_selectedWarehouse!.id == _selectedDestinationWarehouse!.id) {
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("Source and Destination warehouses cannot be the same")));
       return;
     }
     if (_transferItems.isEmpty) {
@@ -88,7 +91,7 @@ class _AddStockTransferScreenState extends State<AddStockTransferScreen> {
     final model = StockTransferModel(
       reference: _referenceController.text.isNotEmpty ? _referenceController.text : null,
       fromWarehouseId: int.tryParse(_selectedWarehouse!.id),
-      toOutletId: int.tryParse(_selectedOutlet!.id),
+      toWarehouseId: int.tryParse(_selectedDestinationWarehouse!.id),
       transferDate: _dateController.text,
       reason: _reasonController.text,
       items: _transferItems,
@@ -194,9 +197,9 @@ class _AddStockTransferScreenState extends State<AddStockTransferScreen> {
               onTap: () => _selectDate(context),
             ),
             const SizedBox(height: 16),
-            _buildWarehouseDropdown(),
+            _buildSourceWarehouseDropdown(),
             const SizedBox(height: 16),
-            _buildOutletDropdown(),
+            _buildDestinationWarehouseDropdown(),
             const SizedBox(height: 16),
             TextFormField(
               controller: _reasonController,
@@ -213,20 +216,21 @@ class _AddStockTransferScreenState extends State<AddStockTransferScreen> {
     );
   }
 
-  Widget _buildWarehouseDropdown() {
+  Widget _buildSourceWarehouseDropdown() {
     return BlocBuilder<WarehouseBloc, WarehouseState>(
       builder: (context, state) {
         if (state is WarehouseLoading) {
           return const CircularProgressIndicator();
         } else if (state is WarehouseLoaded) {
+          final activeWarehouses = state.warehouses.where((w) => !w.deleted).toList();
           return DropdownButtonFormField<WarehouseModel>(
-            decoration: InputDecoration(
-              labelText: AppLocalizations.of(context).fromWarehouse,
+            decoration: const InputDecoration(
+              labelText: "From Warehouse *",
               border: OutlineInputBorder(),
               prefixIcon: Icon(Icons.warehouse),
             ),
             value: _selectedWarehouse,
-            items: state.warehouses.map((w) {
+            items: activeWarehouses.map((w) {
               return DropdownMenuItem(value: w, child: Text(w.name ?? ''));
             }).toList(),
             onChanged: (val) {
@@ -234,7 +238,7 @@ class _AddStockTransferScreenState extends State<AddStockTransferScreen> {
                 _selectedWarehouse = val;
               });
             },
-            validator: (value) => value == null ? 'Please select a warehouse' : null,
+            validator: (value) => value == null ? 'Please select a source warehouse' : null,
           );
         }
         return Text(AppLocalizations.of(context).errorLoadingWarehouses2);
@@ -242,31 +246,32 @@ class _AddStockTransferScreenState extends State<AddStockTransferScreen> {
     );
   }
 
-  Widget _buildOutletDropdown() {
-    return BlocBuilder<OutletBloc, OutletState>(
+  Widget _buildDestinationWarehouseDropdown() {
+    return BlocBuilder<WarehouseBloc, WarehouseState>(
       builder: (context, state) {
-        if (state is OutletLoading) {
+        if (state is WarehouseLoading) {
           return const CircularProgressIndicator();
-        } else if (state is OutletLoaded) {
-          return DropdownButtonFormField<OutletModel>(
-            decoration: InputDecoration(
-              labelText: AppLocalizations.of(context).toOutlet,
+        } else if (state is WarehouseLoaded) {
+          final activeWarehouses = state.warehouses.where((w) => !w.deleted).toList();
+          return DropdownButtonFormField<WarehouseModel>(
+            decoration: const InputDecoration(
+              labelText: "To Warehouse *",
               border: OutlineInputBorder(),
-              prefixIcon: Icon(Icons.store),
+              prefixIcon: Icon(Icons.warehouse),
             ),
-            value: _selectedOutlet,
-            items: state.outlets.map((o) {
-              return DropdownMenuItem(value: o, child: Text(o.name ?? ''));
+            value: _selectedDestinationWarehouse,
+            items: activeWarehouses.map((w) {
+              return DropdownMenuItem(value: w, child: Text(w.name ?? ''));
             }).toList(),
             onChanged: (val) {
               setState(() {
-                _selectedOutlet = val;
+                _selectedDestinationWarehouse = val;
               });
             },
-            validator: (value) => value == null ? 'Please select an outlet' : null,
+            validator: (value) => value == null ? 'Please select a destination warehouse' : null,
           );
         }
-        return Text(AppLocalizations.of(context).errorLoadingOutlets2);
+        return Text(AppLocalizations.of(context).errorLoadingWarehouses2);
       },
     );
   }

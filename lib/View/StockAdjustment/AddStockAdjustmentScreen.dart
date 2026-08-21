@@ -94,16 +94,17 @@ class _AddStockAdjustmentScreenState extends State<AddStockAdjustmentScreen> {
                 BlocBuilder<WarehouseBloc, WarehouseState>(
                   builder: (context, state) {
                     if (state is WarehouseLoaded) {
+                      final items = state.warehouses
+                          .where((w) => !w.deleted)
+                          .map((w) => DropdownMenuItem<String>(
+                                value: w.id,
+                                child: Text(w.name),
+                              ))
+                          .toList();
                       return DropDownInputField<String>(
-                        label: AppLocalizations.of(context).warehouse,
+                        label: "${AppLocalizations.of(context).warehouse} *",
                         value: _selectedWarehouseId,
-                        items: state.warehouses
-                            .where((w) => !w.deleted)
-                            .map((w) => DropdownMenuItem<String>(
-                                  value: w.id,
-                                  child: Text(w.name),
-                                ))
-                            .toList(),
+                        items: items,
                         onChanged: (v) {
                           if (v != null) {
                             final w = state.warehouses.firstWhere((w) => w.id == v);
@@ -123,24 +124,29 @@ class _AddStockAdjustmentScreenState extends State<AddStockAdjustmentScreen> {
                 BlocBuilder<OutletBloc, OutletState>(
                   builder: (context, state) {
                     if (state is OutletLoaded) {
-                      return DropDownInputField<String>(
-                        label: AppLocalizations.of(context).outlet,
-                        value: _selectedOutletId,
-                        items: state.outlets
+                      final items = [
+                        DropdownMenuItem<String>(
+                          value: null,
+                          child: Text("${AppLocalizations.of(context).outlet} (None / Optional)"),
+                        ),
+                        ...state.outlets
                             .where((o) => !o.deleted)
                             .map((o) => DropdownMenuItem<String>(
                                   value: o.id,
                                   child: Text(o.name),
-                                ))
-                            .toList(),
+                                )),
+                      ];
+                      return DropDownInputField<String>(
+                        label: "${AppLocalizations.of(context).outlet} (Optional)",
+                        value: _selectedOutletId,
+                        items: items,
                         onChanged: (v) {
-                          if (v != null) {
-                            final o = state.outlets.firstWhere((o) => o.id == v);
-                            setState(() {
-                              _selectedOutletId = v;
-                              _selectedOutletName = o.name;
-                            });
-                          }
+                          setState(() {
+                            _selectedOutletId = v;
+                            _selectedOutletName = v != null
+                                ? state.outlets.firstWhere((o) => o.id == v).name
+                                : null;
+                          });
                         },
                       );
                     }
@@ -152,10 +158,9 @@ class _AddStockAdjustmentScreenState extends State<AddStockAdjustmentScreen> {
                 DropDownInputField<String>(
                   label: AppLocalizations.of(context).adjustmentType2,
                   value: _adjustmentType,
-                  items:  [
+                  items: [
                     DropdownMenuItem(value: 'INCREASE', child: Text(AppLocalizations.of(context).increase)),
                     DropdownMenuItem(value: 'DECREASE', child: Text(AppLocalizations.of(context).decrease)),
-                    DropdownMenuItem(value: 'CORRECTION', child: Text(AppLocalizations.of(context).correction)),
                   ],
                   onChanged: (v) {
                     if (v != null) {
@@ -287,24 +292,9 @@ class _AddStockAdjustmentScreenState extends State<AddStockAdjustmentScreen> {
               ],
             ),
             const SizedBox(height: 8),
-            Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    'Quantity: ${quantity.toStringAsFixed(2)}',
-                    style: TextStyle(color: Colors.grey.shade700),
-                  ),
-                ),
-                Expanded(
-                  child: Text(
-                    'Type: $type',
-                    style: TextStyle(
-                      color: type == 'INCREASE' ? Colors.green : (type == 'DECREASE' ? Colors.red : Colors.orange),
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                ),
-              ],
+            Text(
+              'Quantity: ${quantity.toStringAsFixed(2)}',
+              style: TextStyle(color: Colors.grey.shade700),
             ),
           ],
         ),
@@ -347,8 +337,8 @@ class _AddStockAdjustmentScreenState extends State<AddStockAdjustmentScreen> {
       return;
     }
 
-    if (_selectedWarehouseId == null && _selectedOutletId == null) {
-      WarningSnackBar.show(context, message: AppLocalizations.of(context).pleaseSelectAWarehouseOrOutlet);
+    if (_selectedWarehouseId == null || _selectedWarehouseId!.isEmpty) {
+      WarningSnackBar.show(context, message: "Please select a warehouse for stock adjustment.");
       return;
     }
 
@@ -488,24 +478,6 @@ class _StockAdjustmentItemDialogState extends State<_StockAdjustmentItemDialog> 
                     onChanged: (v) {
                       final parsed = double.tryParse(v) ?? 0.0;
                       setState(() => _quantity = parsed);
-                    },
-                  ),
-                  const SizedBox(height: 16),
-                  
-                  DropDownInputField<String>(
-                    label: AppLocalizations.of(context).type2,
-                    value: _type,
-                    items:  [
-                      DropdownMenuItem(value: 'INCREASE', child: Text(AppLocalizations.of(context).increase)),
-                      DropdownMenuItem(value: 'DECREASE', child: Text(AppLocalizations.of(context).decrease)),
-                      DropdownMenuItem(value: 'CORRECTION', child: Text(AppLocalizations.of(context).correction)),
-                    ],
-                    onChanged: (v) {
-                      if (v != null) {
-                        setState(() {
-                          _type = v;
-                        });
-                      }
                     },
                   ),
                 ],
