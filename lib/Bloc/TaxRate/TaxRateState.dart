@@ -13,6 +13,10 @@ class TaxRateLoaded extends TaxRateState {
 
 class TaxRateCreated extends TaxRateState {}
 
+class TaxRateUpdated extends TaxRateState {}
+
+class TaxRateDeleted extends TaxRateState {}
+
 class TaxRateError extends TaxRateState {
   final String message;
   TaxRateError(this.message);

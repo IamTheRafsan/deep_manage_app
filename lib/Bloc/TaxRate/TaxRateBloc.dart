@@ -27,5 +27,25 @@ class TaxRateBloc extends Bloc<TaxRateEvent, TaxRateState> {
         emit(TaxRateError(e.toString()));
       }
     });
+
+    on<UpdateTaxRate>((event, emit) async {
+      emit(TaxRateLoading());
+      try {
+        await taxRateRepository.updateTaxRate(event.id, event.data);
+        emit(TaxRateUpdated());
+      } catch (e) {
+        emit(TaxRateError(e.toString()));
+      }
+    });
+
+    on<DeleteTaxRate>((event, emit) async {
+      emit(TaxRateLoading());
+      try {
+        await taxRateRepository.deleteTaxRate(event.id);
+        emit(TaxRateDeleted());
+      } catch (e) {
+        emit(TaxRateError(e.toString()));
+      }
+    });
   }
 }

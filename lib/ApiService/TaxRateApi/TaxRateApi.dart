@@ -9,9 +9,18 @@ part 'TaxRateApi.g.dart';
 abstract class TaxRateApi {
   factory TaxRateApi(Dio dio, {String baseUrl}) = _TaxRateApi;
 
-  @GET("/api/tax-rates")
+  @GET("/tax-rate/view")
   Future<List<TaxRateModel>> getTaxRates();
 
-  @POST("/api/tax-rates")
+  @GET("/tax-rate/view/{id}")
+  Future<TaxRateModel> getTaxRateById(@Path("id") String id);
+
+  @POST("/tax-rate/add")
   Future<TaxRateModel> addTaxRate(@Body() Map<String, dynamic> data);
+
+  @PUT("/tax-rate/update/{id}")
+  Future<TaxRateModel> updateTaxRate(@Path("id") String id, @Body() Map<String, dynamic> data);
+
+  @DELETE("/tax-rate/delete/{id}")
+  Future<void> deleteTaxRate(@Path("id") String id);
 }

@@ -9,9 +9,21 @@ part 'CouponApi.g.dart';
 abstract class CouponApi {
   factory CouponApi(Dio dio, {String baseUrl}) = _CouponApi;
 
-  @GET("/api/coupons")
+  @GET("/coupon/view")
   Future<List<CouponModel>> getCoupons();
 
-  @POST("/api/coupons")
+  @GET("/coupon/view/{id}")
+  Future<CouponModel> getCouponById(@Path("id") String id);
+
+  @POST("/coupon/add")
   Future<CouponModel> addCoupon(@Body() Map<String, dynamic> data);
+
+  @PUT("/coupon/update/{id}")
+  Future<CouponModel> updateCoupon(@Path("id") String id, @Body() Map<String, dynamic> data);
+
+  @DELETE("/coupon/delete/{id}")
+  Future<void> deleteCoupon(@Path("id") String id);
+
+  @POST("/coupon/validate")
+  Future<CouponModel> validateCoupon(@Query("code") String code);
 }

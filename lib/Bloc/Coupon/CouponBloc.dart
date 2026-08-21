@@ -27,5 +27,35 @@ class CouponBloc extends Bloc<CouponEvent, CouponState> {
         emit(CouponError(e.toString()));
       }
     });
+
+    on<UpdateCoupon>((event, emit) async {
+      emit(CouponLoading());
+      try {
+        await couponRepository.updateCoupon(event.id, event.data);
+        emit(CouponUpdated());
+      } catch (e) {
+        emit(CouponError(e.toString()));
+      }
+    });
+
+    on<DeleteCoupon>((event, emit) async {
+      emit(CouponLoading());
+      try {
+        await couponRepository.deleteCoupon(event.id);
+        emit(CouponDeleted());
+      } catch (e) {
+        emit(CouponError(e.toString()));
+      }
+    });
+
+    on<ValidateCoupon>((event, emit) async {
+      emit(CouponLoading());
+      try {
+        final coupon = await couponRepository.validateCoupon(event.code);
+        emit(CouponValidated(coupon));
+      } catch (e) {
+        emit(CouponError(e.toString()));
+      }
+    });
   }
 }

@@ -13,6 +13,15 @@ class CouponLoaded extends CouponState {
 
 class CouponCreated extends CouponState {}
 
+class CouponUpdated extends CouponState {}
+
+class CouponDeleted extends CouponState {}
+
+class CouponValidated extends CouponState {
+  final CouponModel coupon;
+  CouponValidated(this.coupon);
+}
+
 class CouponError extends CouponState {
   final String message;
   CouponError(this.message);
