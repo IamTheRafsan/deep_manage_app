@@ -60,11 +60,15 @@ class ProductRepository {
   }
 
   Future<List<dynamic>> getProductStockBreakdown(String id) async {
-    final res = await productApi.getProductStockBreakdown(id);
-    if (res is List) {
-      return res;
+    try {
+      final res = await productApi.getProductStockBreakdown(id);
+      if (res is List) {
+        return res;
+      }
+      return [];
+    } catch (_) {
+      return [];
     }
-    return [];
   }
 
   Future<void> deleteProduct(String id) {

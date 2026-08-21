@@ -268,8 +268,22 @@ class _SaleDetailScreenState extends State<SaleDetailScreen> {
                                   title: AppLocalizations.of(context).paymentType,
                                   value: sale.paymentTypeName!,
                                 ),
+                                const SizedBox(height: 12),
                               ],
                             ),
+
+                          InfoCard(
+                            icon: Icons.info_outline,
+                            title: "Payment Status",
+                            value: sale.paymentStatus ?? 'UNPAID',
+                          ),
+                          const SizedBox(height: 12),
+
+                          InfoCard(
+                            icon: Icons.attach_money,
+                            title: AppLocalizations.of(context).paidAmount,
+                            value: "৳${(sale.paidAmount ?? 0.0).toStringAsFixed(2)}",
+                          ),
                           const SizedBox(height: 12),
 
                           InfoCard(

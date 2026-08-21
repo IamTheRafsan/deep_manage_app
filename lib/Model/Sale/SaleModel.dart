@@ -18,6 +18,7 @@ class SaleModel {
   final double? totalAmount;
   final double? totalDiscountPercent;
   final double? totalDiscountAmount;
+  final String? couponId;
   final String? createdDate;
   final String? createdTime;
   final String? createdById;
@@ -47,6 +48,7 @@ class SaleModel {
     this.totalAmount,
     this.totalDiscountPercent,
     this.totalDiscountAmount,
+    this.couponId,
     this.createdDate,
     this.createdTime,
     this.createdById,
@@ -220,8 +222,8 @@ class SaleModel {
 
   Map<String, dynamic> toApiJson() {
     return {
-      'customer': customerId,
-      'soldBy': soldById,
+      if (customerId != null && customerId!.isNotEmpty) 'customer': customerId,
+      if (soldById != null && soldById!.isNotEmpty) 'soldBy': soldById,
       'outlet': int.tryParse(outletId) ?? 0,
       'reference': reference,
 
@@ -236,6 +238,7 @@ class SaleModel {
 
       if (totalDiscountPercent != null) 'totalDiscountPercent': totalDiscountPercent,
       if (totalDiscountAmount != null) 'totalDiscountAmount': totalDiscountAmount,
+      if (couponId != null) 'couponId': int.tryParse(couponId!),
 
       'saleItem': saleItems.map((item) {
         return {

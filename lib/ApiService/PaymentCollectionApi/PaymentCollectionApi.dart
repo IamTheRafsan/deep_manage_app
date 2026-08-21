@@ -9,9 +9,15 @@ part 'PaymentCollectionApi.g.dart';
 abstract class PaymentCollectionApi {
   factory PaymentCollectionApi(Dio dio, {String baseUrl}) = _PaymentCollectionApi;
 
-  @GET("/api/payment-collections")
+  @GET("/payment-collection/view")
   Future<List<PaymentCollectionModel>> getPaymentCollections();
 
-  @POST("/api/payment-collections")
+  @GET("/payment-collection/sale/{saleId}")
+  Future<List<PaymentCollectionModel>> getCollectionsBySaleId(@Path("saleId") String saleId);
+
+  @POST("/payment-collection/add")
   Future<PaymentCollectionModel> addPaymentCollection(@Body() Map<String, dynamic> data);
+
+  @DELETE("/payment-collection/delete/{id}")
+  Future<void> deletePaymentCollection(@Path("id") String id);
 }

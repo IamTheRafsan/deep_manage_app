@@ -9,6 +9,12 @@ class PaymentCollectionRepository {
   Future<List<PaymentCollectionModel>> getPaymentCollections() =>
       paymentCollectionApi.getPaymentCollections();
 
+  Future<List<PaymentCollectionModel>> getCollectionsBySaleId(String saleId) =>
+      paymentCollectionApi.getCollectionsBySaleId(saleId);
+
   Future<PaymentCollectionModel> addPaymentCollection(Map<String, dynamic> data) =>
       paymentCollectionApi.addPaymentCollection(data);
+
+  Future<void> deletePaymentCollection(String id) =>
+      paymentCollectionApi.deletePaymentCollection(id);
 }

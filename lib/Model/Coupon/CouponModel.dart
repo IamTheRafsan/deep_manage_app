@@ -3,6 +3,7 @@ class CouponModel {
   final String code;
   final String discountType; // PERCENTAGE or FIXED
   final double discountValue;
+  final String status;
   final String? expiryDate;
   final int? maxUses;
   final int currentUses;
@@ -15,6 +16,7 @@ class CouponModel {
     required this.code,
     required this.discountType,
     required this.discountValue,
+    this.status = 'ACTIVE',
     this.expiryDate,
     this.maxUses,
     this.currentUses = 0,
@@ -28,7 +30,8 @@ class CouponModel {
       id: json['id'].toString(),
       code: json['code'] ?? '',
       discountType: json['discountType'] ?? 'PERCENTAGE',
-      discountValue: double.tryParse((json['discountValue'] ?? 0).toString()) ?? 0.0,
+      discountValue: double.tryParse((json['discountValue'] ?? json['discountPercentage'] ?? 0).toString()) ?? 0.0,
+      status: json['status']?.toString() ?? 'ACTIVE',
       expiryDate: json['expiryDate']?.toString(),
       maxUses: json['maxUses'] != null ? int.tryParse(json['maxUses'].toString()) : null,
       currentUses: int.tryParse((json['currentUses'] ?? 0).toString()) ?? 0,
@@ -44,6 +47,7 @@ class CouponModel {
       'code': code,
       'discountType': discountType,
       'discountValue': discountValue,
+      'status': status,
       if (expiryDate != null) 'expiryDate': expiryDate,
       if (maxUses != null) 'maxUses': maxUses,
       'currentUses': currentUses,

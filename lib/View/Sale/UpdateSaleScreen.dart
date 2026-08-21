@@ -25,6 +25,7 @@ import '../../Component/SnackBar/SuccessSnackBar.dart';
 import '../../Component/SnackBar/WarningSnackBar.dart';
 import '../../Styles/AppText.dart';
 import '../../Model/Sale/SaleModel.dart';
+import '../../Repository/ProductRepository.dart';
 import '../../Bloc/TaxRate/TaxRateBloc.dart';
 import '../../Bloc/TaxRate/TaxRateEvent.dart';
 import '../../Bloc/TaxRate/TaxRateState.dart';
@@ -42,9 +43,9 @@ class _UpdateSaleScreenState extends State<UpdateSaleScreen> {
   final TextEditingController _referenceController = TextEditingController();
   final TextEditingController _cartDiscountPercentController = TextEditingController();
   final TextEditingController _cartDiscountAmountController = TextEditingController();
-
-
   final TextEditingController _saleDateController = TextEditingController();
+
+  final TextEditingController _paidAmountController = TextEditingController();
 
   String? _selectedOutletId;
   String? _selectedOutletName;
@@ -52,6 +53,7 @@ class _UpdateSaleScreenState extends State<UpdateSaleScreen> {
   String? _selectedCustomerName;
   String? _selectedPaymentTypeId;
   String? _selectedPaymentTypeName;
+  String _selectedPaymentStatus = 'UNPAID';
   List<Map<String, dynamic>> _saleItems = [];
 
   bool _isLoading = false;
@@ -99,6 +101,8 @@ class _UpdateSaleScreenState extends State<UpdateSaleScreen> {
             _selectedCustomerName = sale.customerName;
             _selectedPaymentTypeId = sale.paymentTypeId;
             _selectedPaymentTypeName = sale.paymentTypeName;
+            _selectedPaymentStatus = sale.paymentStatus ?? 'UNPAID';
+            _paidAmountController.text = (sale.paidAmount ?? 0.0).toString();
             _saleItems = sale.saleItems.map((item) {
               return {
                 'productId': item['productId'],
@@ -153,24 +157,15 @@ class _UpdateSaleScreenState extends State<UpdateSaleScreen> {
               children: [
                 Text(AppLocalizations.of(context).saleInformation, style: AppText.SubHeadingText()),
                 const SizedBox(height: 16),
-                TextInputField(
-                  controller: _referenceController,
-                  label: AppLocalizations.of(context).referenceNumber,
-                  hintText: AppLocalizations.of(context).enterSaleReference,
-                ),
-                const SizedBox(height: 16),
-                TextInputField(
-                  controller: _saleDateController,
-                  label: AppLocalizations.of(context).saleDate2,
-                  hintText: AppLocalizations.of(context).yyyyMmDd,
-                ),
-                const SizedBox(height: 16),
+
+                /// Outlet Selection First
                 BlocBuilder<OutletBloc, OutletState>(
                   builder: (context, state) {
                     if (state is OutletLoaded) {
                       return DropDownInputField<String>(
                         label: AppLocalizations.of(context).outlet2,
                         value: _selectedOutletId,
+                        hintText: "Select Outlet First",
                         items: state.outlets
                             .where((o) => !o.deleted)
                             .map((o) => DropdownMenuItem(value: o.id, child: Text(o.name)))
@@ -188,6 +183,19 @@ class _UpdateSaleScreenState extends State<UpdateSaleScreen> {
                     }
                     return const CircularProgressIndicator();
                   },
+                ),
+                const SizedBox(height: 16),
+
+                TextInputField(
+                  controller: _referenceController,
+                  label: AppLocalizations.of(context).referenceNumber,
+                  hintText: AppLocalizations.of(context).enterSaleReference,
+                ),
+                const SizedBox(height: 16),
+                TextInputField(
+                  controller: _saleDateController,
+                  label: AppLocalizations.of(context).saleDate2,
+                  hintText: AppLocalizations.of(context).yyyyMmDd,
                 ),
                 const SizedBox(height: 16),
                 BlocBuilder<UserBloc, UserState>(
@@ -242,6 +250,27 @@ class _UpdateSaleScreenState extends State<UpdateSaleScreen> {
                     return const CircularProgressIndicator();
                   },
                 ),
+                const SizedBox(height: 16),
+                DropDownInputField<String>(
+                  label: "Payment Status",
+                  value: _selectedPaymentStatus,
+                  items: const [
+                    DropdownMenuItem(value: 'UNPAID', child: Text('UNPAID')),
+                    DropdownMenuItem(value: 'PARTIAL', child: Text('PARTIAL')),
+                    DropdownMenuItem(value: 'PAID', child: Text('PAID')),
+                  ],
+                  onChanged: (v) {
+                    if (v != null) {
+                      setState(() => _selectedPaymentStatus = v);
+                    }
+                  },
+                ),
+                const SizedBox(height: 16),
+                TextInputField(
+                  controller: _paidAmountController,
+                  label: AppLocalizations.of(context).paidAmount,
+                  keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                ),
                 const SizedBox(height: 24),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -276,7 +305,7 @@ class _UpdateSaleScreenState extends State<UpdateSaleScreen> {
                           ),
                         ),
                         Text(
-                          '\$${_saleItems.fold<double>(
+                          '৳${_saleItems.fold<double>(
                             0,
                                 (sum, item) =>
                             sum + ((item['itemTotal'] ?? 0).toDouble()),
@@ -313,10 +342,6 @@ class _UpdateSaleScreenState extends State<UpdateSaleScreen> {
     final productCode = item['productCode'] ?? '';
     final quantity = item['quantity'] ?? 0.0;
     final price = item['salePrice'] ?? 0.0;
-    final discountPercent = item['discountPercent'] ?? 0.0;
-    final discountAmount = item['discountAmount'] ?? 0.0;
-    final taxPercent = item['taxPercent'] ?? 0.0;
-    final taxAmount = item['taxAmount'] ?? 0.0;
     final total = (item['itemTotal'] ?? (quantity * price)).toDouble();
 
     return Card(
@@ -343,8 +368,8 @@ class _UpdateSaleScreenState extends State<UpdateSaleScreen> {
             Row(
               children: [
                 Expanded(child: Text('Quantity: $quantity', style: TextStyle(color: Colors.grey.shade600))),
-                Expanded(child: Text('Price: \$${price.toStringAsFixed(2)}', style: TextStyle(color: Colors.grey.shade600))),
-                Expanded(child: Text('Total: \$${total.toStringAsFixed(2)}', style: const TextStyle(fontWeight: FontWeight.bold))),
+                Expanded(child: Text('Price: ৳${price.toStringAsFixed(2)}', style: TextStyle(color: Colors.grey.shade600))),
+                Expanded(child: Text('Total: ৳${total.toStringAsFixed(2)}', style: const TextStyle(fontWeight: FontWeight.bold))),
               ],
             ),
           ],
@@ -354,9 +379,14 @@ class _UpdateSaleScreenState extends State<UpdateSaleScreen> {
   }
 
   void _addSaleItem() {
+    if (_selectedOutletId == null || _selectedOutletId!.isEmpty) {
+      WarningSnackBar.show(context, message: AppLocalizations.of(context).pleaseSelectAnOutlet);
+      return;
+    }
     showDialog(
       context: context,
       builder: (_) => _ProductDialog(
+        outletId: _selectedOutletId,
         onSave: (item) {
           setState(() => _saleItems.add(item));
         },
@@ -368,6 +398,7 @@ class _UpdateSaleScreenState extends State<UpdateSaleScreen> {
     showDialog(
       context: context,
       builder: (_) => _ProductDialog(
+        outletId: _selectedOutletId,
         existingItem: _saleItems[index],
         onSave: (item) {
           setState(() => _saleItems[index] = item);
@@ -399,6 +430,8 @@ class _UpdateSaleScreenState extends State<UpdateSaleScreen> {
       saleDate: _saleDateController.text.trim(),
       paymentTypeId: _selectedPaymentTypeId,
       paymentTypeName: _selectedPaymentTypeName,
+      paymentStatus: _selectedPaymentStatus,
+      paidAmount: double.tryParse(_paidAmountController.text) ?? 0.0,
       saleItems: _saleItems,
       totalDiscountPercent: double.tryParse(_cartDiscountPercentController.text),
       totalDiscountAmount: double.tryParse(_cartDiscountAmountController.text),
@@ -437,23 +470,25 @@ class _UpdateSaleScreenState extends State<UpdateSaleScreen> {
     _referenceController.dispose();
     _cartDiscountPercentController.dispose();
     _cartDiscountAmountController.dispose();
-
     _saleDateController.dispose();
     super.dispose();
   }
 }
 
 class _ProductDialog extends StatefulWidget {
+  final String? outletId;
   final Map<String, dynamic>? existingItem;
   final Function(Map<String, dynamic>) onSave;
 
-  const _ProductDialog({this.existingItem, required this.onSave});
+  const _ProductDialog({this.outletId, this.existingItem, required this.onSave});
 
   @override
   State<_ProductDialog> createState() => _ProductDialogState();
 }
 
 class _ProductDialogState extends State<_ProductDialog> {
+  late TextEditingController _priceController;
+  late TextEditingController _quantityController;
   String? productId;
   String? productName;
   String? productCode;
@@ -465,6 +500,10 @@ class _ProductDialogState extends State<_ProductDialog> {
   double taxPercent = 0;
   double taxAmount = 0;
   String? selectedTaxRateId;
+  String? errorMessage;
+
+  Map<String, double> outletStockMap = {};
+  bool isLoadingStock = false;
 
   double _round2(double v) => (v * 100).roundToDouble() / 100;
 
@@ -481,7 +520,6 @@ class _ProductDialogState extends State<_ProductDialog> {
     return afterDiscount + tax;
   }
 
-
   @override
   void initState() {
     super.initState();
@@ -497,6 +535,73 @@ class _ProductDialogState extends State<_ProductDialog> {
       taxPercent = (widget.existingItem!['taxPercent'] as num?)?.toDouble() ?? 0.0;
       taxAmount = (widget.existingItem!['taxAmount'] as num?)?.toDouble() ?? 0.0;
     }
+    _priceController = TextEditingController(text: price.toString());
+    _quantityController = TextEditingController(text: quantity.toString());
+    if (productId != null) {
+      _fetchOutletStock(productId!);
+    }
+  }
+
+  Future<void> _fetchOutletStock(String pId) async {
+    if (widget.outletId == null) return;
+    setState(() => isLoadingStock = true);
+    try {
+      final breakdown = await context.read<ProductRepository>().getProductStockBreakdown(pId);
+
+      String? linkedWarehouseId;
+      final outletState = context.read<OutletBloc>().state;
+      if (outletState is OutletLoaded) {
+        final foundOutlet = outletState.outlets.where((o) => o.id == widget.outletId).firstOrNull;
+        if (foundOutlet != null) {
+          linkedWarehouseId = foundOutlet.warehouseId;
+        }
+      }
+
+      double foundStock = 0.0;
+      bool foundOutletStock = false;
+
+      for (var item in breakdown) {
+        if (item is Map &&
+            item['locationType'] == 'OUTLET' &&
+            item['locationId']?.toString() == widget.outletId) {
+          foundStock = (item['stock'] as num?)?.toDouble() ?? 0.0;
+          foundOutletStock = true;
+          break;
+        }
+      }
+
+      if (!foundOutletStock && linkedWarehouseId != null && linkedWarehouseId.isNotEmpty) {
+        for (var item in breakdown) {
+          if (item is Map &&
+              item['locationType'] == 'WAREHOUSE' &&
+              item['locationId']?.toString() == linkedWarehouseId) {
+            foundStock = (item['stock'] as num?)?.toDouble() ?? 0.0;
+            break;
+          }
+        }
+      }
+
+      if (mounted) {
+        setState(() {
+          outletStockMap[pId] = foundStock;
+          isLoadingStock = false;
+        });
+      }
+    } catch (_) {
+      if (mounted) {
+        setState(() {
+          outletStockMap[pId] = 0.0;
+          isLoadingStock = false;
+        });
+      }
+    }
+  }
+
+  @override
+  void dispose() {
+    _priceController.dispose();
+    _quantityController.dispose();
+    super.dispose();
   }
 
   @override
@@ -524,7 +629,10 @@ class _ProductDialogState extends State<_ProductDialog> {
                 productId = products[0].id;
                 productName = products[0].name;
                 productCode = products[0].code;
+                price = products[0].price;
+                _priceController.text = price.toString();
               });
+              _fetchOutletStock(products[0].id);
             });
           }
           return AlertDialog(
@@ -533,10 +641,46 @@ class _ProductDialogState extends State<_ProductDialog> {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
+                  if (errorMessage != null)
+                    Container(
+                      width: double.infinity,
+                      margin: const EdgeInsets.only(bottom: 12),
+                      padding: const EdgeInsets.all(10),
+                      decoration: BoxDecoration(
+                        color: Colors.red.shade100,
+                        borderRadius: BorderRadius.circular(8),
+                        border: Border.all(color: Colors.red),
+                      ),
+                      child: Row(
+                        children: [
+                          const Icon(Icons.error_outline, color: Colors.red, size: 20),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: Text(
+                              errorMessage!,
+                              style: TextStyle(color: Colors.red.shade900, fontSize: 13, fontWeight: FontWeight.bold),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
                   DropDownInputField<String>(
                     label: AppLocalizations.of(context).product2,
                     value: productId,
-                    items: products.map((p) => DropdownMenuItem(value: p.id, child: Text("${p.name} (${p.code ?? 'No Code'})"))).toList(),
+                    items: products.map((p) {
+                      final currentOutletStock = outletStockMap[p.id] ?? p.stock;
+                      final isOut = currentOutletStock <= 0;
+                      return DropdownMenuItem(
+                        value: p.id,
+                        child: Text(
+                          "${p.name} (${p.code ?? 'No Code'}) - Outlet Stock: ${currentOutletStock.toStringAsFixed(currentOutletStock.truncateToDouble() == currentOutletStock ? 0 : 2)}${isOut ? ' [OUT OF STOCK]' : ''}",
+                          style: TextStyle(
+                            color: isOut ? Colors.red : Colors.black,
+                            fontWeight: isOut ? FontWeight.bold : FontWeight.normal,
+                          ),
+                        ),
+                      );
+                    }).toList(),
                     onChanged: (v) {
                       if (v != null) {
                         final p = products.firstWhere((p) => p.id == v);
@@ -544,95 +688,35 @@ class _ProductDialogState extends State<_ProductDialog> {
                           productId = v;
                           productName = p.name;
                           productCode = p.code;
+                          price = p.price;
+                          _priceController.text = price.toString();
                         });
+                        _fetchOutletStock(v);
                       }
                     },
                   ),
                   const SizedBox(height: 16),
                   TextInputField(
+                    controller: _quantityController,
+                    label: AppLocalizations.of(context).quantity2,
+                    keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                    onChanged: (v) {
+                      final parsed = double.tryParse(v) ?? 0.0;
+                      if (parsed >= 0) {
+                        setState(() => quantity = parsed);
+                      }
+                    },
+                  ),
+                  const SizedBox(height: 16),
+                  TextInputField(
+                    controller: _priceController,
                     label: AppLocalizations.of(context).price2,
-                    keyboardType: TextInputType.number,
-                    hintText: price.toString(),
+                    keyboardType: const TextInputType.numberWithOptions(decimal: true),
                     onChanged: (v) {
                       final parsed = double.tryParse(v) ?? 0.0;
                       if (parsed >= 0) {
                         setState(() => price = parsed);
                       }
-                    },
-                  ),
-                  const SizedBox(height: 16),
-                  TextInputField(
-                    label: AppLocalizations.of(context).discount,
-                    keyboardType: TextInputType.number,
-                    hintText: discountPercent.toString(),
-                    onChanged: (v) {
-                      final parsed = double.tryParse(v) ?? 0.0;
-                      setState(() => discountPercent = parsed >= 0 ? parsed : 0.0);
-                    },
-                  ),
-                  const SizedBox(height: 16),
-                  TextInputField(
-                    label: AppLocalizations.of(context).discountAmount,
-                    keyboardType: TextInputType.number,
-                    hintText: discountAmount.toString(),
-                    onChanged: (v) {
-                      final parsed = double.tryParse(v) ?? 0.0;
-                      setState(() => discountAmount = parsed >= 0 ? parsed : 0.0);
-                    },
-                  ),
-                  const SizedBox(height: 16),
-                  BlocBuilder<TaxRateBloc, TaxRateState>(
-                    builder: (context, state) {
-                      if (state is TaxRateLoaded) {
-                        return DropDownInputField<String>(
-                          label: AppLocalizations.of(context).taxRate,
-                          value: selectedTaxRateId,
-                          items: [
-                            DropdownMenuItem<String>(value: "", child: Text(AppLocalizations.of(context).noneManual)),
-                            ...state.taxRates.where((t) => !t.deleted).map((t) => DropdownMenuItem<String>(
-                              value: t.id,
-                              child: Text("${t.name} (${t.rate}%)"),
-                            )).toList()
-                          ],
-                          onChanged: (v) {
-                            setState(() {
-                              selectedTaxRateId = v == "" ? null : v;
-                              if (selectedTaxRateId != null) {
-                                final selected = state.taxRates.firstWhere((t) => t.id == v);
-                                taxPercent = selected.rate;
-                              } else {
-                                taxPercent = 0.0;
-                              }
-                            });
-                          },
-                        );
-                      } else if (state is TaxRateLoading) {
-                        return const Center(child: CircularProgressIndicator());
-                      }
-                      return const SizedBox.shrink();
-                    },
-                  ),
-                  const SizedBox(height: 16),
-                  TextInputField(
-                    label: AppLocalizations.of(context).taxManual,
-                    keyboardType: TextInputType.number,
-                    hintText: taxPercent.toString(),
-                    onChanged: (v) {
-                      final parsed = double.tryParse(v) ?? 0.0;
-                      setState(() {
-                        taxPercent = parsed >= 0 ? parsed : 0.0;
-                        selectedTaxRateId = null; // Clear dropdown selection
-                      });
-                    },
-                  ),
-                  const SizedBox(height: 16),
-                  TextInputField(
-                    label: AppLocalizations.of(context).taxAmount,
-                    keyboardType: TextInputType.number,
-                    hintText: taxAmount.toString(),
-                    onChanged: (v) {
-                      final parsed = double.tryParse(v) ?? 0.0;
-                      setState(() => taxAmount = parsed >= 0 ? parsed : 0.0);
                     },
                   ),
                   const SizedBox(height: 16),
@@ -643,8 +727,8 @@ class _ProductDialogState extends State<_ProductDialog> {
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Text(AppLocalizations.of(context).itemTotal, style: TextStyle(fontWeight: FontWeight.bold)),
-                          Text("\${_computeItemTotal().toStringAsFixed(2)}", style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+                          Text(AppLocalizations.of(context).itemTotal, style: const TextStyle(fontWeight: FontWeight.bold)),
+                          Text("৳${_computeItemTotal().toStringAsFixed(2)}", style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
                         ],
                       ),
                     ),
@@ -656,7 +740,36 @@ class _ProductDialogState extends State<_ProductDialog> {
               TextButton(onPressed: () => Navigator.pop(context), child: Text(AppLocalizations.of(context).cancel)),
               ElevatedButton(
                 onPressed: () {
-                  if (productId == null) return;
+                  setState(() => errorMessage = null);
+
+                  if (productId == null || productId!.isEmpty) {
+                    setState(() => errorMessage = AppLocalizations.of(context).pleaseSelectAProduct);
+                    return;
+                  }
+
+                  final selectedProduct = products.firstWhere((p) => p.id == productId);
+                  final availableStock = outletStockMap[productId!] ?? selectedProduct.stock;
+
+                  if (availableStock <= 0) {
+                    setState(() => errorMessage = "Selected product '${selectedProduct.name}' is out of stock at this outlet (Available: ${availableStock.toStringAsFixed(0)}).");
+                    return;
+                  }
+
+                  if (quantity > availableStock) {
+                    setState(() => errorMessage = "Requested quantity ($quantity) exceeds available stock at this outlet (${availableStock.toStringAsFixed(0)}).");
+                    return;
+                  }
+
+                  if (quantity <= 0) {
+                    setState(() => errorMessage = AppLocalizations.of(context).quantityMustBeGreaterThan0);
+                    return;
+                  }
+
+                  if (price < 0) {
+                    setState(() => errorMessage = AppLocalizations.of(context).priceCannotBeNegative);
+                    return;
+                  }
+
                   widget.onSave({
                     'productId': productId!,
                     'productName': productName ?? 'Unknown Product',

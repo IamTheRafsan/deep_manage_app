@@ -20,6 +20,9 @@ abstract class SaleApi {
     @Query("size") int size = 10,
   });
 
+  @GET("/sale/due-sales")
+  Future<List<SaleModel>> getDueSales();
+
   @GET("/sale/view/{id}")
   Future<SaleModel> getSaleById(@Path("id") String id);
 

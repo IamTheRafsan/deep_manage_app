@@ -36,6 +36,10 @@ class SaleRepository {
     return all;
   }
 
+  Future<List<SaleModel>> getDueSales() {
+    return saleApi.getDueSales();
+  }
+
   // View sale by id
   Future<SaleModel> getSaleById(String id) {
     return saleApi.getSaleById(id);

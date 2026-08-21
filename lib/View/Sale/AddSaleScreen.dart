@@ -17,6 +17,9 @@ import '../../Bloc/PaymentType/PaymentTypeEvent.dart';
 import '../../Bloc/PaymentType/PaymentTypeState.dart';
 import '../../Bloc/User/UserEvent.dart';
 import '../../Bloc/User/UserState.dart';
+import '../../Bloc/Coupon/CouponBloc.dart';
+import '../../Bloc/Coupon/CouponEvent.dart';
+import '../../Bloc/Coupon/CouponState.dart';
 import '../../Component/Buttons/PrimaryButton.dart';
 import '../../Component/GlobalScaffold/GlobalScaffold.dart';
 import '../../Component/Inputs/DropDownInputField.dart';
@@ -25,6 +28,8 @@ import '../../Component/SnackBar/SuccessSnackBar.dart';
 import '../../Component/SnackBar/WarningSnackBar.dart';
 import '../../Styles/AppText.dart';
 import '../../Model/Sale/SaleModel.dart';
+import '../../Model/Coupon/CouponModel.dart';
+import '../../Repository/ProductRepository.dart';
 import '../../Bloc/TaxRate/TaxRateBloc.dart';
 import '../../Bloc/TaxRate/TaxRateEvent.dart';
 import '../../Bloc/TaxRate/TaxRateState.dart';
@@ -39,16 +44,16 @@ class AddSaleScreen extends StatefulWidget {
 class _AddSaleScreenState extends State<AddSaleScreen> {
   final TextEditingController _referenceController = TextEditingController();
   final TextEditingController _cartDiscountPercentController = TextEditingController();
-  final TextEditingController _cartDiscountAmountController = TextEditingController();
+  final TextEditingController _paidAmountController = TextEditingController();
 
-
-
+  String paymentStatus = 'PAID';
   String? outletId;
   String? outletName;
   String? customerId;
   String? customerName;
   String? paymentTypeId;
   String? paymentTypeName;
+  CouponModel? selectedCoupon;
 
   List<Map<String, dynamic>> saleItems = [];
 
@@ -66,6 +71,7 @@ class _AddSaleScreenState extends State<AddSaleScreen> {
     context.read<PaymentTypeBloc>().add(LoadPaymentTypes());
     context.read<TaxRateBloc>().add(LoadTaxRates());
     context.read<UserBloc>().add(LoadUser());
+    context.read<CouponBloc>().add(LoadCoupons());
   }
 
   Future<void> _loadUser() async {
@@ -97,23 +103,16 @@ class _AddSaleScreenState extends State<AddSaleScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                /// Reference
-                TextInputField(
-                  controller: _referenceController,
-                  label: AppLocalizations.of(context).reference2,
-                  hintText: AppLocalizations.of(context).enterSaleReference,
-                ),
-                const SizedBox(height: 16),
-
-                /// Outlet
+                /// Outlet (Must be selected first)
                 BlocBuilder<OutletBloc, OutletState>(
                   builder: (context, state) {
                     if (state is OutletLoaded) {
                       return DropDownInputField<String>(
                         label: AppLocalizations.of(context).outlet2,
                         value: outletId,
+                        hintText: "Select Outlet First",
                         items: state.outlets
-                            .where((o) => !o.deleted) // Filter out deleted
+                            .where((o) => !o.deleted)
                             .map((o) => DropdownMenuItem<String>(
                           value: o.id,
                           child: Text(o.name),
@@ -139,6 +138,14 @@ class _AddSaleScreenState extends State<AddSaleScreen> {
                 ),
                 const SizedBox(height: 16),
 
+                /// Reference
+                TextInputField(
+                  controller: _referenceController,
+                  label: AppLocalizations.of(context).reference2,
+                  hintText: AppLocalizations.of(context).enterSaleReference,
+                ),
+                const SizedBox(height: 16),
+
                 /// Customer
                 BlocBuilder<UserBloc, UserState>(
                   builder: (context, state) {
@@ -147,7 +154,7 @@ class _AddSaleScreenState extends State<AddSaleScreen> {
                         label: AppLocalizations.of(context).customer,
                         value: customerId,
                         items: state.users
-                            .where((u) => !u.deleted) // Filter out deleted
+                            .where((u) => !u.deleted)
                             .map((u) => DropdownMenuItem<String>(
                           value: u.userId,
                           child: Text("${u.firstName} ${u.lastName}"),
@@ -181,7 +188,7 @@ class _AddSaleScreenState extends State<AddSaleScreen> {
                         label: AppLocalizations.of(context).paymentType,
                         value: paymentTypeId,
                         items: state.paymentTypes
-                            .where((p) => !p.deleted) // Filter out deleted
+                            .where((p) => !p.deleted)
                             .map((p) => DropdownMenuItem<String>(
                           value: p.id,
                           child: Text(p.name),
@@ -206,9 +213,43 @@ class _AddSaleScreenState extends State<AddSaleScreen> {
                   },
                 ),
 
+                const SizedBox(height: 16),
+
+                /// Payment Status Dropdown
+                DropDownInputField<String>(
+                  label: "Payment Status",
+                  value: paymentStatus,
+                  items: const [
+                    DropdownMenuItem(value: "PAID", child: Text("PAID (Full Payment)")),
+                    DropdownMenuItem(value: "PARTIAL", child: Text("PARTIAL (Partial Payment)")),
+                    DropdownMenuItem(value: "UNPAID", child: Text("UNPAID (Due Sale)")),
+                  ],
+                  onChanged: (v) {
+                    if (v != null) {
+                      setState(() {
+                        paymentStatus = v;
+                        if (v == "UNPAID") {
+                          _paidAmountController.text = "0";
+                        } else if (v == "PAID") {
+                          _paidAmountController.text = _calculateTotalAmount().toStringAsFixed(2);
+                        }
+                      });
+                    }
+                  },
+                ),
+
+                if (paymentStatus != "UNPAID") ...[
+                  const SizedBox(height: 16),
+                  TextInputField(
+                    controller: _paidAmountController,
+                    label: "Paid Amount (৳)",
+                    keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                  ),
+                ],
+
                 const SizedBox(height: 24),
 
-                /// Sale Items
+                /// Sale Items Header
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
@@ -230,7 +271,7 @@ class _AddSaleScreenState extends State<AddSaleScreen> {
                     ),
                     child: Center(
                       child: Text(AppLocalizations.of(context).noItemsAddedClickTheButtonToAddItems,
-                        style: TextStyle(color: Colors.grey),
+                        style: const TextStyle(color: Colors.grey),
                       ),
                     ),
                   ),
@@ -239,32 +280,62 @@ class _AddSaleScreenState extends State<AddSaleScreen> {
                       (e) => _itemCard(e.key, e.value),
                 ),
 
-
-                // Cart Discount UI
                 if (saleItems.isNotEmpty) ...[
-                  const SizedBox(height: 16),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: TextInputField(
-                          controller: _cartDiscountPercentController,
-                          label: AppLocalizations.of(context).cartDiscount,
-                          keyboardType: TextInputType.number,
-                          onChanged: (v) => setState(() {}),
-                        ),
-                      ),
-                      const SizedBox(width: 16),
-                      Expanded(
-                        child: TextInputField(
-                          controller: _cartDiscountAmountController,
-                          label: 'Cart Discount \$',
-                          keyboardType: TextInputType.number,
-                          onChanged: (v) => setState(() {}),
-                        ),
-                      ),
-                    ],
+                  const SizedBox(height: 20),
+
+                  /// Coupon Selection
+                  BlocBuilder<CouponBloc, CouponState>(
+                    builder: (context, cState) {
+                      final activeCoupons = <CouponModel>[];
+                      if (cState is CouponLoaded) {
+                        activeCoupons.addAll(cState.coupons.where((c) => !c.deleted && c.status == 'ACTIVE'));
+                      }
+                      return DropDownInputField<CouponModel>(
+                        value: selectedCoupon,
+                        label: 'Apply Coupon',
+                        hintText: activeCoupons.isEmpty ? 'No active coupons' : 'Select a coupon',
+                        items: [
+                          const DropdownMenuItem<CouponModel>(
+                            value: null,
+                            child: Text('No Coupon (None)'),
+                          ),
+                          ...activeCoupons.map((c) => DropdownMenuItem<CouponModel>(
+                                value: c,
+                                child: Text("${c.code} (${c.discountValue}% OFF)"),
+                              )),
+                        ],
+                        onChanged: (coupon) {
+                          setState(() {
+                            selectedCoupon = coupon;
+                            if (coupon != null) {
+                              _cartDiscountPercentController.text = coupon.discountValue.toString();
+                            } else {
+                              _cartDiscountPercentController.clear();
+                            }
+                          });
+                        },
+                      );
+                    },
                   ),
+
                   const SizedBox(height: 16),
+
+                  /// Cart Discount % Input
+                  TextInputField(
+                    controller: _cartDiscountPercentController,
+                    label: 'Cart Discount %',
+                    keyboardType: TextInputType.number,
+                    onChanged: (v) {
+                      setState(() {
+                        // Clear selected coupon if manual discount is edited
+                        selectedCoupon = null;
+                      });
+                    },
+                  ),
+
+                  const SizedBox(height: 20),
+
+                  /// Summary Cards
                   Card(
                     color: Colors.green.shade50,
                     child: Padding(
@@ -286,7 +357,7 @@ class _AddSaleScreenState extends State<AddSaleScreen> {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text(AppLocalizations.of(context).subTotal, style: TextStyle(fontWeight: FontWeight.bold, color: Colors.orange.shade800)),
-                          Text("\$${(saleItems.fold(0.0, (sum, item) => sum + (double.tryParse(item['itemTotal']?.toString() ?? '0') ?? 0.0))).toStringAsFixed(2)}", style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18, color: Colors.orange.shade800)),
+                          Text("৳${(saleItems.fold(0.0, (sum, item) => sum + (double.tryParse(item['itemTotal']?.toString() ?? '0') ?? 0.0))).toStringAsFixed(2)}", style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18, color: Colors.orange.shade800)),
                         ],
                       ),
                     ),
@@ -299,7 +370,7 @@ class _AddSaleScreenState extends State<AddSaleScreen> {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text(AppLocalizations.of(context).totalAmount2, style: TextStyle(fontWeight: FontWeight.bold, color: Colors.blue.shade800)),
-                          Text("\$${_calculateTotalAmount().toStringAsFixed(2)}", style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18, color: Colors.blue.shade800)),
+                          Text("৳${_calculateTotalAmount().toStringAsFixed(2)}", style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18, color: Colors.blue.shade800)),
                         ],
                       ),
                     ),
@@ -326,9 +397,7 @@ class _AddSaleScreenState extends State<AddSaleScreen> {
     final quantity = item['quantity'] ?? 0.0;
     final price = item['salePrice'] ?? 0.0;
     final discountPercent = item['discountPercent'] ?? 0.0;
-    final discountAmount = item['discountAmount'] ?? 0.0;
     final taxPercent = item['taxPercent'] ?? 0.0;
-    final taxAmount = item['taxAmount'] ?? 0.0;
     final total = (item['itemTotal'] ?? (quantity * price)).toDouble();
     final unit = item['productUnit'] ?? '';
 
@@ -375,21 +444,21 @@ class _AddSaleScreenState extends State<AddSaleScreen> {
                   style: TextStyle(color: Colors.grey.shade600),
                 ),
                 Text(
-                  'Price: \$${price.toStringAsFixed(2)}',
+                  'Price: ৳${price.toStringAsFixed(2)}',
                   style: TextStyle(color: Colors.grey.shade600),
                 ),
-                if (discountPercent > 0 || discountAmount > 0)
+                if (discountPercent > 0)
                   Text(
-                    'Disc: ${discountPercent > 0 ? '$discountPercent%' : '\$$discountAmount'}',
+                    'Disc: $discountPercent%',
                     style: TextStyle(color: Colors.orange.shade700),
                   ),
-                if (taxPercent > 0 || taxAmount > 0)
+                if (taxPercent > 0)
                   Text(
-                    'Tax: ${taxPercent > 0 ? '$taxPercent%' : '\$$taxAmount'}',
+                    'Tax: $taxPercent%',
                     style: TextStyle(color: Colors.red.shade700),
                   ),
                 Text(
-                  'Total: \$${total.toStringAsFixed(2)}',
+                  'Total: ৳${total.toStringAsFixed(2)}',
                   style: const TextStyle(fontWeight: FontWeight.bold),
                 ),
               ],
@@ -408,6 +477,7 @@ class _AddSaleScreenState extends State<AddSaleScreen> {
     showDialog(
       context: context,
       builder: (_) => _ProductDialog(
+        outletId: outletId,
         existingItem: saleItems[index],
         onSave: (item) {
           setState(() => saleItems[index] = item);
@@ -417,9 +487,14 @@ class _AddSaleScreenState extends State<AddSaleScreen> {
   }
 
   void _addItem() {
+    if (outletId == null || outletId!.isEmpty) {
+      WarningSnackBar.show(context, message: AppLocalizations.of(context).pleaseSelectAnOutlet);
+      return;
+    }
     showDialog(
       context: context,
       builder: (_) => _ProductDialog(
+        outletId: outletId,
         onSave: (item) {
           setState(() => saleItems.add(item));
         },
@@ -433,13 +508,10 @@ class _AddSaleScreenState extends State<AddSaleScreen> {
     });
     
     double cartDiscountPercent = double.tryParse(_cartDiscountPercentController.text) ?? 0.0;
-    double cartDiscountAmount = double.tryParse(_cartDiscountAmountController.text) ?? 0.0;
     
     double discount = 0.0;
     if (cartDiscountPercent > 0) {
       discount = (itemsTotal * cartDiscountPercent / 100 * 100).roundToDouble() / 100;
-    } else if (cartDiscountAmount > 0) {
-      discount = cartDiscountAmount;
     }
     
     if (discount > itemsTotal) {
@@ -477,6 +549,13 @@ class _AddSaleScreenState extends State<AddSaleScreen> {
     final now = DateTime.now();
 
     // Create SaleModel object
+    double paidAmt = double.tryParse(_paidAmountController.text) ?? 0.0;
+    if (paymentStatus == "UNPAID") {
+      paidAmt = 0.0;
+    } else if (paymentStatus == "PAID") {
+      paidAmt = _calculateTotalAmount();
+    }
+
     final sale = SaleModel(
       id: '',
       customerId: customerId,
@@ -487,12 +566,12 @@ class _AddSaleScreenState extends State<AddSaleScreen> {
       paymentTypeId: paymentTypeId,
       saleItems: saleItems,
       totalDiscountPercent: double.tryParse(_cartDiscountPercentController.text),
-      totalDiscountAmount: double.tryParse(_cartDiscountAmountController.text),
       totalAmount: _calculateTotalAmount(),
-
+      paymentStatus: paymentStatus,
+      paidAmount: paidAmt,
+      couponId: selectedCoupon?.id,
     );
 
-    // Pass SaleModel to the event
     context.read<SaleBloc>().add(CreateSale(sale));
   }
 
@@ -500,8 +579,7 @@ class _AddSaleScreenState extends State<AddSaleScreen> {
   void dispose() {
     _referenceController.dispose();
     _cartDiscountPercentController.dispose();
-    _cartDiscountAmountController.dispose();
-
+    _paidAmountController.dispose();
     super.dispose();
   }
 }
@@ -509,16 +587,19 @@ class _AddSaleScreenState extends State<AddSaleScreen> {
 /// ================= PRODUCT DIALOG =================
 
 class _ProductDialog extends StatefulWidget {
+  final String? outletId;
   final Map<String, dynamic>? existingItem;
   final Function(Map<String, dynamic>) onSave;
 
-  const _ProductDialog({this.existingItem, required this.onSave});
+  const _ProductDialog({this.outletId, this.existingItem, required this.onSave});
 
   @override
   State<_ProductDialog> createState() => _ProductDialogState();
 }
 
 class _ProductDialogState extends State<_ProductDialog> {
+  late TextEditingController _priceController;
+  late TextEditingController _quantityController;
   String? productId;
   String? productName;
   String? productCode;
@@ -526,26 +607,23 @@ class _ProductDialogState extends State<_ProductDialog> {
   double quantity = 1;
   double price = 0;
   double discountPercent = 0;
-  double discountAmount = 0;
   double taxPercent = 0;
-  double taxAmount = 0;
   String? selectedTaxRateId;
+  String? errorMessage;
+
+  Map<String, double> outletStockMap = {};
+  bool isLoadingStock = false;
 
   double _round2(double v) => (v * 100).roundToDouble() / 100;
 
   double _computeItemTotal() {
     final subtotal = price * quantity;
-    double discount = discountPercent > 0
-        ? _round2(subtotal * discountPercent / 100)
-        : (discountAmount > 0 ? discountAmount : 0);
+    double discount = discountPercent > 0 ? _round2(subtotal * discountPercent / 100) : 0;
     if (discount > subtotal) discount = subtotal;
     final afterDiscount = subtotal - discount;
-    final tax = taxPercent > 0
-        ? _round2(afterDiscount * taxPercent / 100)
-        : (taxAmount > 0 ? taxAmount : 0);
+    final tax = taxPercent > 0 ? _round2(afterDiscount * taxPercent / 100) : 0;
     return afterDiscount + tax;
   }
-
 
   @override
   void initState() {
@@ -558,10 +636,77 @@ class _ProductDialogState extends State<_ProductDialog> {
       quantity = (widget.existingItem!['quantity'] as num).toDouble();
       price = (widget.existingItem!['salePrice'] as num).toDouble();
       discountPercent = (widget.existingItem!['discountPercent'] as num?)?.toDouble() ?? 0.0;
-      discountAmount = (widget.existingItem!['discountAmount'] as num?)?.toDouble() ?? 0.0;
       taxPercent = (widget.existingItem!['taxPercent'] as num?)?.toDouble() ?? 0.0;
-      taxAmount = (widget.existingItem!['taxAmount'] as num?)?.toDouble() ?? 0.0;
     }
+    _priceController = TextEditingController(text: price.toString());
+    _quantityController = TextEditingController(text: quantity.toString());
+    if (productId != null) {
+      _fetchOutletStock(productId!);
+    }
+  }
+
+  Future<void> _fetchOutletStock(String pId) async {
+    if (widget.outletId == null) return;
+    setState(() => isLoadingStock = true);
+    try {
+      final breakdown = await context.read<ProductRepository>().getProductStockBreakdown(pId);
+
+      // Find selected outlet's linked warehouseId
+      String? linkedWarehouseId;
+      final outletState = context.read<OutletBloc>().state;
+      if (outletState is OutletLoaded) {
+        final foundOutlet = outletState.outlets.where((o) => o.id == widget.outletId).firstOrNull;
+        if (foundOutlet != null) {
+          linkedWarehouseId = foundOutlet.warehouseId;
+        }
+      }
+
+      double foundStock = 0.0;
+      bool foundOutletStock = false;
+
+      for (var item in breakdown) {
+        if (item is Map &&
+            item['locationType'] == 'OUTLET' &&
+            item['locationId']?.toString() == widget.outletId) {
+          foundStock = (item['stock'] as num?)?.toDouble() ?? 0.0;
+          foundOutletStock = true;
+          break;
+        }
+      }
+
+      // If no explicit outlet stock record exists, fallback to linked warehouse stock
+      if (!foundOutletStock && linkedWarehouseId != null && linkedWarehouseId.isNotEmpty) {
+        for (var item in breakdown) {
+          if (item is Map &&
+              item['locationType'] == 'WAREHOUSE' &&
+              item['locationId']?.toString() == linkedWarehouseId) {
+            foundStock = (item['stock'] as num?)?.toDouble() ?? 0.0;
+            break;
+          }
+        }
+      }
+
+      if (mounted) {
+        setState(() {
+          outletStockMap[pId] = foundStock;
+          isLoadingStock = false;
+        });
+      }
+    } catch (_) {
+      if (mounted) {
+        setState(() {
+          outletStockMap[pId] = 0.0;
+          isLoadingStock = false;
+        });
+      }
+    }
+  }
+
+  @override
+  void dispose() {
+    _priceController.dispose();
+    _quantityController.dispose();
+    super.dispose();
   }
 
   @override
@@ -603,15 +748,15 @@ class _ProductDialogState extends State<_ProductDialog> {
             );
           }
 
-          // Auto-select first product if not selected
           if (productId == null && products.isNotEmpty) {
             WidgetsBinding.instance.addPostFrameCallback((_) {
               setState(() {
                 productId = products[0].id;
                 productName = products[0].name;
                 productCode = products[0].code;
-                // productUnit = products[0].unit;
-                // price = products[0].salePrice ?? 0.0;
+                productUnit = products[0].unitOfMeasure;
+                price = products[0].price;
+                _priceController.text = price.toString();
               });
             });
           }
@@ -622,14 +767,47 @@ class _ProductDialogState extends State<_ProductDialog> {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
+                  if (errorMessage != null)
+                    Container(
+                      width: double.infinity,
+                      margin: const EdgeInsets.only(bottom: 12),
+                      padding: const EdgeInsets.all(10),
+                      decoration: BoxDecoration(
+                        color: Colors.red.shade100,
+                        borderRadius: BorderRadius.circular(8),
+                        border: Border.all(color: Colors.red),
+                      ),
+                      child: Row(
+                        children: [
+                          const Icon(Icons.error_outline, color: Colors.red, size: 20),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: Text(
+                              errorMessage!,
+                              style: TextStyle(color: Colors.red.shade900, fontSize: 13, fontWeight: FontWeight.bold),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
                   DropDownInputField<String>(
                     label: AppLocalizations.of(context).product2,
                     value: productId,
                     items: products
-                        .map((p) => DropdownMenuItem<String>(
-                      value: p.id,
-                      child: Text("${p.name} (${p.code ?? 'No Code'})"),
-                    ))
+                        .map((p) {
+                      final currentOutletStock = outletStockMap[p.id] ?? p.stock;
+                      final isOut = currentOutletStock <= 0;
+                      return DropdownMenuItem<String>(
+                        value: p.id,
+                        child: Text(
+                          "${p.name} (${p.code ?? 'No Code'}) - Outlet Stock: ${currentOutletStock.toStringAsFixed(currentOutletStock.truncateToDouble() == currentOutletStock ? 0 : 2)}${isOut ? ' [OUT OF STOCK]' : ''}",
+                          style: TextStyle(
+                            color: isOut ? Colors.red : Colors.black,
+                            fontWeight: isOut ? FontWeight.bold : FontWeight.normal,
+                          ),
+                        ),
+                      );
+                    })
                         .toList(),
                     onChanged: (v) {
                       if (v != null) {
@@ -638,17 +816,31 @@ class _ProductDialogState extends State<_ProductDialog> {
                           productId = v;
                           productName = selectedProduct.name;
                           productCode = selectedProduct.code;
-                          // productUnit = selectedProduct.unit;
-                          // price = selectedProduct.salePrice ?? 0.0;
+                          productUnit = selectedProduct.unitOfMeasure;
+                          price = selectedProduct.price;
+                          _priceController.text = price.toString();
                         });
+                        _fetchOutletStock(v);
                       }
                     },
                   ),
                   const SizedBox(height: 16),
                   TextInputField(
+                    controller: _quantityController,
+                    label: AppLocalizations.of(context).quantity2,
+                    keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                    onChanged: (v) {
+                      final parsed = double.tryParse(v) ?? 0.0;
+                      if (parsed >= 0) {
+                        setState(() => quantity = parsed);
+                      }
+                    },
+                  ),
+                  const SizedBox(height: 16),
+                  TextInputField(
+                    controller: _priceController,
                     label: AppLocalizations.of(context).price2,
-                    keyboardType: TextInputType.number,
-                    hintText: price.toString(),
+                    keyboardType: const TextInputType.numberWithOptions(decimal: true),
                     onChanged: (v) {
                       final parsed = double.tryParse(v) ?? 0.0;
                       if (parsed >= 0) {
@@ -658,22 +850,12 @@ class _ProductDialogState extends State<_ProductDialog> {
                   ),
                   const SizedBox(height: 16),
                   TextInputField(
-                    label: AppLocalizations.of(context).discount,
+                    label: "Discount %",
                     keyboardType: TextInputType.number,
                     hintText: discountPercent.toString(),
                     onChanged: (v) {
                       final parsed = double.tryParse(v) ?? 0.0;
                       setState(() => discountPercent = parsed >= 0 ? parsed : 0.0);
-                    },
-                  ),
-                  const SizedBox(height: 16),
-                  TextInputField(
-                    label: AppLocalizations.of(context).discountAmount,
-                    keyboardType: TextInputType.number,
-                    hintText: discountAmount.toString(),
-                    onChanged: (v) {
-                      final parsed = double.tryParse(v) ?? 0.0;
-                      setState(() => discountAmount = parsed >= 0 ? parsed : 0.0);
                     },
                   ),
                   const SizedBox(height: 16),
@@ -710,25 +892,15 @@ class _ProductDialogState extends State<_ProductDialog> {
                   ),
                   const SizedBox(height: 16),
                   TextInputField(
-                    label: AppLocalizations.of(context).taxManual,
+                    label: "Tax % (manual)",
                     keyboardType: TextInputType.number,
                     hintText: taxPercent.toString(),
                     onChanged: (v) {
                       final parsed = double.tryParse(v) ?? 0.0;
                       setState(() {
                         taxPercent = parsed >= 0 ? parsed : 0.0;
-                        selectedTaxRateId = null; // Clear dropdown selection
+                        selectedTaxRateId = null;
                       });
-                    },
-                  ),
-                  const SizedBox(height: 16),
-                  TextInputField(
-                    label: AppLocalizations.of(context).taxAmount,
-                    keyboardType: TextInputType.number,
-                    hintText: taxAmount.toString(),
-                    onChanged: (v) {
-                      final parsed = double.tryParse(v) ?? 0.0;
-                      setState(() => taxAmount = parsed >= 0 ? parsed : 0.0);
                     },
                   ),
                   const SizedBox(height: 16),
@@ -739,13 +911,12 @@ class _ProductDialogState extends State<_ProductDialog> {
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Text(AppLocalizations.of(context).itemTotal, style: TextStyle(fontWeight: FontWeight.bold)),
-                          Text("\$${_computeItemTotal().toStringAsFixed(2)}", style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+                          Text(AppLocalizations.of(context).itemTotal, style: const TextStyle(fontWeight: FontWeight.bold)),
+                          Text("৳${_computeItemTotal().toStringAsFixed(2)}", style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
                         ],
                       ),
                     ),
                   ),
-
                 ],
               ),
             ),
@@ -756,18 +927,33 @@ class _ProductDialogState extends State<_ProductDialog> {
               ),
               ElevatedButton(
                 onPressed: () {
+                  setState(() => errorMessage = null);
+
                   if (productId == null || productId!.isEmpty) {
-                    WarningSnackBar.show(context, message: AppLocalizations.of(context).pleaseSelectAProduct);
+                    setState(() => errorMessage = AppLocalizations.of(context).pleaseSelectAProduct);
+                    return;
+                  }
+
+                  final selectedProduct = products.firstWhere((p) => p.id == productId);
+                  final availableStock = outletStockMap[productId!] ?? selectedProduct.stock;
+
+                  if (availableStock <= 0) {
+                    setState(() => errorMessage = "Selected product '${selectedProduct.name}' is out of stock at this outlet (Available: ${availableStock.toStringAsFixed(0)}).");
+                    return;
+                  }
+
+                  if (quantity > availableStock) {
+                    setState(() => errorMessage = "Requested quantity ($quantity) exceeds available stock at this outlet (${availableStock.toStringAsFixed(0)}).");
                     return;
                   }
 
                   if (quantity <= 0) {
-                    WarningSnackBar.show(context, message: AppLocalizations.of(context).quantityMustBeGreaterThan0);
+                    setState(() => errorMessage = AppLocalizations.of(context).quantityMustBeGreaterThan0);
                     return;
                   }
 
                   if (price < 0) {
-                    WarningSnackBar.show(context, message: AppLocalizations.of(context).priceCannotBeNegative);
+                    setState(() => errorMessage = AppLocalizations.of(context).priceCannotBeNegative);
                     return;
                   }
 
@@ -779,9 +965,7 @@ class _ProductDialogState extends State<_ProductDialog> {
                     'quantity': quantity,
                     'salePrice': price,
                     'discountPercent': discountPercent,
-                    'discountAmount': discountAmount,
                     'taxPercent': taxPercent,
-                    'taxAmount': taxAmount,
                     'itemTotal': _computeItemTotal(),
                   });
 

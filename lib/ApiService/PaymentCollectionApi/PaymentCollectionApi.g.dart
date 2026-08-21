@@ -29,7 +29,41 @@ class _PaymentCollectionApi implements PaymentCollectionApi {
       Options(method: 'GET', headers: _headers, extra: _extra)
           .compose(
             _dio.options,
-            '/api/payment-collections',
+            '/payment-collection/view',
+            queryParameters: queryParameters,
+            data: _data,
+          )
+          .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
+    );
+    final _result = await _dio.fetch<List<dynamic>>(_options);
+    late List<PaymentCollectionModel> _value;
+    try {
+      _value = _result.data!
+          .map(
+            (dynamic i) =>
+                PaymentCollectionModel.fromJson(i as Map<String, dynamic>),
+          )
+          .toList();
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options, response: _result);
+      rethrow;
+    }
+    return _value;
+  }
+
+  @override
+  Future<List<PaymentCollectionModel>> getCollectionsBySaleId(
+    String saleId,
+  ) async {
+    final _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    const Map<String, dynamic>? _data = null;
+    final _options = _setStreamType<List<PaymentCollectionModel>>(
+      Options(method: 'GET', headers: _headers, extra: _extra)
+          .compose(
+            _dio.options,
+            '/payment-collection/sale/${saleId}',
             queryParameters: queryParameters,
             data: _data,
           )
@@ -64,7 +98,7 @@ class _PaymentCollectionApi implements PaymentCollectionApi {
       Options(method: 'POST', headers: _headers, extra: _extra)
           .compose(
             _dio.options,
-            '/api/payment-collections',
+            '/payment-collection/add',
             queryParameters: queryParameters,
             data: _data,
           )
@@ -79,6 +113,25 @@ class _PaymentCollectionApi implements PaymentCollectionApi {
       rethrow;
     }
     return _value;
+  }
+
+  @override
+  Future<void> deletePaymentCollection(String id) async {
+    final _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    const Map<String, dynamic>? _data = null;
+    final _options = _setStreamType<void>(
+      Options(method: 'DELETE', headers: _headers, extra: _extra)
+          .compose(
+            _dio.options,
+            '/payment-collection/delete/${id}',
+            queryParameters: queryParameters,
+            data: _data,
+          )
+          .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
+    );
+    await _dio.fetch<void>(_options);
   }
 
   RequestOptions _setStreamType<T>(RequestOptions requestOptions) {

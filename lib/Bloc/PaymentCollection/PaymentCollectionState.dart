@@ -13,6 +13,8 @@ class PaymentCollectionLoaded extends PaymentCollectionState {
 
 class PaymentCollectionCreated extends PaymentCollectionState {}
 
+class PaymentCollectionDeleted extends PaymentCollectionState {}
+
 class PaymentCollectionError extends PaymentCollectionState {
   final String message;
   PaymentCollectionError(this.message);
