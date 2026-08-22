@@ -10,6 +10,7 @@ import '../../Bloc/SaleReturn/SaleReturnEvent.dart';
 import '../../Bloc/SaleReturn/SaleReturnState.dart';
 import '../../Component/Buttons/PrimaryButton.dart';
 import '../../Component/GlobalScaffold/GlobalScaffold.dart';
+import '../../Component/Inputs/DateInputField.dart';
 import '../../Component/Inputs/DropDownInputField.dart';
 import '../../Component/Inputs/TextInputField.dart';
 import '../../Component/SnackBar/SuccessSnackBar.dart';
@@ -48,6 +49,7 @@ class _AddSaleReturnScreenState extends State<AddSaleReturnScreen> {
   @override
   void initState() {
     super.initState();
+    _returnDateController.text = _formatDate(DateTime.now());
     context.read<SaleBloc>().add(LoadSales());
   }
 
@@ -181,10 +183,9 @@ class _AddSaleReturnScreenState extends State<AddSaleReturnScreen> {
 
               const SizedBox(height: 16),
 
-              TextInputField(
+              DateInputField(
                 controller: _returnDateController,
                 label: AppLocalizations.of(context).returnDate,
-                hintText: AppLocalizations.of(context).yyyyMmDd,
               ),
               const SizedBox(height: 16),
 

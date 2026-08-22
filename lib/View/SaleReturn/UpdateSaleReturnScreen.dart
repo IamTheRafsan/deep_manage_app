@@ -10,6 +10,7 @@ import '../../Bloc/SaleReturn/SaleReturnEvent.dart';
 import '../../Bloc/SaleReturn/SaleReturnState.dart';
 import '../../Component/Buttons/PrimaryButton.dart';
 import '../../Component/GlobalScaffold/GlobalScaffold.dart';
+import '../../Component/Inputs/DateInputField.dart';
 import '../../Component/Inputs/TextInputField.dart';
 import '../../Component/SnackBar/SuccessSnackBar.dart';
 import '../../Component/SnackBar/WarningSnackBar.dart';
@@ -171,10 +172,9 @@ class _UpdateSaleReturnScreenState extends State<UpdateSaleReturnScreen> {
 
                   const SizedBox(height: 16),
 
-                  TextInputField(
+                  DateInputField(
                     controller: _returnDateController,
                     label: AppLocalizations.of(context).returnDate,
-                    hintText: AppLocalizations.of(context).yyyyMmDd,
                   ),
                   const SizedBox(height: 16),
 

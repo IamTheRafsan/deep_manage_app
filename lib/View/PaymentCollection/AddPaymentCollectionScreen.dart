@@ -50,16 +50,16 @@ class _AddPaymentCollectionScreenState
   Future<void> _fetchDueSales() async {
     try {
       final saleRepo = context.read<SaleRepository>();
-      final sales = await saleRepo.getDueSales();
-      final filteredSales = sales.where((s) {
-        final due = (s.totalAmount ?? 0.0) - (s.paidAmount ?? 0.0);
-        return s.paymentStatus != 'PAID' || due > 0;
-      }).toList();
+      List<SaleModel> sales = await saleRepo.getAllSales();
+
+      final nonDeletedSales = sales.where((s) => !s.deleted).toList();
+
       setState(() {
-        _dueSales = filteredSales;
+        _dueSales = nonDeletedSales;
         _isLoadingSales = false;
       });
     } catch (e) {
+      debugPrint("_fetchDueSales uncaught error: $e");
       setState(() => _isLoadingSales = false);
     }
   }
@@ -103,25 +103,28 @@ class _AddPaymentCollectionScreenState
                 // Due Sales Dropdown
                 _isLoadingSales
                     ? const Center(child: CircularProgressIndicator())
-                    : DropDownInputField<SaleModel>(
-                        value: _selectedSale,
+                    : DropDownInputField<String>(
+                        value: _selectedSale?.id.toString(),
                         label: 'Select Sale (Unpaid / Partial)',
                         hintText: _dueSales.isEmpty ? 'No due sales found' : 'Select a sale order',
                         items: _dueSales.map((sale) {
                           final due = (sale.totalAmount ?? 0.0) - (sale.paidAmount ?? 0.0);
                           final statusText = sale.paymentStatus ?? 'UNPAID';
-                          return DropdownMenuItem<SaleModel>(
-                            value: sale,
+                          return DropdownMenuItem<String>(
+                            value: sale.id.toString(),
                             child: Text("${sale.reference} ($statusText) - Due: ৳${due.toStringAsFixed(2)}"),
                           );
                         }).toList(),
-                        onChanged: (sale) {
+                        onChanged: (saleIdStr) {
+                          if (saleIdStr == null) return;
+                          final selected = _dueSales.firstWhere(
+                            (s) => s.id.toString() == saleIdStr,
+                            orElse: () => _dueSales.first,
+                          );
                           setState(() {
-                            _selectedSale = sale;
-                            if (sale != null) {
-                              final due = (sale.totalAmount ?? 0.0) - (sale.paidAmount ?? 0.0);
-                              _amountController.text = due > 0 ? due.toStringAsFixed(2) : '';
-                            }
+                            _selectedSale = selected;
+                            final due = (selected.totalAmount ?? 0.0) - (selected.paidAmount ?? 0.0);
+                            _amountController.text = due > 0 ? due.toStringAsFixed(2) : '';
                           });
                         },
                       ),
