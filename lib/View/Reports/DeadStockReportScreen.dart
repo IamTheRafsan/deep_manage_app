@@ -15,7 +15,9 @@ import 'package:deep_manage_app/Component/Cards/InfoCard.dart';
 import 'package:deep_manage_app/Component/GlobalScaffold/GlobalScaffold.dart';
 import 'package:deep_manage_app/Component/Inputs/DropDownInputField.dart';
 import 'package:deep_manage_app/Component/Report/ReportDetailRow.dart';
+import 'package:deep_manage_app/Component/Report/ReportHeaderCard.dart';
 import 'package:deep_manage_app/Component/Report/ReportItemCard.dart';
+import 'package:deep_manage_app/Component/Report/ReportSectionTitle.dart';
 import 'package:deep_manage_app/Styles/AppText.dart';
 import 'package:deep_manage_app/Styles/Color.dart';
 import 'package:flutter/material.dart';
@@ -139,98 +141,97 @@ class _DeadStockReportScreenState extends State<DeadStockReportScreen> {
     return GlobalScaffold(
       title: AppLocalizations.of(context).deadStockReport,
       onBackPressed: () => Navigator.of(context).pop(),
-      body: Column(
-        children: [
-          _buildFilterCard(),
-          Expanded(
-            child: BlocConsumer<StockReportBloc, StockReportState>(
-              listener: (context, state) {
-                if (state is StockReportLoaded) {
-                  setState(() {
-                    if (state.isLoadingMore) {
-                      // Append products
-                      _allProducts.addAll(state.report.products);
-                    } else {
-                      // Replace products
-                      _allProducts = state.report.products;
-                    }
-                    _hasMore = state.hasMore;
-                    _isLoadingMore = false;
-                  });
-                }
-                if (state is StockReportError) {
-                  setState(() {
-                    _isLoadingMore = false;
-                  });
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(
-                      content: Text(state.message),
-                      backgroundColor: Colors.red,
-                    ),
-                  );
-                }
-              },
-              builder: (context, state) {
-                if (state is StockReportLoading &&
-                    !state.isLoadingMore &&
-                    _allProducts.isEmpty) {
-                  return const Center(child: CustomCircularIndicator());
-                }
+      body: BlocConsumer<StockReportBloc, StockReportState>(
+        listener: (context, state) {
+          if (state is StockReportLoaded) {
+            setState(() {
+              if (state.isLoadingMore) {
+                _allProducts.addAll(state.report.products);
+              } else {
+                _allProducts = state.report.products;
+              }
+              _hasMore = state.hasMore;
+              _isLoadingMore = false;
+            });
+          }
+          if (state is StockReportError) {
+            setState(() {
+              _isLoadingMore = false;
+            });
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Text(state.message),
+                backgroundColor: Colors.red,
+              ),
+            );
+          }
+        },
+        builder: (context, state) {
+          if (state is StockReportLoading &&
+              !state.isLoadingMore &&
+              _allProducts.isEmpty) {
+            return const Center(child: CustomCircularIndicator());
+          }
 
-                if (_allProducts.isEmpty && state is! StockReportLoading) {
-                  return Center(
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Icon(
-                          Icons.inventory_2_outlined,
-                          size: 64,
-                          color: Colors.grey,
-                        ),
-                        const SizedBox(height: 16),
-                        Text(AppLocalizations.of(context).noStockDataAvailable,
-                          style: AppText.BodyText(),
-                        ),
-                      ],
-                    ),
-                  );
-                }
+          return SingleChildScrollView(
+            controller: _scrollController,
+            padding: const EdgeInsets.all(20),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                ReportHeaderCard(
+                  icon: Icons.inventory_2_outlined,
+                  title: AppLocalizations.of(context).deadStockReport,
+                  value: "${_allProducts.length} items",
+                  subtitle: "Unsold Stock",
+                ),
 
-                return RefreshIndicator(
-                  onRefresh: () async {
-                    _loadReport();
-                  },
-                  child: ListView.builder(
-                    controller: _scrollController,
-                    padding: const EdgeInsets.all(16),
-                    itemCount: _allProducts.length + (_hasMore ? 1 : 0),
-                    itemBuilder: (context, index) {
-                      if (index == _allProducts.length) {
-                        return const Padding(
+                const SizedBox(height: 28),
+
+                ReportSectionTitle(title: AppLocalizations.of(context).filterReports),
+                const SizedBox(height: 12),
+                _buildFilterCard(),
+
+                const SizedBox(height: 28),
+
+                ReportSectionTitle(title: AppLocalizations.of(context).products),
+                const SizedBox(height: 12),
+
+                if (_allProducts.isEmpty && state is! StockReportLoading)
+                  InfoCard(
+                    icon: Icons.info_outline,
+                    title: AppLocalizations.of(context).products,
+                    value: AppLocalizations.of(context).noStockDataAvailable,
+                  )
+                else
+                  Column(
+                    children: [
+                      ..._allProducts.map((p) => _buildProductCard(p)).toList(),
+                      if (_hasMore)
+                        const Padding(
                           padding: EdgeInsets.all(16),
                           child: Center(child: CustomCircularIndicator()),
-                        );
-                      }
-                      return _buildProductCard(_allProducts[index]);
-                    },
+                        ),
+                    ],
                   ),
-                );
-              },
+
+                const SizedBox(height: 20),
+              ],
             ),
-          ),
-        ],
+          );
+        },
       ),
     );
   }
 
   Widget _buildFilterCard() {
     return Container(
+      width: double.infinity,
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: color.cardBackgroundColor,
-        border: Border(
-          bottom: BorderSide(color: color.primaryColor.withOpacity(0.3)),
-        ),
+        borderRadius: BorderRadius.circular(8),
+        border: Border.all(color: color.primaryColor.withOpacity(0.3)),
       ),
       child: Column(
         children: [

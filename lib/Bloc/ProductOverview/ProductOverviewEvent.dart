@@ -10,9 +10,10 @@ abstract class ProductOverviewEvent extends Equatable {
 class LoadOverviewProducts extends ProductOverviewEvent {
   final int? page;
   final int? size;
+  final String? status;
 
-  const LoadOverviewProducts({this.page, this.size});
+  const LoadOverviewProducts({this.page, this.size, this.status});
 
   @override
-  List<Object?> get props => [page, size];
+  List<Object?> get props => [page, size, status];
 }

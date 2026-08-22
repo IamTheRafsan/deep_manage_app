@@ -27,19 +27,22 @@ class NumberFormatter {
     return '$currencySymbol ${compact(value)}';
   }
 
-  /// Abbreviated plain number, sign preserved: `1.3M`, `-12.5K`, `840`.
+  /// Abbreviated plain number in South Asian / Bangladeshi scale: `1.3Cr`, `12.5L`, `15K`, `840`.
   static String compact(num value) {
     if (!value.isFinite) return '0';
 
     final double abs = value.abs().toDouble();
     final String sign = value < 0 ? '-' : '';
 
-    if (abs >= 1000000000) {
-      return '$sign${_compact.format(abs / 1000000000)}B';
+    // 1 Crore = 10,000,000 (10 Million)
+    if (abs >= 10000000) {
+      return '$sign${_compact.format(abs / 10000000)}Cr';
     }
-    if (abs >= 1000000) {
-      return '$sign${_compact.format(abs / 1000000)}M';
+    // 1 Lac = 100,000 (100 Thousand)
+    if (abs >= 100000) {
+      return '$sign${_compact.format(abs / 100000)}L';
     }
+    // 1 Thousand = 1,000
     if (abs >= 1000) {
       return '$sign${_compact.format(abs / 1000)}K';
     }

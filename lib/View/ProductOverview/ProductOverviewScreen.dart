@@ -37,6 +37,7 @@ class _ProductOverviewScreenState extends State<ProductOverviewScreen> {
   List<ProductStockModel> _products = [];
 
   int _currentPage = 0;
+  String? _selectedStatus; // null (All), 'IN_STOCK', 'LOW_STOCK', 'OUT_OF_STOCK'
 
   bool _hasMore = true;
   bool _isLoadingMore = false;
@@ -77,7 +78,7 @@ class _ProductOverviewScreenState extends State<ProductOverviewScreen> {
     _hasMore = true;
 
     context.read<ProductOverviewBloc>().add(
-          const LoadOverviewProducts(page: 0, size: 50),
+          LoadOverviewProducts(page: 0, size: 50, status: _selectedStatus),
         );
   }
 
@@ -90,8 +91,16 @@ class _ProductOverviewScreenState extends State<ProductOverviewScreen> {
     });
 
     context.read<ProductOverviewBloc>().add(
-          LoadOverviewProducts(page: _currentPage, size: 50),
+          LoadOverviewProducts(page: _currentPage, size: 50, status: _selectedStatus),
         );
+  }
+
+  void _onFilterStatus(String? status) {
+    if (_selectedStatus == status) return;
+    setState(() {
+      _selectedStatus = status;
+    });
+    _loadProducts();
   }
 
   // ===========================================================================
@@ -123,8 +132,6 @@ class _ProductOverviewScreenState extends State<ProductOverviewScreen> {
       title: AppLocalizations.of(context).productOverview,
       showBackButton: false,
       body: MediaQuery(
-        // Same clamp as HomeScreen: the metric row is a three-column layout
-        // that stops fitting well past ~1.3.
         data: MediaQuery.of(context).copyWith(
           textScaler: MediaQuery.textScalerOf(context)
               .clamp(maxScaleFactor: _kMaxTextScale),
@@ -200,8 +207,6 @@ class _ProductOverviewScreenState extends State<ProductOverviewScreen> {
                   _horizontalPadding,
                   8,
                   _horizontalPadding,
-                  // Respect the gesture inset so the last card clears the
-                  // system navigation bar.
                   16 + MediaQuery.of(context).padding.bottom,
                 ),
                 sliver: SliverList(
@@ -282,8 +287,6 @@ class _ProductOverviewScreenState extends State<ProductOverviewScreen> {
   }
 
   Widget _buildEmptyState() {
-    // Wrapped in a scroll view so pull-to-refresh still works with no data,
-    // and so the column can't overflow a short screen in landscape.
     return LayoutBuilder(
       builder: (context, constraints) => RefreshIndicator(
         color: color.primaryColor,
@@ -301,6 +304,8 @@ class _ProductOverviewScreenState extends State<ProductOverviewScreen> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
+                  _buildSummaryHeader(),
+                  const SizedBox(height: 24),
                   Icon(
                     Icons.inventory_2_outlined,
                     size: 60,
@@ -317,7 +322,9 @@ class _ProductOverviewScreenState extends State<ProductOverviewScreen> {
                   ),
                   const SizedBox(height: 6),
                   Text(
-                    AppLocalizations.of(context).productsWillAppearHereOnceAdded,
+                    _selectedStatus != null
+                        ? 'No products match the selected status filter.'
+                        : AppLocalizations.of(context).productsWillAppearHereOnceAdded,
                     textAlign: TextAlign.center,
                     style: AppText.BodyText().copyWith(
                       color: Colors.grey.shade500,
@@ -334,7 +341,7 @@ class _ProductOverviewScreenState extends State<ProductOverviewScreen> {
   }
 
   // ===========================================================================
-  // SUMMARY HEADER
+  // SUMMARY HEADER & FILTER CHIPS
   // ===========================================================================
 
   Widget _buildSummaryHeader() {
@@ -347,6 +354,10 @@ class _ProductOverviewScreenState extends State<ProductOverviewScreen> {
     final int outOfStockCount =
         _products.where((p) => p.currentStock <= 0).length;
 
+    final int inStockCount = _products
+        .where((p) => p.currentStock >= p.minimumStockLevel)
+        .length;
+
     final double totalStockValue =
         _products.fold(0.0, (sum, p) => sum + p.stockValue);
 
@@ -355,50 +366,92 @@ class _ProductOverviewScreenState extends State<ProductOverviewScreen> {
       child: LayoutBuilder(
         builder: (context, constraints) {
           const double spacing = 8;
-          // Two per row on phones, four across on wider screens. Fixed widths
-          // keep the chips aligned in a grid instead of the ragged staircase
-          // an intrinsic-width Wrap produces.
-          final int columns = constraints.maxWidth >= 620 ? 4 : 2;
+          final int columns = constraints.maxWidth >= 650 ? 5 : (constraints.maxWidth >= 450 ? 3 : 2);
           final double chipWidth =
               (constraints.maxWidth - spacing * (columns - 1)) / columns;
 
-          return Wrap(
-            spacing: spacing,
-            runSpacing: spacing,
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SizedBox(
-                width: chipWidth,
-                child: _buildHeaderChip(
-                  AppLocalizations.of(context).products,
-                  NumberFormatter.quantity(totalProducts),
-                  Colors.blue.shade600,
-                ),
+              Wrap(
+                spacing: spacing,
+                runSpacing: spacing,
+                children: [
+                  SizedBox(
+                    width: chipWidth,
+                    child: _buildHeaderChip(
+                      AppLocalizations.of(context).products,
+                      NumberFormatter.quantity(totalProducts),
+                      Colors.blue.shade600,
+                      isSelected: _selectedStatus == null,
+                      onTap: () => _onFilterStatus(null),
+                    ),
+                  ),
+                  SizedBox(
+                    width: chipWidth,
+                    child: _buildHeaderChip(
+                      "In Stock",
+                      NumberFormatter.quantity(inStockCount),
+                      Colors.green.shade600,
+                      isSelected: _selectedStatus == 'IN_STOCK',
+                      onTap: () => _onFilterStatus('IN_STOCK'),
+                    ),
+                  ),
+                  SizedBox(
+                    width: chipWidth,
+                    child: _buildHeaderChip(
+                      "Low Stock",
+                      NumberFormatter.quantity(lowStockCount),
+                      Colors.orange.shade600,
+                      isSelected: _selectedStatus == 'LOW_STOCK',
+                      onTap: () => _onFilterStatus('LOW_STOCK'),
+                    ),
+                  ),
+                  SizedBox(
+                    width: chipWidth,
+                    child: _buildHeaderChip(
+                      "Out of Stock",
+                      NumberFormatter.quantity(outOfStockCount),
+                      Colors.red.shade600,
+                      isSelected: _selectedStatus == 'OUT_OF_STOCK',
+                      onTap: () => _onFilterStatus('OUT_OF_STOCK'),
+                    ),
+                  ),
+                  SizedBox(
+                    width: chipWidth,
+                    child: _buildHeaderChip(
+                      "Value",
+                      NumberFormatter.compactMoney(totalStockValue),
+                      Colors.teal.shade600,
+                      exactValue: NumberFormatter.money(totalStockValue),
+                      isSelected: false,
+                      onTap: null,
+                    ),
+                  ),
+                ],
               ),
-              SizedBox(
-                width: chipWidth,
-                child: _buildHeaderChip(
-                  "Low Stock",
-                  NumberFormatter.quantity(lowStockCount),
-                  Colors.orange.shade600,
+              if (_selectedStatus != null) ...[
+                const SizedBox(height: 8),
+                Row(
+                  children: [
+                    Text(
+                      'Filtered by: ',
+                      style: AppText.BodyText().copyWith(fontSize: 12, color: Colors.grey.shade600),
+                    ),
+                    Chip(
+                      label: Text(
+                        _selectedStatus!.replaceAll('_', ' '),
+                        style: const TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: Colors.white),
+                      ),
+                      backgroundColor: color.primaryColor,
+                      deleteIcon: const Icon(Icons.close, size: 14, color: Colors.white),
+                      onDeleted: () => _onFilterStatus(null),
+                      materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                      padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 0),
+                    ),
+                  ],
                 ),
-              ),
-              SizedBox(
-                width: chipWidth,
-                child: _buildHeaderChip(
-                  "Out of Stock",
-                  NumberFormatter.quantity(outOfStockCount),
-                  Colors.red.shade600,
-                ),
-              ),
-              SizedBox(
-                width: chipWidth,
-                child: _buildHeaderChip(
-                  "Value",
-                  NumberFormatter.compactMoney(totalStockValue),
-                  Colors.green.shade600,
-                  exactValue: NumberFormatter.money(totalStockValue),
-                ),
-              ),
+              ],
             ],
           );
         },
@@ -411,59 +464,78 @@ class _ProductOverviewScreenState extends State<ProductOverviewScreen> {
     String value,
     Color statusColor, {
     String? exactValue,
+    bool isSelected = false,
+    VoidCallback? onTap,
   }) {
-    // Label above value, not "Label: value" on one line. The inline form was
-    // the header's overflow source: with a fixed chip width, "Out of Stock: 12"
-    // has no room to ellipsise without losing the number, which is the part
-    // that matters.
-    final chip = Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-      decoration: BoxDecoration(
-        color: Colors.white,
+    final chip = Material(
+      color: Colors.transparent,
+      child: InkWell(
+        onTap: onTap,
         borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: _kCardBorder),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Row(
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 200),
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+          decoration: BoxDecoration(
+            color: isSelected ? statusColor.withOpacity(0.12) : Colors.white,
+            borderRadius: BorderRadius.circular(10),
+            border: Border.all(
+              color: isSelected ? statusColor : _kCardBorder,
+              width: isSelected ? 1.8 : 1.0,
+            ),
+            boxShadow: isSelected
+                ? [
+                    BoxShadow(
+                      color: statusColor.withOpacity(0.15),
+                      blurRadius: 6,
+                      offset: const Offset(0, 2),
+                    ),
+                  ]
+                : null,
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
             children: [
-              Container(
-                width: 8,
-                height: 8,
-                decoration:
-                    BoxDecoration(color: statusColor, shape: BoxShape.circle),
+              Row(
+                children: [
+                  Container(
+                    width: 8,
+                    height: 8,
+                    decoration:
+                        BoxDecoration(color: statusColor, shape: BoxShape.circle),
+                  ),
+                  const SizedBox(width: 6),
+                  Expanded(
+                    child: Text(
+                      label,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppText.BodyText().copyWith(
+                        color: isSelected ? statusColor : Colors.grey.shade600,
+                        fontWeight: isSelected ? FontWeight.w700 : FontWeight.w400,
+                        fontSize: 11.5,
+                      ),
+                    ),
+                  ),
+                ],
               ),
-              const SizedBox(width: 6),
-              Expanded(
+              const SizedBox(height: 4),
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: Alignment.centerLeft,
                 child: Text(
-                  label,
+                  value,
                   maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
                   style: AppText.BodyText().copyWith(
-                    color: Colors.grey.shade600,
-                    fontSize: 11.5,
+                    fontWeight: FontWeight.w700,
+                    fontSize: 15,
+                    color: isSelected ? statusColor : color.textPrimaryColor,
                   ),
                 ),
               ),
             ],
           ),
-          const SizedBox(height: 4),
-          FittedBox(
-            fit: BoxFit.scaleDown,
-            alignment: Alignment.centerLeft,
-            child: Text(
-              value,
-              maxLines: 1,
-              style: AppText.BodyText().copyWith(
-                fontWeight: FontWeight.w700,
-                fontSize: 15,
-                color: color.textPrimaryColor,
-              ),
-            ),
-          ),
-        ],
+        ),
       ),
     );
 

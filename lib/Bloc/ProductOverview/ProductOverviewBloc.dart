@@ -22,6 +22,7 @@ class ProductOverviewBloc extends Bloc<ProductOverviewEvent, ProductOverviewStat
       final report = await stockReportRepository.getStockReport(
         page: event.page ?? 0,
         size: event.size ?? 50,
+        status: event.status,
         sort: 'name,asc',
       );
 
