@@ -46,7 +46,9 @@ class _TrashScreenState extends State<TrashScreen> {
   static const _entityTypes = [
     ('product', 'Products'),
     ('sale', 'Sales'),
+    ('sale-return', 'Sale Returns'),
     ('purchase', 'Purchases'),
+    ('purchase-return', 'Purchase Returns'),
     ('user', 'Users'),
     ('warehouse', 'Warehouses'),
     ('outlet', 'Outlets'),
@@ -150,18 +152,27 @@ class _TrashScreenState extends State<TrashScreen> {
       body: Column(
         children: [
           // entity-type selector
-          SizedBox(
-            height: 44,
+          Container(
+            height: 52,
+            padding: const EdgeInsets.symmetric(vertical: 6),
             child: ListView(
               scrollDirection: Axis.horizontal,
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+              padding: const EdgeInsets.symmetric(horizontal: 12),
               children: _entityTypes.map((t) {
                 final selected = t.$1 == _selected;
                 return Padding(
-                  padding: const EdgeInsets.only(right: 6),
+                  padding: const EdgeInsets.only(right: 8),
                   child: ChoiceChip(
-                    label: Text(t.$2),
+                    label: Text(
+                      t.$2,
+                      style: TextStyle(
+                        color: selected ? Colors.white : Colors.black87,
+                        fontWeight: selected ? FontWeight.bold : FontWeight.normal,
+                      ),
+                    ),
                     selected: selected,
+                    selectedColor: Theme.of(context).primaryColor,
+                    backgroundColor: Colors.grey.shade200,
                     onSelected: (_) {
                       setState(() => _selected = t.$1);
                       _load(reset: true);
@@ -171,6 +182,7 @@ class _TrashScreenState extends State<TrashScreen> {
               }).toList(),
             ),
           ),
+          const SizedBox(height: 8),
           // list
           Expanded(
             child: _items.isEmpty && !_loading
@@ -179,15 +191,22 @@ class _TrashScreenState extends State<TrashScreen> {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         Icon(Icons.delete_sweep_outlined,
-                            size: 64, color: Colors.grey.shade300),
-                        const SizedBox(height: 8),
-                        Text(AppLocalizations.of(context).noDeletedRecords,
-                            style: TextStyle(color: Colors.grey.shade500)),
+                            size: 64, color: Colors.grey.shade400),
+                        const SizedBox(height: 12),
+                        Text(
+                          AppLocalizations.of(context).noDeletedRecords,
+                          style: TextStyle(
+                            color: Colors.grey.shade600,
+                            fontSize: 16,
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ),
                       ],
                     ),
                   )
                 : ListView.builder(
                     controller: _scroll,
+                    padding: const EdgeInsets.only(bottom: 24),
                     itemCount: _items.length + (_hasMore ? 1 : 0),
                     itemBuilder: (ctx, i) {
                       if (i == _items.length) {
@@ -198,19 +217,54 @@ class _TrashScreenState extends State<TrashScreen> {
                       }
                       final item = _items[i];
                       return Card(
+                        elevation: 1.5,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(10),
+                        ),
                         margin: const EdgeInsets.symmetric(
-                            horizontal: 12, vertical: 4),
+                            horizontal: 14, vertical: 5),
                         child: ListTile(
-                          leading: const Icon(Icons.restore_from_trash_outlined),
-                          title: Text(item.displayName),
-                          subtitle: Text(
-                            'Deleted by ${item.deletedByName ?? "unknown"}'
-                            '${item.deletedDate != null ? " on ${item.deletedDate}" : ""}',
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
+                          contentPadding: const EdgeInsets.symmetric(
+                              horizontal: 16, vertical: 6),
+                          leading: CircleAvatar(
+                            backgroundColor: Colors.red.shade50,
+                            child: Icon(
+                              Icons.restore_from_trash_rounded,
+                              color: Colors.red.shade700,
+                              size: 22,
+                            ),
                           ),
-                          trailing: TextButton.icon(
-                            icon: const Icon(Icons.restore),
+                          title: Text(
+                            item.displayName,
+                            style: const TextStyle(
+                              fontWeight: FontWeight.bold,
+                              fontSize: 15,
+                            ),
+                          ),
+                          subtitle: Padding(
+                            padding: const EdgeInsets.only(top: 4),
+                            child: Text(
+                              'Deleted by ${item.deletedByName ?? "Admin"}'
+                              '${item.deletedDate != null ? " • ${item.deletedDate}" : ""}',
+                              style: TextStyle(
+                                color: Colors.grey.shade600,
+                                fontSize: 13,
+                              ),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+                          trailing: ElevatedButton.icon(
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: Theme.of(context).primaryColor,
+                              foregroundColor: Colors.white,
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 12, vertical: 8),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(6),
+                              ),
+                            ),
+                            icon: const Icon(Icons.restore_rounded, size: 18),
                             label: Text(AppLocalizations.of(context).restore),
                             onPressed: () => _restore(item),
                           ),

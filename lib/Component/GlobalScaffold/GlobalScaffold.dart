@@ -376,7 +376,7 @@ class GlobalScaffold extends StatelessWidget{
       endDrawer: Drawer(
         backgroundColor: color.backgroundColor,
         child: ListView(
-          padding: EdgeInsets.zero,
+          padding: const EdgeInsets.only(bottom: 100),
           children: drawerItems,
         ),
       ),
