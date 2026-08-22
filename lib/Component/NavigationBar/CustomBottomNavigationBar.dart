@@ -5,6 +5,7 @@ import 'package:deep_manage_app/View/Notifications/NotificationsScreen.dart';
 import 'package:deep_manage_app/View/Profile/ProfileScreen.dart';
 import 'package:deep_manage_app/View/PurchaseScreen.dart';
 import 'package:deep_manage_app/View/ProductOverview/ProductOverviewScreen.dart';
+import 'package:deep_manage_app/View/POS/PosScreen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../Bloc/Navigation/NavigationBloc.dart';
@@ -20,6 +21,7 @@ class CustomBottomNavigationBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final List<Widget> _pages = [
       const HomeScreen(),
+      const PosScreen(),
       const ProductOverviewScreen(),
       const NotificationsScreen(),
       const ProfileScreen()
@@ -46,6 +48,10 @@ class CustomBottomNavigationBar extends StatelessWidget {
                     NavigationRailDestination(
                       icon: Icon(Icons.home),
                       label: Text(AppLocalizations.of(context).home),
+                    ),
+                    const NavigationRailDestination(
+                      icon: Icon(Icons.point_of_sale_rounded),
+                      label: Text('POS'),
                     ),
                     NavigationRailDestination(
                       icon: Icon(Icons.shopping_bag_rounded),
