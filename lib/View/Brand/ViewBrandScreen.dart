@@ -19,10 +19,19 @@ class ViewBrandScreen extends StatefulWidget {
 }
 
 class _ViewBrandScreenState extends State<ViewBrandScreen> {
+  final TextEditingController _searchController = TextEditingController();
+  String _searchQuery = '';
+
   @override
   void initState() {
     super.initState();
     context.read<BrandBloc>().add(LoadBrand());
+  }
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
   }
 
   @override
@@ -36,69 +45,49 @@ class _ViewBrandScreenState extends State<ViewBrandScreen> {
               child: CustomCircularIndicator(),
             );
           } else if (state is BrandLoaded) {
-            final List<BrandModel> brands = state.brands;
+            final List<BrandModel> allBrands = state.brands;
+            final brands = _searchQuery.isEmpty
+                ? allBrands
+                : allBrands.where((b) =>
+                    b.name.toLowerCase().contains(_searchQuery.toLowerCase()) ||
+                    b.code.toLowerCase().contains(_searchQuery.toLowerCase())).toList();
 
-            if (brands.isEmpty) {
-              return _buildEmptyState();
-            }
-
-            return RefreshIndicator(
-              onRefresh: () async {
-                context.read<BrandBloc>().add(LoadBrand());
-              },
-              child: ResponsiveLayout.isMobile(context)
-                  ? ListView.builder(
-                      padding: const EdgeInsets.all(16),
-                      itemCount: brands.length,
-                      itemBuilder: (context, index) {
-                        final brand = brands[index];
-
-                        return ViewCard(
-                          title: brand.name,
-                          subtitle: "Code: ${brand.code}",
-                          icon: Icons.branding_watermark_outlined,
-                          dateText: "${brand.created_date}",
-                          onTap: () async {
-                            await Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (_) => BrandDetailScreen(brandId: brand.id),
-                              ),
-                            );
+            return Column(
+              children: [
+                _buildSearchBar(),
+                Expanded(
+                  child: brands.isEmpty
+                      ? _buildEmptyState()
+                      : RefreshIndicator(
+                          onRefresh: () async {
                             context.read<BrandBloc>().add(LoadBrand());
                           },
-                        );
-                      },
-                    )
-                  : GridView.builder(
-                      padding: const EdgeInsets.all(16),
-                      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                        crossAxisCount: ResponsiveLayout.isDesktop(context) ? 3 : 2,
-                        childAspectRatio: 2.5,
-                        crossAxisSpacing: 16,
-                        mainAxisSpacing: 16,
-                      ),
-                      itemCount: brands.length,
-                      itemBuilder: (context, index) {
-                        final brand = brands[index];
-
-                        return ViewCard(
-                          title: brand.name,
-                          subtitle: "Code: ${brand.code}",
-                          icon: Icons.branding_watermark_outlined,
-                          dateText: "${brand.created_date}",
-                          onTap: () async {
-                            await Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (_) => BrandDetailScreen(brandId: brand.id),
-                              ),
-                            );
-                            context.read<BrandBloc>().add(LoadBrand());
-                          },
-                        );
-                      },
-                    ),
+                          child: ResponsiveLayout.isMobile(context)
+                              ? ListView.builder(
+                                  padding: const EdgeInsets.all(16),
+                                  itemCount: brands.length,
+                                  itemBuilder: (context, index) {
+                                    final brand = brands[index];
+                                    return _buildBrandCard(brand);
+                                  },
+                                )
+                              : GridView.builder(
+                                  padding: const EdgeInsets.all(16),
+                                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                                    crossAxisCount: ResponsiveLayout.isDesktop(context) ? 3 : 2,
+                                    childAspectRatio: 2.5,
+                                    crossAxisSpacing: 16,
+                                    mainAxisSpacing: 16,
+                                  ),
+                                  itemCount: brands.length,
+                                  itemBuilder: (context, index) {
+                                    final brand = brands[index];
+                                    return _buildBrandCard(brand);
+                                  },
+                                ),
+                        ),
+                ),
+              ],
             );
           } else if (state is BrandError) {
             return Center(
@@ -139,6 +128,59 @@ class _ViewBrandScreenState extends State<ViewBrandScreen> {
           );
         },
       ),
+    );
+  }
+
+  Widget _buildSearchBar() {
+    return Container(
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
+      color: Colors.white,
+      child: TextField(
+        controller: _searchController,
+        onChanged: (val) => setState(() => _searchQuery = val.trim()),
+        decoration: InputDecoration(
+          hintText: 'Search by brand name or code',
+          prefixIcon: const Icon(Icons.search),
+          suffixIcon: _searchController.text.isNotEmpty
+              ? IconButton(
+                  icon: const Icon(Icons.clear),
+                  onPressed: () {
+                    _searchController.clear();
+                    setState(() => _searchQuery = '');
+                  },
+                )
+              : null,
+          filled: true,
+          fillColor: Colors.grey.shade100,
+          contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(12),
+            borderSide: BorderSide(color: Colors.grey.shade300),
+          ),
+          enabledBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(12),
+            borderSide: BorderSide(color: Colors.grey.shade300),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildBrandCard(BrandModel brand) {
+    return ViewCard(
+      title: brand.name,
+      subtitle: "Code: ${brand.code}",
+      icon: Icons.branding_watermark_outlined,
+      dateText: "${brand.created_date}",
+      onTap: () async {
+        await Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (_) => BrandDetailScreen(brandId: brand.id),
+          ),
+        );
+        context.read<BrandBloc>().add(LoadBrand());
+      },
     );
   }
 

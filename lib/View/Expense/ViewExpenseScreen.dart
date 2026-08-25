@@ -24,10 +24,19 @@ class ViewExpenseScreen extends StatefulWidget {
 }
 
 class _ViewExpenseScreenState extends State<ViewExpenseScreen> {
+  final TextEditingController _searchController = TextEditingController();
+  String _searchQuery = '';
+
   @override
   void initState() {
     super.initState();
     context.read<ExpenseBloc>().add(LoadExpense());
+  }
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
   }
 
   @override
@@ -41,83 +50,93 @@ class _ViewExpenseScreenState extends State<ViewExpenseScreen> {
               child: CustomCircularIndicator(),
             );
           } else if (expenseState is ExpenseLoaded) {
-            final List<ExpenseModel> expenses = expenseState.expenses;
+            final List<ExpenseModel> allExpenses = expenseState.expenses;
+            final expenses = _searchQuery.isEmpty
+                ? allExpenses
+                : allExpenses.where((e) =>
+                    e.name.toLowerCase().contains(_searchQuery.toLowerCase()) ||
+                    (e.categoryName != null && e.categoryName!.toLowerCase().contains(_searchQuery.toLowerCase()))).toList();
 
-            if (expenses.isEmpty) {
-              return _buildEmptyState();
-            }
-
-            return RefreshIndicator(
-              onRefresh: () async {
-                context.read<ExpenseBloc>().add(LoadExpense());
-              },
-              child: ResponsiveLayout.isMobile(context)
-                  ? ListView.builder(
-                      padding: const EdgeInsets.all(16),
-                      itemCount: expenses.length,
-                      itemBuilder: (context, index) {
-                        final expense = expenses[index];
-
-                        // Get user name from the user object
-                        final userName = expense.user != null
-                            ? "${expense.user!.firstName} ${expense.user!.lastName}"
-                            : 'Unassigned';
-
-                        return ViewCard(
-                          title: expense.name,
-                          subtitle: "${expense.categoryName ?? 'No Category'}\n"
-                              "By: ${expense.userName}\n"  // Use the getter instead
-                              "৳${expense.amount}",
-                          icon: Icons.money_off_outlined,
-                          dateText: expense.created_date ?? '',
-                          onTap: () async {
-                            await Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (_) => ExpenseDetailScreen(expenseId: expense.id),
-                              ),
-                            );
+            return Column(
+              children: [
+                _buildSearchBar(),
+                Expanded(
+                  child: expenses.isEmpty
+                      ? _buildEmptyState()
+                      : RefreshIndicator(
+                          onRefresh: () async {
                             context.read<ExpenseBloc>().add(LoadExpense());
                           },
-                        );
-                      },
-                    )
-                  : GridView.builder(
-                      padding: const EdgeInsets.all(16),
-                      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                        crossAxisCount: ResponsiveLayout.isDesktop(context) ? 3 : 2,
-                        childAspectRatio: 2.2,
-                        crossAxisSpacing: 16,
-                        mainAxisSpacing: 16,
-                      ),
-                      itemCount: expenses.length,
-                      itemBuilder: (context, index) {
-                        final expense = expenses[index];
+                          child: ResponsiveLayout.isMobile(context)
+                              ? ListView.builder(
+                                  padding: const EdgeInsets.all(16),
+                                  itemCount: expenses.length,
+                                  itemBuilder: (context, index) {
+                                    final expense = expenses[index];
 
-                        // Get user name from the user object
-                        final userName = expense.user != null
-                            ? "${expense.user!.firstName} ${expense.user!.lastName}"
-                            : 'Unassigned';
+                                    // Get user name from the user object
+                                    final userName = expense.user != null
+                                        ? "${expense.user!.firstName} ${expense.user!.lastName}"
+                                        : 'Unassigned';
 
-                        return ViewCard(
-                          title: expense.name,
-                          subtitle: "${expense.categoryName ?? 'No Category'}\n"
-                              "By: ${expense.userName}\n"  // Use the getter instead
-                              "৳${expense.amount}",
-                          icon: Icons.money_off_outlined,
-                          dateText: expense.created_date ?? '',
-                          onTap: () async {
-                            await Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (_) => ExpenseDetailScreen(expenseId: expense.id),
-                              ),
-                            );
-                            context.read<ExpenseBloc>().add(LoadExpense());
-                          },
-                        );
-                      },
-                    ),
+                                    return ViewCard(
+                                      title: expense.name,
+                                      subtitle: "${expense.categoryName ?? 'No Category'}\n"
+                                          "By: ${expense.userName}\n"  // Use the getter instead
+                                          "৳${expense.amount}",
+                                      icon: Icons.money_off_outlined,
+                                      dateText: expense.created_date ?? '',
+                                      onTap: () async {
+                                        await Navigator.push(
+                                          context,
+                                          MaterialPageRoute(
+                                            builder: (_) => ExpenseDetailScreen(expenseId: expense.id),
+                                          ),
+                                        );
+                                        context.read<ExpenseBloc>().add(LoadExpense());
+                                      },
+                                    );
+                                  },
+                                )
+                              : GridView.builder(
+                                  padding: const EdgeInsets.all(16),
+                                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                                    crossAxisCount: ResponsiveLayout.isDesktop(context) ? 3 : 2,
+                                    childAspectRatio: 2.2,
+                                    crossAxisSpacing: 16,
+                                    mainAxisSpacing: 16,
+                                  ),
+                                  itemCount: expenses.length,
+                                  itemBuilder: (context, index) {
+                                    final expense = expenses[index];
+
+                                    // Get user name from the user object
+                                    final userName = expense.user != null
+                                        ? "${expense.user!.firstName} ${expense.user!.lastName}"
+                                        : 'Unassigned';
+
+                                    return ViewCard(
+                                      title: expense.name,
+                                      subtitle: "${expense.categoryName ?? 'No Category'}\n"
+                                          "By: ${expense.userName}\n"  // Use the getter instead
+                                          "৳${expense.amount}",
+                                      icon: Icons.money_off_outlined,
+                                      dateText: expense.created_date ?? '',
+                                      onTap: () async {
+                                        await Navigator.push(
+                                          context,
+                                          MaterialPageRoute(
+                                            builder: (_) => ExpenseDetailScreen(expenseId: expense.id),
+                                          ),
+                                        );
+                                        context.read<ExpenseBloc>().add(LoadExpense());
+                                      },
+                                    );
+                                  },
+                                ),
+                        ),
+                ),
+              ],
             );
           } else if (expenseState is ExpenseError) {
             return Center(
@@ -157,6 +176,41 @@ class _ViewExpenseScreenState extends State<ViewExpenseScreen> {
             child: Text(AppLocalizations.of(context).noExpensesAvailable),
           );
         },
+      ),
+    );
+  }
+
+  Widget _buildSearchBar() {
+    return Container(
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
+      color: Colors.white,
+      child: TextField(
+        controller: _searchController,
+        onChanged: (val) => setState(() => _searchQuery = val.trim()),
+        decoration: InputDecoration(
+          hintText: 'Search by expense name or category',
+          prefixIcon: const Icon(Icons.search),
+          suffixIcon: _searchController.text.isNotEmpty
+              ? IconButton(
+                  icon: const Icon(Icons.clear),
+                  onPressed: () {
+                    _searchController.clear();
+                    setState(() => _searchQuery = '');
+                  },
+                )
+              : null,
+          filled: true,
+          fillColor: Colors.grey.shade100,
+          contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(12),
+            borderSide: BorderSide(color: Colors.grey.shade300),
+          ),
+          enabledBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(12),
+            borderSide: BorderSide(color: Colors.grey.shade300),
+          ),
+        ),
       ),
     );
   }

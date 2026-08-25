@@ -25,12 +25,20 @@ class ViewSaleScreen extends StatefulWidget {
 class _ViewSaleScreenState extends State<ViewSaleScreen> {
   bool _showDeleted = false;
   bool _exporting = false;
+  final TextEditingController _searchController = TextEditingController();
+  String _searchQuery = '';
 
   @override
   void initState() {
     super.initState();
     context.read<SaleBloc>().add(LoadSales(showDeleted: _showDeleted));
-    context.read<UserBloc>().add(LoadUser(),);
+    context.read<UserBloc>().add(LoadUser());
+  }
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
   }
 
   Future<void> _exportCsv() async {
@@ -38,11 +46,7 @@ class _ViewSaleScreenState extends State<ViewSaleScreen> {
     setState(() => _exporting = true);
     try {
       final bytes = await context.read<SaleBloc>().saleRepository.exportSalesCsv();
-      await FileExportService.saveAndShare(
-        bytes: bytes,
-        fileName: 'sales.csv',
-        mimeType: 'text/csv',
-      );
+      await FileExportService.saveAndShare(bytes: bytes, fileName: 'sales.csv', mimeType: 'text/csv');
       if (mounted) SuccessSnackBar.show(context, message: AppLocalizations.of(context).salesExported);
     } catch (e) {
       if (mounted) WarningSnackBar.show(context, message: "Export failed: $e");
@@ -59,11 +63,7 @@ class _ViewSaleScreenState extends State<ViewSaleScreen> {
         IconButton(
           tooltip: AppLocalizations.of(context).exportCsv,
           icon: _exporting
-              ? const SizedBox(
-                  width: 18,
-                  height: 18,
-                  child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
-                )
+              ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
               : const Icon(Icons.download_outlined),
           onPressed: _exporting ? null : _exportCsv,
         ),
@@ -71,105 +71,92 @@ class _ViewSaleScreenState extends State<ViewSaleScreen> {
       body: BlocBuilder<SaleBloc, SaleState>(
         builder: (context, state) {
           if (state is SaleLoading) {
-            return const Center(
-              child: CustomCircularIndicator(),
-            );
+            return const Center(child: CustomCircularIndicator());
           } else if (state is SaleLoaded) {
-            final sales = state.sales;
-
-            if (sales.isEmpty) {
-              return _buildEmptyState(_showDeleted);
-            }
+            final allSales = state.sales;
+            final sales = _searchQuery.isEmpty
+                ? allSales
+                : allSales.where((s) =>
+                    s.reference.toLowerCase().contains(_searchQuery.toLowerCase()) ||
+                    (s.soldByName ?? '').toLowerCase().contains(_searchQuery.toLowerCase())).toList();
 
             return Column(
               children: [
+                _buildSearchBar(),
                 if (_showDeleted)
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                     color: Colors.orange.shade50,
-                    child: Row(
-                      children: [
-                        Icon(Icons.info, size: 16, color: Colors.orange),
-                        const SizedBox(width: 8),
-                        Expanded(
-                          child: Text(AppLocalizations.of(context).showingDeletedSales,
-                            style: TextStyle(
-                              color: Colors.orange.shade800,
-                              fontSize: 12,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
+                    child: Row(children: [
+                      Icon(Icons.info, size: 16, color: Colors.orange),
+                      const SizedBox(width: 8),
+                      Expanded(child: Text(AppLocalizations.of(context).showingDeletedSales,
+                        style: TextStyle(color: Colors.orange.shade800, fontSize: 12))),
+                    ]),
                   ),
                 Expanded(
-                  child: RefreshIndicator(
-                    onRefresh: () async {
-                      context.read<SaleBloc>().add(LoadSales(showDeleted: _showDeleted));
-                    },
-                    child: ResponsiveLayout.isMobile(context)
-                        ? ListView.builder(
-                            padding: const EdgeInsets.all(16),
-                            itemCount: sales.length,
-                            itemBuilder: (context, index) {
-                              return _buildSaleCard(sales[index]);
-                            },
-                          )
-                        : GridView.builder(
-                            padding: const EdgeInsets.all(16),
-                            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                              crossAxisCount: ResponsiveLayout.isDesktop(context) ? 3 : 2,
-                              childAspectRatio: ResponsiveLayout.isDesktop(context) ? 3 : 2.5,
-                              crossAxisSpacing: 16,
-                              mainAxisSpacing: 16,
-                            ),
-                            itemCount: sales.length,
-                            itemBuilder: (context, index) {
-                              return _buildSaleCard(sales[index]);
-                            },
-                          ),
-                  ),
+                  child: sales.isEmpty
+                      ? _buildEmptyState(_showDeleted)
+                      : RefreshIndicator(
+                          onRefresh: () async => context.read<SaleBloc>().add(LoadSales(showDeleted: _showDeleted)),
+                          child: ResponsiveLayout.isMobile(context)
+                              ? ListView.builder(
+                                  padding: const EdgeInsets.all(16),
+                                  itemCount: sales.length,
+                                  itemBuilder: (context, index) => _buildSaleCard(sales[index]),
+                                )
+                              : GridView.builder(
+                                  padding: const EdgeInsets.all(16),
+                                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                                    crossAxisCount: ResponsiveLayout.isDesktop(context) ? 3 : 2,
+                                    childAspectRatio: ResponsiveLayout.isDesktop(context) ? 3 : 2.5,
+                                    crossAxisSpacing: 16, mainAxisSpacing: 16,
+                                  ),
+                                  itemCount: sales.length,
+                                  itemBuilder: (context, index) => _buildSaleCard(sales[index]),
+                                ),
+                        ),
                 ),
               ],
             );
           } else if (state is SaleError) {
-            return Center(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Icon(
-                    Icons.error_outline,
-                    size: 64,
-                    color: Colors.red.shade300,
-                  ),
-                  const SizedBox(height: 16),
-                  Text(AppLocalizations.of(context).errorLoadingSales,
-                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    state.message,
-                    textAlign: TextAlign.center,
-                    style: TextStyle(color: Colors.grey[600]),
-                  ),
-                  const SizedBox(height: 24),
-                  ElevatedButton(
-                    onPressed: () {
-                      context.read<SaleBloc>().add(LoadSales(showDeleted: _showDeleted));
-                    },
-                    child: Text(AppLocalizations.of(context).retry),
-                  ),
-                ],
-              ),
-            );
+            return Center(child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+              Icon(Icons.error_outline, size: 64, color: Colors.red.shade300),
+              const SizedBox(height: 16),
+              Text(AppLocalizations.of(context).errorLoadingSales,
+                style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600)),
+              const SizedBox(height: 8),
+              Text(state.message, textAlign: TextAlign.center, style: TextStyle(color: Colors.grey[600])),
+              const SizedBox(height: 24),
+              ElevatedButton(
+                onPressed: () => context.read<SaleBloc>().add(LoadSales(showDeleted: _showDeleted)),
+                child: Text(AppLocalizations.of(context).retry)),
+            ]));
           }
-
-          return Center(
-            child: Text(AppLocalizations.of(context).noSalesAvailable),
-          );
+          return Center(child: Text(AppLocalizations.of(context).noSalesAvailable));
         },
+      ),
+    );
+  }
+
+  Widget _buildSearchBar() {
+    return Container(
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
+      color: Colors.white,
+      child: TextField(
+        controller: _searchController,
+        onChanged: (val) => setState(() => _searchQuery = val.trim()),
+        decoration: InputDecoration(
+          hintText: 'Search by reference or sold by',
+          prefixIcon: const Icon(Icons.search),
+          suffixIcon: _searchController.text.isNotEmpty
+              ? IconButton(icon: const Icon(Icons.clear), onPressed: () { _searchController.clear(); setState(() => _searchQuery = ''); })
+              : null,
+          filled: true, fillColor: Colors.grey.shade100,
+          contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+          border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide(color: Colors.grey.shade300)),
+          enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide(color: Colors.grey.shade300)),
+        ),
       ),
     );
   }
@@ -177,62 +164,28 @@ class _ViewSaleScreenState extends State<ViewSaleScreen> {
   Widget _buildSaleCard(sale) {
     return ViewCard(
       title: sale.reference,
-      subtitle:
-      "Sold By: ${sale.soldByName}\n"
-          "Total: \$${(sale.totalAmount ?? 0).toStringAsFixed(2)}",
+      subtitle: "Sold By: ${sale.soldByName}\nTotal: ৳${(sale.totalAmount ?? 0).toStringAsFixed(2)}",
       icon: Icons.shopping_bag_outlined,
       dateText: sale.saleDate ?? sale.createdDate ?? '',
       onTap: () async {
-        await Navigator.push(
-          context,
-          MaterialPageRoute(
-            builder: (_) => SaleDetailScreen(
-              saleId: sale.id,
-            ),
-          ),
-        );
+        await Navigator.push(context, MaterialPageRoute(builder: (_) => SaleDetailScreen(saleId: sale.id)));
         context.read<SaleBloc>().add(LoadSales(showDeleted: _showDeleted));
       },
     );
   }
 
   Widget _buildEmptyState(bool showDeleted) {
-    return Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Container(
-              padding: const EdgeInsets.all(24),
-              decoration: BoxDecoration(
-                color: Theme.of(context).primaryColor.withOpacity(0.1),
-                shape: BoxShape.circle,
-              ),
-              child: Icon(
-                showDeleted ? Icons.delete_outline : Icons.shopping_bag_outlined,
-                size: 64,
-                color: showDeleted ? Colors.red : Theme.of(context).primaryColor,
-              ),
-            ),
-            const SizedBox(height: 24),
-            Text(
-              showDeleted ? "No Deleted Sales Found" : "No Sales Found",
-              style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-            const SizedBox(height: 12),
-            Text(
-              showDeleted
-                  ? "There are no deleted sales to show"
-                  : "Create your first sale to get started",
-              style: TextStyle(
-                color: Colors.grey[600],
-                fontSize: 16,
-              ),
-              textAlign: TextAlign.center,
-            ),
-          ],
-        )
-    );
+    return Center(child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+      Container(padding: const EdgeInsets.all(24),
+        decoration: BoxDecoration(color: Theme.of(context).primaryColor.withOpacity(0.1), shape: BoxShape.circle),
+        child: Icon(showDeleted ? Icons.delete_outline : Icons.shopping_bag_outlined, size: 64,
+          color: showDeleted ? Colors.red : Theme.of(context).primaryColor)),
+      const SizedBox(height: 24),
+      Text(showDeleted ? "No Deleted Sales Found" : "No Sales Found",
+        style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w600)),
+      const SizedBox(height: 12),
+      Text(showDeleted ? "There are no deleted sales to show" : "Create your first sale to get started",
+        style: TextStyle(color: Colors.grey[600], fontSize: 16), textAlign: TextAlign.center),
+    ]));
   }
 }

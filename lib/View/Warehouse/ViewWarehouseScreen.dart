@@ -19,11 +19,19 @@ class ViewWarehouseScreen extends StatefulWidget {
 
 class _ViewWarehouseScreenState extends State<ViewWarehouseScreen> {
   bool _showDeleted = false;
+  final TextEditingController _searchController = TextEditingController();
+  String _searchQuery = '';
 
   @override
   void initState() {
     super.initState();
     context.read<WarehouseBloc>().add(LoadWarehouse(showDeleted: _showDeleted));
+  }
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
   }
 
   @override
@@ -37,14 +45,17 @@ class _ViewWarehouseScreenState extends State<ViewWarehouseScreen> {
               child: CustomCircularIndicator(),
             );
           } else if (state is WarehouseLoaded) {
-            final warehouses = state.warehouses;
-
-            if (warehouses.isEmpty) {
-              return _buildEmptyState(_showDeleted);
-            }
+            final allWarehouses = state.warehouses;
+            final warehouses = _searchQuery.isEmpty
+                ? allWarehouses
+                : allWarehouses.where((w) =>
+                    w.name.toLowerCase().contains(_searchQuery.toLowerCase()) ||
+                    (w.city != null && w.city!.toLowerCase().contains(_searchQuery.toLowerCase())) ||
+                    (w.email != null && w.email!.toLowerCase().contains(_searchQuery.toLowerCase()))).toList();
 
             return Column(
               children: [
+                _buildSearchBar(),
                 if (_showDeleted)
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
@@ -65,7 +76,9 @@ class _ViewWarehouseScreenState extends State<ViewWarehouseScreen> {
                     ),
                   ),
                 Expanded(
-                  child: RefreshIndicator(
+                  child: warehouses.isEmpty
+                      ? _buildEmptyState(_showDeleted)
+                      : RefreshIndicator(
                     onRefresh: () async {
                       context.read<WarehouseBloc>().add(LoadWarehouse(showDeleted: _showDeleted));
                     },
@@ -170,6 +183,41 @@ class _ViewWarehouseScreenState extends State<ViewWarehouseScreen> {
             child: Text(AppLocalizations.of(context).noWarehousesAvailable),
           );
         },
+      ),
+    );
+  }
+
+  Widget _buildSearchBar() {
+    return Container(
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
+      color: Colors.white,
+      child: TextField(
+        controller: _searchController,
+        onChanged: (val) => setState(() => _searchQuery = val.trim()),
+        decoration: InputDecoration(
+          hintText: 'Search by warehouse name, city or email',
+          prefixIcon: const Icon(Icons.search),
+          suffixIcon: _searchController.text.isNotEmpty
+              ? IconButton(
+                  icon: const Icon(Icons.clear),
+                  onPressed: () {
+                    _searchController.clear();
+                    setState(() => _searchQuery = '');
+                  },
+                )
+              : null,
+          filled: true,
+          fillColor: Colors.grey.shade100,
+          contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(12),
+            borderSide: BorderSide(color: Colors.grey.shade300),
+          ),
+          enabledBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(12),
+            borderSide: BorderSide(color: Colors.grey.shade300),
+          ),
+        ),
       ),
     );
   }

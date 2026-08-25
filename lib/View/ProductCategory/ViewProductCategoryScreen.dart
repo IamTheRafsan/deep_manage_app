@@ -20,11 +20,19 @@ class ViewProductCategoryScreen extends StatefulWidget {
 
 class _ViewProductCategoryScreenState extends State<ViewProductCategoryScreen> {
   bool _showDeleted = false;
+  final TextEditingController _searchController = TextEditingController();
+  String _searchQuery = '';
 
   @override
   void initState() {
     super.initState();
     context.read<ProductCategoryBloc>().add(LoadProductCategory(showDeleted: _showDeleted));
+  }
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
   }
 
   @override
@@ -38,14 +46,16 @@ class _ViewProductCategoryScreenState extends State<ViewProductCategoryScreen> {
               child: CustomCircularIndicator(),
             );
           } else if (state is ProductCategoryLoaded) {
-            final categories = state.productCategories;
-
-            if (categories.isEmpty) {
-              return _buildEmptyState(_showDeleted);
-            }
+            final allCategories = state.productCategories;
+            final categories = _searchQuery.isEmpty
+                ? allCategories
+                : allCategories.where((c) =>
+                    c.name.toLowerCase().contains(_searchQuery.toLowerCase()) ||
+                    c.code.toLowerCase().contains(_searchQuery.toLowerCase())).toList();
 
             return Column(
               children: [
+                _buildSearchBar(),
                 if (_showDeleted)
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
@@ -66,36 +76,36 @@ class _ViewProductCategoryScreenState extends State<ViewProductCategoryScreen> {
                     ),
                   ),
                 Expanded(
-                  child: RefreshIndicator(
-                    onRefresh: () async {
-                      context.read<ProductCategoryBloc>().add(LoadProductCategory(showDeleted: _showDeleted));
-                    },
-                    child: ResponsiveLayout.isMobile(context)
-                        ? ListView.builder(
-                            padding: const EdgeInsets.all(16),
-                            itemCount: categories.length,
-                            itemBuilder: (context, index) {
-                              final category = categories[index];
-
-                              return _buildCategoryCard(category);
-                            },
-                          )
-                        : GridView.builder(
-                            padding: const EdgeInsets.all(16),
-                            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                              crossAxisCount: ResponsiveLayout.isDesktop(context) ? 3 : 2,
-                              childAspectRatio: 2.5,
-                              crossAxisSpacing: 16,
-                              mainAxisSpacing: 16,
-                            ),
-                            itemCount: categories.length,
-                            itemBuilder: (context, index) {
-                              final category = categories[index];
-
-                              return _buildCategoryCard(category);
-                            },
-                          ),
-                  ),
+                  child: categories.isEmpty
+                      ? _buildEmptyState(_showDeleted)
+                      : RefreshIndicator(
+                          onRefresh: () async {
+                            context.read<ProductCategoryBloc>().add(LoadProductCategory(showDeleted: _showDeleted));
+                          },
+                          child: ResponsiveLayout.isMobile(context)
+                              ? ListView.builder(
+                                  padding: const EdgeInsets.all(16),
+                                  itemCount: categories.length,
+                                  itemBuilder: (context, index) {
+                                    final category = categories[index];
+                                    return _buildCategoryCard(category);
+                                  },
+                                )
+                              : GridView.builder(
+                                  padding: const EdgeInsets.all(16),
+                                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                                    crossAxisCount: ResponsiveLayout.isDesktop(context) ? 3 : 2,
+                                    childAspectRatio: 2.5,
+                                    crossAxisSpacing: 16,
+                                    mainAxisSpacing: 16,
+                                  ),
+                                  itemCount: categories.length,
+                                  itemBuilder: (context, index) {
+                                    final category = categories[index];
+                                    return _buildCategoryCard(category);
+                                  },
+                                ),
+                        ),
                 ),
               ],
             );
@@ -137,6 +147,41 @@ class _ViewProductCategoryScreenState extends State<ViewProductCategoryScreen> {
             child: Text(AppLocalizations.of(context).noCategoriesAvailable),
           );
         },
+      ),
+    );
+  }
+
+  Widget _buildSearchBar() {
+    return Container(
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
+      color: Colors.white,
+      child: TextField(
+        controller: _searchController,
+        onChanged: (val) => setState(() => _searchQuery = val.trim()),
+        decoration: InputDecoration(
+          hintText: 'Search by category name or code',
+          prefixIcon: const Icon(Icons.search),
+          suffixIcon: _searchController.text.isNotEmpty
+              ? IconButton(
+                  icon: const Icon(Icons.clear),
+                  onPressed: () {
+                    _searchController.clear();
+                    setState(() => _searchQuery = '');
+                  },
+                )
+              : null,
+          filled: true,
+          fillColor: Colors.grey.shade100,
+          contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(12),
+            borderSide: BorderSide(color: Colors.grey.shade300),
+          ),
+          enabledBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(12),
+            borderSide: BorderSide(color: Colors.grey.shade300),
+          ),
+        ),
       ),
     );
   }

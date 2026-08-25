@@ -20,10 +20,19 @@ class ViewStockTransferScreen extends StatefulWidget {
 }
 
 class _ViewStockTransferScreenState extends State<ViewStockTransferScreen> {
+  final TextEditingController _searchController = TextEditingController();
+  String _searchQuery = '';
+
   @override
   void initState() {
     super.initState();
     context.read<StockTransferBloc>().add(LoadStockTransfers());
+  }
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
   }
 
   @override
@@ -34,13 +43,8 @@ class _ViewStockTransferScreenState extends State<ViewStockTransferScreen> {
         IconButton(
           icon: const Icon(Icons.add),
           onPressed: () async {
-            await Navigator.push(
-              context,
-              MaterialPageRoute(builder: (_) => const AddStockTransferScreen()),
-            );
-            if (mounted) {
-              context.read<StockTransferBloc>().add(LoadStockTransfers());
-            }
+            await Navigator.push(context, MaterialPageRoute(builder: (_) => const AddStockTransferScreen()));
+            if (mounted) context.read<StockTransferBloc>().add(LoadStockTransfers());
           },
         ),
       ],
@@ -49,39 +53,68 @@ class _ViewStockTransferScreenState extends State<ViewStockTransferScreen> {
           if (state is StockTransferLoading) {
             return const Center(child: CustomCircularIndicator());
           } else if (state is StockTransferLoaded) {
-            final List<StockTransferModel> transfers = state.stockTransfers;
+            final List<StockTransferModel> allTransfers = state.stockTransfers;
+            final transfers = _searchQuery.isEmpty
+                ? allTransfers
+                : allTransfers.where((t) =>
+                    (t.reference ?? '').toLowerCase().contains(_searchQuery.toLowerCase()) ||
+                    (t.fromWarehouseName ?? '').toLowerCase().contains(_searchQuery.toLowerCase()) ||
+                    (t.toOutletName ?? '').toLowerCase().contains(_searchQuery.toLowerCase())).toList();
 
-            if (transfers.isEmpty) {
-              return _buildEmptyState();
-            }
-
-            return RefreshIndicator(
-              onRefresh: () async {
-                context.read<StockTransferBloc>().add(LoadStockTransfers());
-              },
-              child: ResponsiveLayout.isMobile(context)
-                  ? ListView.builder(
-                      padding: const EdgeInsets.all(16),
-                      itemCount: transfers.length,
-                      itemBuilder: (context, index) => _buildCard(transfers[index]),
-                    )
-                  : GridView.builder(
-                      padding: const EdgeInsets.all(16),
-                      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                        crossAxisCount: ResponsiveLayout.isDesktop(context) ? 3 : 2,
-                        childAspectRatio: 2.4,
-                        crossAxisSpacing: 16,
-                        mainAxisSpacing: 16,
-                      ),
-                      itemCount: transfers.length,
-                      itemBuilder: (context, index) => _buildCard(transfers[index]),
-                    ),
+            return Column(
+              children: [
+                _buildSearchBar(),
+                Expanded(
+                  child: transfers.isEmpty
+                      ? _buildEmptyState()
+                      : RefreshIndicator(
+                          onRefresh: () async => context.read<StockTransferBloc>().add(LoadStockTransfers()),
+                          child: ResponsiveLayout.isMobile(context)
+                              ? ListView.builder(
+                                  padding: const EdgeInsets.all(16),
+                                  itemCount: transfers.length,
+                                  itemBuilder: (context, index) => _buildCard(transfers[index]),
+                                )
+                              : GridView.builder(
+                                  padding: const EdgeInsets.all(16),
+                                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                                    crossAxisCount: ResponsiveLayout.isDesktop(context) ? 3 : 2,
+                                    childAspectRatio: 2.4, crossAxisSpacing: 16, mainAxisSpacing: 16,
+                                  ),
+                                  itemCount: transfers.length,
+                                  itemBuilder: (context, index) => _buildCard(transfers[index]),
+                                ),
+                        ),
+                ),
+              ],
             );
           } else if (state is StockTransferError) {
             return _buildErrorState(state.message);
           }
           return Center(child: Text(AppLocalizations.of(context).noStockTransfersAvailable));
         },
+      ),
+    );
+  }
+
+  Widget _buildSearchBar() {
+    return Container(
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
+      color: Colors.white,
+      child: TextField(
+        controller: _searchController,
+        onChanged: (val) => setState(() => _searchQuery = val.trim()),
+        decoration: InputDecoration(
+          hintText: 'Search by reference, warehouse or outlet',
+          prefixIcon: const Icon(Icons.search),
+          suffixIcon: _searchController.text.isNotEmpty
+              ? IconButton(icon: const Icon(Icons.clear), onPressed: () { _searchController.clear(); setState(() => _searchQuery = ''); })
+              : null,
+          filled: true, fillColor: Colors.grey.shade100,
+          contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+          border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide(color: Colors.grey.shade300)),
+          enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide(color: Colors.grey.shade300)),
+        ),
       ),
     );
   }
@@ -93,65 +126,40 @@ class _ViewStockTransferScreenState extends State<ViewStockTransferScreen> {
       icon: Icons.local_shipping_outlined,
       dateText: transfer.transferDate ?? '',
       onTap: () async {
-        await Navigator.push(
-          context,
-          MaterialPageRoute(
-            builder: (_) => StockTransferDetailScreen(stockTransferId: transfer.id),
-          ),
-        );
-        if (mounted) {
-          context.read<StockTransferBloc>().add(LoadStockTransfers());
-        }
+        await Navigator.push(context, MaterialPageRoute(
+          builder: (_) => StockTransferDetailScreen(stockTransferId: transfer.id),
+        ));
+        if (mounted) context.read<StockTransferBloc>().add(LoadStockTransfers());
       },
     );
   }
 
   Widget _buildErrorState(String message) {
-    return Center(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(Icons.error_outline, size: 64, color: Colors.red.shade300),
-          const SizedBox(height: 16),
-          Text(AppLocalizations.of(context).errorLoadingStockTransfers,
-            style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
-          ),
-          const SizedBox(height: 8),
-          Text(message, textAlign: TextAlign.center, style: TextStyle(color: Colors.grey[600])),
-          const SizedBox(height: 24),
-          ElevatedButton(
-            onPressed: () => context.read<StockTransferBloc>().add(LoadStockTransfers()),
-            child: Text(AppLocalizations.of(context).retry),
-          ),
-        ],
-      ),
-    );
+    return Center(child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+      Icon(Icons.error_outline, size: 64, color: Colors.red.shade300),
+      const SizedBox(height: 16),
+      Text(AppLocalizations.of(context).errorLoadingStockTransfers,
+        style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600)),
+      const SizedBox(height: 8),
+      Text(message, textAlign: TextAlign.center, style: TextStyle(color: Colors.grey[600])),
+      const SizedBox(height: 24),
+      ElevatedButton(
+        onPressed: () => context.read<StockTransferBloc>().add(LoadStockTransfers()),
+        child: Text(AppLocalizations.of(context).retry)),
+    ]));
   }
 
   Widget _buildEmptyState() {
-    return Center(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Container(
-            padding: const EdgeInsets.all(24),
-            decoration: BoxDecoration(
-              color: Theme.of(context).primaryColor.withOpacity(0.1),
-              shape: BoxShape.circle,
-            ),
-            child: Icon(Icons.local_shipping_outlined, size: 64, color: Theme.of(context).primaryColor),
-          ),
-          const SizedBox(height: 24),
-          Text(AppLocalizations.of(context).noStockTransfers,
-            style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w600),
-          ),
-          const SizedBox(height: 12),
-          Text(AppLocalizations.of(context).stockTransfersWillAppearHere,
-            style: TextStyle(color: Colors.grey[600], fontSize: 16),
-            textAlign: TextAlign.center,
-          ),
-        ],
-      ),
-    );
+    return Center(child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+      Container(padding: const EdgeInsets.all(24),
+        decoration: BoxDecoration(color: Theme.of(context).primaryColor.withOpacity(0.1), shape: BoxShape.circle),
+        child: Icon(Icons.local_shipping_outlined, size: 64, color: Theme.of(context).primaryColor)),
+      const SizedBox(height: 24),
+      Text(AppLocalizations.of(context).noStockTransfers,
+        style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w600)),
+      const SizedBox(height: 12),
+      Text(AppLocalizations.of(context).stockTransfersWillAppearHere,
+        style: TextStyle(color: Colors.grey[600], fontSize: 16), textAlign: TextAlign.center),
+    ]));
   }
 }

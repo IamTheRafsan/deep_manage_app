@@ -20,11 +20,19 @@ class ViewOutletScreen extends StatefulWidget {
 
 class _ViewOutletScreenState extends State<ViewOutletScreen> {
   bool _showDeleted = false;
+  final TextEditingController _searchController = TextEditingController();
+  String _searchQuery = '';
 
   @override
   void initState() {
     super.initState();
     context.read<OutletBloc>().add(LoadOutlet(showDeleted: _showDeleted));
+  }
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
   }
 
   @override
@@ -38,14 +46,17 @@ class _ViewOutletScreenState extends State<ViewOutletScreen> {
               child: CustomCircularIndicator(),
             );
           } else if (state is OutletLoaded) {
-            final outlets = state.outlets;
-
-            if (outlets.isEmpty) {
-              return _buildEmptyState(_showDeleted);
-            }
+            final allOutlets = state.outlets;
+            final outlets = _searchQuery.isEmpty
+                ? allOutlets
+                : allOutlets.where((o) =>
+                    o.name.toLowerCase().contains(_searchQuery.toLowerCase()) ||
+                    (o.city != null && o.city!.toLowerCase().contains(_searchQuery.toLowerCase())) ||
+                    (o.email != null && o.email!.toLowerCase().contains(_searchQuery.toLowerCase()))).toList();
 
             return Column(
               children: [
+                _buildSearchBar(),
                 if (_showDeleted)
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
@@ -66,7 +77,9 @@ class _ViewOutletScreenState extends State<ViewOutletScreen> {
                     ),
                   ),
                 Expanded(
-                  child: RefreshIndicator(
+                  child: outlets.isEmpty
+                      ? _buildEmptyState(_showDeleted)
+                      : RefreshIndicator(
                     onRefresh: () async {
                       context.read<OutletBloc>().add(LoadOutlet(showDeleted: _showDeleted));
                     },
@@ -165,6 +178,41 @@ class _ViewOutletScreenState extends State<ViewOutletScreen> {
             child: Text(AppLocalizations.of(context).noOutletsAvailable),
           );
         },
+      ),
+    );
+  }
+
+  Widget _buildSearchBar() {
+    return Container(
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
+      color: Colors.white,
+      child: TextField(
+        controller: _searchController,
+        onChanged: (val) => setState(() => _searchQuery = val.trim()),
+        decoration: InputDecoration(
+          hintText: 'Search by outlet name, city or email',
+          prefixIcon: const Icon(Icons.search),
+          suffixIcon: _searchController.text.isNotEmpty
+              ? IconButton(
+                  icon: const Icon(Icons.clear),
+                  onPressed: () {
+                    _searchController.clear();
+                    setState(() => _searchQuery = '');
+                  },
+                )
+              : null,
+          filled: true,
+          fillColor: Colors.grey.shade100,
+          contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(12),
+            borderSide: BorderSide(color: Colors.grey.shade300),
+          ),
+          enabledBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(12),
+            borderSide: BorderSide(color: Colors.grey.shade300),
+          ),
+        ),
       ),
     );
   }

@@ -16,15 +16,23 @@ class ViewStockAdjustmentScreen extends StatefulWidget {
   const ViewStockAdjustmentScreen({super.key});
 
   @override
-  State<ViewStockAdjustmentScreen> createState() =>
-      _ViewStockAdjustmentScreenState();
+  State<ViewStockAdjustmentScreen> createState() => _ViewStockAdjustmentScreenState();
 }
 
 class _ViewStockAdjustmentScreenState extends State<ViewStockAdjustmentScreen> {
+  final TextEditingController _searchController = TextEditingController();
+  String _searchQuery = '';
+
   @override
   void initState() {
     super.initState();
     context.read<StockAdjustmentBloc>().add(LoadStockAdjustments());
+  }
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
   }
 
   @override
@@ -35,13 +43,8 @@ class _ViewStockAdjustmentScreenState extends State<ViewStockAdjustmentScreen> {
         IconButton(
           icon: const Icon(Icons.add),
           onPressed: () async {
-            await Navigator.push(
-              context,
-              MaterialPageRoute(builder: (_) => const AddStockAdjustmentScreen()),
-            );
-            if (mounted) {
-              context.read<StockAdjustmentBloc>().add(LoadStockAdjustments());
-            }
+            await Navigator.push(context, MaterialPageRoute(builder: (_) => const AddStockAdjustmentScreen()));
+            if (mounted) context.read<StockAdjustmentBloc>().add(LoadStockAdjustments());
           },
         ),
       ],
@@ -50,43 +53,67 @@ class _ViewStockAdjustmentScreenState extends State<ViewStockAdjustmentScreen> {
           if (state is StockAdjustmentLoading) {
             return const Center(child: CustomCircularIndicator());
           } else if (state is StockAdjustmentLoaded) {
-            final List<StockAdjustmentModel> adjustments = state.stockAdjustments;
+            final List<StockAdjustmentModel> allAdjustments = state.stockAdjustments;
+            final adjustments = _searchQuery.isEmpty
+                ? allAdjustments
+                : allAdjustments.where((a) =>
+                    a.reference.toLowerCase().contains(_searchQuery.toLowerCase()) ||
+                    (a.warehouseName ?? '').toLowerCase().contains(_searchQuery.toLowerCase())).toList();
 
-            if (adjustments.isEmpty) {
-              return _buildEmptyState();
-            }
-
-            return RefreshIndicator(
-              onRefresh: () async {
-                context.read<StockAdjustmentBloc>().add(LoadStockAdjustments());
-              },
-              child: ResponsiveLayout.isMobile(context)
-                  ? ListView.builder(
-                      padding: const EdgeInsets.all(16),
-                      itemCount: adjustments.length,
-                      itemBuilder: (context, index) =>
-                          _buildCard(adjustments[index]),
-                    )
-                  : GridView.builder(
-                      padding: const EdgeInsets.all(16),
-                      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                        crossAxisCount:
-                            ResponsiveLayout.isDesktop(context) ? 3 : 2,
-                        childAspectRatio: 2.4,
-                        crossAxisSpacing: 16,
-                        mainAxisSpacing: 16,
-                      ),
-                      itemCount: adjustments.length,
-                      itemBuilder: (context, index) =>
-                          _buildCard(adjustments[index]),
-                    ),
+            return Column(
+              children: [
+                _buildSearchBar(),
+                Expanded(
+                  child: adjustments.isEmpty
+                      ? _buildEmptyState()
+                      : RefreshIndicator(
+                          onRefresh: () async => context.read<StockAdjustmentBloc>().add(LoadStockAdjustments()),
+                          child: ResponsiveLayout.isMobile(context)
+                              ? ListView.builder(
+                                  padding: const EdgeInsets.all(16),
+                                  itemCount: adjustments.length,
+                                  itemBuilder: (context, index) => _buildCard(adjustments[index]),
+                                )
+                              : GridView.builder(
+                                  padding: const EdgeInsets.all(16),
+                                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                                    crossAxisCount: ResponsiveLayout.isDesktop(context) ? 3 : 2,
+                                    childAspectRatio: 2.4, crossAxisSpacing: 16, mainAxisSpacing: 16,
+                                  ),
+                                  itemCount: adjustments.length,
+                                  itemBuilder: (context, index) => _buildCard(adjustments[index]),
+                                ),
+                        ),
+                ),
+              ],
             );
           } else if (state is StockAdjustmentError) {
             return _buildErrorState(state.message);
           }
-
           return Center(child: Text(AppLocalizations.of(context).noStockAdjustmentsAvailable));
         },
+      ),
+    );
+  }
+
+  Widget _buildSearchBar() {
+    return Container(
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
+      color: Colors.white,
+      child: TextField(
+        controller: _searchController,
+        onChanged: (val) => setState(() => _searchQuery = val.trim()),
+        decoration: InputDecoration(
+          hintText: 'Search by reference or warehouse',
+          prefixIcon: const Icon(Icons.search),
+          suffixIcon: _searchController.text.isNotEmpty
+              ? IconButton(icon: const Icon(Icons.clear), onPressed: () { _searchController.clear(); setState(() => _searchQuery = ''); })
+              : null,
+          filled: true, fillColor: Colors.grey.shade100,
+          contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+          border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide(color: Colors.grey.shade300)),
+          enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide(color: Colors.grey.shade300)),
+        ),
       ),
     );
   }
@@ -95,8 +122,7 @@ class _ViewStockAdjustmentScreenState extends State<ViewStockAdjustmentScreen> {
     final parts = <String>[
       "Type: ${adjustment.adjustmentType}",
       "Items: ${adjustment.stockItems.length}",
-      if ((adjustment.warehouseName ?? '').isNotEmpty)
-        "Warehouse: ${adjustment.warehouseName}",
+      if ((adjustment.warehouseName ?? '').isNotEmpty) "Warehouse: ${adjustment.warehouseName}",
     ];
     return ViewCard(
       title: adjustment.reference,
@@ -104,76 +130,40 @@ class _ViewStockAdjustmentScreenState extends State<ViewStockAdjustmentScreen> {
       icon: Icons.tune_outlined,
       dateText: adjustment.adjustedByName ?? '',
       onTap: () async {
-        await Navigator.push(
-          context,
-          MaterialPageRoute(
-            builder: (_) =>
-                StockAdjustmentDetailScreen(stockAdjustmentId: adjustment.id),
-          ),
-        );
-        if (mounted) {
-          context.read<StockAdjustmentBloc>().add(LoadStockAdjustments());
-        }
+        await Navigator.push(context, MaterialPageRoute(
+          builder: (_) => StockAdjustmentDetailScreen(stockAdjustmentId: adjustment.id),
+        ));
+        if (mounted) context.read<StockAdjustmentBloc>().add(LoadStockAdjustments());
       },
     );
   }
 
   Widget _buildErrorState(String message) {
-    return Center(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(Icons.error_outline, size: 64, color: Colors.red.shade300),
-          const SizedBox(height: 16),
-          Text(AppLocalizations.of(context).errorLoadingStockAdjustments,
-            style: Theme.of(context)
-                .textTheme
-                .titleMedium
-                ?.copyWith(fontWeight: FontWeight.w600),
-          ),
-          const SizedBox(height: 8),
-          Text(message,
-              textAlign: TextAlign.center,
-              style: TextStyle(color: Colors.grey[600])),
-          const SizedBox(height: 24),
-          ElevatedButton(
-            onPressed: () =>
-                context.read<StockAdjustmentBloc>().add(LoadStockAdjustments()),
-            child: Text(AppLocalizations.of(context).retry),
-          ),
-        ],
-      ),
-    );
+    return Center(child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+      Icon(Icons.error_outline, size: 64, color: Colors.red.shade300),
+      const SizedBox(height: 16),
+      Text(AppLocalizations.of(context).errorLoadingStockAdjustments,
+        style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600)),
+      const SizedBox(height: 8),
+      Text(message, textAlign: TextAlign.center, style: TextStyle(color: Colors.grey[600])),
+      const SizedBox(height: 24),
+      ElevatedButton(
+        onPressed: () => context.read<StockAdjustmentBloc>().add(LoadStockAdjustments()),
+        child: Text(AppLocalizations.of(context).retry)),
+    ]));
   }
 
   Widget _buildEmptyState() {
-    return Center(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Container(
-            padding: const EdgeInsets.all(24),
-            decoration: BoxDecoration(
-              color: Theme.of(context).primaryColor.withOpacity(0.1),
-              shape: BoxShape.circle,
-            ),
-            child: Icon(Icons.tune_outlined,
-                size: 64, color: Theme.of(context).primaryColor),
-          ),
-          const SizedBox(height: 24),
-          Text(AppLocalizations.of(context).noStockAdjustments,
-            style: Theme.of(context)
-                .textTheme
-                .titleLarge
-                ?.copyWith(fontWeight: FontWeight.w600),
-          ),
-          const SizedBox(height: 12),
-          Text(AppLocalizations.of(context).stockAdjustmentsWillAppearHere,
-            style: TextStyle(color: Colors.grey[600], fontSize: 16),
-            textAlign: TextAlign.center,
-          ),
-        ],
-      ),
-    );
+    return Center(child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+      Container(padding: const EdgeInsets.all(24),
+        decoration: BoxDecoration(color: Theme.of(context).primaryColor.withOpacity(0.1), shape: BoxShape.circle),
+        child: Icon(Icons.tune_outlined, size: 64, color: Theme.of(context).primaryColor)),
+      const SizedBox(height: 24),
+      Text(AppLocalizations.of(context).noStockAdjustments,
+        style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w600)),
+      const SizedBox(height: 12),
+      Text(AppLocalizations.of(context).stockAdjustmentsWillAppearHere,
+        style: TextStyle(color: Colors.grey[600], fontSize: 16), textAlign: TextAlign.center),
+    ]));
   }
 }

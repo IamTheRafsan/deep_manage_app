@@ -19,10 +19,19 @@ class ViewExpenseCategoryScreen extends StatefulWidget {
 }
 
 class _ViewExpenseCategoryScreenState extends State<ViewExpenseCategoryScreen> {
+  final TextEditingController _searchController = TextEditingController();
+  String _searchQuery = '';
+
   @override
   void initState() {
     super.initState();
     context.read<ExpenseCategoryBloc>().add(LoadExpenseCategory());
+  }
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
   }
 
   @override
@@ -36,39 +45,47 @@ class _ViewExpenseCategoryScreenState extends State<ViewExpenseCategoryScreen> {
               child: CustomCircularIndicator(),
             );
           } else if (state is ExpenseCategoryLoaded) {
-            final List<ExpenseCategoryModel> categories = state.expenseCategories;
+            final List<ExpenseCategoryModel> allCategories = state.expenseCategories;
+            final categories = _searchQuery.isEmpty
+                ? allCategories
+                : allCategories.where((c) => c.name.toLowerCase().contains(_searchQuery.toLowerCase())).toList();
 
-            if (categories.isEmpty) {
-              return _buildEmptyState();
-            }
+            return Column(
+              children: [
+                _buildSearchBar(),
+                Expanded(
+                  child: categories.isEmpty
+                      ? _buildEmptyState()
+                      : RefreshIndicator(
+                          onRefresh: () async {
+                            context.read<ExpenseCategoryBloc>().add(LoadExpenseCategory());
+                          },
+                          child: ListView.builder(
+                            padding: const EdgeInsets.all(16),
+                            itemCount: categories.length,
+                            itemBuilder: (context, index) {
+                              final category = categories[index];
 
-            return RefreshIndicator(
-              onRefresh: () async {
-                context.read<ExpenseCategoryBloc>().add(LoadExpenseCategory());
-              },
-              child: ListView.builder(
-                padding: const EdgeInsets.all(16),
-                itemCount: categories.length,
-                itemBuilder: (context, index) {
-                  final category = categories[index];
-
-                  return ViewCard(
-                    title: category.name,
-                    subtitle: "Created: ${category.created_date}",
-                    icon: Icons.category_outlined,
-                    dateText: "${category.created_date}",
-                    onTap: () async {
-                      await Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => ExpenseCategoryDetailScreen(expenseCategoryId: category.id),
+                              return ViewCard(
+                                title: category.name,
+                                subtitle: "Created: ${category.created_date}",
+                                icon: Icons.category_outlined,
+                                dateText: "${category.created_date}",
+                                onTap: () async {
+                                  await Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (_) => ExpenseCategoryDetailScreen(expenseCategoryId: category.id),
+                                    ),
+                                  );
+                                  context.read<ExpenseCategoryBloc>().add(LoadExpenseCategory());
+                                },
+                              );
+                            },
+                          ),
                         ),
-                      );
-                      context.read<ExpenseCategoryBloc>().add(LoadExpenseCategory());
-                    },
-                  );
-                },
-              ),
+                ),
+              ],
             );
           } else if (state is ExpenseCategoryError) {
             return Center(
@@ -108,6 +125,41 @@ class _ViewExpenseCategoryScreenState extends State<ViewExpenseCategoryScreen> {
             child: Text(AppLocalizations.of(context).noCategoriesAvailable),
           );
         },
+      ),
+    );
+  }
+
+  Widget _buildSearchBar() {
+    return Container(
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
+      color: Colors.white,
+      child: TextField(
+        controller: _searchController,
+        onChanged: (val) => setState(() => _searchQuery = val.trim()),
+        decoration: InputDecoration(
+          hintText: 'Search by category name',
+          prefixIcon: const Icon(Icons.search),
+          suffixIcon: _searchController.text.isNotEmpty
+              ? IconButton(
+                  icon: const Icon(Icons.clear),
+                  onPressed: () {
+                    _searchController.clear();
+                    setState(() => _searchQuery = '');
+                  },
+                )
+              : null,
+          filled: true,
+          fillColor: Colors.grey.shade100,
+          contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(12),
+            borderSide: BorderSide(color: Colors.grey.shade300),
+          ),
+          enabledBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(12),
+            borderSide: BorderSide(color: Colors.grey.shade300),
+          ),
+        ),
       ),
     );
   }

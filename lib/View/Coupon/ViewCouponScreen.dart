@@ -19,10 +19,19 @@ class ViewCouponScreen extends StatefulWidget {
 }
 
 class _ViewCouponScreenState extends State<ViewCouponScreen> {
+  final TextEditingController _searchController = TextEditingController();
+  String _searchQuery = '';
+
   @override
   void initState() {
     super.initState();
     context.read<CouponBloc>().add(LoadCoupons());
+  }
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
   }
 
   @override
@@ -34,40 +43,65 @@ class _ViewCouponScreenState extends State<ViewCouponScreen> {
           if (state is CouponLoading) {
             return const Center(child: CustomCircularIndicator());
           } else if (state is CouponLoaded) {
-            final List<CouponModel> coupons = state.coupons;
+            final List<CouponModel> allCoupons = state.coupons;
+            final coupons = _searchQuery.isEmpty
+                ? allCoupons
+                : allCoupons.where((c) => c.code.toLowerCase().contains(_searchQuery.toLowerCase())).toList();
 
-            if (coupons.isEmpty) {
-              return _buildEmptyState();
-            }
-
-            return RefreshIndicator(
-              onRefresh: () async {
-                context.read<CouponBloc>().add(LoadCoupons());
-              },
-              child: ResponsiveLayout.isMobile(context)
-                  ? ListView.builder(
-                      padding: const EdgeInsets.all(16),
-                      itemCount: coupons.length,
-                      itemBuilder: (context, index) => _buildCard(coupons[index]),
-                    )
-                  : GridView.builder(
-                      padding: const EdgeInsets.all(16),
-                      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                        crossAxisCount: ResponsiveLayout.isDesktop(context) ? 3 : 2,
-                        childAspectRatio: 2.4,
-                        crossAxisSpacing: 16,
-                        mainAxisSpacing: 16,
-                      ),
-                      itemCount: coupons.length,
-                      itemBuilder: (context, index) => _buildCard(coupons[index]),
-                    ),
+            return Column(
+              children: [
+                _buildSearchBar(),
+                Expanded(
+                  child: coupons.isEmpty
+                      ? _buildEmptyState()
+                      : RefreshIndicator(
+                          onRefresh: () async => context.read<CouponBloc>().add(LoadCoupons()),
+                          child: ResponsiveLayout.isMobile(context)
+                              ? ListView.builder(
+                                  padding: const EdgeInsets.all(16),
+                                  itemCount: coupons.length,
+                                  itemBuilder: (context, index) => _buildCard(coupons[index]),
+                                )
+                              : GridView.builder(
+                                  padding: const EdgeInsets.all(16),
+                                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                                    crossAxisCount: ResponsiveLayout.isDesktop(context) ? 3 : 2,
+                                    childAspectRatio: 2.4, crossAxisSpacing: 16, mainAxisSpacing: 16,
+                                  ),
+                                  itemCount: coupons.length,
+                                  itemBuilder: (context, index) => _buildCard(coupons[index]),
+                                ),
+                        ),
+                ),
+              ],
             );
           } else if (state is CouponError) {
             return _buildErrorState(state.message);
           }
-
           return Center(child: Text(AppLocalizations.of(context).noCouponsAvailable));
         },
+      ),
+    );
+  }
+
+  Widget _buildSearchBar() {
+    return Container(
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
+      color: Colors.white,
+      child: TextField(
+        controller: _searchController,
+        onChanged: (val) => setState(() => _searchQuery = val.trim()),
+        decoration: InputDecoration(
+          hintText: 'Search by coupon code',
+          prefixIcon: const Icon(Icons.search),
+          suffixIcon: _searchController.text.isNotEmpty
+              ? IconButton(icon: const Icon(Icons.clear), onPressed: () { _searchController.clear(); setState(() => _searchQuery = ''); })
+              : null,
+          filled: true, fillColor: Colors.grey.shade100,
+          contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+          border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide(color: Colors.grey.shade300)),
+          enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide(color: Colors.grey.shade300)),
+        ),
       ),
     );
   }
@@ -89,63 +123,37 @@ class _ViewCouponScreenState extends State<ViewCouponScreen> {
   }
 
   Widget _buildErrorState(String message) {
-    return Center(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(Icons.error_outline, size: 64, color: Colors.red.shade300),
-          const SizedBox(height: 16),
-          Text(AppLocalizations.of(context).errorLoadingCoupons,
-            style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
-          ),
-          const SizedBox(height: 8),
-          Text(message, textAlign: TextAlign.center, style: TextStyle(color: Colors.grey[600])),
-          const SizedBox(height: 24),
-          ElevatedButton(
-            onPressed: () => context.read<CouponBloc>().add(LoadCoupons()),
-            child: Text(AppLocalizations.of(context).retry),
-          ),
-        ],
-      ),
-    );
+    return Center(child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+      Icon(Icons.error_outline, size: 64, color: Colors.red.shade300),
+      const SizedBox(height: 16),
+      Text(AppLocalizations.of(context).errorLoadingCoupons,
+        style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600)),
+      const SizedBox(height: 8),
+      Text(message, textAlign: TextAlign.center, style: TextStyle(color: Colors.grey[600])),
+      const SizedBox(height: 24),
+      ElevatedButton(onPressed: () => context.read<CouponBloc>().add(LoadCoupons()), child: Text(AppLocalizations.of(context).retry)),
+    ]));
   }
 
   Widget _buildEmptyState() {
-    return Center(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Container(
-            padding: const EdgeInsets.all(24),
-            decoration: BoxDecoration(
-              color: Theme.of(context).primaryColor.withOpacity(0.1),
-              shape: BoxShape.circle,
-            ),
-            child: Icon(Icons.local_offer_outlined, size: 64, color: Theme.of(context).primaryColor),
-          ),
-          const SizedBox(height: 24),
-          Text(AppLocalizations.of(context).noCouponsFound,
-            style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w600),
-          ),
-          const SizedBox(height: 12),
-          Text(AppLocalizations.of(context).createYourFirstCouponToGetStarted,
-            style: TextStyle(color: Colors.grey[600], fontSize: 16),
-            textAlign: TextAlign.center,
-          ),
-          const SizedBox(height: 24),
-          ElevatedButton.icon(
-            onPressed: () async {
-              await Navigator.push(
-                context,
-                MaterialPageRoute(builder: (_) => const AddCouponScreen()),
-              );
-              if (mounted) context.read<CouponBloc>().add(LoadCoupons());
-            },
-            icon: const Icon(Icons.add),
-            label: Text(AppLocalizations.of(context).addCoupon),
-          ),
-        ],
-      ),
-    );
+    return Center(child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+      Container(padding: const EdgeInsets.all(24),
+        decoration: BoxDecoration(color: Theme.of(context).primaryColor.withOpacity(0.1), shape: BoxShape.circle),
+        child: Icon(Icons.local_offer_outlined, size: 64, color: Theme.of(context).primaryColor)),
+      const SizedBox(height: 24),
+      Text(AppLocalizations.of(context).noCouponsFound,
+        style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w600)),
+      const SizedBox(height: 12),
+      Text(AppLocalizations.of(context).createYourFirstCouponToGetStarted,
+        style: TextStyle(color: Colors.grey[600], fontSize: 16), textAlign: TextAlign.center),
+      const SizedBox(height: 24),
+      ElevatedButton.icon(
+        onPressed: () async {
+          await Navigator.push(context, MaterialPageRoute(builder: (_) => const AddCouponScreen()));
+          if (mounted) context.read<CouponBloc>().add(LoadCoupons());
+        },
+        icon: const Icon(Icons.add),
+        label: Text(AppLocalizations.of(context).addCoupon)),
+    ]));
   }
 }

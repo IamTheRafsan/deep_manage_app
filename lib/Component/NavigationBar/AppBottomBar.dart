@@ -57,14 +57,14 @@ class AppBottomBar extends StatelessWidget {
                   label: AppLocalizations.of(context).home,
                 ),
                 BottomNavigationBarItem(
-                  icon: Icon(Icons.point_of_sale_rounded,
-                      size: state.currentTab == 1 ? 30 : 25),
-                  label: 'POS',
-                ),
-                BottomNavigationBarItem(
                   icon: Icon(Icons.shopping_bag_rounded,
                       size: state.currentTab == 2 ? 30 : 25),
                   label: AppLocalizations.of(context).overview,
+                ),
+                BottomNavigationBarItem(
+                  icon: Icon(Icons.point_of_sale_rounded,
+                      size: state.currentTab == 1 ? 30 : 25),
+                  label: 'POS',
                 ),
                 BottomNavigationBarItem(
                   icon: Icon(Icons.notifications_active,

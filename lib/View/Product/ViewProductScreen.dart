@@ -121,7 +121,7 @@ class _ViewProductScreenState extends State<ViewProductScreen> {
         // IconButton(
         //   icon: Icon(_showDeleted ? Icons.inventory_2_outlined : Icons.delete_outline),
         //   tooltip: _showDeleted ? 'Show Active Products' : 'Show Deleted Products',
-        //   onPressed: _toggleDeletedView,
+        //   onPressed: _t-oggleDeletedView,
         // )
       ],
       body: BlocConsumer<ProductBloc, ProductState>(

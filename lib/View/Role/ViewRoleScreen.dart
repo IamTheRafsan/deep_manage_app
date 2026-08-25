@@ -20,10 +20,19 @@ class ViewRoleScreen extends StatefulWidget {
 }
 
 class _ViewRoleScreenState extends State<ViewRoleScreen> {
+  final TextEditingController _searchController = TextEditingController();
+  String _searchQuery = '';
+
   @override
   void initState() {
     super.initState();
     context.read<RoleBloc>().add(LoadRoles());
+  }
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
   }
 
   @override
@@ -37,66 +46,73 @@ class _ViewRoleScreenState extends State<ViewRoleScreen> {
               child: CircularProgressIndicator(),
             );
           } else if (state is RoleLoaded) {
-            final List<RoleModel> roles = state.roles
+            final List<RoleModel> allRoles = state.roles
                 .where((role) => role.deleted != 1)
                 .toList()
                 ..sort((a, b) => b.role_id.compareTo(a.role_id));
 
-            if (roles.isEmpty) {
-              return _buildEmptyState();
-            }
+            final roles = _searchQuery.isEmpty
+                ? allRoles
+                : allRoles.where((r) => r.name.toLowerCase().contains(_searchQuery.toLowerCase())).toList();
 
-            return RefreshIndicator(
-              onRefresh: () async {
-                context.read<RoleBloc>().add(LoadRoles());
-              },
-              child: ResponsiveLayout.isMobile(context)
-                  ? ListView.builder(
-                      padding: const EdgeInsets.all(16),
-                      itemCount: roles.length,
-                      itemBuilder: (context, index) {
-                        final role = roles[index];
-                        return RoleCard(
-                          role: role,
-                          onTap: () async {
-                            await Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (_) => RoleDetailScreen(roleId: role.role_id),
-                              ),
-                            );
+            return Column(
+              children: [
+                _buildSearchBar(),
+                Expanded(
+                  child: roles.isEmpty
+                      ? _buildEmptyState()
+                      : RefreshIndicator(
+                          onRefresh: () async {
                             context.read<RoleBloc>().add(LoadRoles());
                           },
-                        );
-
-                      },
-                    )
-                  : GridView.builder(
-                      padding: const EdgeInsets.all(16),
-                      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                        crossAxisCount: ResponsiveLayout.isDesktop(context) ? 3 : 2,
-                        childAspectRatio: 2.5,
-                        crossAxisSpacing: 16,
-                        mainAxisSpacing: 16,
-                      ),
-                      itemCount: roles.length,
-                      itemBuilder: (context, index) {
-                        final role = roles[index];
-                        return RoleCard(
-                          role: role,
-                          onTap: () async {
-                            await Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (_) => RoleDetailScreen(roleId: role.role_id),
-                              ),
-                            );
-                            context.read<RoleBloc>().add(LoadRoles());
-                          },
-                        );
-
-                      },
-                    ),
+                          child: ResponsiveLayout.isMobile(context)
+                              ? ListView.builder(
+                                  padding: const EdgeInsets.all(16),
+                                  itemCount: roles.length,
+                                  itemBuilder: (context, index) {
+                                    final role = roles[index];
+                                    return RoleCard(
+                                      role: role,
+                                      onTap: () async {
+                                        await Navigator.push(
+                                          context,
+                                          MaterialPageRoute(
+                                            builder: (_) => RoleDetailScreen(roleId: role.role_id),
+                                          ),
+                                        );
+                                        context.read<RoleBloc>().add(LoadRoles());
+                                      },
+                                    );
+                                  },
+                                )
+                              : GridView.builder(
+                                  padding: const EdgeInsets.all(16),
+                                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                                    crossAxisCount: ResponsiveLayout.isDesktop(context) ? 3 : 2,
+                                    childAspectRatio: 2.5,
+                                    crossAxisSpacing: 16,
+                                    mainAxisSpacing: 16,
+                                  ),
+                                  itemCount: roles.length,
+                                  itemBuilder: (context, index) {
+                                    final role = roles[index];
+                                    return RoleCard(
+                                      role: role,
+                                      onTap: () async {
+                                        await Navigator.push(
+                                          context,
+                                          MaterialPageRoute(
+                                            builder: (_) => RoleDetailScreen(roleId: role.role_id),
+                                          ),
+                                        );
+                                        context.read<RoleBloc>().add(LoadRoles());
+                                      },
+                                    );
+                                  },
+                                ),
+                        ),
+                ),
+              ],
             );
           } else if (state is RoleError) {
             return Center(
@@ -136,6 +152,41 @@ class _ViewRoleScreenState extends State<ViewRoleScreen> {
             child: Text(AppLocalizations.of(context).noRolesAvailable),
           );
         },
+      ),
+    );
+  }
+
+  Widget _buildSearchBar() {
+    return Container(
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
+      color: Colors.white,
+      child: TextField(
+        controller: _searchController,
+        onChanged: (val) => setState(() => _searchQuery = val.trim()),
+        decoration: InputDecoration(
+          hintText: 'Search by role name',
+          prefixIcon: const Icon(Icons.search),
+          suffixIcon: _searchController.text.isNotEmpty
+              ? IconButton(
+                  icon: const Icon(Icons.clear),
+                  onPressed: () {
+                    _searchController.clear();
+                    setState(() => _searchQuery = '');
+                  },
+                )
+              : null,
+          filled: true,
+          fillColor: Colors.grey.shade100,
+          contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(12),
+            borderSide: BorderSide(color: Colors.grey.shade300),
+          ),
+          enabledBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(12),
+            borderSide: BorderSide(color: Colors.grey.shade300),
+          ),
+        ),
       ),
     );
   }

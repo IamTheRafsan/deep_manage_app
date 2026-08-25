@@ -19,11 +19,19 @@ class ViewDepositScreen extends StatefulWidget {
 
 class _ViewDepositScreenState extends State<ViewDepositScreen> {
   bool _showDeleted = false;
+  final TextEditingController _searchController = TextEditingController();
+  String _searchQuery = '';
 
   @override
   void initState() {
     super.initState();
     context.read<DepositBloc>().add(LoadDeposit(showDeleted: _showDeleted));
+  }
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
   }
 
   @override
@@ -37,14 +45,16 @@ class _ViewDepositScreenState extends State<ViewDepositScreen> {
               child: CustomCircularIndicator(),
             );
           } else if (state is DepositLoaded) {
-            final deposits = state.deposits;
-
-            if (deposits.isEmpty) {
-              return _buildEmptyState(_showDeleted);
-            }
+            final allDeposits = state.deposits;
+            final deposits = _searchQuery.isEmpty
+                ? allDeposits
+                : allDeposits.where((d) =>
+                    d.name.toLowerCase().contains(_searchQuery.toLowerCase()) ||
+                    (d.categoryName != null && d.categoryName!.toLowerCase().contains(_searchQuery.toLowerCase()))).toList();
 
             return Column(
               children: [
+                //_buildSearchBar(),
                 if (_showDeleted)
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
@@ -65,7 +75,9 @@ class _ViewDepositScreenState extends State<ViewDepositScreen> {
                     ),
                   ),
                 Expanded(
-                  child: RefreshIndicator(
+                  child: deposits.isEmpty
+                      ? _buildEmptyState(_showDeleted)
+                      : RefreshIndicator(
                     onRefresh: () async {
                       context.read<DepositBloc>().add(LoadDeposit(showDeleted: _showDeleted));
                     },
@@ -166,6 +178,41 @@ class _ViewDepositScreenState extends State<ViewDepositScreen> {
             child: Text(AppLocalizations.of(context).noDepositsAvailable),
           );
         },
+      ),
+    );
+  }
+
+  Widget _buildSearchBar() {
+    return Container(
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
+      color: Colors.white,
+      child: TextField(
+        controller: _searchController,
+        onChanged: (val) => setState(() => _searchQuery = val.trim()),
+        decoration: InputDecoration(
+          hintText: 'Search by deposit name or category',
+          prefixIcon: const Icon(Icons.search),
+          suffixIcon: _searchController.text.isNotEmpty
+              ? IconButton(
+                  icon: const Icon(Icons.clear),
+                  onPressed: () {
+                    _searchController.clear();
+                    setState(() => _searchQuery = '');
+                  },
+                )
+              : null,
+          filled: true,
+          fillColor: Colors.grey.shade100,
+          contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(12),
+            borderSide: BorderSide(color: Colors.grey.shade300),
+          ),
+          enabledBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(12),
+            borderSide: BorderSide(color: Colors.grey.shade300),
+          ),
+        ),
       ),
     );
   }
