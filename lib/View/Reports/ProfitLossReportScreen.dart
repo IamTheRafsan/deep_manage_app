@@ -194,14 +194,10 @@ class _ProfitLossReportScreenState extends State<ProfitLossReportScreen> {
             bold: true, topBorder: true),
         const SizedBox(height: 16),
 
-        // COGS
+        // COGS (cost of goods actually sold)
         _sectionHeader('Cost of Goods Sold', Icons.shopping_cart_outlined, Colors.orange.shade700),
-        _statRow('Gross COGS', _money(report.totalCogs + report.totalPurchaseReturns)),
-        if (report.totalPurchaseReturns > 0)
-          _statRow('Less: Purchase Returns', '- ${_money(report.totalPurchaseReturns)}',
-              valueColor: Colors.green),
-        _statRow('Net COGS', _money(report.totalCogs),
-            bold: true, topBorder: true),
+        _statRow('Cost of Goods Sold', _money(report.totalCogs),
+            bold: true),
         const SizedBox(height: 16),
 
         // Gross Profit
