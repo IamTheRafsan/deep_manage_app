@@ -802,6 +802,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get grossQuantity => 'Gross Quantity';
 
   @override
+  String get grossPurchaseCost => 'Gross Purchase Cost';
+
+  @override
   String get grossRevenue => 'Gross Revenue';
 
   @override
@@ -948,6 +951,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get netQuantitySold => 'Net Quantity Sold';
+
+  @override
+  String get netPurchaseCost => 'Net Purchase Cost';
 
   @override
   String get netRevenue => 'Net Revenue';

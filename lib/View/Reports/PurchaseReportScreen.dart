@@ -164,9 +164,10 @@ class _PurchaseReportState extends State<PurchaseReport> {
                 children: [
                   ReportHeaderCard(
                     icon: Icons.inventory_2_outlined,
-                    title: AppLocalizations.of(context).totalPurchaseCost,
-                    value: _money(report.totalCost),
-                    subtitle: "${report.totalPurchases} purchases",
+                    title: AppLocalizations.of(context).netPurchaseCost,
+                    value: _money(report.netCost),
+                    subtitle:
+                        "${report.totalPurchases} purchases • ${report.totalReturns} returns",
                   ),
 
                   const SizedBox(height: 28),
@@ -499,61 +500,136 @@ class _PurchaseReportState extends State<PurchaseReport> {
         ),
         const SizedBox(height: 12),
         InfoCard(
-          icon: Icons.account_balance_wallet_outlined,
-          title: AppLocalizations.of(context).totalCost,
-          value: _money(report.totalCost),
+          icon: Icons.assignment_return_outlined,
+          title: AppLocalizations.of(context).totalReturns,
+          value: report.totalReturns.toString(),
         ),
         const SizedBox(height: 12),
         InfoCard(
           icon: Icons.scale_outlined,
-          title: AppLocalizations.of(context).totalQuantity,
-          value: report.totalQuantity.toStringAsFixed(2),
+          title: AppLocalizations.of(context).netQuantity,
+          value: "${report.netQuantity.toStringAsFixed(2)} units",
+        ),
+        const SizedBox(height: 12),
+        InfoCard(
+          icon: Icons.attach_money_outlined,
+          title: AppLocalizations.of(context).grossPurchaseCost,
+          value: _money(report.grossCost),
+        ),
+        const SizedBox(height: 12),
+        InfoCard(
+          icon: Icons.assignment_returned_outlined,
+          title: AppLocalizations.of(context).purchaseReturns,
+          value: _money(report.returnCost),
+        ),
+        const SizedBox(height: 12),
+        InfoCard(
+          icon: Icons.account_balance_wallet_outlined,
+          title: AppLocalizations.of(context).netPurchaseCost,
+          value: _money(report.netCost),
         ),
       ],
     );
   }
 
-  Widget _purchaseCard(PurchaseReportPurchase item) {
+  Widget _purchaseCard(PurchaseReportPurchase purchase) {
     return ReportItemCard(
       icon: Icons.inventory_2_outlined,
-      title: item.reference,
-      subtitle: "Supplier: ${item.supplierName ?? 'N/A'}",
+      title: purchase.reference ?? "Purchase #${purchase.id}",
+      subtitle: "Supplier: ${purchase.supplierName ?? 'N/A'}",
       detailRows: [
         ReportDetailRow(
           icon: Icons.event_outlined,
           title: AppLocalizations.of(context).purchaseDate,
-          value: item.purchaseDate,
+          value: purchase.purchaseDate ?? "-",
         ),
         const SizedBox(height: 8),
         ReportDetailRow(
           icon: Icons.warehouse_outlined,
           title: AppLocalizations.of(context).warehouse,
-          value: item.warehouseName ?? "N/A",
+          value: purchase.warehouseName ?? "N/A",
         ),
         const SizedBox(height: 8),
         ReportDetailRow(
           icon: Icons.person_outline,
           title: AppLocalizations.of(context).purchasedBy,
-          value: item.purchasedByName ?? "N/A",
+          value: purchase.purchasedByName ?? "N/A",
         ),
         const SizedBox(height: 8),
         ReportDetailRow(
           icon: Icons.payment_outlined,
           title: AppLocalizations.of(context).paymentType,
-          value: item.paymentTypeName ?? "N/A",
+          value: purchase.paymentTypeName ?? "N/A",
         ),
         const SizedBox(height: 8),
         ReportDetailRow(
-          icon: Icons.scale_outlined,
-          title: AppLocalizations.of(context).quantity,
-          value: item.totalQuantity.toStringAsFixed(2),
+          icon: Icons.shopping_cart_outlined,
+          title: AppLocalizations.of(context).grossQuantity,
+          value: purchase.grossQuantity.toStringAsFixed(2),
+        ),
+        const SizedBox(height: 8),
+        ReportDetailRow(
+          icon: Icons.assignment_returned_outlined,
+          title: AppLocalizations.of(context).returnedQuantity,
+          value: purchase.returnedQuantity.toStringAsFixed(2),
+        ),
+        const SizedBox(height: 8),
+        ReportDetailRow(
+          icon: Icons.production_quantity_limits_outlined,
+          title: AppLocalizations.of(context).netQuantity,
+          value: purchase.netQuantity.toStringAsFixed(2),
+        ),
+        const SizedBox(height: 8),
+        ReportDetailRow(
+          icon: Icons.attach_money_outlined,
+          title: AppLocalizations.of(context).grossPurchaseCost,
+          value: _money(purchase.grossCost),
+        ),
+        const SizedBox(height: 8),
+        ReportDetailRow(
+          icon: Icons.assignment_returned_outlined,
+          title: AppLocalizations.of(context).purchaseReturns,
+          value: _money(purchase.returnCost),
         ),
         const SizedBox(height: 8),
         ReportDetailRow(
           icon: Icons.account_balance_wallet_outlined,
-          title: AppLocalizations.of(context).totalCost,
-          value: _money(item.totalCost),
+          title: AppLocalizations.of(context).netPurchaseCost,
+          value: _money(purchase.netCost),
         ),
+        const SizedBox(height: 8),
+        if (purchase.items.isNotEmpty) ...[
+          ReportDetailRow(
+            icon: Icons.production_quantity_limits_outlined,
+            title: AppLocalizations.of(context).items,
+            value: "",
+          ),
+          const SizedBox(height: 8),
+          ...purchase.items.map(
+            (item) => Padding(
+              padding: const EdgeInsets.only(left: 24, bottom: 8),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    "${item.productName} (${item.productCode})",
+                    style: AppText.BodyText(),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    "Qty: ${item.netQuantity} x ${_money(item.price)} = ${_money(item.netTotal)}",
+                    style: AppText.BodyText(),
+                  ),
+                  if (item.returnedQuantity > 0)
+                    Text(
+                      "Returned: ${item.returnedQuantity} units (${_money(item.returnTotal)})",
+                      style: AppText.BodyText(),
+                    ),
+                ],
+              ),
+            ),
+          ),
+        ],
       ],
     );
   }

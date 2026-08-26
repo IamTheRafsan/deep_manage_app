@@ -9,8 +9,13 @@ part of 'PurchaseReportModel.dart';
 PurchaseReportModel _$PurchaseReportModelFromJson(Map<String, dynamic> json) =>
     PurchaseReportModel(
       totalPurchases: (json['totalPurchases'] as num).toInt(),
-      totalCost: (json['totalCost'] as num).toDouble(),
-      totalQuantity: (json['totalQuantity'] as num).toDouble(),
+      totalReturns: (json['totalReturns'] as num).toInt(),
+      grossCost: (json['grossCost'] as num).toDouble(),
+      returnCost: (json['returnCost'] as num).toDouble(),
+      netCost: (json['netCost'] as num).toDouble(),
+      purchasedQuantity: (json['purchasedQuantity'] as num).toDouble(),
+      returnedQuantity: (json['returnedQuantity'] as num).toDouble(),
+      netQuantity: (json['netQuantity'] as num).toDouble(),
       purchases: (json['purchases'] as List<dynamic>)
           .map(
             (e) => PurchaseReportPurchase.fromJson(e as Map<String, dynamic>),
@@ -22,17 +27,22 @@ Map<String, dynamic> _$PurchaseReportModelToJson(
   PurchaseReportModel instance,
 ) => <String, dynamic>{
   'totalPurchases': instance.totalPurchases,
-  'totalCost': instance.totalCost,
-  'totalQuantity': instance.totalQuantity,
-  'purchases': instance.purchases,
+  'totalReturns': instance.totalReturns,
+  'grossCost': instance.grossCost,
+  'returnCost': instance.returnCost,
+  'netCost': instance.netCost,
+  'purchasedQuantity': instance.purchasedQuantity,
+  'returnedQuantity': instance.returnedQuantity,
+  'netQuantity': instance.netQuantity,
+  'purchases': instance.purchases.map((e) => e.toJson()).toList(),
 };
 
 PurchaseReportPurchase _$PurchaseReportPurchaseFromJson(
   Map<String, dynamic> json,
 ) => PurchaseReportPurchase(
   id: (json['id'] as num).toInt(),
-  reference: json['reference'] as String,
-  purchaseDate: json['purchaseDate'] as String,
+  reference: json['reference'] as String?,
+  purchaseDate: json['purchaseDate'] as String?,
   supplierId: json['supplierId'] as String?,
   supplierName: json['supplierName'] as String?,
   purchasedById: json['purchasedById'] as String?,
@@ -41,8 +51,12 @@ PurchaseReportPurchase _$PurchaseReportPurchaseFromJson(
   warehouseName: json['warehouseName'] as String?,
   paymentTypeId: (json['paymentTypeId'] as num?)?.toInt(),
   paymentTypeName: json['paymentTypeName'] as String?,
-  totalQuantity: (json['totalQuantity'] as num).toDouble(),
-  totalCost: (json['totalCost'] as num).toDouble(),
+  grossQuantity: (json['grossQuantity'] as num).toDouble(),
+  returnedQuantity: (json['returnedQuantity'] as num).toDouble(),
+  netQuantity: (json['netQuantity'] as num).toDouble(),
+  grossCost: (json['grossCost'] as num).toDouble(),
+  returnCost: (json['returnCost'] as num).toDouble(),
+  netCost: (json['netCost'] as num).toDouble(),
   items: (json['items'] as List<dynamic>)
       .map((e) => PurchaseReportItem.fromJson(e as Map<String, dynamic>))
       .toList(),
@@ -62,9 +76,13 @@ Map<String, dynamic> _$PurchaseReportPurchaseToJson(
   'warehouseName': instance.warehouseName,
   'paymentTypeId': instance.paymentTypeId,
   'paymentTypeName': instance.paymentTypeName,
-  'totalQuantity': instance.totalQuantity,
-  'totalCost': instance.totalCost,
-  'items': instance.items,
+  'grossQuantity': instance.grossQuantity,
+  'returnedQuantity': instance.returnedQuantity,
+  'netQuantity': instance.netQuantity,
+  'grossCost': instance.grossCost,
+  'returnCost': instance.returnCost,
+  'netCost': instance.netCost,
+  'items': instance.items.map((e) => e.toJson()).toList(),
 };
 
 PurchaseReportItem _$PurchaseReportItemFromJson(Map<String, dynamic> json) =>
@@ -76,8 +94,12 @@ PurchaseReportItem _$PurchaseReportItemFromJson(Map<String, dynamic> json) =>
       brandName: json['brandName'] as String?,
       categoryName: json['categoryName'] as String?,
       price: (json['price'] as num).toDouble(),
-      quantity: (json['quantity'] as num).toDouble(),
-      total: (json['total'] as num).toDouble(),
+      purchasedQuantity: (json['purchasedQuantity'] as num).toDouble(),
+      returnedQuantity: (json['returnedQuantity'] as num).toDouble(),
+      netQuantity: (json['netQuantity'] as num).toDouble(),
+      grossTotal: (json['grossTotal'] as num).toDouble(),
+      returnTotal: (json['returnTotal'] as num).toDouble(),
+      netTotal: (json['netTotal'] as num).toDouble(),
     );
 
 Map<String, dynamic> _$PurchaseReportItemToJson(PurchaseReportItem instance) =>
@@ -89,6 +111,10 @@ Map<String, dynamic> _$PurchaseReportItemToJson(PurchaseReportItem instance) =>
       'brandName': instance.brandName,
       'categoryName': instance.categoryName,
       'price': instance.price,
-      'quantity': instance.quantity,
-      'total': instance.total,
+      'purchasedQuantity': instance.purchasedQuantity,
+      'returnedQuantity': instance.returnedQuantity,
+      'netQuantity': instance.netQuantity,
+      'grossTotal': instance.grossTotal,
+      'returnTotal': instance.returnTotal,
+      'netTotal': instance.netTotal,
     };

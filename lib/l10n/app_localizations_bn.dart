@@ -805,6 +805,9 @@ class AppLocalizationsBn extends AppLocalizations {
   String get grossQuantity => 'মোট পরিমাণ';
 
   @override
+  String get grossPurchaseCost => 'মোট ক্রয় খরচ';
+
+  @override
   String get grossRevenue => 'মোট আয়';
 
   @override
@@ -951,6 +954,9 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get netQuantitySold => 'নিট বিক্রীত পরিমাণ';
+
+  @override
+  String get netPurchaseCost => 'নিট ক্রয় খরচ';
 
   @override
   String get netRevenue => 'নিট আয়';

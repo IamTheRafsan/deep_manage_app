@@ -2,17 +2,27 @@ import 'package:json_annotation/json_annotation.dart';
 
 part 'PurchaseReportModel.g.dart';
 
-@JsonSerializable()
+@JsonSerializable(explicitToJson: true)
 class PurchaseReportModel {
   final int totalPurchases;
-  final double totalCost;
-  final double totalQuantity;
+  final int totalReturns;
+  final double grossCost;
+  final double returnCost;
+  final double netCost;
+  final double purchasedQuantity;
+  final double returnedQuantity;
+  final double netQuantity;
   final List<PurchaseReportPurchase> purchases;
 
   PurchaseReportModel({
     required this.totalPurchases,
-    required this.totalCost,
-    required this.totalQuantity,
+    required this.totalReturns,
+    required this.grossCost,
+    required this.returnCost,
+    required this.netCost,
+    required this.purchasedQuantity,
+    required this.returnedQuantity,
+    required this.netQuantity,
     required this.purchases,
   });
 
@@ -22,11 +32,11 @@ class PurchaseReportModel {
   Map<String, dynamic> toJson() => _$PurchaseReportModelToJson(this);
 }
 
-@JsonSerializable()
+@JsonSerializable(explicitToJson: true)
 class PurchaseReportPurchase {
   final int id;
-  final String reference;
-  final String purchaseDate;
+  final String? reference;
+  final String? purchaseDate;
   final String? supplierId;
   final String? supplierName;
   final String? purchasedById;
@@ -35,14 +45,18 @@ class PurchaseReportPurchase {
   final String? warehouseName;
   final int? paymentTypeId;
   final String? paymentTypeName;
-  final double totalQuantity;
-  final double totalCost;
+  final double grossQuantity;
+  final double returnedQuantity;
+  final double netQuantity;
+  final double grossCost;
+  final double returnCost;
+  final double netCost;
   final List<PurchaseReportItem> items;
 
   PurchaseReportPurchase({
     required this.id,
-    required this.reference,
-    required this.purchaseDate,
+    this.reference,
+    this.purchaseDate,
     this.supplierId,
     this.supplierName,
     this.purchasedById,
@@ -51,8 +65,12 @@ class PurchaseReportPurchase {
     this.warehouseName,
     this.paymentTypeId,
     this.paymentTypeName,
-    required this.totalQuantity,
-    required this.totalCost,
+    required this.grossQuantity,
+    required this.returnedQuantity,
+    required this.netQuantity,
+    required this.grossCost,
+    required this.returnCost,
+    required this.netCost,
     required this.items,
   });
 
@@ -62,7 +80,7 @@ class PurchaseReportPurchase {
   Map<String, dynamic> toJson() => _$PurchaseReportPurchaseToJson(this);
 }
 
-@JsonSerializable()
+@JsonSerializable(explicitToJson: true)
 class PurchaseReportItem {
   final int id;
   final int? productId;
@@ -71,8 +89,12 @@ class PurchaseReportItem {
   final String? brandName;
   final String? categoryName;
   final double price;
-  final double quantity;
-  final double total;
+  final double purchasedQuantity;
+  final double returnedQuantity;
+  final double netQuantity;
+  final double grossTotal;
+  final double returnTotal;
+  final double netTotal;
 
   PurchaseReportItem({
     required this.id,
@@ -82,8 +104,12 @@ class PurchaseReportItem {
     this.brandName,
     this.categoryName,
     required this.price,
-    required this.quantity,
-    required this.total,
+    required this.purchasedQuantity,
+    required this.returnedQuantity,
+    required this.netQuantity,
+    required this.grossTotal,
+    required this.returnTotal,
+    required this.netTotal,
   });
 
   factory PurchaseReportItem.fromJson(Map<String, dynamic> json) =>

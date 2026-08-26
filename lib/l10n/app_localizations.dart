@@ -1640,6 +1640,12 @@ abstract class AppLocalizations {
   /// **'Gross Quantity'**
   String get grossQuantity;
 
+  /// No description provided for @grossPurchaseCost.
+  ///
+  /// In en, this message translates to:
+  /// **'Gross Purchase Cost'**
+  String get grossPurchaseCost;
+
   /// No description provided for @grossRevenue.
   ///
   /// In en, this message translates to:
@@ -1933,6 +1939,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Net Quantity Sold'**
   String get netQuantitySold;
+
+  /// No description provided for @netPurchaseCost.
+  ///
+  /// In en, this message translates to:
+  /// **'Net Purchase Cost'**
+  String get netPurchaseCost;
 
   /// No description provided for @netRevenue.
   ///
