@@ -2,12 +2,6 @@ import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:deep_manage_app/Bloc/ProfitLossReport/ProfitLossReportBloc.dart';
 import 'package:deep_manage_app/Bloc/ProfitLossReport/ProfitLossReportEvent.dart';
 import 'package:deep_manage_app/Bloc/ProfitLossReport/ProfitLossReportState.dart';
-import 'package:deep_manage_app/Bloc/ExpenseCategory/ExpenseCategoryBloc.dart';
-import 'package:deep_manage_app/Bloc/ExpenseCategory/ExpenseCategoryEventBloc.dart';
-import 'package:deep_manage_app/Bloc/ExpenseCategory/ExpenseCategoryStateBloc.dart';
-import 'package:deep_manage_app/Bloc/DepositCategory/DepositCategoryBloc.dart';
-import 'package:deep_manage_app/Bloc/DepositCategory/DepositCategoryEvent.dart';
-import 'package:deep_manage_app/Bloc/DepositCategory/DepositCategoryState.dart';
 import 'package:deep_manage_app/Bloc/Outlet/OutletBloc.dart';
 import 'package:deep_manage_app/Bloc/Outlet/OutletEvent.dart';
 import 'package:deep_manage_app/Bloc/Outlet/OutletState.dart';
@@ -16,11 +10,9 @@ import 'package:deep_manage_app/Bloc/Warehouse/WarehouseEvent.dart';
 import 'package:deep_manage_app/Bloc/Warehouse/WarehouseState.dart';
 import 'package:deep_manage_app/Component/Buttons/PrimaryButton.dart';
 import 'package:deep_manage_app/Component/Buttons/SecondaryButton.dart';
-import 'package:deep_manage_app/Component/Cards/InfoCard.dart';
 import 'package:deep_manage_app/Component/GlobalScaffold/GlobalScaffold.dart';
 import 'package:deep_manage_app/Component/Inputs/DropDownInputField.dart';
 import 'package:deep_manage_app/Component/Inputs/TextInputField.dart';
-import 'package:deep_manage_app/Component/Report/ReportDetailRow.dart';
 import 'package:deep_manage_app/Component/Report/ReportHeaderCard.dart';
 import 'package:deep_manage_app/Component/Report/ReportSectionTitle.dart';
 import 'package:deep_manage_app/Styles/AppText.dart';
@@ -45,8 +37,6 @@ class _ProfitLossReportScreenState extends State<ProfitLossReportScreen> {
 
   int? selectedOutletId;
   int? selectedWarehouseId;
-  int? selectedExpenseCategoryId;
-  int? selectedDepositCategoryId;
   PresetType selectedPreset = PresetType.custom;
 
   @override
@@ -55,8 +45,6 @@ class _ProfitLossReportScreenState extends State<ProfitLossReportScreen> {
     context.read<ProfitLossReportBloc>().add(const LoadProfitLossReport());
     context.read<OutletBloc>().add(LoadOutlet());
     context.read<WarehouseBloc>().add(LoadWarehouse());
-    context.read<ExpenseCategoryBloc>().add(LoadExpenseCategory());
-    context.read<DepositCategoryBloc>().add(LoadDepositCategory());
   }
 
   @override
@@ -66,13 +54,8 @@ class _ProfitLossReportScreenState extends State<ProfitLossReportScreen> {
     super.dispose();
   }
 
-  String _money(double value) {
-    return "৳ ${value.toStringAsFixed(2)}";
-  }
-
-  String _percentage(double value) {
-    return "${value.toStringAsFixed(2)}%";
-  }
+  String _money(double value) => "৳ ${value.toStringAsFixed(2)}";
+  String _percentage(double value) => "${value.toStringAsFixed(2)}%";
 
   String? _textOrNull(TextEditingController controller) {
     final value = controller.text.trim();
@@ -86,8 +69,6 @@ class _ProfitLossReportScreenState extends State<ProfitLossReportScreen> {
         endDate: _textOrNull(endDateController),
         outletId: selectedOutletId,
         warehouseId: selectedWarehouseId,
-        expenseCategoryId: selectedExpenseCategoryId,
-        depositCategoryId: selectedDepositCategoryId,
       ),
     );
   }
@@ -98,8 +79,6 @@ class _ProfitLossReportScreenState extends State<ProfitLossReportScreen> {
     setState(() {
       selectedOutletId = null;
       selectedWarehouseId = null;
-      selectedExpenseCategoryId = null;
-      selectedDepositCategoryId = null;
       selectedPreset = PresetType.custom;
     });
     context.read<ProfitLossReportBloc>().add(const LoadProfitLossReport());
@@ -135,20 +114,17 @@ class _ProfitLossReportScreenState extends State<ProfitLossReportScreen> {
           }
 
           if (state is ProfitLossReportError) {
-            return Center(
-              child: Text(state.message, style: AppText.BodyText()),
-            );
+            return Center(child: Text(state.message, style: AppText.BodyText()));
           }
 
           if (state is ProfitLossReportLoaded) {
             final report = state.report;
-
             return SingleChildScrollView(
               padding: const EdgeInsets.all(20),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // Header Card - Net Profit
+                  // Header – Net Profit highlight
                   ReportHeaderCard(
                     icon: Icons.show_chart_outlined,
                     title: AppLocalizations.of(context).netProfit2,
@@ -157,19 +133,27 @@ class _ProfitLossReportScreenState extends State<ProfitLossReportScreen> {
                   ),
                   const SizedBox(height: 28),
 
-                  // Filter Section
+                  // Filters
                   ReportSectionTitle(title: AppLocalizations.of(context).filterReports),
                   const SizedBox(height: 12),
                   _filterCard(),
                   const SizedBox(height: 28),
 
-                  // Summary Section
+                  // P&L Statement
                   ReportSectionTitle(title: AppLocalizations.of(context).financialSummary),
                   const SizedBox(height: 16),
-                  _summaryCards(report),
+                  _plStatement(report),
                   const SizedBox(height: 28),
 
-                  // Breakdown Sections
+                  // Other Income (Deposits – informational)
+                  if (report.totalDeposits > 0) ...[
+                    ReportSectionTitle(title: AppLocalizations.of(context).otherIncome),
+                    const SizedBox(height: 12),
+                    _otherIncomeCard(report),
+                    const SizedBox(height: 28),
+                  ],
+
+                  // Expense Breakdown
                   if (report.expenseBreakdown.isNotEmpty) ...[
                     ReportSectionTitle(title: AppLocalizations.of(context).expenseBreakdown),
                     const SizedBox(height: 12),
@@ -177,6 +161,7 @@ class _ProfitLossReportScreenState extends State<ProfitLossReportScreen> {
                     const SizedBox(height: 28),
                   ],
 
+                  // Deposit Breakdown
                   if (report.depositBreakdown.isNotEmpty) ...[
                     ReportSectionTitle(title: AppLocalizations.of(context).depositBreakdown),
                     const SizedBox(height: 12),
@@ -194,6 +179,220 @@ class _ProfitLossReportScreenState extends State<ProfitLossReportScreen> {
     );
   }
 
+  // ── P&L Statement ─────────────────────────────────────────────────────────
+  Widget _plStatement(ProfitLossReportModel report) {
+    return _statementCard(
+      children: [
+        // Revenue
+        _sectionHeader('Revenue', Icons.attach_money_outlined, Colors.green.shade700),
+        _statRow('Gross Revenue', _money(report.grossRevenue),
+            sub: '${report.totalSalesCount} sales'),
+        if (report.totalSaleReturns > 0)
+          _statRow('Less: Sale Returns', '- ${_money(report.totalSaleReturns)}',
+              sub: '${report.totalSaleReturnsCount} returns', valueColor: Colors.red),
+        _statRow('Net Revenue', _money(report.totalRevenue),
+            bold: true, topBorder: true),
+        const SizedBox(height: 16),
+
+        // COGS
+        _sectionHeader('Cost of Goods Sold', Icons.shopping_cart_outlined, Colors.orange.shade700),
+        _statRow('Gross COGS', _money(report.totalCogs + report.totalPurchaseReturns)),
+        if (report.totalPurchaseReturns > 0)
+          _statRow('Less: Purchase Returns', '- ${_money(report.totalPurchaseReturns)}',
+              valueColor: Colors.green),
+        _statRow('Net COGS', _money(report.totalCogs),
+            bold: true, topBorder: true),
+        const SizedBox(height: 16),
+
+        // Gross Profit
+        _profitRow(
+          label: 'Gross Profit',
+          value: _money(report.grossProfit),
+          margin: _percentage(report.grossProfitMargin),
+          isPositive: report.grossProfit >= 0,
+        ),
+        const SizedBox(height: 16),
+
+        // Operating Expenses
+        _sectionHeader('Operating Expenses', Icons.money_off_outlined, Colors.red.shade700),
+        _statRow('Total Expenses', _money(report.totalExpenses),
+            sub: '${report.totalExpensesCount} transactions', valueColor: Colors.red),
+        const SizedBox(height: 16),
+
+        // Operating Profit
+        _profitRow(
+          label: 'Operating Profit',
+          value: _money(report.operatingProfit),
+          margin: _percentage(report.operatingProfitMargin),
+          isPositive: report.operatingProfit >= 0,
+        ),
+        const SizedBox(height: 16),
+
+        // Net Profit (highlighted)
+        _profitRow(
+          label: 'Net Profit',
+          value: _money(report.netProfit),
+          margin: _percentage(report.netProfitMargin),
+          isPositive: report.netProfit >= 0,
+          isHighlighted: true,
+        ),
+      ],
+    );
+  }
+
+  // ── Other Income card (Deposits) ───────────────────────────────────────────
+  Widget _otherIncomeCard(ProfitLossReportModel report) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: Colors.blue.shade50,
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(color: Colors.blue.shade200),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(children: [
+            Icon(Icons.account_balance_wallet_outlined, color: Colors.blue.shade700, size: 18),
+            const SizedBox(width: 8),
+            Text('Deposits (Other Income)',
+              style: TextStyle(fontWeight: FontWeight.w600, color: Colors.blue.shade700, fontSize: 13)),
+            const Spacer(),
+            Text(_money(report.totalDeposits),
+              style: TextStyle(fontWeight: FontWeight.bold, color: Colors.blue.shade700, fontSize: 14)),
+          ]),
+          const SizedBox(height: 4),
+          Text(
+            'Note: Deposits (capital injections, loans) are shown separately. '
+            'They are financing items and are NOT included in Net Profit.',
+            style: TextStyle(fontSize: 11, color: Colors.blue.shade600, fontStyle: FontStyle.italic),
+          ),
+        ],
+      ),
+    );
+  }
+
+  // ── Helper widgets ────────────────────────────────────────────────────────
+
+  Widget _statementCard({required List<Widget> children}) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: color.cardBackgroundColor,
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(color: color.borderColor),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: children,
+      ),
+    );
+  }
+
+  Widget _sectionHeader(String title, IconData icon, Color iconColor) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 8),
+      child: Row(children: [
+        Icon(icon, size: 16, color: iconColor),
+        const SizedBox(width: 6),
+        Text(title,
+          style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600,
+            color: iconColor, letterSpacing: 0.5)),
+      ]),
+    );
+  }
+
+  Widget _statRow(String label, String value, {
+    String? sub, bool bold = false, bool topBorder = false,
+    Color? valueColor,
+  }) {
+    final textMain = Theme.of(context).textTheme.bodyMedium?.color ?? Colors.black87;
+    return Container(
+      padding: const EdgeInsets.symmetric(vertical: 6),
+      decoration: topBorder
+          ? BoxDecoration(border: Border(top: BorderSide(color: color.borderColor)))
+          : null,
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(label, style: TextStyle(
+                  fontSize: 13,
+                  fontWeight: bold ? FontWeight.w600 : FontWeight.normal,
+                  color: textMain,
+                )),
+                if (sub != null)
+                  Text(sub, style: TextStyle(fontSize: 11, color: color.textSecondaryColor)),
+              ],
+            ),
+          ),
+          Text(value, style: TextStyle(
+            fontSize: 13,
+            fontWeight: bold ? FontWeight.w700 : FontWeight.normal,
+            color: valueColor ?? textMain,
+          )),
+        ],
+      ),
+    );
+  }
+
+  Widget _profitRow({
+    required String label,
+    required String value,
+    required String margin,
+    required bool isPositive,
+    bool isHighlighted = false,
+  }) {
+    final profitColor = isPositive ? Colors.green.shade700 : Colors.red.shade700;
+    return Container(
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: isHighlighted
+            ? (isPositive ? Colors.green.shade50 : Colors.red.shade50)
+            : color.backgroundColor,
+        borderRadius: BorderRadius.circular(8),
+        border: Border.all(
+          color: isHighlighted
+              ? (isPositive ? Colors.green.shade300 : Colors.red.shade300)
+              : color.borderColor,
+          width: isHighlighted ? 1.5 : 1.0,
+        ),
+      ),
+      child: Row(
+        children: [
+          Icon(
+            isPositive ? Icons.trending_up : Icons.trending_down,
+            color: profitColor, size: 20,
+          ),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Text(label, style: TextStyle(
+              fontWeight: FontWeight.w600,
+              fontSize: isHighlighted ? 14 : 13,
+              color: Theme.of(context).textTheme.bodyMedium?.color ?? Colors.black87,
+            )),
+          ),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              Text(value, style: TextStyle(
+                fontWeight: FontWeight.bold,
+                fontSize: isHighlighted ? 15 : 13,
+                color: profitColor,
+              )),
+              Text(margin, style: TextStyle(fontSize: 11, color: profitColor)),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
   Widget _filterCard() {
     return Container(
       width: double.infinity,
@@ -201,16 +400,14 @@ class _ProfitLossReportScreenState extends State<ProfitLossReportScreen> {
       decoration: BoxDecoration(
         color: color.cardBackgroundColor,
         borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: color.primaryColor.withOpacity(0.3)),
+        border: Border.all(color: color.primaryColor.withValues(alpha: 0.3)),
       ),
       child: Column(
         children: [
           ReportPeriodPresets(
             selectedPreset: selectedPreset,
             onPresetSelected: (preset, range) {
-              setState(() {
-                selectedPreset = preset;
-              });
+              setState(() { selectedPreset = preset; });
               if (range != null) {
                 startDateController.text =
                     "${range.start.year.toString().padLeft(4, '0')}-${range.start.month.toString().padLeft(2, '0')}-${range.start.day.toString().padLeft(2, '0')}";
@@ -240,28 +437,12 @@ class _ProfitLossReportScreenState extends State<ProfitLossReportScreen> {
           _outletDropdown(),
           const SizedBox(height: 12),
           _warehouseDropdown(),
-          const SizedBox(height: 12),
-          _expenseCategoryDropdown(),
-          const SizedBox(height: 12),
-          _depositCategoryDropdown(),
           const SizedBox(height: 16),
           Row(
             children: [
-              Expanded(
-                child: SecondaryButton(
-                  text: "Clear",
-                  icon: Icons.clear_outlined,
-                  onPressed: _clearFilters,
-                ),
-              ),
+              Expanded(child: SecondaryButton(text: "Clear", icon: Icons.clear_outlined, onPressed: _clearFilters)),
               const SizedBox(width: 12),
-              Expanded(
-                child: PrimaryButton(
-                  text: "Apply",
-                  icon: Icons.filter_alt_outlined,
-                  onPressed: _loadReport,
-                ),
-              ),
+              Expanded(child: PrimaryButton(text: "Apply", icon: Icons.filter_alt_outlined, onPressed: _loadReport)),
             ],
           ),
         ],
@@ -272,33 +453,21 @@ class _ProfitLossReportScreenState extends State<ProfitLossReportScreen> {
   Widget _outletDropdown() {
     return BlocBuilder<OutletBloc, OutletState>(
       builder: (context, state) {
-        if (state is OutletLoading) {
-          return const CustomCircularIndicator(size: 24);
-        }
+        if (state is OutletLoading) return const CustomCircularIndicator(size: 24);
         if (state is OutletLoaded) {
           return DropDownInputField<int>(
             value: selectedOutletId,
             label: AppLocalizations.of(context).outlet,
             hintText: AppLocalizations.of(context).selectOutlet,
-            items: state.outlets.map((outlet) {
-              return DropdownMenuItem<int>(
-                value: int.parse(outlet.id.toString()),
-                child: Text(outlet.name),
-              );
-            }).toList(),
-            onChanged: (value) {
-              setState(() => selectedOutletId = value);
-            },
+            items: state.outlets.map((o) => DropdownMenuItem<int>(
+              value: int.parse(o.id.toString()), child: Text(o.name))).toList(),
+            onChanged: (v) => setState(() => selectedOutletId = v),
           );
         }
-        return DropDownInputField<int>(
-          value: selectedOutletId,
+        return DropDownInputField<int>(value: selectedOutletId,
           label: AppLocalizations.of(context).outlet,
           hintText: AppLocalizations.of(context).noOutletFound,
-          items: const [],
-          onChanged: (_) {},
-          enabled: false,
-        );
+          items: const [], onChanged: (_) {}, enabled: false);
       },
     );
   }
@@ -306,202 +475,25 @@ class _ProfitLossReportScreenState extends State<ProfitLossReportScreen> {
   Widget _warehouseDropdown() {
     return BlocBuilder<WarehouseBloc, WarehouseState>(
       builder: (context, state) {
-        if (state is WarehouseLoading) {
-          return const CustomCircularIndicator(size: 24);
-        }
+        if (state is WarehouseLoading) return const CustomCircularIndicator(size: 24);
         if (state is WarehouseLoaded) {
           return DropDownInputField<int>(
             value: selectedWarehouseId,
             label: AppLocalizations.of(context).warehouse,
             hintText: AppLocalizations.of(context).selectWarehouse2,
-            items: state.warehouses.map((warehouse) {
-              return DropdownMenuItem<int>(
-                value: int.parse(warehouse.id),
-                child: Text(warehouse.name),
-              );
-            }).toList(),
-            onChanged: (value) {
-              setState(() => selectedWarehouseId = value);
-            },
+            items: state.warehouses.map((w) => DropdownMenuItem<int>(
+              value: int.parse(w.id), child: Text(w.name))).toList(),
+            onChanged: (v) => setState(() => selectedWarehouseId = v),
           );
         }
-        return DropDownInputField<int>(
-          value: selectedWarehouseId,
+        return DropDownInputField<int>(value: selectedWarehouseId,
           label: AppLocalizations.of(context).warehouse,
           hintText: AppLocalizations.of(context).noWarehouseFound,
-          items: const [],
-          onChanged: (_) {},
-          enabled: false,
-        );
+          items: const [], onChanged: (_) {}, enabled: false);
       },
     );
   }
 
-  Widget _expenseCategoryDropdown() {
-    return BlocBuilder<ExpenseCategoryBloc, ExpenseCategoryState>(
-      builder: (context, state) {
-        if (state is ExpenseCategoryLoading) {
-          return const CustomCircularIndicator(size: 24);
-        }
-        if (state is ExpenseCategoryLoaded) {
-          return DropDownInputField<int>(
-            value: selectedExpenseCategoryId,
-            label: AppLocalizations.of(context).expenseCategory,
-            hintText: AppLocalizations.of(context).selectExpenseCategory,
-            items: state.expenseCategories.map((category) {
-              return DropdownMenuItem<int>(
-                value: int.parse(category.id),
-                child: Text(category.name),
-              );
-            }).toList(),
-            onChanged: (value) {
-              setState(() => selectedExpenseCategoryId = value);
-            },
-          );
-        }
-        return DropDownInputField<int>(
-          value: selectedExpenseCategoryId,
-          label: AppLocalizations.of(context).expenseCategory,
-          hintText: AppLocalizations.of(context).noExpenseCategoriesFound2,
-          items: const [],
-          onChanged: (_) {},
-          enabled: false,
-        );
-      },
-    );
-  }
-
-  Widget _depositCategoryDropdown() {
-    return BlocBuilder<DepositCategoryBloc, DepositCategoryState>(
-      builder: (context, state) {
-        if (state is DepositCategoryLoading) {
-          return const CustomCircularIndicator(size: 24);
-        }
-        if (state is DepositCategoryLoaded) {
-          return DropDownInputField<int>(
-            value: selectedDepositCategoryId,
-            label: AppLocalizations.of(context).depositCategory,
-            hintText: AppLocalizations.of(context).selectDepositCategory,
-            items: state.depositCategories.map((category) {
-              return DropdownMenuItem<int>(
-                value: int.parse(category.id),
-                child: Text(category.name),
-              );
-            }).toList(),
-            onChanged: (value) {
-              setState(() => selectedDepositCategoryId = value);
-            },
-          );
-        }
-        return DropDownInputField<int>(
-          value: selectedDepositCategoryId,
-          label: AppLocalizations.of(context).depositCategory,
-          hintText: AppLocalizations.of(context).noDepositCategoriesFound,
-          items: const [],
-          onChanged: (_) {},
-          enabled: false,
-        );
-      },
-    );
-  }
-
-  Widget _summaryCards(ProfitLossReportModel report) {
-    return Column(
-      children: [
-        // Revenue & COGS
-        Row(
-          children: [
-            Expanded(
-              child: InfoCard(
-                icon: Icons.attach_money_outlined,
-                title: AppLocalizations.of(context).revenue,
-                value: _money(report.totalRevenue),
-                subTitle: "${report.totalSalesCount} sales",
-              ),
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: InfoCard(
-                icon: Icons.shopping_cart_outlined,
-                title: AppLocalizations.of(context).cogs,
-                value: _money(report.totalCogs),
-                subTitle: "${report.totalPurchasesCount} purchases",
-                valueColor: Colors.red,
-              ),
-            ),
-          ],
-        ),
-        const SizedBox(height: 12),
-
-        // Gross Profit
-        InfoCard(
-          icon: Icons.trending_up_outlined,
-          title: AppLocalizations.of(context).grossProfit,
-          value: _money(report.grossProfit),
-          subTitle: "${_percentage(report.grossProfitMargin)} margin",
-          valueColor: report.grossProfit >= 0 ? Colors.green : Colors.red,
-        ),
-        const SizedBox(height: 12),
-
-        // Expenses
-        Row(
-          children: [
-            Expanded(
-              child: InfoCard(
-                icon: Icons.money_off_outlined,
-                title: AppLocalizations.of(context).expenses,
-                value: _money(report.totalExpenses),
-                subTitle: "${report.totalExpensesCount} transactions",
-                valueColor: Colors.orange,
-              ),
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: InfoCard(
-                icon: Icons.account_balance_wallet_outlined,
-                title: AppLocalizations.of(context).otherIncome,
-                value: _money(report.totalDeposits),
-                subTitle: "${report.totalDepositsCount} deposits",
-                valueColor: Colors.blue,
-              ),
-            ),
-          ],
-        ),
-        const SizedBox(height: 12),
-
-        // Operating Profit
-        InfoCard(
-          icon: Icons.business_center_outlined,
-          title: AppLocalizations.of(context).operatingProfit,
-          value: _money(report.operatingProfit),
-          subTitle: "${_percentage(report.operatingProfitMargin)} margin",
-          valueColor: report.operatingProfit >= 0 ? Colors.green : Colors.red,
-        ),
-        const SizedBox(height: 12),
-
-        // Net Profit (Highlighted)
-        Container(
-          decoration: BoxDecoration(
-            gradient: LinearGradient(
-              colors: [
-                color.primaryColor.withOpacity(0.1),
-                color.primaryColor.withOpacity(0.05),
-              ],
-            ),
-            borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: color.primaryColor),
-          ),
-          child: InfoCard(
-            icon: Icons.emoji_events_outlined,
-            title: AppLocalizations.of(context).netProfit,
-            value: _money(report.netProfit),
-            subTitle: "${_percentage(report.netProfitMargin)} margin",
-            valueColor: report.netProfit >= 0 ? Colors.green : Colors.red,
-          ),
-        ),
-      ],
-    );
-  }
 
   Widget _breakdownCard(dynamic breakdown, {required bool isExpense}) {
     return Container(
@@ -510,7 +502,7 @@ class _ProfitLossReportScreenState extends State<ProfitLossReportScreen> {
       decoration: BoxDecoration(
         color: color.cardBackgroundColor,
         borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: color.primaryColor.withOpacity(0.2)),
+        border: Border.all(color: color.primaryColor.withValues(alpha: 0.2)),
       ),
       child: Column(
         children: [
@@ -537,14 +529,12 @@ class _ProfitLossReportScreenState extends State<ProfitLossReportScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(item.categoryName, style: AppText.BodyText()),
-              Text(
-                "${item.count} transaction${item.count != 1 ? 's' : ''}",
-                style: AppText.BodyText(),
-              ),
+              Text("${item.count} transaction${item.count != 1 ? 's' : ''}",
+                style: AppText.BodyText()),
             ],
           ),
         ),
-        Text(_money(item.totalAmount), style: AppText.BodyText()),
+        Text(_money(item.totalAmount.toDouble()), style: AppText.BodyText()),
       ],
     );
   }

@@ -15,7 +15,5 @@ abstract class ProfitLossReportApi {
     @Query("endDate") String? endDate,
     @Query("outletId") int? outletId,
     @Query("warehouseId") int? warehouseId,
-    @Query("expenseCategoryId") int? expenseCategoryId,
-    @Query("depositCategoryId") int? depositCategoryId,
   });
 }

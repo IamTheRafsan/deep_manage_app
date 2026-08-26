@@ -23,8 +23,6 @@ class ProfitLossReportBloc extends Bloc<ProfitLossReportEvent, ProfitLossReportS
         endDate: event.endDate,
         outletId: event.outletId,
         warehouseId: event.warehouseId,
-        expenseCategoryId: event.expenseCategoryId,
-        depositCategoryId: event.depositCategoryId,
       );
 
       emit(ProfitLossReportLoaded(data));

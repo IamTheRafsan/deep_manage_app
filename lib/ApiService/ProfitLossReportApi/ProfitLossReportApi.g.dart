@@ -25,8 +25,6 @@ class _ProfitLossReportApi implements ProfitLossReportApi {
     String? endDate,
     int? outletId,
     int? warehouseId,
-    int? expenseCategoryId,
-    int? depositCategoryId,
   }) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{
@@ -34,8 +32,6 @@ class _ProfitLossReportApi implements ProfitLossReportApi {
       r'endDate': endDate,
       r'outletId': outletId,
       r'warehouseId': warehouseId,
-      r'expenseCategoryId': expenseCategoryId,
-      r'depositCategoryId': depositCategoryId,
     };
     queryParameters.removeWhere((k, v) => v == null);
     final _headers = <String, dynamic>{};

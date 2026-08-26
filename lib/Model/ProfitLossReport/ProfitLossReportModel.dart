@@ -7,14 +7,22 @@ class ProfitLossReportModel {
   final String? startDate;
   final String? endDate;
 
-  // Revenue Section
-  final double totalRevenue;
+  // Gross Revenue (before sale returns)
+  final double grossRevenue;
   final int totalSalesCount;
   final double averageSaleValue;
 
-  // COGS Section
+  // Sale Returns
+  final double totalSaleReturns;
+  final int totalSaleReturnsCount;
+
+  // Net Revenue = grossRevenue - totalSaleReturns
+  final double totalRevenue;
+
+  // COGS (net of purchase returns)
   final double totalCogs;
   final int totalPurchasesCount;
+  final double totalPurchaseReturns;
   final double averagePurchaseValue;
 
   // Gross Profit
@@ -30,12 +38,12 @@ class ProfitLossReportModel {
   final double operatingProfit;
   final double operatingProfitMargin;
 
-  // Other Income
+  // Other Income (Deposits – shown separately, not in trading P&L)
   final double totalDeposits;
   final int totalDepositsCount;
   final double averageDeposit;
 
-  // Net Profit
+  // Net Profit = Operating Profit
   final double netProfit;
   final double netProfitMargin;
 
@@ -46,11 +54,15 @@ class ProfitLossReportModel {
   ProfitLossReportModel({
     this.startDate,
     this.endDate,
-    required this.totalRevenue,
+    required this.grossRevenue,
     required this.totalSalesCount,
     required this.averageSaleValue,
+    required this.totalSaleReturns,
+    required this.totalSaleReturnsCount,
+    required this.totalRevenue,
     required this.totalCogs,
     required this.totalPurchasesCount,
+    required this.totalPurchaseReturns,
     required this.averagePurchaseValue,
     required this.grossProfit,
     required this.grossProfitMargin,

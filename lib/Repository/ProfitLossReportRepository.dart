@@ -1,4 +1,3 @@
-
 import '../../Model/ProfitLossReport/ProfitLossReportModel.dart';
 import '../ApiService/ProfitLossReportApi/ProfitLossReportApi.dart';
 
@@ -12,16 +11,12 @@ class ProfitLossReportRepository {
     String? endDate,
     int? outletId,
     int? warehouseId,
-    int? expenseCategoryId,
-    int? depositCategoryId,
   }) {
     return profitLossReportApi.getProfitLossReport(
       startDate: startDate,
       endDate: endDate,
       outletId: outletId,
       warehouseId: warehouseId,
-      expenseCategoryId: expenseCategoryId,
-      depositCategoryId: depositCategoryId,
     );
   }
 }
