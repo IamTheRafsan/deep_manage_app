@@ -223,7 +223,7 @@ class _PurchaseReportState extends State<PurchaseReport> {
       decoration: BoxDecoration(
         color: color.cardBackgroundColor,
         borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: color.primaryColor.withOpacity(0.3)),
+        border: Border.all(color: color.primaryColor.withValues(alpha: 0.3)),
       ),
       child: Column(
         children: [
