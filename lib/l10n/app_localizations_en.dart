@@ -288,6 +288,48 @@ class AppLocalizationsEn extends AppLocalizations {
   String get clear => 'Clear';
 
   @override
+  String get apply => 'Apply';
+
+  @override
+  String get stockOverview => 'Stock Overview';
+
+  @override
+  String get retailValue => 'Retail Value';
+
+  @override
+  String get costValue => 'Cost Value';
+
+  @override
+  String get purchased => 'Purchased';
+
+  @override
+  String get sold => 'Sold';
+
+  @override
+  String get returned => 'Returned';
+
+  @override
+  String get transferredIn => 'Transferred In';
+
+  @override
+  String get transferredOut => 'Transferred Out';
+
+  @override
+  String get positiveAdjustment => 'Positive Adjustment';
+
+  @override
+  String get negativeAdjustment => 'Negative Adjustment';
+
+  @override
+  String get inStock => 'In Stock';
+
+  @override
+  String get lowStock => 'Low Stock';
+
+  @override
+  String get outOfStock => 'Out of Stock';
+
+  @override
   String get collectionDate => 'Collection Date';
 
   @override

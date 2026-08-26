@@ -27,6 +27,7 @@ import '../../Bloc/StockReport/StockReportEvent.dart';
 import '../../Bloc/StockReport/StockReportState.dart';
 import '../../Component/CircularIndicator/CustomCircularIndicator.dart';
 import '../../Model/StockReport/ProductStockModel.dart';
+import '../../Model/StockReport/StockStatus.dart';
 
 class StockReportScreen extends StatefulWidget {
   const StockReportScreen({super.key});
@@ -132,6 +133,18 @@ class _StockReportScreenState extends State<StockReportScreen> {
     return "৳ ${value.toStringAsFixed(2)}";
   }
 
+  String _statusLabel(BuildContext context, StockStatus status) {
+    final l = AppLocalizations.of(context);
+    switch (status) {
+      case StockStatus.inStock:
+        return l.inStock;
+      case StockStatus.lowStock:
+        return l.lowStock;
+      case StockStatus.outOfStock:
+        return l.outOfStock;
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return GlobalScaffold(
@@ -178,8 +191,8 @@ class _StockReportScreenState extends State<StockReportScreen> {
                 ReportHeaderCard(
                   icon: Icons.inventory_2_outlined,
                   title: AppLocalizations.of(context).stockReport,
-                  value: "${_allProducts.length} items",
-                  subtitle: "Stock Overview",
+                  value: "${_allProducts.length} ${AppLocalizations.of(context).items}",
+                  subtitle: AppLocalizations.of(context).stockOverview,
                 ),
 
                 const SizedBox(height: 28),
@@ -243,7 +256,7 @@ class _StockReportScreenState extends State<StockReportScreen> {
             children: [
               Expanded(
                 child: SecondaryButton(
-                  text: "Clear",
+                  text: AppLocalizations.of(context).clear,
                   icon: Icons.clear_outlined,
                   onPressed: _clearFilters,
                 ),
@@ -251,7 +264,7 @@ class _StockReportScreenState extends State<StockReportScreen> {
               const SizedBox(width: 12),
               Expanded(
                 child: PrimaryButton(
-                  text: "Apply",
+                  text: AppLocalizations.of(context).apply,
                   icon: Icons.filter_alt_outlined,
                   onPressed: _loadReport,
                 ),
@@ -396,7 +409,7 @@ class _StockReportScreenState extends State<StockReportScreen> {
         ..._statusOptions.map(
           (status) => DropdownMenuItem<String>(
             value: status,
-            child: Text(status.replaceAll('_', ' ')),
+            child: Text(_statusLabel(context, StockStatus.fromString(status))),
           ),
         ),
       ],
@@ -407,40 +420,60 @@ class _StockReportScreenState extends State<StockReportScreen> {
   }
 
   Widget _buildProductCard(ProductStockModel product) {
+    final l = AppLocalizations.of(context);
     return ReportItemCard(
       icon: Icons.inventory_2_outlined,
+      iconBackgroundColor: product.stockStatus.color,
       title: product.productName,
       subtitle:
-          "Code: ${product.productCode} | ${product.categoryName ?? 'No Category'}",
+          "${product.productCode} • ${product.categoryName ?? l.noCategory}",
       detailRows: [
         ReportDetailRow(
           icon: Icons.category_outlined,
-          title: AppLocalizations.of(context).category,
-          value: product.categoryName ?? 'N/A',
+          title: l.category,
+          value: product.categoryName ?? l.noCategory,
         ),
         const SizedBox(height: 8),
         ReportDetailRow(
           icon: Icons.branding_watermark_outlined,
-          title: AppLocalizations.of(context).brand,
-          value: product.brandName ?? 'N/A',
+          title: l.brand,
+          value: product.brandName ?? '-',
+        ),
+        const SizedBox(height: 8),
+        ReportDetailRow(
+          icon: product.stockStatus.icon,
+          title: l.stockStatus,
+          value: _statusLabel(context, product.stockStatus),
         ),
         const SizedBox(height: 8),
         ReportDetailRow(
           icon: Icons.attach_money_outlined,
-          title: AppLocalizations.of(context).unitPrice,
+          title: l.unitPrice,
           value: _money(product.price),
         ),
         const SizedBox(height: 8),
         ReportDetailRow(
-          icon: Icons.inventory_2_outlined,
-          title: AppLocalizations.of(context).currentStock,
-          value: product.currentStock.toStringAsFixed(3),
+          icon: Icons.shopping_bag_outlined,
+          title: l.costPrice,
+          value: _money(product.costPrice),
         ),
         const SizedBox(height: 8),
         ReportDetailRow(
-          icon: Icons.attach_money_outlined,
-          title: AppLocalizations.of(context).stockValue,
+          icon: Icons.inventory_2_outlined,
+          title: l.currentStock,
+          value: product.formattedCurrentStock,
+        ),
+        const SizedBox(height: 8),
+        ReportDetailRow(
+          icon: Icons.sell_outlined,
+          title: l.retailValue,
           value: _money(product.stockValue),
+        ),
+        const SizedBox(height: 8),
+        ReportDetailRow(
+          icon: Icons.account_balance_wallet_outlined,
+          title: l.costValue,
+          value: _money(product.stockCostValue),
         ),
         const SizedBox(height: 12),
         Container(
@@ -452,48 +485,48 @@ class _StockReportScreenState extends State<StockReportScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(AppLocalizations.of(context).stockMovementSummary, style: AppText.BodyText()),
+              Text(l.stockMovementSummary, style: AppText.BodyText()),
               const SizedBox(height: 8),
               _buildMovementRow(
                 Icons.shopping_cart_outlined,
-                "Purchased",
+                l.purchased,
                 product.totalPurchased,
               ),
-              _buildMovementRow(Icons.sell_outlined, "Sold", product.totalSold),
+              _buildMovementRow(Icons.sell_outlined, l.sold, product.totalSold),
               _buildMovementRow(
                 Icons.assignment_return_outlined,
-                "Returned",
+                l.returned,
                 product.totalReturned,
               ),
               _buildMovementRow(
                 Icons.swap_horiz_outlined,
-                "Transferred In",
+                l.transferredIn,
                 product.stockTransferredIn,
               ),
               _buildMovementRow(
                 Icons.swap_horiz_outlined,
-                "Transferred Out",
+                l.transferredOut,
                 product.stockTransferredOut,
               ),
               _buildMovementRow(
                 Icons.fitness_center_outlined,
-                "Weight Less",
+                l.weightLess,
                 product.totalWeightLess,
               ),
               _buildMovementRow(
                 Icons.delete_outline,
-                "Weight Wastage",
+                l.weightWastage,
                 product.totalWeightWastage,
               ),
               _buildMovementRow(
                 Icons.add_circle_outline,
-                "Positive Adjustment",
+                l.positiveAdjustment,
                 product.positiveAdjustment,
                 Colors.green,
               ),
               _buildMovementRow(
                 Icons.remove_circle_outline,
-                "Negative Adjustment",
+                l.negativeAdjustment,
                 product.negativeAdjustment,
                 Colors.red,
               ),

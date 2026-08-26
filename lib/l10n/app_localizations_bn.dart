@@ -289,6 +289,48 @@ class AppLocalizationsBn extends AppLocalizations {
   String get clear => 'মুছুন';
 
   @override
+  String get apply => 'প্রয়োগ করুন';
+
+  @override
+  String get stockOverview => 'স্টক পর্যালোচনা';
+
+  @override
+  String get retailValue => 'স্টকের বিক্রয় মূল্য';
+
+  @override
+  String get costValue => 'স্টকের ক্রয় মূল্য';
+
+  @override
+  String get purchased => 'ক্রয়কৃত';
+
+  @override
+  String get sold => 'বিক্রীত';
+
+  @override
+  String get returned => 'ফেরত';
+
+  @override
+  String get transferredIn => 'স্থানান্তর গ্রহণ';
+
+  @override
+  String get transferredOut => 'স্থানান্তর প্রেরণ';
+
+  @override
+  String get positiveAdjustment => 'ইতিবাচক সমন্বয়';
+
+  @override
+  String get negativeAdjustment => 'নেতিবাচক সমন্বয়';
+
+  @override
+  String get inStock => 'স্টকে আছে';
+
+  @override
+  String get lowStock => 'স্বল্প স্টক';
+
+  @override
+  String get outOfStock => 'স্টক নেই';
+
+  @override
   String get collectionDate => 'সংগ্রহের তারিখ';
 
   @override

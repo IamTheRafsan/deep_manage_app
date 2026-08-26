@@ -12,10 +12,12 @@ class ProductStockModel {
   final String? brandName;
   final String? categoryName;
   final double price;
+  final double costPrice;
   final double minimumStockLevel;
   final double openingStock;
   final double currentStock;
   final double stockValue;
+  final double stockCostValue;
 
   final double totalPurchased;
   final double totalSold;
@@ -37,10 +39,12 @@ class ProductStockModel {
     this.brandName,
     this.categoryName,
     required this.price,
+    required this.costPrice,
     required this.minimumStockLevel,
     required this.openingStock,
     required this.currentStock,
     required this.stockValue,
+    required this.stockCostValue,
     required this.totalPurchased,
     required this.totalSold,
     required this.totalReturned,
@@ -71,7 +75,15 @@ class ProductStockModel {
     return '৳ ${stockValue.toStringAsFixed(2)}';
   }
 
+  String get formattedStockCostValue {
+    return '৳ ${stockCostValue.toStringAsFixed(2)}';
+  }
+
   String get formattedPrice {
     return '৳ ${price.toStringAsFixed(2)}';
+  }
+
+  String get formattedCostPrice {
+    return '৳ ${costPrice.toStringAsFixed(2)}';
   }
 }

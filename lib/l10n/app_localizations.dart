@@ -650,6 +650,90 @@ abstract class AppLocalizations {
   /// **'Clear'**
   String get clear;
 
+  /// No description provided for @apply.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply'**
+  String get apply;
+
+  /// No description provided for @stockOverview.
+  ///
+  /// In en, this message translates to:
+  /// **'Stock Overview'**
+  String get stockOverview;
+
+  /// No description provided for @retailValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Retail Value'**
+  String get retailValue;
+
+  /// No description provided for @costValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Cost Value'**
+  String get costValue;
+
+  /// No description provided for @purchased.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchased'**
+  String get purchased;
+
+  /// No description provided for @sold.
+  ///
+  /// In en, this message translates to:
+  /// **'Sold'**
+  String get sold;
+
+  /// No description provided for @returned.
+  ///
+  /// In en, this message translates to:
+  /// **'Returned'**
+  String get returned;
+
+  /// No description provided for @transferredIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Transferred In'**
+  String get transferredIn;
+
+  /// No description provided for @transferredOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Transferred Out'**
+  String get transferredOut;
+
+  /// No description provided for @positiveAdjustment.
+  ///
+  /// In en, this message translates to:
+  /// **'Positive Adjustment'**
+  String get positiveAdjustment;
+
+  /// No description provided for @negativeAdjustment.
+  ///
+  /// In en, this message translates to:
+  /// **'Negative Adjustment'**
+  String get negativeAdjustment;
+
+  /// No description provided for @inStock.
+  ///
+  /// In en, this message translates to:
+  /// **'In Stock'**
+  String get inStock;
+
+  /// No description provided for @lowStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Low Stock'**
+  String get lowStock;
+
+  /// No description provided for @outOfStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Out of Stock'**
+  String get outOfStock;
+
   /// No description provided for @collectionDate.
   ///
   /// In en, this message translates to:
