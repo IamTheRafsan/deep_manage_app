@@ -1,5 +1,6 @@
 import 'dart:io';
 import 'dart:typed_data';
+import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -175,15 +176,16 @@ class _PosScreenState extends State<PosScreen> {
     _custPhoneController.clear();
     _custEmailController.clear();
 
+    final l = AppLocalizations.of(context);
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-        title: const Row(
+        title: Row(
           children: [
-            Icon(Icons.person_add_alt_1_rounded, color: color.primaryColor),
-            SizedBox(width: 8),
-            Text('Quick Add Customer', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18)),
+            const Icon(Icons.person_add_alt_1_rounded, color: color.primaryColor),
+            const SizedBox(width: 8),
+            Text(l.quickAddCustomer, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 18)),
           ],
         ),
         content: Column(
@@ -191,26 +193,26 @@ class _PosScreenState extends State<PosScreen> {
           children: [
             TextField(
               controller: _custFirstNameController,
-              decoration: const InputDecoration(labelText: 'Customer Name *', border: OutlineInputBorder()),
+              decoration: InputDecoration(labelText: l.customerNameRequired, border: const OutlineInputBorder()),
             ),
             const SizedBox(height: 12),
             TextField(
               controller: _custPhoneController,
               keyboardType: TextInputType.phone,
-              decoration: const InputDecoration(labelText: 'Phone Number', border: OutlineInputBorder()),
+              decoration: InputDecoration(labelText: l.phoneNumber, border: const OutlineInputBorder()),
             ),
             const SizedBox(height: 12),
             TextField(
               controller: _custEmailController,
               keyboardType: TextInputType.emailAddress,
-              decoration: const InputDecoration(labelText: 'Email Address', border: OutlineInputBorder()),
+              decoration: InputDecoration(labelText: l.emailAddress, border: const OutlineInputBorder()),
             ),
           ],
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('Cancel'),
+            child: Text(l.cancel),
           ),
           ElevatedButton(
             style: ElevatedButton.styleFrom(
@@ -219,13 +221,13 @@ class _PosScreenState extends State<PosScreen> {
             ),
             onPressed: () async {
               if (_custFirstNameController.text.trim().isEmpty) {
-                WarningSnackBar.show(context, message: 'Customer name is required');
+                WarningSnackBar.show(context, message: l.customerNameIsRequired);
                 return;
               }
               Navigator.pop(ctx);
               await _createCustomer();
             },
-            child: const Text('Save Customer', style: TextStyle(color: Colors.white)),
+            child: Text(l.saveCustomer, style: const TextStyle(color: Colors.white)),
           ),
         ],
       ),
@@ -233,6 +235,7 @@ class _PosScreenState extends State<PosScreen> {
   }
 
   Future<void> _createCustomer() async {
+    final l = AppLocalizations.of(context);
     try {
       final payload = {
         'firstName': _custFirstNameController.text.trim(),
@@ -251,18 +254,19 @@ class _PosScreenState extends State<PosScreen> {
           _selectedCustomerId = newCustId;
           _selectedCustomerName = newCustName;
         });
-        SuccessSnackBar.show(context, message: 'Customer created & selected!');
+        SuccessSnackBar.show(context, message: l.customerCreatedAndSelected);
       }
     } catch (e) {
       if (mounted) {
-        WarningSnackBar.show(context, message: 'Failed to add customer: $e');
+        WarningSnackBar.show(context, message: '${l.failedToAddCustomer}: $e');
       }
     }
   }
 
   void _openCheckoutModal() {
+    final l = AppLocalizations.of(context);
     if (_cart.isEmpty) {
-      WarningSnackBar.show(context, message: 'Cart is empty. Tap items to add to cart.');
+      WarningSnackBar.show(context, message: l.cartIsEmptyTapItems);
       return;
     }
     _receivedAmountController.text = _subtotal.toStringAsFixed(2);
@@ -294,9 +298,9 @@ class _PosScreenState extends State<PosScreen> {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        const Text(
-                          'Fast POS Checkout',
-                          style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: color.primaryColor),
+                        Text(
+                          l.fastPosCheckout,
+                          style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: color.primaryColor),
                         ),
                         IconButton(
                           icon: const Icon(Icons.close),
@@ -316,7 +320,7 @@ class _PosScreenState extends State<PosScreen> {
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          const Text('Total Amount Due:', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
+                          Text(l.totalAmountDue, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
                           Text(
                             '৳${_subtotal.toStringAsFixed(2)}',
                             style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: color.primaryColor),
@@ -329,10 +333,10 @@ class _PosScreenState extends State<PosScreen> {
                     TextField(
                       controller: _receivedAmountController,
                       keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                      decoration: const InputDecoration(
-                        labelText: 'Received Amount (৳)',
-                        prefixIcon: Icon(Icons.payments_outlined),
-                        border: OutlineInputBorder(),
+                      decoration: InputDecoration(
+                        labelText: l.receivedAmount,
+                        prefixIcon: const Icon(Icons.payments_outlined),
+                        border: const OutlineInputBorder(),
                       ),
                       onChanged: (val) => setModalState(() {}),
                     ),
@@ -356,7 +360,7 @@ class _PosScreenState extends State<PosScreen> {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        const Text('Change to Give Back:', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w500)),
+                        Text(l.changeToGiveBack, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w500)),
                         Text(
                           '৳${changeDue.toStringAsFixed(2)}',
                           style: TextStyle(
@@ -378,9 +382,9 @@ class _PosScreenState extends State<PosScreen> {
                           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                         ),
                         icon: const Icon(Icons.check_circle_outline, color: Colors.white, size: 22),
-                        label: const Text(
-                          'Complete Sale & Generate Receipt',
-                          style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: Colors.white),
+                        label: Text(
+                          l.completeSaleAndGenerateReceipt,
+                          style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: Colors.white),
                         ),
                         onPressed: _isSubmittingSale
                             ? null
@@ -401,8 +405,9 @@ class _PosScreenState extends State<PosScreen> {
   }
 
   Future<void> _submitPosSale() async {
+    final l = AppLocalizations.of(context);
     if (_selectedOutletId == null || _selectedOutletId!.isEmpty) {
-      WarningSnackBar.show(context, message: 'Please select an Outlet before completing the sale.');
+      WarningSnackBar.show(context, message: l.pleaseSelectOutletBeforeSale);
       return;
     }
 
@@ -438,7 +443,7 @@ class _PosScreenState extends State<PosScreen> {
       context.read<SaleBloc>().add(CreateSale(saleModel));
 
       if (mounted) {
-        SuccessSnackBar.show(context, message: 'Sale Completed Successfully!');
+        SuccessSnackBar.show(context, message: l.saleCompletedSuccessfully);
         // DO NOT Navigator.pop here — the button already closed the checkout sheet
         // Snapshot the cart BEFORE clearing it
         final cartSnapshot = List<POSCartItem>.from(_cart);
@@ -448,7 +453,7 @@ class _PosScreenState extends State<PosScreen> {
       }
     } catch (e) {
       if (mounted) {
-        WarningSnackBar.show(context, message: 'Checkout Failed: $e');
+        WarningSnackBar.show(context, message: '${l.checkoutFailed}: $e');
       }
     } finally {
       if (mounted) setState(() => _isSubmittingSale = false);
@@ -525,6 +530,7 @@ class _PosScreenState extends State<PosScreen> {
 
   /// Shows a bottom sheet with receipt options: Print, Download, Share, Email.
   void _showReceiptOptionsSheet(SaleModel sale, List<POSCartItem> cartItems) {
+    final l = AppLocalizations.of(context);
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
@@ -561,9 +567,9 @@ class _PosScreenState extends State<PosScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Text('Sale Completed!',
-                            style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
-                        Text('Ref: ${sale.reference}',
+                        Text('${l.saleCompleted}!',
+                            style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+                        Text('${l.ref} ${sale.reference}',
                             style: TextStyle(fontSize: 12, color: Colors.grey.shade600)),
                       ],
                     ),
@@ -573,9 +579,9 @@ class _PosScreenState extends State<PosScreen> {
               const SizedBox(height: 8),
               Divider(color: Colors.grey.shade200),
               const SizedBox(height: 4),
-              const Align(
+              Align(
                 alignment: Alignment.centerLeft,
-                child: Text('Receipt Options', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: Colors.grey)),
+                child: Text(l.receiptOptions, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: Colors.grey)),
               ),
               const SizedBox(height: 12),
               // Option buttons grid
@@ -583,7 +589,7 @@ class _PosScreenState extends State<PosScreen> {
                 children: [
                   _receiptOptionButton(
                     icon: Icons.print_outlined,
-                    label: 'Print',
+                    label: l.print,
                     color: color.primaryColor,
                     onTap: () async {
                       Navigator.pop(ctx);
@@ -594,14 +600,14 @@ class _PosScreenState extends State<PosScreen> {
                           name: 'Receipt_${sale.reference}',
                         );
                       } catch (e) {
-                        if (mounted) WarningSnackBar.show(context, message: 'Printer not available: $e');
+                        if (mounted) WarningSnackBar.show(context, message: '${l.printerNotAvailable}: $e');
                       }
                     },
                   ),
                   const SizedBox(width: 12),
                   _receiptOptionButton(
                     icon: Icons.download_outlined,
-                    label: 'Download',
+                    label: l.download,
                     color: Colors.blue.shade600,
                     onTap: () async {
                       Navigator.pop(ctx);
@@ -610,16 +616,16 @@ class _PosScreenState extends State<PosScreen> {
                         final dir = await getApplicationDocumentsDirectory();
                         final file = File('${dir.path}/Receipt_${sale.reference}.pdf');
                         await file.writeAsBytes(bytes);
-                        if (mounted) SuccessSnackBar.show(context, message: 'Saved to: ${file.path}');
+                        if (mounted) SuccessSnackBar.show(context, message: '${l.savedTo}: ${file.path}');
                       } catch (e) {
-                        if (mounted) WarningSnackBar.show(context, message: 'Download failed: $e');
+                        if (mounted) WarningSnackBar.show(context, message: '${l.downloadFailed}: $e');
                       }
                     },
                   ),
                   const SizedBox(width: 12),
                   _receiptOptionButton(
                     icon: Icons.share_outlined,
-                    label: 'Share',
+                    label: l.share,
                     color: Colors.orange.shade600,
                     onTap: () async {
                       Navigator.pop(ctx);
@@ -635,14 +641,14 @@ class _PosScreenState extends State<PosScreen> {
                           ),
                         );
                       } catch (e) {
-                        if (mounted) WarningSnackBar.show(context, message: 'Share failed: $e');
+                        if (mounted) WarningSnackBar.show(context, message: '${l.shareFailed}: $e');
                       }
                     },
                   ),
                   const SizedBox(width: 12),
                   _receiptOptionButton(
                     icon: Icons.email_outlined,
-                    label: 'Email',
+                    label: l.email,
                     color: Colors.purple.shade600,
                     onTap: () async {
                       Navigator.pop(ctx);
@@ -659,7 +665,7 @@ class _PosScreenState extends State<PosScreen> {
                           ),
                         );
                       } catch (e) {
-                        if (mounted) WarningSnackBar.show(context, message: 'Email failed: $e');
+                        if (mounted) WarningSnackBar.show(context, message: '${l.emailFailed}: $e');
                       }
                     },
                   ),
@@ -671,7 +677,7 @@ class _PosScreenState extends State<PosScreen> {
                 child: OutlinedButton(
                   onPressed: () => Navigator.pop(ctx),
                   style: OutlinedButton.styleFrom(padding: const EdgeInsets.symmetric(vertical: 14)),
-                  child: const Text('Skip — Done', style: TextStyle(fontWeight: FontWeight.w600)),
+                  child: Text(l.skipDone, style: const TextStyle(fontWeight: FontWeight.w600)),
                 ),
               ),
             ],
@@ -711,6 +717,7 @@ class _PosScreenState extends State<PosScreen> {
   }
 
   void _showCartSheet() {
+    final l = AppLocalizations.of(context);
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
@@ -733,7 +740,7 @@ class _PosScreenState extends State<PosScreen> {
                           children: [
                             const Icon(Icons.shopping_cart, color: color.primaryColor),
                             const SizedBox(width: 8),
-                            Text('Cart (${_cart.length})', style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+                            Text('${l.cart} (${_cart.length})', style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
                           ],
                         ),
                         if (_cart.isNotEmpty)
@@ -742,14 +749,14 @@ class _PosScreenState extends State<PosScreen> {
                               _clearCart();
                               setSheetState(() {});
                             },
-                            child: const Text('Clear Cart', style: TextStyle(color: Colors.red)),
+                            child: Text(l.clearCart, style: const TextStyle(color: Colors.red)),
                           ),
                       ],
                     ),
                     const Divider(),
                     Expanded(
                       child: _cart.isEmpty
-                          ? const Center(child: Text('Your cart is empty', style: TextStyle(color: Colors.grey)))
+                          ? Center(child: Text(l.yourCartIsEmpty, style: const TextStyle(color: Colors.grey)))
                           : ListView.separated(
                               itemCount: _cart.length,
                               separatorBuilder: (_, __) => const SizedBox(height: 8),
@@ -767,7 +774,7 @@ class _PosScreenState extends State<PosScreen> {
                                             crossAxisAlignment: CrossAxisAlignment.start,
                                             children: [
                                               Text(item.product.name, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
-                                              Text('৳${item.price.toStringAsFixed(2)} each', style: const TextStyle(fontSize: 12, color: Colors.grey)),
+                                              Text('৳${item.price.toStringAsFixed(2)} ${l.each}', style: const TextStyle(fontSize: 12, color: Colors.grey)),
                                             ],
                                           ),
                                         ),
@@ -809,7 +816,7 @@ class _PosScreenState extends State<PosScreen> {
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          const Text('Total Payable:', style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold)),
+                          Text(l.totalPayable, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold)),
                           Text('৳${_subtotal.toStringAsFixed(2)}', style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: color.primaryColor)),
                         ],
                       ),
@@ -824,7 +831,7 @@ class _PosScreenState extends State<PosScreen> {
                           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                         ),
                         icon: const Icon(Icons.payment, color: Colors.white),
-                        label: const Text('PROCEED TO CHECKOUT', style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: Colors.white)),
+                        label: Text(l.proceedToCheckout, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: Colors.white)),
                         onPressed: () {
                           Navigator.pop(ctx);
                           _openCheckoutModal();
@@ -844,6 +851,7 @@ class _PosScreenState extends State<PosScreen> {
   @override
   Widget build(BuildContext context) {
     final bool isMobile = ResponsiveLayout.isMobile(context);
+    final l = AppLocalizations.of(context);
 
     Widget productGrid() {
       return Column(
@@ -881,7 +889,7 @@ class _PosScreenState extends State<PosScreen> {
                             value: _selectedOutletId,
                             decoration: InputDecoration(
                               contentPadding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-                              hintText: 'Select Outlet *',
+                              hintText: '${l.selectOutlet} *',
                               prefixIcon: const Icon(Icons.storefront_outlined, color: color.primaryColor, size: 20),
                               border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
                             ),
@@ -924,7 +932,7 @@ class _PosScreenState extends State<PosScreen> {
                             value: _selectedCustomerId,
                             decoration: InputDecoration(
                               contentPadding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-                              hintText: 'Select Customer (Optional)',
+                              hintText: '${l.selectCustomer} (${l.optional})',
                               prefixIcon: const Icon(Icons.person_outline, color: color.primaryColor, size: 20),
                               border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
                             ),
@@ -932,7 +940,7 @@ class _PosScreenState extends State<PosScreen> {
                               return DropdownMenuItem<String>(
                                 value: c.userId,
                                 child: Text(
-                                  '${c.firstName} ${c.lastName} (${c.mobile.isNotEmpty ? c.mobile : "No Mobile"})',
+                                  '${c.firstName} ${c.lastName} (${c.mobile.isNotEmpty ? c.mobile : l.noMobile})',
                                   overflow: TextOverflow.ellipsis,
                                 ),
                               );
@@ -952,7 +960,7 @@ class _PosScreenState extends State<PosScreen> {
                     IconButton.filled(
                       style: IconButton.styleFrom(backgroundColor: color.primaryColor),
                       icon: const Icon(Icons.person_add_alt_1, color: Colors.white),
-                      tooltip: 'Quick Register Customer',
+                      tooltip: l.quickRegisterCustomer,
                       onPressed: _showAddCustomerDialog,
                     ),
                   ],
@@ -967,7 +975,7 @@ class _PosScreenState extends State<PosScreen> {
             child: TextField(
               controller: _searchController,
               decoration: InputDecoration(
-                hintText: 'Search product by name or code...',
+                hintText: l.searchByNameOrCode,
                 prefixIcon: const Icon(Icons.search),
                 suffixIcon: _searchController.text.isNotEmpty
                     ? IconButton(
@@ -1026,8 +1034,8 @@ class _PosScreenState extends State<PosScreen> {
                                 const SizedBox(height: 8),
                                 Text(
                                   _selectedOutletId != null && _outletStockMap.isNotEmpty
-                                      ? 'No products available at this outlet'
-                                      : 'No products found',
+                                      ? l.noProductsAvailableAtOutlet
+                                      : l.noProductsFound,
                                   style: const TextStyle(color: Colors.grey, fontSize: 14),
                                 ),
                               ],
@@ -1134,26 +1142,26 @@ class _PosScreenState extends State<PosScreen> {
                     children: [
                       const Icon(Icons.shopping_cart_outlined, color: color.primaryColor),
                       const SizedBox(width: 6),
-                      Text('Cart (${_cart.length})', style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+                      Text('${l.cart} (${_cart.length})', style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
                     ],
                   ),
                   if (_cart.isNotEmpty)
                     TextButton(
                       onPressed: _clearCart,
-                      child: const Text('Clear All', style: TextStyle(color: Colors.red)),
+                      child: Text(l.clearAll, style: const TextStyle(color: Colors.red)),
                     ),
                 ],
               ),
             ),
             Expanded(
               child: _cart.isEmpty
-                  ? const Center(
+                  ? Center(
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Icon(Icons.add_shopping_cart, size: 44, color: Colors.grey),
-                          SizedBox(height: 6),
-                          Text('Tap products to add to cart', style: TextStyle(color: Colors.grey, fontSize: 12)),
+                          const Icon(Icons.add_shopping_cart, size: 44, color: Colors.grey),
+                          const SizedBox(height: 6),
+                          Text(l.tapProductsToAddToCart, style: const TextStyle(color: Colors.grey, fontSize: 12)),
                         ],
                       ),
                     )
@@ -1218,7 +1226,7 @@ class _PosScreenState extends State<PosScreen> {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      const Text('Subtotal:', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
+                      Text('${l.subtotal}:', style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
                       Text('৳${_subtotal.toStringAsFixed(2)}', style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: color.primaryColor)),
                     ],
                   ),
@@ -1232,7 +1240,7 @@ class _PosScreenState extends State<PosScreen> {
                         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
                       ),
                       icon: const Icon(Icons.payment, color: Colors.white, size: 18),
-                      label: const Text('PAY & CHECKOUT', style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: Colors.white)),
+                      label: Text(l.payAndCheckout, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: Colors.white)),
                       onPressed: _openCheckoutModal,
                     ),
                   ),
@@ -1260,7 +1268,7 @@ class _PosScreenState extends State<PosScreen> {
                           FloatingActionButton.small(
                             heroTag: 'clear_pos_cart',
                             backgroundColor: Colors.red.shade600,
-                            tooltip: 'Clear Cart',
+                            tooltip: l.clearCart,
                             onPressed: _clearCart,
                             child: const Icon(Icons.delete_sweep_outlined, color: Colors.white),
                           ),
@@ -1271,7 +1279,7 @@ class _PosScreenState extends State<PosScreen> {
                           backgroundColor: color.primaryColor,
                           icon: const Icon(Icons.shopping_cart, color: Colors.white),
                           label: Text(
-                            'Cart (${_cart.length}) • ৳${_subtotal.toStringAsFixed(0)}',
+                            '${l.cart} (${_cart.length}) • ৳${_subtotal.toStringAsFixed(0)}',
                             style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
                           ),
                           onPressed: _showCartSheet,
@@ -1290,7 +1298,7 @@ class _PosScreenState extends State<PosScreen> {
     }
 
     return GlobalScaffold(
-      title: 'Quick POS Counter',
+      title: l.quickPosCounter,
       showBackButton: true,
       showNavBar: true,
       body: posContent(),

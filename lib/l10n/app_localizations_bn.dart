@@ -2825,4 +2825,141 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get thisActionCannotBeUndone => 'এই কাজটি আর ফেরানো যাবে না।';
+
+  @override
+  String get settings => 'সেটিংস';
+
+  @override
+  String get userInformation => 'ব্যবহারকারীর তথ্য';
+
+  @override
+  String get noRolesAssigned => 'কোনো ভূমিকা বরাদ্দ করা হয়নি';
+
+  @override
+  String get quickPosCounter => 'দ্রুত POS কাউন্টার';
+
+  @override
+  String get optional => 'ঐচ্ছিক';
+
+  @override
+  String get quickRegisterCustomer => 'দ্রুত গ্রাহক নিবন্ধন';
+
+  @override
+  String get quickAddCustomer => 'দ্রুত গ্রাহক যোগ করুন';
+
+  @override
+  String get customerNameRequired => 'গ্রাহকের নাম *';
+
+  @override
+  String get phoneNumber => 'ফোন নম্বর';
+
+  @override
+  String get emailAddress => 'ইমেইল ঠিকানা';
+
+  @override
+  String get saveCustomer => 'গ্রাহক সংরক্ষণ করুন';
+
+  @override
+  String get customerNameIsRequired => 'গ্রাহকের নাম আবশ্যক';
+
+  @override
+  String get customerCreatedAndSelected => 'গ্রাহক তৈরি ও নির্বাচিত হয়েছে!';
+
+  @override
+  String get failedToAddCustomer => 'গ্রাহক যোগ করতে ব্যর্থ';
+
+  @override
+  String get cartIsEmptyTapItems => 'কার্ট খালি। যোগ করতে পণ্যে ট্যাপ করুন।';
+
+  @override
+  String get fastPosCheckout => 'দ্রুত POS চেকআউট';
+
+  @override
+  String get totalAmountDue => 'মোট প্রদেয়:';
+
+  @override
+  String get receivedAmount => 'প্রাপ্ত পরিমাণ (৳)';
+
+  @override
+  String get changeToGiveBack => 'ফেরত দেওয়ার পরিমাণ:';
+
+  @override
+  String get completeSaleAndGenerateReceipt =>
+      'বিক্রয় সম্পন্ন করে রসিদ তৈরি করুন';
+
+  @override
+  String get pleaseSelectOutletBeforeSale =>
+      'বিক্রয় সম্পন্ন করার আগে একটি আউটলেট নির্বাচন করুন।';
+
+  @override
+  String get saleCompletedSuccessfully => 'বিক্রয় সফলভাবে সম্পন্ন হয়েছে!';
+
+  @override
+  String get checkoutFailed => 'চেকআউট ব্যর্থ';
+
+  @override
+  String get ref => 'রেফ:';
+
+  @override
+  String get receiptOptions => 'রসিদের অপশন';
+
+  @override
+  String get print => 'প্রিন্ট';
+
+  @override
+  String get download => 'ডাউনলোড';
+
+  @override
+  String get share => 'শেয়ার';
+
+  @override
+  String get skipDone => 'বাদ দিন — সম্পন্ন';
+
+  @override
+  String get printerNotAvailable => 'প্রিন্টার উপলব্ধ নেই';
+
+  @override
+  String get savedTo => 'সংরক্ষিত হয়েছে';
+
+  @override
+  String get downloadFailed => 'ডাউনলোড ব্যর্থ';
+
+  @override
+  String get shareFailed => 'শেয়ার ব্যর্থ';
+
+  @override
+  String get emailFailed => 'ইমেইল ব্যর্থ';
+
+  @override
+  String get cart => 'কার্ট';
+
+  @override
+  String get clearCart => 'কার্ট খালি করুন';
+
+  @override
+  String get clearAll => 'সব মুছুন';
+
+  @override
+  String get yourCartIsEmpty => 'আপনার কার্ট খালি';
+
+  @override
+  String get tapProductsToAddToCart => 'কার্টে যোগ করতে পণ্যে ট্যাপ করুন';
+
+  @override
+  String get each => 'প্রতিটি';
+
+  @override
+  String get totalPayable => 'মোট প্রদেয়:';
+
+  @override
+  String get proceedToCheckout => 'চেকআউটে এগিয়ে যান';
+
+  @override
+  String get payAndCheckout => 'পরিশোধ ও চেকআউট';
+
+  @override
+  String get noProductsAvailableAtOutlet => 'এই আউটলেটে কোনো পণ্য উপলব্ধ নেই';
+
+  @override
+  String get noMobile => 'মোবাইল নেই';
 }

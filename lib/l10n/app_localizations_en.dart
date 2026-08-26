@@ -2842,4 +2842,142 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get thisActionCannotBeUndone => 'This action cannot be undone.';
+
+  @override
+  String get settings => 'Settings';
+
+  @override
+  String get userInformation => 'User Information';
+
+  @override
+  String get noRolesAssigned => 'No roles assigned';
+
+  @override
+  String get quickPosCounter => 'Quick POS Counter';
+
+  @override
+  String get optional => 'Optional';
+
+  @override
+  String get quickRegisterCustomer => 'Quick Register Customer';
+
+  @override
+  String get quickAddCustomer => 'Quick Add Customer';
+
+  @override
+  String get customerNameRequired => 'Customer Name *';
+
+  @override
+  String get phoneNumber => 'Phone Number';
+
+  @override
+  String get emailAddress => 'Email Address';
+
+  @override
+  String get saveCustomer => 'Save Customer';
+
+  @override
+  String get customerNameIsRequired => 'Customer name is required';
+
+  @override
+  String get customerCreatedAndSelected => 'Customer created & selected!';
+
+  @override
+  String get failedToAddCustomer => 'Failed to add customer';
+
+  @override
+  String get cartIsEmptyTapItems => 'Cart is empty. Tap items to add to cart.';
+
+  @override
+  String get fastPosCheckout => 'Fast POS Checkout';
+
+  @override
+  String get totalAmountDue => 'Total Amount Due:';
+
+  @override
+  String get receivedAmount => 'Received Amount (৳)';
+
+  @override
+  String get changeToGiveBack => 'Change to Give Back:';
+
+  @override
+  String get completeSaleAndGenerateReceipt =>
+      'Complete Sale & Generate Receipt';
+
+  @override
+  String get pleaseSelectOutletBeforeSale =>
+      'Please select an Outlet before completing the sale.';
+
+  @override
+  String get saleCompletedSuccessfully => 'Sale Completed Successfully!';
+
+  @override
+  String get checkoutFailed => 'Checkout Failed';
+
+  @override
+  String get ref => 'Ref:';
+
+  @override
+  String get receiptOptions => 'Receipt Options';
+
+  @override
+  String get print => 'Print';
+
+  @override
+  String get download => 'Download';
+
+  @override
+  String get share => 'Share';
+
+  @override
+  String get skipDone => 'Skip — Done';
+
+  @override
+  String get printerNotAvailable => 'Printer not available';
+
+  @override
+  String get savedTo => 'Saved to';
+
+  @override
+  String get downloadFailed => 'Download failed';
+
+  @override
+  String get shareFailed => 'Share failed';
+
+  @override
+  String get emailFailed => 'Email failed';
+
+  @override
+  String get cart => 'Cart';
+
+  @override
+  String get clearCart => 'Clear Cart';
+
+  @override
+  String get clearAll => 'Clear All';
+
+  @override
+  String get yourCartIsEmpty => 'Your cart is empty';
+
+  @override
+  String get tapProductsToAddToCart => 'Tap products to add to cart';
+
+  @override
+  String get each => 'each';
+
+  @override
+  String get totalPayable => 'Total Payable:';
+
+  @override
+  String get proceedToCheckout => 'PROCEED TO CHECKOUT';
+
+  @override
+  String get payAndCheckout => 'PAY & CHECKOUT';
+
+  @override
+  String get noProductsAvailableAtOutlet =>
+      'No products available at this outlet';
+
+  @override
+  String get noMobile => 'No Mobile';
 }

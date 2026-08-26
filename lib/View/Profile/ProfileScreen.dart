@@ -125,7 +125,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       onPressed: () {
                         context.read<UserBloc>().add(LoadUserById(_userId!));
                       },
-                      child: const Text('Retry'),
+                      child: Text(AppLocalizations.of(context).retry),
                     ),
                 ],
               ),
@@ -173,35 +173,35 @@ Widget _buildProfileScreen(BuildContext context, UserModel user){
             SizedBox(height: 16,),
             Text(user.firstName, style: AppText.SubHeadingText(),),
             Text(
-              user.roles.isNotEmpty ? user.roles.join(', ') : 'No roles assigned',
+              user.roles.isNotEmpty ? user.roles.join(', ') : AppLocalizations.of(context).noRolesAssigned,
               style: AppText.BodyText(),
             ),
             SizedBox(height: 16,),
-            ProfileScreenCard(icon: Icons.supervised_user_circle_outlined, header: "User Information", onTap: (){
+            ProfileScreenCard(icon: Icons.supervised_user_circle_outlined, header: AppLocalizations.of(context).userInformation, onTap: (){
               Navigator.push(
                   context,
                   MaterialPageRoute(builder: (context) => UpdateUserScreen(userId: user.userId))
               );
             },),
-            ProfileScreenCard(icon: Icons.lock_clock_rounded, header: "Permissions", onTap: (){
+            ProfileScreenCard(icon: Icons.lock_clock_rounded, header: AppLocalizations.of(context).permissions, onTap: (){
               Navigator.push(
                   context,
                   MaterialPageRoute(builder: (context) => RolePermissionsScreen())
               );
             },),
-            ProfileScreenCard(icon: Icons.password, header: "Change Password", onTap: (){
+            ProfileScreenCard(icon: Icons.password, header: AppLocalizations.of(context).changePassword, onTap: (){
               Navigator.push(
                   context,
                   MaterialPageRoute(builder: (context) => ChangePasswordScreen())
               );
             },),
-            ProfileScreenCard(icon: Icons.settings, header: "Settings", onTap: (){
+            ProfileScreenCard(icon: Icons.settings, header: AppLocalizations.of(context).settings, onTap: (){
               Navigator.push(
                   context,
                   MaterialPageRoute(builder: (context) => SettingScreen())
               );
             },),
-            ProfileScreenCard(icon: Icons.history_rounded, header: "Activity Log", onTap: (){
+            ProfileScreenCard(icon: Icons.history_rounded, header: AppLocalizations.of(context).activityLog, onTap: (){
               Navigator.push(
                   context,
                   MaterialPageRoute(builder: (context) => const AuditLogScreen())
@@ -214,7 +214,7 @@ Widget _buildProfileScreen(BuildContext context, UserModel user){
                 onTap: () => context.read<LanguageCubit>().toggle(),
               ),
             ),
-            ProfileScreenCard(icon: Icons.logout, header: "Logout", iconColor: Colors.red, onTap: (){
+            ProfileScreenCard(icon: Icons.logout, header: AppLocalizations.of(context).logout, iconColor: Colors.red, onTap: (){
               _handleLogout(context);
             }),
             SizedBox(height: 30,)

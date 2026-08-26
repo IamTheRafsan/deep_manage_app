@@ -5533,6 +5533,276 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This action cannot be undone.'**
   String get thisActionCannotBeUndone;
+
+  /// No description provided for @settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settings;
+
+  /// No description provided for @userInformation.
+  ///
+  /// In en, this message translates to:
+  /// **'User Information'**
+  String get userInformation;
+
+  /// No description provided for @noRolesAssigned.
+  ///
+  /// In en, this message translates to:
+  /// **'No roles assigned'**
+  String get noRolesAssigned;
+
+  /// No description provided for @quickPosCounter.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick POS Counter'**
+  String get quickPosCounter;
+
+  /// No description provided for @optional.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional'**
+  String get optional;
+
+  /// No description provided for @quickRegisterCustomer.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick Register Customer'**
+  String get quickRegisterCustomer;
+
+  /// No description provided for @quickAddCustomer.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick Add Customer'**
+  String get quickAddCustomer;
+
+  /// No description provided for @customerNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer Name *'**
+  String get customerNameRequired;
+
+  /// No description provided for @phoneNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone Number'**
+  String get phoneNumber;
+
+  /// No description provided for @emailAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Email Address'**
+  String get emailAddress;
+
+  /// No description provided for @saveCustomer.
+  ///
+  /// In en, this message translates to:
+  /// **'Save Customer'**
+  String get saveCustomer;
+
+  /// No description provided for @customerNameIsRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer name is required'**
+  String get customerNameIsRequired;
+
+  /// No description provided for @customerCreatedAndSelected.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer created & selected!'**
+  String get customerCreatedAndSelected;
+
+  /// No description provided for @failedToAddCustomer.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to add customer'**
+  String get failedToAddCustomer;
+
+  /// No description provided for @cartIsEmptyTapItems.
+  ///
+  /// In en, this message translates to:
+  /// **'Cart is empty. Tap items to add to cart.'**
+  String get cartIsEmptyTapItems;
+
+  /// No description provided for @fastPosCheckout.
+  ///
+  /// In en, this message translates to:
+  /// **'Fast POS Checkout'**
+  String get fastPosCheckout;
+
+  /// No description provided for @totalAmountDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Amount Due:'**
+  String get totalAmountDue;
+
+  /// No description provided for @receivedAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Received Amount (৳)'**
+  String get receivedAmount;
+
+  /// No description provided for @changeToGiveBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Change to Give Back:'**
+  String get changeToGiveBack;
+
+  /// No description provided for @completeSaleAndGenerateReceipt.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete Sale & Generate Receipt'**
+  String get completeSaleAndGenerateReceipt;
+
+  /// No description provided for @pleaseSelectOutletBeforeSale.
+  ///
+  /// In en, this message translates to:
+  /// **'Please select an Outlet before completing the sale.'**
+  String get pleaseSelectOutletBeforeSale;
+
+  /// No description provided for @saleCompletedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Sale Completed Successfully!'**
+  String get saleCompletedSuccessfully;
+
+  /// No description provided for @checkoutFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Checkout Failed'**
+  String get checkoutFailed;
+
+  /// No description provided for @ref.
+  ///
+  /// In en, this message translates to:
+  /// **'Ref:'**
+  String get ref;
+
+  /// No description provided for @receiptOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt Options'**
+  String get receiptOptions;
+
+  /// No description provided for @print.
+  ///
+  /// In en, this message translates to:
+  /// **'Print'**
+  String get print;
+
+  /// No description provided for @download.
+  ///
+  /// In en, this message translates to:
+  /// **'Download'**
+  String get download;
+
+  /// No description provided for @share.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get share;
+
+  /// No description provided for @skipDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip — Done'**
+  String get skipDone;
+
+  /// No description provided for @printerNotAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Printer not available'**
+  String get printerNotAvailable;
+
+  /// No description provided for @savedTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved to'**
+  String get savedTo;
+
+  /// No description provided for @downloadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Download failed'**
+  String get downloadFailed;
+
+  /// No description provided for @shareFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Share failed'**
+  String get shareFailed;
+
+  /// No description provided for @emailFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Email failed'**
+  String get emailFailed;
+
+  /// No description provided for @cart.
+  ///
+  /// In en, this message translates to:
+  /// **'Cart'**
+  String get cart;
+
+  /// No description provided for @clearCart.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear Cart'**
+  String get clearCart;
+
+  /// No description provided for @clearAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear All'**
+  String get clearAll;
+
+  /// No description provided for @yourCartIsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Your cart is empty'**
+  String get yourCartIsEmpty;
+
+  /// No description provided for @tapProductsToAddToCart.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap products to add to cart'**
+  String get tapProductsToAddToCart;
+
+  /// No description provided for @each.
+  ///
+  /// In en, this message translates to:
+  /// **'each'**
+  String get each;
+
+  /// No description provided for @totalPayable.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Payable:'**
+  String get totalPayable;
+
+  /// No description provided for @proceedToCheckout.
+  ///
+  /// In en, this message translates to:
+  /// **'PROCEED TO CHECKOUT'**
+  String get proceedToCheckout;
+
+  /// No description provided for @payAndCheckout.
+  ///
+  /// In en, this message translates to:
+  /// **'PAY & CHECKOUT'**
+  String get payAndCheckout;
+
+  /// No description provided for @noProductsAvailableAtOutlet.
+  ///
+  /// In en, this message translates to:
+  /// **'No products available at this outlet'**
+  String get noProductsAvailableAtOutlet;
+
+  /// No description provided for @noMobile.
+  ///
+  /// In en, this message translates to:
+  /// **'No Mobile'**
+  String get noMobile;
 }
 
 class _AppLocalizationsDelegate
