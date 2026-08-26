@@ -327,6 +327,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get lowStock => 'Low Stock';
 
   @override
+  String get lowStockAlerts => 'Low Stock Alerts';
+
+  @override
   String get outOfStock => 'Out of Stock';
 
   @override
@@ -838,6 +841,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get goBack => 'Go Back';
 
   @override
+  String get goodAfternoon => 'Good Afternoon!';
+
+  @override
+  String get goodEvening => 'Good Evening!';
+
+  @override
+  String get goodMorning => 'Good Morning!';
+
+  @override
   String get grossProfit => 'Gross Profit';
 
   @override
@@ -1011,6 +1023,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get newPasswordsDoNotMatch => 'New passwords do not match';
 
   @override
+  String get newPurchase => 'New Purchase';
+
+  @override
+  String get newSale => 'New Sale';
+
+  @override
   String get noActivity => 'No Activity';
 
   @override
@@ -1030,6 +1048,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noExpensesFound => 'No Expenses Found';
+
+  @override
+  String get noLowStock => 'All products are sufficiently stocked';
 
   @override
   String get noNotifications => 'No Notifications';
@@ -1398,6 +1419,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get outlets => 'Outlets';
 
   @override
+  String get outstanding => 'Outstanding';
+
+  @override
   String get overview => 'Overview';
 
   @override
@@ -1756,6 +1780,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get purchaseItems => 'Purchase Items';
 
   @override
+  String get purchaseMade => 'Purchase Made';
+
+  @override
   String get purchaseReference => 'Purchase Reference';
 
   @override
@@ -1966,6 +1993,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sale2 => 'Sale *';
+
+  @override
+  String get saleCompleted => 'Sale Completed';
 
   @override
   String get saleDate => 'Sale Date';
@@ -2315,6 +2345,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get taxRates => 'Tax Rates';
 
   @override
+  String get thisMonth => 'This Month';
+
+  @override
   String get thisPaymentTypeHasBeenDeletedAndCannotBeUpdated =>
       'This payment type has been deleted and cannot be updated.';
 
@@ -2350,6 +2383,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get toOutlet => 'To Outlet';
+
+  @override
+  String get toPay => 'To Pay';
+
+  @override
+  String get today => 'Today';
 
   @override
   String get todaySExpenses => 'Today\'s Expenses';
@@ -2455,6 +2494,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get unitPrice => 'Unit Price';
+
+  @override
+  String get unknownProduct => 'Unknown Product';
 
   @override
   String get unpaidAmount => 'Unpaid Amount';

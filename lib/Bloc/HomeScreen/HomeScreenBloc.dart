@@ -29,7 +29,6 @@ class HomeScreenBloc extends Bloc<HomeScreenEvent, HomeScreenState> {
       final data = HomeDashboardData(
         totalRevenue: summary.todaySales,
         totalExpenses: summary.todayExpenses,
-        netProfit: summary.todayProfit,
         todayProfit: summary.todayProfit,
         monthlySales: summary.monthlySales,
         monthlyProfit: summary.monthlyProfit,
@@ -37,16 +36,15 @@ class HomeScreenBloc extends Bloc<HomeScreenEvent, HomeScreenState> {
         purchaseDue: summary.totalPurchaseDue,
         todayDeposits: summary.todayDeposits,
         salesCount: summary.todaySalesCount,
-        expensesCount: summary.todayPurchasesCount,
         inStockCount: inStock,
         lowStockCount: summary.lowStockCount,
         outOfStockCount: summary.outOfStockCount,
         totalProducts: summary.totalProducts,
-        revenueTrend: const [],
-        expenseTrend: const [],
-        recentSales: const [],
-        recentPurchases: const [],
-        topProducts: const [],
+        revenueTrend: summary.revenueTrend,
+        recentSales: summary.recentSales,
+        recentPurchases: summary.recentPurchases,
+        topProducts: summary.topProducts,
+        lowStockAlerts: summary.lowStockAlerts,
       );
 
       emit(HomeLoaded(data));

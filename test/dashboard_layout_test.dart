@@ -14,6 +14,7 @@ import 'package:deep_manage_app/Bloc/Navigation/NavigationBloc.dart';
 import 'package:deep_manage_app/Bloc/ProductOverview/ProductOverviewBloc.dart';
 import 'package:deep_manage_app/Bloc/ProductOverview/ProductOverviewEvent.dart';
 import 'package:deep_manage_app/Bloc/ProductOverview/ProductOverviewState.dart';
+import 'package:deep_manage_app/Model/Dashboard/DashboardModel.dart';
 import 'package:deep_manage_app/Model/StockReport/ProductStockModel.dart';
 import 'package:deep_manage_app/Model/User/UserModel.dart';
 import 'package:deep_manage_app/View/HomeScreen/HomeScreen.dart';
@@ -51,7 +52,6 @@ class _FakeAuthBloc extends Bloc<AuthEvent, AuthState> implements AuthBloc {
 HomeDashboardData _dashboardData() => HomeDashboardData(
       totalRevenue: 1284500.75,
       totalExpenses: 987654.25,
-      netProfit: 296846.50,
       todayProfit: -45678.90,
       monthlySales: 12845000.00,
       monthlyProfit: 2968460.50,
@@ -59,16 +59,64 @@ HomeDashboardData _dashboardData() => HomeDashboardData(
       purchaseDue: 987654.00,
       todayDeposits: 1000.00,
       salesCount: 1234,
-      expensesCount: 56,
       inStockCount: 4200,
       lowStockCount: 12,
       outOfStockCount: 3,
       totalProducts: 4215,
       revenueTrend: const [120000, 145000, 98000, 210000, 180000, 260000, 271500],
-      expenseTrend: const [45000, 32000, 89000, 12000, 54000, 67000, 98765],
-      recentSales: const [],
-      recentPurchases: const [],
-      topProducts: const [],
+      recentSales: [
+        RecentTransaction(
+          id: 1,
+          reference: 'INV-2024-0001',
+          partyName: 'Rahim General Store & Wholesale Distributors Ltd.',
+          date: '2026-08-26',
+          amount: 45678.50,
+        ),
+        RecentTransaction(
+          id: 2,
+          reference: 'INV-2024-0002',
+          partyName: 'Karim',
+          date: '2026-08-25',
+          amount: 1200.00,
+        ),
+      ],
+      recentPurchases: [
+        RecentTransaction(
+          id: 3,
+          reference: 'PUR-2024-0007',
+          partyName: 'Dhaka Foods Import & Export Corporation',
+          date: '2026-08-26',
+          amount: 320000.00,
+        ),
+      ],
+      topProducts: [
+        TopProductSummary(
+          productId: 1,
+          productName: 'Premium Long Grain Basmati Rice 50kg Jute Sack',
+          quantitySold: 1284,
+        ),
+        TopProductSummary(
+          productId: 2,
+          productName: 'Sugar',
+          quantitySold: 640,
+        ),
+      ],
+      lowStockAlerts: [
+        LowStockAlert(
+          productId: '10',
+          productName: 'Refined Soybean Oil 5L Bottle Carton',
+          productCode: 'OIL-SOY-5L',
+          currentStock: 3,
+          minimumStockLevel: 20,
+        ),
+        LowStockAlert(
+          productId: '11',
+          productName: 'Salt',
+          productCode: 'S1',
+          currentStock: 0,
+          minimumStockLevel: 50,
+        ),
+      ],
     );
 
 ProductStockModel _product({
@@ -207,7 +255,6 @@ void main() {
       final empty = HomeDashboardData(
         totalRevenue: 0,
         totalExpenses: 0,
-        netProfit: 0,
         todayProfit: 0,
         monthlySales: 0,
         monthlyProfit: 0,
@@ -215,16 +262,15 @@ void main() {
         purchaseDue: 0,
         todayDeposits: 0,
         salesCount: 0,
-        expensesCount: 0,
         inStockCount: 0,
         lowStockCount: 0,
         outOfStockCount: 0,
         totalProducts: 0,
         revenueTrend: const [],
-        expenseTrend: const [],
         recentSales: const [],
         recentPurchases: const [],
         topProducts: const [],
+        lowStockAlerts: const [],
       );
 
       await tester.pumpWidget(

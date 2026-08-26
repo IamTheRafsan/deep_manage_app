@@ -728,6 +728,12 @@ abstract class AppLocalizations {
   /// **'Low Stock'**
   String get lowStock;
 
+  /// No description provided for @lowStockAlerts.
+  ///
+  /// In en, this message translates to:
+  /// **'Low Stock Alerts'**
+  String get lowStockAlerts;
+
   /// No description provided for @outOfStock.
   ///
   /// In en, this message translates to:
@@ -1712,6 +1718,24 @@ abstract class AppLocalizations {
   /// **'Go Back'**
   String get goBack;
 
+  /// No description provided for @goodAfternoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Good Afternoon!'**
+  String get goodAfternoon;
+
+  /// No description provided for @goodEvening.
+  ///
+  /// In en, this message translates to:
+  /// **'Good Evening!'**
+  String get goodEvening;
+
+  /// No description provided for @goodMorning.
+  ///
+  /// In en, this message translates to:
+  /// **'Good Morning!'**
+  String get goodMorning;
+
   /// No description provided for @grossProfit.
   ///
   /// In en, this message translates to:
@@ -2054,6 +2078,18 @@ abstract class AppLocalizations {
   /// **'New passwords do not match'**
   String get newPasswordsDoNotMatch;
 
+  /// No description provided for @newPurchase.
+  ///
+  /// In en, this message translates to:
+  /// **'New Purchase'**
+  String get newPurchase;
+
+  /// No description provided for @newSale.
+  ///
+  /// In en, this message translates to:
+  /// **'New Sale'**
+  String get newSale;
+
   /// No description provided for @noActivity.
   ///
   /// In en, this message translates to:
@@ -2095,6 +2131,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No Expenses Found'**
   String get noExpensesFound;
+
+  /// No description provided for @noLowStock.
+  ///
+  /// In en, this message translates to:
+  /// **'All products are sufficiently stocked'**
+  String get noLowStock;
 
   /// No description provided for @noNotifications.
   ///
@@ -2780,6 +2822,12 @@ abstract class AppLocalizations {
   /// **'Outlets'**
   String get outlets;
 
+  /// No description provided for @outstanding.
+  ///
+  /// In en, this message translates to:
+  /// **'Outstanding'**
+  String get outstanding;
+
   /// No description provided for @overview.
   ///
   /// In en, this message translates to:
@@ -3440,6 +3488,12 @@ abstract class AppLocalizations {
   /// **'Purchase Items'**
   String get purchaseItems;
 
+  /// No description provided for @purchaseMade.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase Made'**
+  String get purchaseMade;
+
   /// No description provided for @purchaseReference.
   ///
   /// In en, this message translates to:
@@ -3853,6 +3907,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sale *'**
   String get sale2;
+
+  /// No description provided for @saleCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Sale Completed'**
+  String get saleCompleted;
 
   /// No description provided for @saleDate.
   ///
@@ -4532,6 +4592,12 @@ abstract class AppLocalizations {
   /// **'Tax Rates'**
   String get taxRates;
 
+  /// No description provided for @thisMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'This Month'**
+  String get thisMonth;
+
   /// No description provided for @thisPaymentTypeHasBeenDeletedAndCannotBeUpdated.
   ///
   /// In en, this message translates to:
@@ -4591,6 +4657,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'To Outlet'**
   String get toOutlet;
+
+  /// No description provided for @toPay.
+  ///
+  /// In en, this message translates to:
+  /// **'To Pay'**
+  String get toPay;
+
+  /// No description provided for @today.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get today;
 
   /// No description provided for @todaySExpenses.
   ///
@@ -4801,6 +4879,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Unit Price'**
   String get unitPrice;
+
+  /// No description provided for @unknownProduct.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown Product'**
+  String get unknownProduct;
 
   /// No description provided for @unpaidAmount.
   ///

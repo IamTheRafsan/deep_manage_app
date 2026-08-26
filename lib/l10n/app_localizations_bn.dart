@@ -328,6 +328,9 @@ class AppLocalizationsBn extends AppLocalizations {
   String get lowStock => 'স্বল্প স্টক';
 
   @override
+  String get lowStockAlerts => 'স্বল্প স্টক সতর্কতা';
+
+  @override
   String get outOfStock => 'স্টক নেই';
 
   @override
@@ -841,6 +844,15 @@ class AppLocalizationsBn extends AppLocalizations {
   String get goBack => 'ফিরে যান';
 
   @override
+  String get goodAfternoon => 'শুভ অপরাহ্ন!';
+
+  @override
+  String get goodEvening => 'শুভ সন্ধ্যা!';
+
+  @override
+  String get goodMorning => 'শুভ সকাল!';
+
+  @override
   String get grossProfit => 'মোট মুনাফা';
 
   @override
@@ -1014,6 +1026,12 @@ class AppLocalizationsBn extends AppLocalizations {
   String get newPasswordsDoNotMatch => 'নতুন পাসওয়ার্ড মিলছে না';
 
   @override
+  String get newPurchase => 'নতুন ক্রয়';
+
+  @override
+  String get newSale => 'নতুন বিক্রয়';
+
+  @override
   String get noActivity => 'কোনো কার্যকলাপ নেই';
 
   @override
@@ -1033,6 +1051,9 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get noExpensesFound => 'কোনো খরচ পাওয়া যায়নি';
+
+  @override
+  String get noLowStock => 'সব পণ্য পর্যাপ্ত স্টকে আছে';
 
   @override
   String get noNotifications => 'কোনো বিজ্ঞপ্তি নেই';
@@ -1389,6 +1410,9 @@ class AppLocalizationsBn extends AppLocalizations {
   String get outlets => 'আউটলেটসমূহ';
 
   @override
+  String get outstanding => 'বকেয়া';
+
+  @override
   String get overview => 'সারসংক্ষেপ';
 
   @override
@@ -1743,6 +1767,9 @@ class AppLocalizationsBn extends AppLocalizations {
   String get purchaseItems => 'ক্রয়ের আইটেমসমূহ';
 
   @override
+  String get purchaseMade => 'ক্রয় সম্পন্ন';
+
+  @override
   String get purchaseReference => 'ক্রয়ের রেফারেন্স';
 
   @override
@@ -1952,6 +1979,9 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get sale2 => 'বিক্রয় *';
+
+  @override
+  String get saleCompleted => 'বিক্রয় সম্পন্ন';
 
   @override
   String get saleDate => 'বিক্রয়ের তারিখ';
@@ -2301,6 +2331,9 @@ class AppLocalizationsBn extends AppLocalizations {
   String get taxRates => 'কর হারসমূহ';
 
   @override
+  String get thisMonth => 'এই মাস';
+
+  @override
   String get thisPaymentTypeHasBeenDeletedAndCannotBeUpdated =>
       'এই পেমেন্ট ধরনটি মুছে ফেলা হয়েছে এবং আপডেট করা যাবে না।';
 
@@ -2336,6 +2369,12 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get toOutlet => 'যে আউটলেটে';
+
+  @override
+  String get toPay => 'প্রদেয়';
+
+  @override
+  String get today => 'আজ';
 
   @override
   String get todaySExpenses => 'আজকের খরচ';
@@ -2441,6 +2480,9 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get unitPrice => 'একক মূল্য';
+
+  @override
+  String get unknownProduct => 'অজানা পণ্য';
 
   @override
   String get unpaidAmount => 'অপরিশোধিত পরিমাণ';

@@ -10,6 +10,7 @@ import '../Reports/ProfitLossReportScreen.dart';
 import '../../Bloc/HomeScreen/HomeScreenBloc.dart';
 import '../../Bloc/HomeScreen/HomeScreenEvent.dart';
 import '../../Bloc/HomeScreen/HomeScreenState.dart';
+import '../../Model/Dashboard/DashboardModel.dart';
 import '../../Component/CircularIndicator/CustomCircularIndicator.dart';
 import '../../Component/GlobalScaffold/GlobalScaffold.dart';
 import '../../Styles/AppText.dart';
@@ -112,9 +113,6 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Widget _buildDashboard(HomeDashboardData data) {
-    final bool hasTrend =
-        data.revenueTrend.isNotEmpty || data.expenseTrend.isNotEmpty;
-
     return RefreshIndicator(
       color: color.primaryColor,
       onRefresh: () async {
@@ -139,15 +137,13 @@ class _HomeScreenState extends State<HomeScreen> {
                 _buildGreetingSection(),
                 const SizedBox(height: 16),
                 _buildStatsGrid(data),
-                if (hasTrend) ...[
-                  const SizedBox(height: 16),
-                  _buildPair(
-                    first: _buildRevenueExpenseChart(data),
-                    second: _buildSalesTrendChart(data),
-                    firstFlex: 5,
-                    secondFlex: 5,
-                  ),
-                ],
+                const SizedBox(height: 16),
+                _buildPair(
+                  first: _buildRevenueExpenseChart(data),
+                  second: _buildSalesTrendChart(data),
+                  firstFlex: 5,
+                  secondFlex: 5,
+                ),
                 const SizedBox(height: 16),
                 _buildPair(
                   first: _buildStockStatusCard(data),
@@ -155,6 +151,8 @@ class _HomeScreenState extends State<HomeScreen> {
                   firstFlex: 4,
                   secondFlex: 6,
                 ),
+                const SizedBox(height: 16),
+                _buildLowStockAlertsCard(data),
                 const SizedBox(height: 16),
                 _buildTopProductsCard(data),
                 const SizedBox(height: 16),
@@ -275,7 +273,7 @@ class _HomeScreenState extends State<HomeScreen> {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Text(
-                  "Good ${_getTimeOfDay()}!",
+                  _greeting(),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(color: Colors.white70, fontSize: 13),
@@ -313,11 +311,12 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  String _getTimeOfDay() {
+  String _greeting() {
+    final l10n = AppLocalizations.of(context);
     final hour = DateTime.now().hour;
-    if (hour < 12) return "Morning";
-    if (hour < 17) return "Afternoon";
-    return "Evening";
+    if (hour < 12) return l10n.goodMorning;
+    if (hour < 17) return l10n.goodAfternoon;
+    return l10n.goodEvening;
   }
 
   String _getFormattedDate() {
@@ -336,7 +335,7 @@ class _HomeScreenState extends State<HomeScreen> {
       _StatItem(
         title: l10n.todaySSales,
         value: data.totalRevenue,
-        change: "Today",
+        change: l10n.today,
         changeColor: Colors.green.shade600,
         icon: Icons.trending_up_rounded,
         color: Colors.green.shade600,
@@ -344,7 +343,7 @@ class _HomeScreenState extends State<HomeScreen> {
       _StatItem(
         title: l10n.todaySExpenses,
         value: data.totalExpenses,
-        change: "Today",
+        change: l10n.today,
         changeColor: Colors.red.shade600,
         icon: Icons.trending_down_rounded,
         color: Colors.red.shade600,
@@ -352,7 +351,7 @@ class _HomeScreenState extends State<HomeScreen> {
       _StatItem(
         title: l10n.todaySProfit,
         value: data.todayProfit,
-        change: "Today",
+        change: l10n.today,
         changeColor:
             data.todayProfit >= 0 ? Colors.green.shade600 : Colors.red.shade600,
         icon: Icons.account_balance_wallet_rounded,
@@ -361,7 +360,7 @@ class _HomeScreenState extends State<HomeScreen> {
       _StatItem(
         title: l10n.salesOrders,
         value: data.salesCount.toDouble(),
-        change: "Today",
+        change: l10n.today,
         changeColor: Colors.blueGrey,
         icon: Icons.shopping_cart_rounded,
         color: Colors.orange.shade700,
@@ -370,7 +369,7 @@ class _HomeScreenState extends State<HomeScreen> {
       _StatItem(
         title: l10n.monthlySales,
         value: data.monthlySales,
-        change: "This Month",
+        change: l10n.thisMonth,
         changeColor: Colors.green.shade600,
         icon: Icons.auto_graph_rounded,
         color: Colors.teal.shade600,
@@ -378,7 +377,7 @@ class _HomeScreenState extends State<HomeScreen> {
       _StatItem(
         title: l10n.monthlyProfit,
         value: data.monthlyProfit,
-        change: "This Month",
+        change: l10n.thisMonth,
         changeColor: data.monthlyProfit >= 0
             ? Colors.green.shade600
             : Colors.red.shade600,
@@ -388,7 +387,7 @@ class _HomeScreenState extends State<HomeScreen> {
       _StatItem(
         title: l10n.salesDue,
         value: data.salesDue,
-        change: "Outstanding",
+        change: l10n.outstanding,
         changeColor: Colors.orange.shade700,
         icon: Icons.pending_actions_rounded,
         color: Colors.deepOrange.shade400,
@@ -396,7 +395,7 @@ class _HomeScreenState extends State<HomeScreen> {
       _StatItem(
         title: l10n.purchaseDue,
         value: data.purchaseDue,
-        change: "To Pay",
+        change: l10n.toPay,
         changeColor: Colors.red.shade600,
         icon: Icons.payment_rounded,
         color: Colors.redAccent.shade200,
@@ -556,6 +555,7 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Widget _buildRevenueExpenseChart(HomeDashboardData data) {
+    final l10n = AppLocalizations.of(context);
     final double peak =
         data.totalRevenue > data.totalExpenses ? data.totalRevenue : data.totalExpenses;
     final double maxY = _safeMaxY(peak * 1.2);
@@ -605,7 +605,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           showTitles: true,
                           reservedSize: 28,
                           getTitlesWidget: (value, meta) {
-                            const titles = ['Revenue', 'Expenses'];
+                            final titles = [l10n.revenue, l10n.expenses];
                             final i = value.toInt();
                             if (i < 0 || i >= titles.length) {
                               return const SizedBox.shrink();
@@ -666,8 +666,8 @@ class _HomeScreenState extends State<HomeScreen> {
             spacing: 20,
             runSpacing: 8,
             children: [
-              _buildLegendDot(Colors.green.shade500, "Revenue"),
-              _buildLegendDot(Colors.red.shade400, "Expenses"),
+              _buildLegendDot(Colors.green.shade500, l10n.revenue),
+              _buildLegendDot(Colors.red.shade400, l10n.expenses),
             ],
           ),
         ],
@@ -760,7 +760,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     return Padding(
                       padding: const EdgeInsets.only(top: 6),
                       child: Text(
-                        _trendDayLabel(i, trend.length),
+                        _trendDayLabel(context, i, trend.length),
                         style: TextStyle(fontSize: 10, color: Colors.grey.shade700),
                       ),
                     );
@@ -794,13 +794,13 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  /// Labels the trend axis relative to today. The previous version indexed a
-  /// fixed `['Mon', 'Tue', ...]` list, so position 0 always read "Mon"
-  /// regardless of what day the series actually started on.
-  String _trendDayLabel(int index, int length) {
-    const names = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+  /// Labels the trend axis relative to today, using the locale's own weekday
+  /// names. `narrowWeekdays` is Sunday-indexed (0 = Sunday), and DateTime.weekday
+  /// is Mon=1..Sun=7, so `weekday % 7` maps Sunday(7)->0 and keeps Mon..Sat aligned.
+  String _trendDayLabel(BuildContext context, int index, int length) {
     final day = DateTime.now().subtract(Duration(days: length - 1 - index));
-    return names[day.weekday - 1];
+    final narrowWeekdays = MaterialLocalizations.of(context).narrowWeekdays;
+    return narrowWeekdays[day.weekday % 7];
   }
 
   Widget _buildLegendDot(Color dotColor, String label) {
@@ -823,16 +823,17 @@ class _HomeScreenState extends State<HomeScreen> {
   // ===========================================================================
 
   Widget _buildStockStatusCard(HomeDashboardData data) {
+    final l10n = AppLocalizations.of(context);
     final total = data.inStockCount + data.lowStockCount + data.outOfStockCount;
 
     double pct(int count) => total > 0 ? (count / total) * 100 : 0.0;
 
     final slices = <_StockSlice>[
-      _StockSlice("In Stock", data.inStockCount, pct(data.inStockCount),
+      _StockSlice(l10n.inStock, data.inStockCount, pct(data.inStockCount),
           Colors.green.shade500),
-      _StockSlice("Low Stock", data.lowStockCount, pct(data.lowStockCount),
+      _StockSlice(l10n.lowStock, data.lowStockCount, pct(data.lowStockCount),
           Colors.orange.shade500),
-      _StockSlice("Out of Stock", data.outOfStockCount,
+      _StockSlice(l10n.outOfStock, data.outOfStockCount,
           pct(data.outOfStockCount), Colors.red.shade400),
     ];
 
@@ -941,24 +942,163 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   // ===========================================================================
+  // LOW STOCK ALERTS
+  // ===========================================================================
+
+  Widget _buildLowStockAlertsCard(HomeDashboardData data) {
+    final l10n = AppLocalizations.of(context);
+    final alerts = data.lowStockAlerts;
+
+    return _buildCard(
+      title: l10n.lowStockAlerts,
+      action: alerts.isEmpty
+          ? null
+          : Container(
+              padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
+              decoration: BoxDecoration(
+                color: Colors.orange.withOpacity(0.12),
+                borderRadius: BorderRadius.circular(8),
+              ),
+              child: Text(
+                alerts.length.toString(),
+                style: TextStyle(
+                  fontSize: 12,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.orange.shade800,
+                ),
+              ),
+            ),
+      child: alerts.isEmpty
+          ? Padding(
+              padding: const EdgeInsets.symmetric(vertical: 20),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(Icons.check_circle_rounded,
+                      color: Colors.green.shade500, size: 18),
+                  const SizedBox(width: 8),
+                  Flexible(
+                    child: Text(
+                      l10n.noLowStock,
+                      textAlign: TextAlign.center,
+                      style:
+                          TextStyle(color: Colors.grey.shade600, fontSize: 13),
+                    ),
+                  ),
+                ],
+              ),
+            )
+          : Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                for (int i = 0; i < alerts.length; i++) ...[
+                  if (i > 0) const Divider(height: 20),
+                  _buildLowStockItem(alerts[i]),
+                ],
+              ],
+            ),
+    );
+  }
+
+  Widget _buildLowStockItem(LowStockAlert alert) {
+    final l10n = AppLocalizations.of(context);
+    final bool isOut = alert.currentStock <= 0;
+    final Color accent = isOut ? Colors.red.shade400 : Colors.orange.shade600;
+
+    return Row(
+      children: [
+        Container(
+          padding: const EdgeInsets.all(8),
+          decoration: BoxDecoration(
+            color: accent.withOpacity(0.10),
+            borderRadius: BorderRadius.circular(10),
+          ),
+          child: Icon(Icons.warning_amber_rounded, color: accent, size: 17),
+        ),
+        const SizedBox(width: 12),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                alert.productName.isNotEmpty
+                    ? alert.productName
+                    : l10n.unknownProduct,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontWeight: FontWeight.w600,
+                  fontSize: 13,
+                  color: color.textPrimaryColor,
+                ),
+              ),
+              const SizedBox(height: 1),
+              Text(
+                "${l10n.minimumLevel}: ${NumberFormatter.quantity(alert.minimumStockLevel)}",
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(fontSize: 11, color: Colors.grey.shade500),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(width: 8),
+        // Current stock, coloured by severity (red when out, orange when low).
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
+          decoration: BoxDecoration(
+            color: accent.withOpacity(0.10),
+            borderRadius: BorderRadius.circular(8),
+          ),
+          child: Text(
+            NumberFormatter.quantity(alert.currentStock),
+            maxLines: 1,
+            style: TextStyle(
+              fontSize: 12,
+              fontWeight: FontWeight.bold,
+              color: accent,
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  // ===========================================================================
   // RECENT ACTIVITY
   // ===========================================================================
 
   Widget _buildRecentActivitiesCard(HomeDashboardData data) {
+    final l10n = AppLocalizations.of(context);
+
+    DateTime parseDate(String s) =>
+        DateTime.tryParse(s) ?? DateTime.fromMillisecondsSinceEpoch(0);
+
+    // Merge sales and purchases and show the five most recent by date. The
+    // backend returns each list newest-first; merging needs an explicit re-sort.
     final activities = <_Activity>[
       for (final sale in data.recentSales)
         _Activity(
           isSale: true,
-          title: (sale.customerName as String?) ?? "Customer",
-          amount: _toDouble(sale.totalAmount),
+          title: sale.partyName.isNotEmpty ? sale.partyName : l10n.customer,
+          subtitle:
+              sale.reference.isNotEmpty ? sale.reference : l10n.saleCompleted,
+          amount: sale.amount,
+          date: parseDate(sale.date),
         ),
       for (final purchase in data.recentPurchases)
         _Activity(
           isSale: false,
-          title: (purchase.supplierName as String?) ?? "Supplier",
-          amount: _toDouble(purchase.totalAmount),
+          title:
+              purchase.partyName.isNotEmpty ? purchase.partyName : l10n.supplier,
+          subtitle: purchase.reference.isNotEmpty
+              ? purchase.reference
+              : l10n.purchaseMade,
+          amount: purchase.amount,
+          date: parseDate(purchase.date),
         ),
-    ]..sort((a, b) => b.amount.compareTo(a.amount));
+    ]..sort((a, b) => b.date.compareTo(a.date));
 
     final recent = activities.take(5).toList();
 
@@ -985,11 +1125,6 @@ class _HomeScreenState extends State<HomeScreen> {
               ],
             ),
     );
-  }
-
-  double _toDouble(dynamic value) {
-    if (value is num) return value.toDouble();
-    return double.tryParse('$value') ?? 0;
   }
 
   Widget _buildActivityItem(_Activity activity) {
@@ -1027,7 +1162,7 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
               const SizedBox(height: 1),
               Text(
-                activity.isSale ? "Sale completed" : "Purchase made",
+                activity.subtitle,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(fontSize: 11, color: Colors.grey.shade500),
@@ -1107,9 +1242,10 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  Widget _buildProductItem(int rank, dynamic product) {
+  Widget _buildProductItem(int rank, TopProductSummary product) {
+    final l10n = AppLocalizations.of(context);
     final bool isTop = rank <= 3;
-    final double sold = _toDouble(product.quantitySold);
+    final double sold = product.quantitySold;
 
     return Row(
       children: [
@@ -1138,7 +1274,9 @@ class _HomeScreenState extends State<HomeScreen> {
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
-                (product.productName as String?) ?? "Unknown Product",
+                product.productName.isNotEmpty
+                    ? product.productName
+                    : l10n.unknownProduct,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
@@ -1149,7 +1287,7 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
               const SizedBox(height: 1),
               Text(
-                "Sold: ${NumberFormatter.quantity(sold)} units",
+                "${l10n.sold}: ${NumberFormatter.quantity(sold)}",
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(fontSize: 11, color: Colors.grey.shade500),
@@ -1183,14 +1321,15 @@ class _HomeScreenState extends State<HomeScreen> {
   // ===========================================================================
 
   Widget _buildQuickActionsCard() {
+    final l10n = AppLocalizations.of(context);
     final actions = <_QuickAction>[
-      _QuickAction("New Sale", Icons.point_of_sale_rounded, Colors.green.shade600,
+      _QuickAction(l10n.newSale, Icons.point_of_sale_rounded, Colors.green.shade600,
           () => const AddSaleScreen()),
-      _QuickAction("New Purchase", Icons.shopping_bag_rounded,
+      _QuickAction(l10n.newPurchase, Icons.shopping_bag_rounded,
           Colors.blue.shade600, () => const AddPurchaseScreen()),
-      _QuickAction("Add Product", Icons.inventory_2_rounded,
+      _QuickAction(l10n.addProduct, Icons.inventory_2_rounded,
           Colors.orange.shade700, () => const AddProductScreen()),
-      _QuickAction("Reports", Icons.bar_chart_rounded, Colors.purple.shade400,
+      _QuickAction(l10n.reports, Icons.bar_chart_rounded, Colors.purple.shade400,
           () => const ProfitLossReportScreen()),
     ];
 
@@ -1337,9 +1476,17 @@ class _StockSlice {
 class _Activity {
   final bool isSale;
   final String title;
+  final String subtitle;
   final double amount;
+  final DateTime date;
 
-  _Activity({required this.isSale, required this.title, required this.amount});
+  _Activity({
+    required this.isSale,
+    required this.title,
+    required this.subtitle,
+    required this.amount,
+    required this.date,
+  });
 }
 
 class _QuickAction {

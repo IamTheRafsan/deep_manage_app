@@ -21,8 +21,8 @@ class CustomBottomNavigationBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final List<Widget> _pages = [
       const HomeScreen(),
-      const PosScreen(),
       const ProductOverviewScreen(),
+      const PosScreen(),
       const NotificationsScreen(),
       const ProfileScreen()
     ];
