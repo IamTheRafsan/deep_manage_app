@@ -63,6 +63,7 @@ import 'package:deep_manage_app/Repository/PurchaseRepository.dart';
 import 'package:deep_manage_app/Repository/SaleReportRepository.dart';
 import 'package:deep_manage_app/Repository/SupplierReportRepository.dart';
 import 'package:deep_manage_app/Repository/CustomerReportRepository.dart';
+import 'package:deep_manage_app/Repository/PartyOptionRepository.dart';
 import 'package:deep_manage_app/Repository/ExpenseReportRepository.dart';
 import 'package:deep_manage_app/Repository/SaleRepository.dart';
 import 'package:deep_manage_app/Repository/UserRepository.dart';
@@ -102,6 +103,7 @@ import 'ApiService/SaleReportApi/SaleReportApi.dart';
 import 'ApiService/SaleReturnApi/SaleReturnApi.dart';
 import 'ApiService/SupplierReport/SupplierReportApi.dart';
 import 'ApiService/CustomerReport/CustomerReportApi.dart';
+import 'ApiService/PartyOption/PartyOptionApi.dart';
 import 'ApiService/ExpenseReport/ExpenseReportApi.dart';
 import 'ApiService/WeightWastageApi/WeightWastageApi.dart';
 import 'Bloc/Authentication/AuthEvent.dart';
@@ -157,6 +159,7 @@ class MyApp extends StatelessWidget {
     final saleReportApi = SaleReportApi(dio);
     final supplierReportApi = SupplierReportApi(dio);
     final customerReportApi = CustomerReportApi(dio);
+    final partyOptionApi = PartyOptionApi(dio);
     final expenseReportApi = ExpenseReportApi(dio);
     final profitLossReportApi = ProfitLossReportApi(dio);
     final stockReportApi = StockReportApi(dio);
@@ -194,6 +197,7 @@ class MyApp extends StatelessWidget {
     final saleReportRepository = SaleReportRepository(saleReportApi: saleReportApi);
     final supplierReportRepository = SupplierReportRepository(supplierReportApi: supplierReportApi);
     final customerReportRepository = CustomerReportRepository(customerReportApi: customerReportApi);
+    final partyOptionRepository = PartyOptionRepository(partyOptionApi: partyOptionApi);
     final expenseReportRepository = ExpenseReportRepository(expenseReportApi: expenseReportApi);
     final profitLossReportRepository = ProfitLossReportRepository(profitLossReportApi: profitLossReportApi);
     final stockReportRepository = StockReportRepository(stockReportApi: stockReportApi);
@@ -214,6 +218,7 @@ class MyApp extends StatelessWidget {
         RepositoryProvider<ProductRepository>.value(value: productRepository),
         RepositoryProvider<WarehouseRepository>.value(value: warehouseRepository),
         RepositoryProvider<OutletRepository>.value(value: outletRepository),
+        RepositoryProvider<PartyOptionRepository>.value(value: partyOptionRepository),
       ],
       child: MultiBlocProvider(
       providers: [

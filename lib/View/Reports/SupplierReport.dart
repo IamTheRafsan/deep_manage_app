@@ -6,9 +6,10 @@ import 'package:deep_manage_app/Bloc/SupplierReport/SupplierReportState.dart';
 import 'package:deep_manage_app/Bloc/Product/ProductBloc.dart';
 import 'package:deep_manage_app/Bloc/Product/ProductEvent.dart';
 import 'package:deep_manage_app/Bloc/Product/ProductState.dart';
-import 'package:deep_manage_app/Bloc/User/UserBloc.dart';
-import 'package:deep_manage_app/Bloc/User/UserEvent.dart';
-import 'package:deep_manage_app/Bloc/User/UserState.dart';
+import 'package:deep_manage_app/Bloc/PartyOption/PartyOptionBloc.dart';
+import 'package:deep_manage_app/Bloc/PartyOption/PartyOptionEvent.dart';
+import 'package:deep_manage_app/Bloc/PartyOption/PartyOptionState.dart';
+import 'package:deep_manage_app/Repository/PartyOptionRepository.dart';
 
 import 'package:deep_manage_app/Component/Buttons/PrimaryButton.dart';
 import 'package:deep_manage_app/Component/Buttons/SecondaryButton.dart';
@@ -56,7 +57,6 @@ class _SupplierReportScreenState extends State<SupplierReportScreen> {
       LoadSupplierReport(reportType: selectedReportType),
     );
 
-    context.read<UserBloc>().add(LoadUser());
     context.read<ProductBloc>().add(LoadProduct());
   }
 
@@ -159,42 +159,47 @@ class _SupplierReportScreenState extends State<SupplierReportScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return GlobalScaffold(
-      title: AppLocalizations.of(context).supplierReports,
-      onBackPressed: () => Navigator.of(context).pop(),
-      body: BlocBuilder<SupplierReportBloc, SupplierReportState>(
-        builder: (context, state) {
-          if (state is SupplierReportLoading) {
-            return const Center(child: CustomCircularIndicator());
-          }
+    return BlocProvider<PartyOptionBloc>(
+      create: (context) => PartyOptionBloc(
+        partyOptionRepository: context.read<PartyOptionRepository>(),
+      )..add(LoadSupplierParties()),
+      child: GlobalScaffold(
+        title: AppLocalizations.of(context).supplierReports,
+        onBackPressed: () => Navigator.of(context).pop(),
+        body: BlocBuilder<SupplierReportBloc, SupplierReportState>(
+          builder: (context, state) {
+            if (state is SupplierReportLoading) {
+              return const Center(child: CustomCircularIndicator());
+            }
 
-          if (state is SupplierReportError) {
-            return Center(
-              child: Padding(
-                padding: const EdgeInsets.all(20),
-                child: Text(
-                  state.message,
-                  style: AppText.BodyText(),
-                  textAlign: TextAlign.center,
+            if (state is SupplierReportError) {
+              return Center(
+                child: Padding(
+                  padding: const EdgeInsets.all(20),
+                  child: Text(
+                    state.message,
+                    style: AppText.BodyText(),
+                    textAlign: TextAlign.center,
+                  ),
                 ),
+              );
+            }
+
+            if (state is SupplierReportSummaryLoaded) {
+              return _summaryBody(state.summary);
+            }
+
+            if (state is SupplierReportDetailsLoaded) {
+              return _detailsBody(state.details);
+            }
+
+            return Center(
+              child: Text(AppLocalizations.of(context).noSupplierReportAvailable,
+                style: AppText.BodyText(),
               ),
             );
-          }
-
-          if (state is SupplierReportSummaryLoaded) {
-            return _summaryBody(state.summary);
-          }
-
-          if (state is SupplierReportDetailsLoaded) {
-            return _detailsBody(state.details);
-          }
-
-          return Center(
-            child: Text(AppLocalizations.of(context).noSupplierReportAvailable,
-              style: AppText.BodyText(),
-            ),
-          );
-        },
+          },
+        ),
       ),
     );
   }
@@ -429,21 +434,21 @@ class _SupplierReportScreenState extends State<SupplierReportScreen> {
   }
 
   Widget _supplierDropdown() {
-    return BlocBuilder<UserBloc, UserState>(
+    return BlocBuilder<PartyOptionBloc, PartyOptionState>(
       builder: (context, state) {
-        if (state is UserLoading) {
+        if (state is PartyOptionLoading) {
           return const CustomCircularIndicator(size: 24);
         }
 
-        if (state is UserLoaded) {
+        if (state is PartyOptionLoaded) {
           return DropDownInputField<String>(
             value: selectedSupplierId,
             label: AppLocalizations.of(context).supplier,
             hintText: AppLocalizations.of(context).selectSupplier,
-            items: state.users.map<DropdownMenuItem<String>>((supplier) {
+            items: state.parties.map<DropdownMenuItem<String>>((supplier) {
               return DropdownMenuItem<String>(
-                value: supplier.userId,
-                child: Text("${supplier.firstName} ${supplier.lastName}"),
+                value: supplier.id,
+                child: Text(supplier.name),
               );
             }).toList(),
             onChanged: (value) {

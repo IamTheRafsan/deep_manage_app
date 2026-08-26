@@ -3,9 +3,10 @@ import 'package:deep_manage_app/Bloc/CustomerReport/CustomerReportBloc.dart';
 import 'package:deep_manage_app/Bloc/CustomerReport/CustomerReportEvent.dart';
 import 'package:deep_manage_app/Bloc/CustomerReport/CustomerReportState.dart';
 
-import 'package:deep_manage_app/Bloc/User/UserBloc.dart';
-import 'package:deep_manage_app/Bloc/User/UserEvent.dart';
-import 'package:deep_manage_app/Bloc/User/UserState.dart';
+import 'package:deep_manage_app/Bloc/PartyOption/PartyOptionBloc.dart';
+import 'package:deep_manage_app/Bloc/PartyOption/PartyOptionEvent.dart';
+import 'package:deep_manage_app/Bloc/PartyOption/PartyOptionState.dart';
+import 'package:deep_manage_app/Repository/PartyOptionRepository.dart';
 
 import 'package:deep_manage_app/Component/Buttons/PrimaryButton.dart';
 import 'package:deep_manage_app/Component/Buttons/SecondaryButton.dart';
@@ -55,8 +56,6 @@ class _CustomerReportScreenState extends State<CustomerReportScreen> {
     context.read<CustomerReportBloc>().add(
       LoadCustomerReport(reportType: selectedReportType),
     );
-
-    context.read<UserBloc>().add(LoadUser());
   }
 
   @override
@@ -155,43 +154,48 @@ class _CustomerReportScreenState extends State<CustomerReportScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return GlobalScaffold(
-      title: AppLocalizations.of(context).customerReports,
-      onBackPressed: () => Navigator.of(context).pop(),
+    return BlocProvider<PartyOptionBloc>(
+      create: (context) => PartyOptionBloc(
+        partyOptionRepository: context.read<PartyOptionRepository>(),
+      )..add(LoadCustomerParties()),
+      child: GlobalScaffold(
+        title: AppLocalizations.of(context).customerReports,
+        onBackPressed: () => Navigator.of(context).pop(),
 
-      body: BlocBuilder<CustomerReportBloc, CustomerReportState>(
-        builder: (context, state) {
-          if (state is CustomerReportLoading) {
-            return const Center(child: CustomCircularIndicator());
-          }
+        body: BlocBuilder<CustomerReportBloc, CustomerReportState>(
+          builder: (context, state) {
+            if (state is CustomerReportLoading) {
+              return const Center(child: CustomCircularIndicator());
+            }
 
-          if (state is CustomerReportError) {
-            return Center(
-              child: Padding(
-                padding: const EdgeInsets.all(20),
-                child: Text(
-                  state.message,
-                  style: AppText.BodyText(),
-                  textAlign: TextAlign.center,
+            if (state is CustomerReportError) {
+              return Center(
+                child: Padding(
+                  padding: const EdgeInsets.all(20),
+                  child: Text(
+                    state.message,
+                    style: AppText.BodyText(),
+                    textAlign: TextAlign.center,
+                  ),
                 ),
+              );
+            }
+
+            if (state is CustomerReportSummaryLoaded) {
+              return _summaryBody(state.summary);
+            }
+
+            if (state is CustomerReportDetailsLoaded) {
+              return _detailsBody(state.details);
+            }
+
+            return Center(
+              child: Text(AppLocalizations.of(context).noCustomerReportAvailable,
+                style: AppText.BodyText(),
               ),
             );
-          }
-
-          if (state is CustomerReportSummaryLoaded) {
-            return _summaryBody(state.summary);
-          }
-
-          if (state is CustomerReportDetailsLoaded) {
-            return _detailsBody(state.details);
-          }
-
-          return Center(
-            child: Text(AppLocalizations.of(context).noCustomerReportAvailable,
-              style: AppText.BodyText(),
-            ),
-          );
-        },
+          },
+        ),
       ),
     );
   }
@@ -449,13 +453,13 @@ class _CustomerReportScreenState extends State<CustomerReportScreen> {
   }
 
   Widget _customerDropdown() {
-    return BlocBuilder<UserBloc, UserState>(
+    return BlocBuilder<PartyOptionBloc, PartyOptionState>(
       builder: (context, state) {
-        if (state is UserLoading) {
+        if (state is PartyOptionLoading) {
           return const CustomCircularIndicator(size: 24);
         }
 
-        if (state is UserLoaded) {
+        if (state is PartyOptionLoaded) {
           return DropDownInputField<String>(
             value: selectedCustomerId,
 
@@ -463,11 +467,11 @@ class _CustomerReportScreenState extends State<CustomerReportScreen> {
 
             hintText: AppLocalizations.of(context).selectCustomer,
 
-            items: state.users.map<DropdownMenuItem<String>>((customer) {
+            items: state.parties.map<DropdownMenuItem<String>>((customer) {
               return DropdownMenuItem<String>(
-                value: customer.userId,
+                value: customer.id,
 
-                child: Text("${customer.firstName} ${customer.lastName}"),
+                child: Text(customer.name),
               );
             }).toList(),
 
