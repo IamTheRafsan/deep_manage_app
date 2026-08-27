@@ -20,6 +20,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../Bloc/Authentication/AuthBloc.dart';
 import '../../Bloc/Authentication/AuthEvent.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class ProfileScreen extends StatefulWidget {
 
@@ -207,6 +208,17 @@ Widget _buildProfileScreen(BuildContext context, UserModel user){
                   MaterialPageRoute(builder: (context) => const AuditLogScreen())
               );
             },),
+            ProfileScreenCard(
+              icon: Icons.privacy_tip_outlined, 
+              header: "Privacy Policy", 
+              onTap: () => _launchPrivacyPolicy(context),
+            ),
+            ProfileScreenCard(
+              icon: Icons.delete_forever_outlined, 
+              header: "Delete Account", 
+              iconColor: Colors.orange.shade800, 
+              onTap: () => _showDeleteAccountDialog(context),
+            ),
             BlocBuilder<LanguageCubit, Locale>(
               builder: (context, locale) => ProfileScreenCard(
                 icon: Icons.language,
@@ -221,6 +233,43 @@ Widget _buildProfileScreen(BuildContext context, UserModel user){
           ],
         ),
       )
+  );
+}
+
+void _launchPrivacyPolicy(BuildContext context) async {
+  final Uri url = Uri.parse("https://www.aloqbd.com/shopaide-privacy-policy");
+  try {
+    if (!await launchUrl(url, mode: LaunchMode.externalApplication)) {
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text("Could not open Privacy Policy link")),
+        );
+      }
+    }
+  } catch (e) {
+    if (context.mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text("Could not open Privacy Policy link")),
+      );
+    }
+  }
+}
+
+void _showDeleteAccountDialog(BuildContext context) {
+  showDialog(
+    context: context,
+    builder: (context) => AlertDialog(
+      title: const Text("Request Account Deletion"),
+      content: const Text(
+        "To permanently delete your account and associated personal data, please contact your business administrator or email support at support@aloqbd.com.\n\nAccount deletion requests are processed within 48 hours."
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(),
+          child: const Text("OK"),
+        ),
+      ],
+    ),
   );
 }
 

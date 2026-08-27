@@ -1,4 +1,4 @@
-package com.example.deep_manage_app;
+package com.aloq.shopaide;
 
 import io.flutter.embedding.android.FlutterActivity;
 
