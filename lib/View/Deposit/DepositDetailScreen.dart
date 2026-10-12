@@ -1,6 +1,7 @@
 import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:deep_manage_app/Component/SafeArea/DetailScreenSafeArea.dart';
 import 'package:flutter/material.dart';
+import 'package:deep_manage_app/Utility/AppPageRoute.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../Bloc/Deposit/DepositBloc.dart';
 import '../../Bloc/Deposit/DepositEvent.dart';
@@ -13,6 +14,7 @@ import '../../Component/SnackBar/WarningSnackBar.dart';
 import '../../Styles/AppText.dart';
 import '../../Component/Cards/InfoCard.dart';
 import '../../Styles/Color.dart';
+import '../../Utility/ConfirmDialog.dart';
 import 'UpdateDepositScreen.dart';
 
 class DepositDetailScreen extends StatefulWidget {
@@ -250,20 +252,23 @@ class _DepositDetailScreenState extends State<DepositDetailScreen> {
                       children: [
                         Expanded(
                           child: RedButton(
-                            text: 'Delete Deposit',
-                            onPressed: () {
-                              context.read<DepositBloc>().add(DeleteDeposit(deposit.id));
+                            text: AppLocalizations.of(context)?.deleteDeposit ?? 'Delete Deposit',
+                            onPressed: () async {
+                              final confirmed = await ConfirmDialog.show(context);
+                              if (confirmed && context.mounted) {
+                                context.read<DepositBloc>().add(DeleteDeposit(deposit.id));
+                              }
                             },
                           ),
                         ),
                         const SizedBox(width: 12),
                         Expanded(
                           child: PrimaryButton(
-                            text: 'Update Deposit',
+                            text: AppLocalizations.of(context)?.updateDeposit ?? 'Update Deposit',
                             onPressed: () {
                               Navigator.push(
                                 context,
-                                MaterialPageRoute(
+                                AppPageRoute(
                                   builder: (context) => UpdateDepositScreen(
                                     depositId: deposit.id,
                                   ),

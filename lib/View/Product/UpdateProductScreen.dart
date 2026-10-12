@@ -312,8 +312,9 @@ class _UpdateProductScreenState extends State<UpdateProductScreen> {
                     width: double.infinity,
                     height: 56,
                     child: PrimaryButton(
-                      onPressed: _isLoading ? null : _updateProduct,
-                      text: _isLoading ? 'Updating...' : 'Update Product',
+                      onPressed: _updateProduct,
+                      isLoading: _isLoading,
+                      text: AppLocalizations.of(context)?.updateProduct ?? 'Update Product',
                     ),
                   ),
                   const SizedBox(height: 20),

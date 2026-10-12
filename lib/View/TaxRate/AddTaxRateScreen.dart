@@ -1,5 +1,6 @@
 import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
+import 'package:deep_manage_app/Utility/AppPageRoute.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../Bloc/TaxRate/TaxRateBloc.dart';
 import '../../Bloc/TaxRate/TaxRateEvent.dart';
@@ -36,7 +37,7 @@ class _AddTaxRateScreenState extends State<AddTaxRateScreen> {
             WidgetsBinding.instance.addPostFrameCallback((_) {
               Navigator.pushAndRemoveUntil(
                 context,
-                MaterialPageRoute(builder: (context) => const ViewTaxRateScreen()),
+                AppPageRoute(builder: (context) => const ViewTaxRateScreen()),
                 (route) => false,
               );
             });

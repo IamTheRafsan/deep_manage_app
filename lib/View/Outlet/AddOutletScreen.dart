@@ -1,6 +1,7 @@
 // lib/Screens/Outlet/AddOutletScreen.dart
 import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
+import 'package:deep_manage_app/Utility/AppPageRoute.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../Bloc/Outlet/OutletBloc.dart';
@@ -86,7 +87,7 @@ class _AddOutletScreenState extends State<AddOutletScreen> {
             WidgetsBinding.instance.addPostFrameCallback((_) {
               Navigator.pushAndRemoveUntil(
                 context,
-                MaterialPageRoute(
+                AppPageRoute(
                   builder: (context) => ViewOutletScreen(),
                 ),
                     (route) => false,

@@ -2,6 +2,7 @@ import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'dart:io';
 import 'package:deep_manage_app/Component/SafeArea/DetailScreenSafeArea.dart';
 import 'package:flutter/material.dart';
+import 'package:deep_manage_app/Utility/AppPageRoute.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
 import '../../Bloc/Product/ProductBloc.dart';
@@ -13,6 +14,7 @@ import '../../Component/Buttons/PrimaryButton.dart';
 import '../../Component/Buttons/RedButton.dart';
 import '../../Component/GlobalScaffold/GlobalScaffold.dart';
 import '../../Component/SnackBar/SuccessSnackBar.dart';
+import '../../Utility/ConfirmDialog.dart';
 import '../../Component/SnackBar/WarningSnackBar.dart';
 import '../../Styles/AppText.dart';
 import '../../Component/Cards/InfoCard.dart';
@@ -442,20 +444,23 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                       children: [
                         Expanded(
                           child: RedButton(
-                            text: 'Delete Product',
-                            onPressed: () {
-                              context.read<ProductBloc>().add(DeleteProduct(product.id));
+                            text: AppLocalizations.of(context)?.deleteProduct ?? 'Delete Product',
+                            onPressed: () async {
+                              final confirmed = await ConfirmDialog.show(context);
+                              if (confirmed && context.mounted) {
+                                context.read<ProductBloc>().add(DeleteProduct(product.id));
+                              }
                             },
                           ),
                         ),
                         const SizedBox(width: 12),
                         Expanded(
                           child: PrimaryButton(
-                            text: 'Update Product',
+                            text: AppLocalizations.of(context)?.updateProduct ?? 'Update Product',
                             onPressed: () {
                               Navigator.push(
                                 context,
-                                MaterialPageRoute(
+                                AppPageRoute(
                                   builder: (context) => UpdateProductScreen(
                                     productId: product.id,
                                   ),

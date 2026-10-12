@@ -277,7 +277,7 @@ class AppLocalizationsBn extends AppLocalizations {
       'আপনার অ্যাকাউন্টের পাসওয়ার্ড পরিবর্তন করুন';
 
   @override
-  String get checkForUpdates => 'আপডেট চেক করুন';
+  String get checkForUpdates => 'অ্যাপ আপডেট যাচাই';
 
   @override
   String get city => 'শহর';
@@ -328,7 +328,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get lowStock => 'স্বল্প স্টক';
 
   @override
-  String get lowStockAlerts => 'স্বল্প স্টক সতর্কতা';
+  String get lowStockAlerts => 'কম স্টকের অ্যালার্ট';
 
   @override
   String get outOfStock => 'স্টক নেই';
@@ -1359,7 +1359,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get noteProductCodeMustBeUnique => 'দ্রষ্টব্য: পণ্য কোড অনন্য হতে হবে';
 
   @override
-  String get notifications => 'বিজ্ঞপ্তিসমূহ';
+  String get notifications => 'নোটিফিকেশন';
 
   @override
   String get ok => 'ঠিক আছে';
@@ -2184,7 +2184,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get shopNameIsRequired => 'দোকানের নাম আবশ্যক';
 
   @override
-  String get shopintellInventory => 'ShopIntell ইনভেন্টরি';
+  String get shopintellInventory => 'ShopAide';
 
   @override
   String get showingDeletedCategories => 'মুছে ফেলা ক্যাটাগরি দেখানো হচ্ছে';
@@ -2854,7 +2854,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get phoneNumber => 'ফোন নম্বর';
 
   @override
-  String get emailAddress => 'ইমেইল ঠিকানা';
+  String get emailAddress => 'ইমেল ঠিকানা';
 
   @override
   String get saveCustomer => 'গ্রাহক সংরক্ষণ করুন';
@@ -2962,4 +2962,257 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get noMobile => 'মোবাইল নেই';
+
+  @override
+  String get pos => 'পিওএস';
+
+  @override
+  String get forgotPassword => 'পাসওয়ার্ড ভুলে গেছেন?';
+
+  @override
+  String get resetPassword => 'পাসওয়ার্ড রিসেট করুন';
+
+  @override
+  String get enterRegisteredEmailInstructions =>
+      'পাসওয়ার্ড রিসেট করার নির্দেশাবলী পেতে আপনার নিবন্ধিত ইমেল ঠিকানা প্রদান করুন।';
+
+  @override
+  String get sendInstructions => 'নির্দেশাবলী পাঠান';
+
+  @override
+  String get pleaseEnterValidEmail => 'দয়া করে একটি সঠিক ইমেল ঠিকানা লিখুন';
+
+  @override
+  String get resetInstructionsSent =>
+      'যদি এই ইমেলের জন্য একটি অ্যাকাউন্ট থেকে থাকে, তবে নির্দেশাবলী পাঠানো হয়েছে।';
+
+  @override
+  String get pleaseEnterEmail => 'দয়া করে ইমেল প্রদান করুন';
+
+  @override
+  String get invalidEmail => 'অকার্যকর ইমেল';
+
+  @override
+  String get pleaseEnterPassword => 'দয়া করে পাসওয়ার্ড প্রদান করুন';
+
+  @override
+  String get signingIn => 'সাইন ইন হচ্ছে...';
+
+  @override
+  String get signIn => 'সাইন ইন';
+
+  @override
+  String get createNewShop => 'নতুন? আপনার দোকান তৈরি করুন';
+
+  @override
+  String get createYourShopTitle => 'আপনার দোকান তৈরি করুন';
+
+  @override
+  String get createYourShopSubtitle =>
+      'ব্যবসা ও পরিচালনাকারী মালিকের অ্যাকাউন্ট সেট আপ করুন।';
+
+  @override
+  String get businessName => 'ব্যবসার নাম';
+
+  @override
+  String get pleaseEnterBusinessName => 'দয়া করে আপনার ব্যবসার নাম লিখুন';
+
+  @override
+  String get businessNameTooLong => 'ব্যবসার নাম ২০০ অক্ষরের মধ্যে হতে হবে';
+
+  @override
+  String get yourName => 'আপনার নাম';
+
+  @override
+  String get pleaseEnterYourName => 'দয়া করে আপনার নাম লিখুন';
+
+  @override
+  String get nameTooLong => 'নাম ১০০ অক্ষরের মধ্যে হতে হবে';
+
+  @override
+  String get passwordMinLength => 'পাসওয়ার্ড কমপক্ষে ৮ অক্ষরের হতে হবে';
+
+  @override
+  String get passwordUppercase =>
+      'পাসওয়ার্ডে অন্তত একটি বড় হাতের অক্ষর থাকতে হবে';
+
+  @override
+  String get passwordLowercase =>
+      'পাসওয়ার্ডে অন্তত একটি ছোট হাতের অক্ষর থাকতে হবে';
+
+  @override
+  String get passwordNumber => 'পাসওয়ার্ডে অন্তত একটি সংখ্যা থাকতে হবে';
+
+  @override
+  String get passwordTooLong => 'পাসওয়ার্ড ১০০ অক্ষরের মধ্যে হতে হবে';
+
+  @override
+  String get pleaseConfirmPassword => 'দয়া করে আপনার পাসওয়ার্ড নিশ্চিত করুন';
+
+  @override
+  String get creatingShop => 'দোকান তৈরি হচ্ছে...';
+
+  @override
+  String get createShop => 'দোকান তৈরি করুন';
+
+  @override
+  String get alreadyHaveAnAccount =>
+      'ইতিমধ্যে একটি অ্যাকাউন্ট আছে? সাইন ইন করুন';
+
+  @override
+  String get configurations => 'কনফিগারেশন';
+
+  @override
+  String get notificationSettings => 'নোটিফিকেশন সেটিংস';
+
+  @override
+  String get notificationSubtitle =>
+      'ডিভাইস অ্যালার্ট ও পুশ নোটিফিকেশন কনফিগার করুন';
+
+  @override
+  String get notificationIntro =>
+      'এই ডিভাইসে আপনি কোন অ্যালার্টগুলি পেতে চান তা নিয়ন্ত্রণ করুন। অন করলে সাথে সাথে একটি প্রিভিউ নোটিফিকেশন দেখাবে।';
+
+  @override
+  String get localNotificationNote =>
+      'এগুলি লোকাল নোটিফিকেশন যা অ্যাপ চালু থাকা অবস্থায়ও ফোনে প্রদর্শিত হয়। এর জন্য ইন্টারনেটের প্রয়োজন নেই।';
+
+  @override
+  String get lowStockDesc =>
+      'পণ্য স্টক নির্দিষ্ট সীমার নিচে নামলে নোটিফিকেশন পান।';
+
+  @override
+  String get lowStockThresholdLabel => 'সতর্কতার সীমা (ইউনিট)';
+
+  @override
+  String get dailySummary => 'দৈনিক বিক্রয় সারসংক্ষেপ';
+
+  @override
+  String get dailySummaryDesc =>
+      'দৈনিক বিক্রয় ও অর্ডারের মোট সারসংক্ষেপ গ্রহণ করুন।';
+
+  @override
+  String get paymentDueAlerts => 'বকেয়া পরিশোধ অ্যালার্ট';
+
+  @override
+  String get paymentDueDesc => 'গ্রাহকের পেমেন্ট বকেয়া থাকলে নোটিফিকেশন পান।';
+
+  @override
+  String get newSaleAlerts => 'নতুন বিক্রয় নোটিফিকেশন';
+
+  @override
+  String get newSaleDesc => 'পিওএস (POS) এ নতুন কোন বিক্রয় সম্পন্ন হলে জানান।';
+
+  @override
+  String get updateAvailable => 'আপডেট পাওয়া গেছে!';
+
+  @override
+  String newVersionAvailable(Object version) {
+    return 'ShopAide এর একটি নতুন সংস্করণ ($version) উপলব্ধ রয়েছে।';
+  }
+
+  @override
+  String get whatsNew => 'নতুন ফিচারের বিবরণ:';
+
+  @override
+  String get updateNow => 'এখনই আপডেট করুন';
+
+  @override
+  String get later => 'পরে';
+
+  @override
+  String appIsUpToDate(Object version) {
+    return 'আপনার অ্যাপটি সাম্প্রতিকতম সংস্করণে রয়েছে ($version)';
+  }
+
+  @override
+  String get confirmDeleteTitle => 'আপনি কি নিশ্চিত?';
+
+  @override
+  String get confirmRestoreTitle => 'পুনরুদ্ধার করবেন?';
+
+  @override
+  String get confirmDeleteBody =>
+      'এই উপাদানটি মুছে ফেলা হবে। এই কাজটি পূর্বাবস্থায় ফেরানো যাবে না।';
+
+  @override
+  String get confirmRestoreBody => 'এই রেকর্ডটি পুনরুদ্ধার করা হবে।';
+
+  @override
+  String get yesDelete => 'হ্যাঁ, মুছুন';
+
+  @override
+  String get yesRestore => 'হ্যাঁ, পুনরুদ্ধার করুন';
+
+  @override
+  String get noCancel => 'বাতিল';
+
+  @override
+  String get deleteProduct => 'পণ্য মুছুন';
+
+  @override
+  String get deleteCategory => 'ক্যাটাগরি মুছুন';
+
+  @override
+  String get deleteBrand => 'ব্র্যান্ড মুছুন';
+
+  @override
+  String get deleteUser => 'ইউজার মুছুন';
+
+  @override
+  String get deleteWarehouse => 'ওয়্যারহাউস মুছুন';
+
+  @override
+  String get deleteSale => 'বিক্রয় মুছুন';
+
+  @override
+  String get deletePurchase => 'ক্রয় মুছুন';
+
+  @override
+  String get deleteExpense => 'খরচ মুছুন';
+
+  @override
+  String get deleteDeposit => 'জমা মুছুন';
+
+  @override
+  String get deleteOutlet => 'আউটলেট মুছুন';
+
+  @override
+  String get deletePaymentType => 'পেমেন্ট টাইপ মুছুন';
+
+  @override
+  String get deleteRole => 'রোল মুছুন';
+
+  @override
+  String get restoreUser => 'ইউজার পুনরুদ্ধার করুন';
+
+  @override
+  String get restoreWarehouse => 'ওয়্যারহাউস পুনরুদ্ধার করুন';
+
+  @override
+  String get restorePaymentType => 'পেমেন্ট টাইপ পুনরুদ্ধার করুন';
+
+  @override
+  String get updateCategory => 'ক্যাটাগরি আপডেট করুন';
+
+  @override
+  String get posFeedbackSettings => 'পিওএস সাউন্ড ও ভাইব্রেশন সেটিংস';
+
+  @override
+  String get posHapticTitle => 'ভাইব্রেশন (Haptic Feedback)';
+
+  @override
+  String get posHapticDesc =>
+      'পিওএস কার্টে পণ্য স্ক্যান বা যোগ করার সময় ভাইব্রেট করুন।';
+
+  @override
+  String get posSoundTitle => 'সাউন্ড ও বিফ (Sound Beep)';
+
+  @override
+  String get posSoundDesc =>
+      'পিওএস কার্টে পণ্য স্ক্যান বা যোগ করার সময় বিফ সাউন্ড বাজান।';
+
+  @override
+  String get posFeedbackIntro =>
+      'পিওএস স্ক্যানিং এবং কার্ট অপারেশনের জন্য ভাইব্রেশন ও সাউন্ড সেটিংস পরিবর্তন করুন।';
 }

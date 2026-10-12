@@ -2,6 +2,7 @@ import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:deep_manage_app/Component/Cards/ViewCard.dart';
 import 'package:deep_manage_app/Component/CircularIndicator/CustomCircularIndicator.dart';
 import 'package:flutter/material.dart';
+import 'package:deep_manage_app/Utility/AppPageRoute.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../Bloc/SaleReturn/SaleReturnBloc.dart';
@@ -72,7 +73,7 @@ class _ViewSaleReturnScreenState extends State<ViewSaleReturnScreen> {
                                       icon: Icons.assignment_return_outlined,
                                       dateText: saleReturn.returnDate ?? '',
                                       onTap: () async {
-                                        await Navigator.push(context, MaterialPageRoute(
+                                        await Navigator.push(context, AppPageRoute(
                                           builder: (_) => SaleReturnDetailScreen(saleReturnId: saleReturn.id),
                                         ));
                                         context.read<SaleReturnBloc>().add(LoadSaleReturns());
@@ -95,7 +96,7 @@ class _ViewSaleReturnScreenState extends State<ViewSaleReturnScreen> {
                                       icon: Icons.assignment_return_outlined,
                                       dateText: saleReturn.returnDate ?? '',
                                       onTap: () async {
-                                        await Navigator.push(context, MaterialPageRoute(
+                                        await Navigator.push(context, AppPageRoute(
                                           builder: (_) => SaleReturnDetailScreen(saleReturnId: saleReturn.id),
                                         ));
                                         context.read<SaleReturnBloc>().add(LoadSaleReturns());

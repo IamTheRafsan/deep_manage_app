@@ -2,6 +2,7 @@ import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:deep_manage_app/Bloc/User/UserBloc.dart';
 import 'package:deep_manage_app/Bloc/User/UserEvent.dart';
 import 'package:flutter/material.dart';
+import 'package:deep_manage_app/Utility/AppPageRoute.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../Bloc/Sale/SaleBloc.dart';
 import '../../Bloc/Sale/SaleState.dart';
@@ -168,7 +169,7 @@ class _ViewSaleScreenState extends State<ViewSaleScreen> {
       icon: Icons.shopping_bag_outlined,
       dateText: sale.saleDate ?? sale.createdDate ?? '',
       onTap: () async {
-        await Navigator.push(context, MaterialPageRoute(builder: (_) => SaleDetailScreen(saleId: sale.id)));
+        await Navigator.push(context, AppPageRoute(builder: (_) => SaleDetailScreen(saleId: sale.id)));
         context.read<SaleBloc>().add(LoadSales(showDeleted: _showDeleted));
       },
     );

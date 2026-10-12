@@ -1,6 +1,7 @@
 import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:deep_manage_app/Component/SafeArea/DetailScreenSafeArea.dart';
 import 'package:flutter/material.dart';
+import 'package:deep_manage_app/Utility/AppPageRoute.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../Bloc/User/UserBloc.dart';
 import '../../Bloc/User/UserEvent.dart';
@@ -13,6 +14,7 @@ import '../../Component/SnackBar/SuccessSnackBar.dart';
 import '../../Component/SnackBar/WarningSnackBar.dart';
 import '../../Styles/AppText.dart';
 import 'package:deep_manage_app/Component/Cards/InfoCard.dart';
+import '../../Utility/ConfirmDialog.dart';
 
 import '../../Model/User/UserModel.dart';
 import '../../Styles/Color.dart';
@@ -347,7 +349,7 @@ class _UserDetailScreenState extends State<UserDetailScreen> {
                         // reset, because sending a link needs an email channel
                         // this deployment does not have yet.
                         SecondaryButton(
-                          text: 'Reset Password',
+                          text: AppLocalizations.of(context)?.resetPassword ?? 'Reset Password',
                           icon: Icons.lock_reset,
                           onPressed: () => _resetPassword(user.userId,
                               '${user.firstName} ${user.lastName}'.trim()),
@@ -355,30 +357,36 @@ class _UserDetailScreenState extends State<UserDetailScreen> {
                         const SizedBox(height: 12),
                         if (user.deleted)
                           PrimaryButton(
-                            text: 'Restore User',
-                            onPressed: () => context
-                                .read<UserBloc>()
-                                .add(RestoreUser(user.userId)),
+                            text: AppLocalizations.of(context)?.restoreUser ?? 'Restore User',
+                            onPressed: () async {
+                              final confirmed = await ConfirmDialog.showRestore(context);
+                              if (confirmed && context.mounted) {
+                                context.read<UserBloc>().add(RestoreUser(user.userId));
+                              }
+                            },
                           )
                         else
                           Row(
                             children: [
                               Expanded(
                                 child: RedButton(
-                                  text: 'Delete User',
-                                  onPressed: () => context
-                                      .read<UserBloc>()
-                                      .add(DeleteUser(user.userId)),
+                                  text: AppLocalizations.of(context)?.deleteUser ?? 'Delete User',
+                                  onPressed: () async {
+                                    final confirmed = await ConfirmDialog.show(context);
+                                    if (confirmed && context.mounted) {
+                                      context.read<UserBloc>().add(DeleteUser(user.userId));
+                                    }
+                                  },
                                 ),
                               ),
                               const SizedBox(width: 12),
                               Expanded(
                                 child: PrimaryButton(
-                                  text: 'Update User',
+                                  text: AppLocalizations.of(context)?.updateUser ?? 'Update User',
                                   onPressed: () {
                                     Navigator.push(
                                       context,
-                                      MaterialPageRoute(
+                                      AppPageRoute(
                                         builder: (context) => UpdateUserScreen(userId: user.userId),
                                       ),
                                     );

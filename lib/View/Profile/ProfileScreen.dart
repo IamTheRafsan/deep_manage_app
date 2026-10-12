@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:deep_manage_app/Bloc/User/UserState.dart';
 import 'package:deep_manage_app/Component/Cards/ProfileScreenCard.dart';
@@ -9,14 +10,17 @@ import 'package:deep_manage_app/Styles/AppText.dart';
 import 'package:deep_manage_app/View/Profile/ChangePasswordScreen.dart';
 import 'package:deep_manage_app/View/Profile/RolePermissionsScreen.dart';
 import 'package:deep_manage_app/View/Profile/SettingScreen.dart';
+import 'package:deep_manage_app/View/Profile/ConfigurationScreen.dart';
 import 'package:deep_manage_app/View/User/UpdateUserScreen.dart';
 import 'package:deep_manage_app/View/AuditLog/AuditLogScreen.dart';
 import 'package:flutter/material.dart';
+import 'package:deep_manage_app/Utility/AppPageRoute.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:deep_manage_app/Bloc/Language/LanguageCubit.dart';
 import 'package:deep_manage_app/Bloc/User/UserBloc.dart';
 import 'package:deep_manage_app/Bloc/User/UserEvent.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 
 import '../../Bloc/Authentication/AuthBloc.dart';
 import '../../Bloc/Authentication/AuthEvent.dart';
@@ -58,7 +62,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
         context.read<UserBloc>().add(LoadUserById(userId));
       }
     } catch (e) {
-      print('Error loading userId: $e');
+      if (kDebugMode) print('Error loading userId: $e');
       setState(() {
         _isLoadingUserId = false;
       });
@@ -181,31 +185,37 @@ Widget _buildProfileScreen(BuildContext context, UserModel user){
             ProfileScreenCard(icon: Icons.supervised_user_circle_outlined, header: AppLocalizations.of(context).userInformation, onTap: (){
               Navigator.push(
                   context,
-                  MaterialPageRoute(builder: (context) => UpdateUserScreen(userId: user.userId))
+                  AppPageRoute(builder: (context) => UpdateUserScreen(userId: user.userId))
               );
             },),
             ProfileScreenCard(icon: Icons.lock_clock_rounded, header: AppLocalizations.of(context).permissions, onTap: (){
               Navigator.push(
                   context,
-                  MaterialPageRoute(builder: (context) => RolePermissionsScreen())
+                  AppPageRoute(builder: (context) => RolePermissionsScreen())
               );
             },),
             ProfileScreenCard(icon: Icons.password, header: AppLocalizations.of(context).changePassword, onTap: (){
               Navigator.push(
                   context,
-                  MaterialPageRoute(builder: (context) => ChangePasswordScreen())
+                  AppPageRoute(builder: (context) => ChangePasswordScreen())
               );
             },),
             ProfileScreenCard(icon: Icons.settings, header: AppLocalizations.of(context).settings, onTap: (){
               Navigator.push(
                   context,
-                  MaterialPageRoute(builder: (context) => SettingScreen())
+                  AppPageRoute(builder: (context) => SettingScreen())
+              );
+            },),
+            ProfileScreenCard(icon: Icons.tune_rounded, header: AppLocalizations.of(context).configurations, onTap: (){
+              Navigator.push(
+                  context,
+                  AppPageRoute(builder: (context) => const ConfigurationScreen())
               );
             },),
             ProfileScreenCard(icon: Icons.history_rounded, header: AppLocalizations.of(context).activityLog, onTap: (){
               Navigator.push(
                   context,
-                  MaterialPageRoute(builder: (context) => const AuditLogScreen())
+                  AppPageRoute(builder: (context) => const AuditLogScreen())
               );
             },),
             ProfileScreenCard(
@@ -229,6 +239,20 @@ Widget _buildProfileScreen(BuildContext context, UserModel user){
             ProfileScreenCard(icon: Icons.logout, header: AppLocalizations.of(context).logout, iconColor: Colors.red, onTap: (){
               _handleLogout(context);
             }),
+                        FutureBuilder<PackageInfo>(
+              future: PackageInfo.fromPlatform(),
+              builder: (context, snapshot) {
+                if (!snapshot.hasData) return const SizedBox.shrink();
+                final info = snapshot.data!;
+                return Padding(
+                  padding: const EdgeInsets.only(top: 12, bottom: 20),
+                  child: Text(
+                    'ShopAide v${info.version} (${info.buildNumber})',
+                    style: TextStyle(fontSize: 12, color: Colors.grey.shade500),
+                  ),
+                );
+              },
+            ),
             SizedBox(height: 30,)
           ],
         ),

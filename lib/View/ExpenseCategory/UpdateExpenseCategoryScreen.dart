@@ -93,8 +93,9 @@ class _UpdateExpenseCategoryScreenState extends State<UpdateExpenseCategoryScree
                   width: double.infinity,
                   height: 56,
                   child: PrimaryButton(
-                    onPressed: _isLoading ? null : _updateExpenseCategory,
-                    text: _isLoading ? 'Updating...' : 'Update Category',
+                    onPressed: _updateExpenseCategory,
+                    isLoading: _isLoading,
+                    text: AppLocalizations.of(context)?.updateExpenseCategory ?? AppLocalizations.of(context)?.updateCategory ?? 'Update Category',
                   ),
                 ),
                 const SizedBox(height: 20),

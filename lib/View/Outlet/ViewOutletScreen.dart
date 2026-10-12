@@ -3,6 +3,7 @@ import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:deep_manage_app/Component/Cards/ViewCard.dart';
 import 'package:deep_manage_app/Component/CircularIndicator/CustomCircularIndicator.dart';
 import 'package:flutter/material.dart';
+import 'package:deep_manage_app/Utility/AppPageRoute.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../Bloc/Outlet/OutletBloc.dart';
 import '../../Bloc/Outlet/OutletState.dart';
@@ -98,7 +99,7 @@ class _ViewOutletScreenState extends State<ViewOutletScreen> {
                                 onTap: () async {
                                   await Navigator.push(
                                     context,
-                                    MaterialPageRoute(
+                                    AppPageRoute(
                                       builder: (_) => OutletDetailScreen(outletId: outlet.id),
                                     ),
                                   );
@@ -127,7 +128,7 @@ class _ViewOutletScreenState extends State<ViewOutletScreen> {
                                 onTap: () async {
                                   await Navigator.push(
                                     context,
-                                    MaterialPageRoute(
+                                    AppPageRoute(
                                       builder: (_) => OutletDetailScreen(outletId: outlet.id),
                                     ),
                                   );

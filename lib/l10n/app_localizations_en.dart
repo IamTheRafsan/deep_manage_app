@@ -276,7 +276,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get changeYourAccountPassword => 'Change your account password';
 
   @override
-  String get checkForUpdates => 'Check for updates';
+  String get checkForUpdates => 'Check for Updates';
 
   @override
   String get city => 'City';
@@ -327,7 +327,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get lowStock => 'Low Stock';
 
   @override
-  String get lowStockAlerts => 'Low Stock Alerts';
+  String get lowStockAlerts => 'Low Stock Alert';
 
   @override
   String get outOfStock => 'Out of Stock';
@@ -2197,7 +2197,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shopNameIsRequired => 'Shop name is required';
 
   @override
-  String get shopintellInventory => 'ShopIntell Inventory';
+  String get shopintellInventory => 'ShopAide';
 
   @override
   String get showingDeletedCategories => 'Showing deleted categories';
@@ -2980,4 +2980,259 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noMobile => 'No Mobile';
+
+  @override
+  String get pos => 'POS';
+
+  @override
+  String get forgotPassword => 'Forgot Password?';
+
+  @override
+  String get resetPassword => 'Reset Password';
+
+  @override
+  String get enterRegisteredEmailInstructions =>
+      'Enter your registered email address to receive password reset instructions.';
+
+  @override
+  String get sendInstructions => 'Send Instructions';
+
+  @override
+  String get pleaseEnterValidEmail => 'Please enter a valid email address';
+
+  @override
+  String get resetInstructionsSent =>
+      'If an account exists for the email, password reset instructions have been sent.';
+
+  @override
+  String get pleaseEnterEmail => 'Please enter email';
+
+  @override
+  String get invalidEmail => 'Invalid email';
+
+  @override
+  String get pleaseEnterPassword => 'Please enter password';
+
+  @override
+  String get signingIn => 'Signing In...';
+
+  @override
+  String get signIn => 'Sign In';
+
+  @override
+  String get createNewShop => 'New here? Create your shop';
+
+  @override
+  String get createYourShopTitle => 'Create your shop';
+
+  @override
+  String get createYourShopSubtitle =>
+      'Set up the business and the owner account that runs it.';
+
+  @override
+  String get businessName => 'Business Name';
+
+  @override
+  String get pleaseEnterBusinessName => 'Please enter your business name';
+
+  @override
+  String get businessNameTooLong =>
+      'Business name must be 200 characters or fewer';
+
+  @override
+  String get yourName => 'Your Name';
+
+  @override
+  String get pleaseEnterYourName => 'Please enter your name';
+
+  @override
+  String get nameTooLong => 'Name must be 100 characters or fewer';
+
+  @override
+  String get passwordMinLength => 'Password must be at least 8 characters';
+
+  @override
+  String get passwordUppercase =>
+      'Password must contain at least one uppercase letter';
+
+  @override
+  String get passwordLowercase =>
+      'Password must contain at least one lowercase letter';
+
+  @override
+  String get passwordNumber => 'Password must contain at least one number';
+
+  @override
+  String get passwordTooLong => 'Password must be 100 characters or fewer';
+
+  @override
+  String get pleaseConfirmPassword => 'Please confirm your password';
+
+  @override
+  String get creatingShop => 'Creating Shop...';
+
+  @override
+  String get createShop => 'Create Shop';
+
+  @override
+  String get alreadyHaveAnAccount => 'Already have an account? Sign in';
+
+  @override
+  String get configurations => 'Configurations';
+
+  @override
+  String get notificationSettings => 'Notification Settings';
+
+  @override
+  String get notificationSubtitle =>
+      'Configure on-device alerts & push notifications';
+
+  @override
+  String get notificationIntro =>
+      'Manage which alerts you want to receive on this device. Toggling ON will show a preview notification immediately.';
+
+  @override
+  String get localNotificationNote =>
+      'These are local notifications that appear on your phone even when the app is running. They do not require an internet connection.';
+
+  @override
+  String get lowStockDesc =>
+      'Get notified when a product\'s stock level falls critically low.';
+
+  @override
+  String get lowStockThresholdLabel => 'Alert threshold (units)';
+
+  @override
+  String get dailySummary => 'Daily Sales Summary';
+
+  @override
+  String get dailySummaryDesc =>
+      'Receive a daily closing summary of total sales and orders.';
+
+  @override
+  String get paymentDueAlerts => 'Payment Due Reminder';
+
+  @override
+  String get paymentDueDesc =>
+      'Get reminded when a customer has an overdue balance.';
+
+  @override
+  String get newSaleAlerts => 'New Sale Alert';
+
+  @override
+  String get newSaleDesc =>
+      'Get notified whenever a new sale is completed via POS.';
+
+  @override
+  String get updateAvailable => 'Update Available!';
+
+  @override
+  String newVersionAvailable(Object version) {
+    return 'A new version of ShopAide ($version) is available.';
+  }
+
+  @override
+  String get whatsNew => 'What\'s New:';
+
+  @override
+  String get updateNow => 'Update Now';
+
+  @override
+  String get later => 'Later';
+
+  @override
+  String appIsUpToDate(Object version) {
+    return 'Your app is up to date ($version)';
+  }
+
+  @override
+  String get confirmDeleteTitle => 'Are you sure?';
+
+  @override
+  String get confirmRestoreTitle => 'Restore record?';
+
+  @override
+  String get confirmDeleteBody =>
+      'This item will be permanently deleted. This action cannot be undone.';
+
+  @override
+  String get confirmRestoreBody => 'This record will be restored.';
+
+  @override
+  String get yesDelete => 'Yes, Delete';
+
+  @override
+  String get yesRestore => 'Yes, Restore';
+
+  @override
+  String get noCancel => 'Cancel';
+
+  @override
+  String get deleteProduct => 'Delete Product';
+
+  @override
+  String get deleteCategory => 'Delete Category';
+
+  @override
+  String get deleteBrand => 'Delete Brand';
+
+  @override
+  String get deleteUser => 'Delete User';
+
+  @override
+  String get deleteWarehouse => 'Delete Warehouse';
+
+  @override
+  String get deleteSale => 'Delete Sale';
+
+  @override
+  String get deletePurchase => 'Delete Purchase';
+
+  @override
+  String get deleteExpense => 'Delete Expense';
+
+  @override
+  String get deleteDeposit => 'Delete Deposit';
+
+  @override
+  String get deleteOutlet => 'Delete Outlet';
+
+  @override
+  String get deletePaymentType => 'Delete Payment Type';
+
+  @override
+  String get deleteRole => 'Delete Role';
+
+  @override
+  String get restoreUser => 'Restore User';
+
+  @override
+  String get restoreWarehouse => 'Restore Warehouse';
+
+  @override
+  String get restorePaymentType => 'Restore Payment Type';
+
+  @override
+  String get updateCategory => 'Update Category';
+
+  @override
+  String get posFeedbackSettings => 'POS Haptic & Sound Settings';
+
+  @override
+  String get posHapticTitle => 'Haptic Feedback (Vibration)';
+
+  @override
+  String get posHapticDesc =>
+      'Vibrate when scanning or adding items to the POS cart.';
+
+  @override
+  String get posSoundTitle => 'Sound & Beep';
+
+  @override
+  String get posSoundDesc =>
+      'Play a beep sound when scanning or adding items to the POS cart.';
+
+  @override
+  String get posFeedbackIntro =>
+      'Customize tactile vibration and audio beep feedback for POS scanning and cart operations.';
 }

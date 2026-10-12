@@ -2,6 +2,7 @@ import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:deep_manage_app/Component/Cards/ViewCard.dart';
 import 'package:deep_manage_app/Component/CircularIndicator/CustomCircularIndicator.dart';
 import 'package:flutter/material.dart';
+import 'package:deep_manage_app/Utility/AppPageRoute.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../Bloc/TaxRate/TaxRateBloc.dart';
 import '../../Bloc/TaxRate/TaxRateState.dart';
@@ -145,7 +146,7 @@ class _ViewTaxRateScreenState extends State<ViewTaxRateScreen> {
       const SizedBox(height: 24),
       ElevatedButton.icon(
         onPressed: () async {
-          await Navigator.push(context, MaterialPageRoute(builder: (_) => const AddTaxRateScreen()));
+          await Navigator.push(context, AppPageRoute(builder: (_) => const AddTaxRateScreen()));
           if (mounted) context.read<TaxRateBloc>().add(LoadTaxRates());
         },
         icon: const Icon(Icons.add),

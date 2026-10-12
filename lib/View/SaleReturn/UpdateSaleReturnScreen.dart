@@ -222,8 +222,9 @@ class _UpdateSaleReturnScreenState extends State<UpdateSaleReturnScreen> {
                   const SizedBox(height: 30),
 
                   PrimaryButton(
-                    text: isLoading ? "Updating..." : "Update Sale Return",
-                    onPressed: isLoading ? null : _submit,
+                    text: AppLocalizations.of(context)?.updateSaleReturn ?? 'Update Sale Return',
+                    isLoading: isLoading,
+                    onPressed: _submit,
                   ),
                 ],
               ),

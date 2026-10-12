@@ -1,5 +1,6 @@
 import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
+import 'package:deep_manage_app/Utility/AppPageRoute.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../Bloc/StockTransfer/StockTransferBloc.dart';
 import '../../Bloc/StockTransfer/StockTransferEvent.dart';
@@ -43,7 +44,7 @@ class _ViewStockTransferScreenState extends State<ViewStockTransferScreen> {
         IconButton(
           icon: const Icon(Icons.add),
           onPressed: () async {
-            await Navigator.push(context, MaterialPageRoute(builder: (_) => const AddStockTransferScreen()));
+            await Navigator.push(context, AppPageRoute(builder: (_) => const AddStockTransferScreen()));
             if (mounted) context.read<StockTransferBloc>().add(LoadStockTransfers());
           },
         ),
@@ -126,7 +127,7 @@ class _ViewStockTransferScreenState extends State<ViewStockTransferScreen> {
       icon: Icons.local_shipping_outlined,
       dateText: transfer.transferDate ?? '',
       onTap: () async {
-        await Navigator.push(context, MaterialPageRoute(
+        await Navigator.push(context, AppPageRoute(
           builder: (_) => StockTransferDetailScreen(stockTransferId: transfer.id),
         ));
         if (mounted) context.read<StockTransferBloc>().add(LoadStockTransfers());

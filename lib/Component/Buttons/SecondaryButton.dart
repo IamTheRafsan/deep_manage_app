@@ -27,11 +27,15 @@ class SecondaryButton extends StatelessWidget{
 
   @override
   Widget build(BuildContext context) {
+    final textStyle = textColor != null
+        ? AppText.buttonSecondaryText().copyWith(color: textColor)
+        : AppText.buttonSecondaryText();
+
     return SizedBox(
-      width: width?? double.infinity,
+      width: width ?? double.infinity,
       height: height,
       child: ElevatedButton(
-        onPressed:(enabled && !isLoading && onPressed != null)
+        onPressed: (enabled && !isLoading && onPressed != null)
             ? onPressed
             : null,
         style: ElevatedButton.styleFrom(
@@ -39,30 +43,50 @@ class SecondaryButton extends StatelessWidget{
           foregroundColor: color.buttonTextPrimaryColor,
           disabledBackgroundColor: Colors.grey[400],
           disabledForegroundColor: Colors.white,
+          padding: const EdgeInsets.symmetric(horizontal: 10),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(8),
           ),
           elevation: 4,
         ),
         child: isLoading
-            ? SizedBox(
-          width: 24,
-          height: 24,
-          child: CircularProgressIndicator(
-            strokeWidth: 3,
-            color: Colors.black,
-          ),
-        )
+            ? const SizedBox(
+                width: 24,
+                height: 24,
+                child: CircularProgressIndicator(
+                  strokeWidth: 3,
+                  color: Colors.black,
+                ),
+              )
             : icon != null
-            ? Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(icon, size: 20),
-            SizedBox(width: 8),
-            Text(text , style: AppText.buttonSecondaryText()),
-          ],
-        )
-            : Text(text, style: AppText.buttonSecondaryText()),
+                ? Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(icon, size: 18, color: textStyle.color),
+                      const SizedBox(width: 6),
+                      Flexible(
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Text(
+                            text,
+                            style: textStyle,
+                            textAlign: TextAlign.center,
+                            maxLines: 1,
+                          ),
+                        ),
+                      ),
+                    ],
+                  )
+                : FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      text,
+                      style: textStyle,
+                      textAlign: TextAlign.center,
+                      maxLines: 1,
+                    ),
+                  ),
       ),
     );
   }

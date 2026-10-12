@@ -5,6 +5,7 @@ import '../../Bloc/PurchaseReturn/PurchaseReturnBloc.dart';
 import '../../Bloc/PurchaseReturn/PurchaseReturnEvent.dart';
 import '../../Bloc/PurchaseReturn/PurchaseReturnState.dart';
 import '../../Component/GlobalScaffold/GlobalScaffold.dart';
+import '../../Utility/ConfirmDialog.dart';
 
 class PurchaseReturnDetailScreen extends StatefulWidget {
   final int id;
@@ -116,24 +117,10 @@ class _PurchaseReturnDetailScreenState extends State<PurchaseReturnDetailScreen>
     );
   }
 
-  void _confirmDelete(BuildContext context) {
-    showDialog(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: Text(AppLocalizations.of(context).deleteReturn),
-        content: Text(AppLocalizations.of(context).areYouSureYouWantToDeleteThisPurchaseReturn),
-        actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx), child: Text(AppLocalizations.of(context).cancel)),
-          ElevatedButton(
-            style: ElevatedButton.styleFrom(backgroundColor: Colors.red),
-            onPressed: () {
-              Navigator.pop(ctx);
-              context.read<PurchaseReturnBloc>().add(DeletePurchaseReturn(widget.id));
-            },
-            child: Text(AppLocalizations.of(context).delete),
-          ),
-        ],
-      ),
-    );
+  Future<void> _confirmDelete(BuildContext context) async {
+    final confirmed = await ConfirmDialog.show(context);
+    if (confirmed && context.mounted) {
+      context.read<PurchaseReturnBloc>().add(DeletePurchaseReturn(widget.id));
+    }
   }
 }

@@ -110,8 +110,9 @@ class _UpdateBrandScreenState extends State<UpdateBrandScreen> {
                   width: double.infinity,
                   height: 56,
                   child: PrimaryButton(
-                    onPressed: _isLoading ? null : _updateBrand,
-                    text: _isLoading ? 'Updating...' : 'Update Brand',
+                    onPressed: _updateBrand,
+                    isLoading: _isLoading,
+                    text: AppLocalizations.of(context)?.updateBrand ?? 'Update Brand',
                   ),
                 ),
                 const SizedBox(height: 20),

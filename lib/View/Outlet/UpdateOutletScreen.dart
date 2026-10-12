@@ -229,8 +229,9 @@ class _UpdateOutletScreenState extends State<UpdateOutletScreen> {
                     width: double.infinity,
                     height: 56,
                     child: PrimaryButton(
-                      onPressed: _isLoading ? null : _updateOutlet,
-                      text: _isLoading ? 'Updating...' : 'Update Outlet',
+                      onPressed: _updateOutlet,
+                      isLoading: _isLoading,
+                      text: AppLocalizations.of(context)?.updateOutlet ?? 'Update Outlet',
                     ),
                   ),
                   const SizedBox(height: 20),

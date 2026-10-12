@@ -110,8 +110,9 @@ class _UpdateProductCategoryScreenState extends State<UpdateProductCategoryScree
                   width: double.infinity,
                   height: 56,
                   child: PrimaryButton(
-                    onPressed: _isLoading ? null : _updateProductCategory,
-                    text: _isLoading ? 'Updating...' : 'Update Category',
+                    onPressed: _updateProductCategory,
+                    isLoading: _isLoading,
+                    text: AppLocalizations.of(context)?.updateProductCategory ?? AppLocalizations.of(context)?.updateCategory ?? 'Update Category',
                   ),
                 ),
                 const SizedBox(height: 20),

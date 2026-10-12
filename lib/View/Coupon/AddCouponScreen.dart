@@ -1,5 +1,6 @@
 import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
+import 'package:deep_manage_app/Utility/AppPageRoute.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../Bloc/Coupon/CouponBloc.dart';
 import '../../Bloc/Coupon/CouponEvent.dart';
@@ -41,7 +42,7 @@ class _AddCouponScreenState extends State<AddCouponScreen> {
             WidgetsBinding.instance.addPostFrameCallback((_) {
               Navigator.pushAndRemoveUntil(
                 context,
-                MaterialPageRoute(builder: (context) => const ViewCouponScreen()),
+                AppPageRoute(builder: (context) => const ViewCouponScreen()),
                 (route) => false,
               );
             });

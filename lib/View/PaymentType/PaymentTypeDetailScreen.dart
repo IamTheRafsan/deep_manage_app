@@ -1,5 +1,6 @@
 import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
+import 'package:deep_manage_app/Utility/AppPageRoute.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../Bloc/PaymentType/PaymentTypeBloc.dart';
@@ -14,6 +15,7 @@ import '../../Model/PaymentType/PaymentTypeModel.dart';
 import '../../Styles/AppText.dart';
 import '../../Component/Cards/InfoCard.dart';
 import '../../Styles/Color.dart';
+import '../../Utility/ConfirmDialog.dart';
 import 'UpdatePaymentTypeScreen.dart';
 
 class PaymentTypeDetailScreen extends StatefulWidget {
@@ -44,8 +46,11 @@ class _PaymentTypeDetailScreenState extends State<PaymentTypeDetailScreen> {
     });
   }
 
-  void _restorePaymentType(PaymentTypeModel paymentType) {
-    context.read<PaymentTypeBloc>().add(RestorePaymentType(paymentType.id));
+  void _restorePaymentType(PaymentTypeModel paymentType) async {
+    final confirmed = await ConfirmDialog.showRestore(context);
+    if (confirmed && context.mounted) {
+      context.read<PaymentTypeBloc>().add(RestorePaymentType(paymentType.id));
+    }
   }
 
   @override
@@ -227,7 +232,7 @@ class _PaymentTypeDetailScreenState extends State<PaymentTypeDetailScreen> {
                   // Action Buttons
                   if (paymentType.deleted)
                     PrimaryButton(
-                      text: 'Restore Payment Type',
+                      text: AppLocalizations.of(context)?.restorePaymentType ?? 'Restore Payment Type',
                       onPressed: () => _restorePaymentType(paymentType),
                     )
                   else
@@ -235,20 +240,23 @@ class _PaymentTypeDetailScreenState extends State<PaymentTypeDetailScreen> {
                       children: [
                         Expanded(
                           child: RedButton(
-                            text: 'Delete Payment Type',
-                            onPressed: () => context
-                                .read<PaymentTypeBloc>()
-                                .add(DeletePaymentType(paymentType.id)),
+                            text: AppLocalizations.of(context)?.deletePaymentType ?? 'Delete Payment Type',
+                            onPressed: () async {
+                              final confirmed = await ConfirmDialog.show(context);
+                              if (confirmed && context.mounted) {
+                                context.read<PaymentTypeBloc>().add(DeletePaymentType(paymentType.id));
+                              }
+                            },
                           ),
                         ),
                         const SizedBox(width: 12),
                         Expanded(
                           child: PrimaryButton(
-                            text: 'Update Payment Type',
+                            text: AppLocalizations.of(context)?.updatePaymentType ?? 'Update Payment Type',
                             onPressed: () {
                               Navigator.push(
                                 context,
-                                MaterialPageRoute(
+                                AppPageRoute(
                                   builder: (context) => UpdatePaymentTypeScreen(
                                       paymentTypeId: paymentType.id),
                                 ),

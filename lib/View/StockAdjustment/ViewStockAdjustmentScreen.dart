@@ -2,6 +2,7 @@ import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:deep_manage_app/Component/Cards/ViewCard.dart';
 import 'package:deep_manage_app/Component/CircularIndicator/CustomCircularIndicator.dart';
 import 'package:flutter/material.dart';
+import 'package:deep_manage_app/Utility/AppPageRoute.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../Bloc/StockAdjustment/StockAdjustmentBloc.dart';
 import '../../Bloc/StockAdjustment/StockAdjustmentState.dart';
@@ -43,7 +44,7 @@ class _ViewStockAdjustmentScreenState extends State<ViewStockAdjustmentScreen> {
         IconButton(
           icon: const Icon(Icons.add),
           onPressed: () async {
-            await Navigator.push(context, MaterialPageRoute(builder: (_) => const AddStockAdjustmentScreen()));
+            await Navigator.push(context, AppPageRoute(builder: (_) => const AddStockAdjustmentScreen()));
             if (mounted) context.read<StockAdjustmentBloc>().add(LoadStockAdjustments());
           },
         ),
@@ -130,7 +131,7 @@ class _ViewStockAdjustmentScreenState extends State<ViewStockAdjustmentScreen> {
       icon: Icons.tune_outlined,
       dateText: adjustment.adjustedByName ?? '',
       onTap: () async {
-        await Navigator.push(context, MaterialPageRoute(
+        await Navigator.push(context, AppPageRoute(
           builder: (_) => StockAdjustmentDetailScreen(stockAdjustmentId: adjustment.id),
         ));
         if (mounted) context.read<StockAdjustmentBloc>().add(LoadStockAdjustments());

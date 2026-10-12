@@ -27,11 +27,15 @@ class PrimaryButton extends StatelessWidget{
 
   @override
   Widget build(BuildContext context) {
-     return SizedBox(
-      width: width?? double.infinity,
+    final textStyle = textColor != null
+        ? AppText.buttonText().copyWith(color: textColor)
+        : AppText.buttonText();
+
+    return SizedBox(
+      width: width ?? double.infinity,
       height: height,
       child: ElevatedButton(
-        onPressed:(enabled && !isLoading && onPressed != null)
+        onPressed: (enabled && !isLoading && onPressed != null)
             ? onPressed
             : null,
         style: ElevatedButton.styleFrom(
@@ -39,37 +43,51 @@ class PrimaryButton extends StatelessWidget{
           foregroundColor: color.buttonTextPrimaryColor,
           disabledBackgroundColor: Colors.grey[600],
           disabledForegroundColor: Colors.grey[600],
+          padding: const EdgeInsets.symmetric(horizontal: 10),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(8),
           ),
           elevation: 4,
         ),
         child: isLoading
-            ? SizedBox(
-          width: 24,
-          height: 24,
-          child: CircularProgressIndicator(
-            strokeWidth: 3,
-            color: Colors.white,
-          ),
-        )
+            ? const SizedBox(
+                width: 24,
+                height: 24,
+                child: CircularProgressIndicator(
+                  strokeWidth: 3,
+                  color: Colors.white,
+                ),
+              )
             : icon != null
-            ? Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(icon, size: 20),
-            SizedBox(width: 8),
-            Text(text , style: AppText.buttonText(),
-              textAlign: TextAlign.center,
-              softWrap: true,
-            ),
-          ],
-        )
-            : Text(text, style: AppText.buttonText(),
-          textAlign: TextAlign.center,
-          softWrap: true,
-        ),
+                ? Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(icon, size: 18, color: textStyle.color),
+                      const SizedBox(width: 6),
+                      Flexible(
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Text(
+                            text,
+                            style: textStyle,
+                            textAlign: TextAlign.center,
+                            maxLines: 1,
+                          ),
+                        ),
+                      ),
+                    ],
+                  )
+                : FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      text,
+                      style: textStyle,
+                      textAlign: TextAlign.center,
+                      maxLines: 1,
+                    ),
+                  ),
       ),
-     );
+    );
   }
 }

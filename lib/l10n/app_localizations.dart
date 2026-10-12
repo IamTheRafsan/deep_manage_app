@@ -629,7 +629,7 @@ abstract class AppLocalizations {
   /// No description provided for @checkForUpdates.
   ///
   /// In en, this message translates to:
-  /// **'Check for updates'**
+  /// **'Check for Updates'**
   String get checkForUpdates;
 
   /// No description provided for @city.
@@ -731,7 +731,7 @@ abstract class AppLocalizations {
   /// No description provided for @lowStockAlerts.
   ///
   /// In en, this message translates to:
-  /// **'Low Stock Alerts'**
+  /// **'Low Stock Alert'**
   String get lowStockAlerts;
 
   /// No description provided for @outOfStock.
@@ -4307,7 +4307,7 @@ abstract class AppLocalizations {
   /// No description provided for @shopintellInventory.
   ///
   /// In en, this message translates to:
-  /// **'ShopIntell Inventory'**
+  /// **'ShopAide'**
   String get shopintellInventory;
 
   /// No description provided for @showingDeletedCategories.
@@ -5803,6 +5803,474 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No Mobile'**
   String get noMobile;
+
+  /// No description provided for @pos.
+  ///
+  /// In en, this message translates to:
+  /// **'POS'**
+  String get pos;
+
+  /// No description provided for @forgotPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot Password?'**
+  String get forgotPassword;
+
+  /// No description provided for @resetPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset Password'**
+  String get resetPassword;
+
+  /// No description provided for @enterRegisteredEmailInstructions.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your registered email address to receive password reset instructions.'**
+  String get enterRegisteredEmailInstructions;
+
+  /// No description provided for @sendInstructions.
+  ///
+  /// In en, this message translates to:
+  /// **'Send Instructions'**
+  String get sendInstructions;
+
+  /// No description provided for @pleaseEnterValidEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a valid email address'**
+  String get pleaseEnterValidEmail;
+
+  /// No description provided for @resetInstructionsSent.
+  ///
+  /// In en, this message translates to:
+  /// **'If an account exists for the email, password reset instructions have been sent.'**
+  String get resetInstructionsSent;
+
+  /// No description provided for @pleaseEnterEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter email'**
+  String get pleaseEnterEmail;
+
+  /// No description provided for @invalidEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid email'**
+  String get invalidEmail;
+
+  /// No description provided for @pleaseEnterPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter password'**
+  String get pleaseEnterPassword;
+
+  /// No description provided for @signingIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Signing In...'**
+  String get signingIn;
+
+  /// No description provided for @signIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign In'**
+  String get signIn;
+
+  /// No description provided for @createNewShop.
+  ///
+  /// In en, this message translates to:
+  /// **'New here? Create your shop'**
+  String get createNewShop;
+
+  /// No description provided for @createYourShopTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Create your shop'**
+  String get createYourShopTitle;
+
+  /// No description provided for @createYourShopSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Set up the business and the owner account that runs it.'**
+  String get createYourShopSubtitle;
+
+  /// No description provided for @businessName.
+  ///
+  /// In en, this message translates to:
+  /// **'Business Name'**
+  String get businessName;
+
+  /// No description provided for @pleaseEnterBusinessName.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your business name'**
+  String get pleaseEnterBusinessName;
+
+  /// No description provided for @businessNameTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Business name must be 200 characters or fewer'**
+  String get businessNameTooLong;
+
+  /// No description provided for @yourName.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Name'**
+  String get yourName;
+
+  /// No description provided for @pleaseEnterYourName.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your name'**
+  String get pleaseEnterYourName;
+
+  /// No description provided for @nameTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Name must be 100 characters or fewer'**
+  String get nameTooLong;
+
+  /// No description provided for @passwordMinLength.
+  ///
+  /// In en, this message translates to:
+  /// **'Password must be at least 8 characters'**
+  String get passwordMinLength;
+
+  /// No description provided for @passwordUppercase.
+  ///
+  /// In en, this message translates to:
+  /// **'Password must contain at least one uppercase letter'**
+  String get passwordUppercase;
+
+  /// No description provided for @passwordLowercase.
+  ///
+  /// In en, this message translates to:
+  /// **'Password must contain at least one lowercase letter'**
+  String get passwordLowercase;
+
+  /// No description provided for @passwordNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Password must contain at least one number'**
+  String get passwordNumber;
+
+  /// No description provided for @passwordTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Password must be 100 characters or fewer'**
+  String get passwordTooLong;
+
+  /// No description provided for @pleaseConfirmPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Please confirm your password'**
+  String get pleaseConfirmPassword;
+
+  /// No description provided for @creatingShop.
+  ///
+  /// In en, this message translates to:
+  /// **'Creating Shop...'**
+  String get creatingShop;
+
+  /// No description provided for @createShop.
+  ///
+  /// In en, this message translates to:
+  /// **'Create Shop'**
+  String get createShop;
+
+  /// No description provided for @alreadyHaveAnAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Already have an account? Sign in'**
+  String get alreadyHaveAnAccount;
+
+  /// No description provided for @configurations.
+  ///
+  /// In en, this message translates to:
+  /// **'Configurations'**
+  String get configurations;
+
+  /// No description provided for @notificationSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Notification Settings'**
+  String get notificationSettings;
+
+  /// No description provided for @notificationSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Configure on-device alerts & push notifications'**
+  String get notificationSubtitle;
+
+  /// No description provided for @notificationIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage which alerts you want to receive on this device. Toggling ON will show a preview notification immediately.'**
+  String get notificationIntro;
+
+  /// No description provided for @localNotificationNote.
+  ///
+  /// In en, this message translates to:
+  /// **'These are local notifications that appear on your phone even when the app is running. They do not require an internet connection.'**
+  String get localNotificationNote;
+
+  /// No description provided for @lowStockDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Get notified when a product\'s stock level falls critically low.'**
+  String get lowStockDesc;
+
+  /// No description provided for @lowStockThresholdLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Alert threshold (units)'**
+  String get lowStockThresholdLabel;
+
+  /// No description provided for @dailySummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily Sales Summary'**
+  String get dailySummary;
+
+  /// No description provided for @dailySummaryDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Receive a daily closing summary of total sales and orders.'**
+  String get dailySummaryDesc;
+
+  /// No description provided for @paymentDueAlerts.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment Due Reminder'**
+  String get paymentDueAlerts;
+
+  /// No description provided for @paymentDueDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Get reminded when a customer has an overdue balance.'**
+  String get paymentDueDesc;
+
+  /// No description provided for @newSaleAlerts.
+  ///
+  /// In en, this message translates to:
+  /// **'New Sale Alert'**
+  String get newSaleAlerts;
+
+  /// No description provided for @newSaleDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Get notified whenever a new sale is completed via POS.'**
+  String get newSaleDesc;
+
+  /// No description provided for @updateAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Update Available!'**
+  String get updateAvailable;
+
+  /// No description provided for @newVersionAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'A new version of ShopAide ({version}) is available.'**
+  String newVersionAvailable(Object version);
+
+  /// No description provided for @whatsNew.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s New:'**
+  String get whatsNew;
+
+  /// No description provided for @updateNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Update Now'**
+  String get updateNow;
+
+  /// No description provided for @later.
+  ///
+  /// In en, this message translates to:
+  /// **'Later'**
+  String get later;
+
+  /// No description provided for @appIsUpToDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Your app is up to date ({version})'**
+  String appIsUpToDate(Object version);
+
+  /// No description provided for @confirmDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure?'**
+  String get confirmDeleteTitle;
+
+  /// No description provided for @confirmRestoreTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore record?'**
+  String get confirmRestoreTitle;
+
+  /// No description provided for @confirmDeleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This item will be permanently deleted. This action cannot be undone.'**
+  String get confirmDeleteBody;
+
+  /// No description provided for @confirmRestoreBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This record will be restored.'**
+  String get confirmRestoreBody;
+
+  /// No description provided for @yesDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, Delete'**
+  String get yesDelete;
+
+  /// No description provided for @yesRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, Restore'**
+  String get yesRestore;
+
+  /// No description provided for @noCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get noCancel;
+
+  /// No description provided for @deleteProduct.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Product'**
+  String get deleteProduct;
+
+  /// No description provided for @deleteCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Category'**
+  String get deleteCategory;
+
+  /// No description provided for @deleteBrand.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Brand'**
+  String get deleteBrand;
+
+  /// No description provided for @deleteUser.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete User'**
+  String get deleteUser;
+
+  /// No description provided for @deleteWarehouse.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Warehouse'**
+  String get deleteWarehouse;
+
+  /// No description provided for @deleteSale.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Sale'**
+  String get deleteSale;
+
+  /// No description provided for @deletePurchase.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Purchase'**
+  String get deletePurchase;
+
+  /// No description provided for @deleteExpense.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Expense'**
+  String get deleteExpense;
+
+  /// No description provided for @deleteDeposit.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Deposit'**
+  String get deleteDeposit;
+
+  /// No description provided for @deleteOutlet.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Outlet'**
+  String get deleteOutlet;
+
+  /// No description provided for @deletePaymentType.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Payment Type'**
+  String get deletePaymentType;
+
+  /// No description provided for @deleteRole.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Role'**
+  String get deleteRole;
+
+  /// No description provided for @restoreUser.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore User'**
+  String get restoreUser;
+
+  /// No description provided for @restoreWarehouse.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore Warehouse'**
+  String get restoreWarehouse;
+
+  /// No description provided for @restorePaymentType.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore Payment Type'**
+  String get restorePaymentType;
+
+  /// No description provided for @updateCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Update Category'**
+  String get updateCategory;
+
+  /// No description provided for @posFeedbackSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'POS Haptic & Sound Settings'**
+  String get posFeedbackSettings;
+
+  /// No description provided for @posHapticTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Haptic Feedback (Vibration)'**
+  String get posHapticTitle;
+
+  /// No description provided for @posHapticDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Vibrate when scanning or adding items to the POS cart.'**
+  String get posHapticDesc;
+
+  /// No description provided for @posSoundTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sound & Beep'**
+  String get posSoundTitle;
+
+  /// No description provided for @posSoundDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Play a beep sound when scanning or adding items to the POS cart.'**
+  String get posSoundDesc;
+
+  /// No description provided for @posFeedbackIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Customize tactile vibration and audio beep feedback for POS scanning and cart operations.'**
+  String get posFeedbackIntro;
 }
 
 class _AppLocalizationsDelegate

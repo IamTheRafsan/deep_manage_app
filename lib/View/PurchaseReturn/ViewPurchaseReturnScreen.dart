@@ -2,6 +2,7 @@ import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'dart:async';
 import 'package:deep_manage_app/Styles/Color.dart';
 import 'package:flutter/material.dart';
+import 'package:deep_manage_app/Utility/AppPageRoute.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../Bloc/PurchaseReturn/PurchaseReturnBloc.dart';
 import '../../Bloc/PurchaseReturn/PurchaseReturnEvent.dart';
@@ -64,7 +65,7 @@ class _ViewPurchaseReturnScreenState extends State<ViewPurchaseReturnScreen> {
           onPressed: () async {
             await Navigator.push(
               context,
-              MaterialPageRoute(builder: (_) => const AddPurchaseReturnScreen()),
+              AppPageRoute(builder: (_) => const AddPurchaseReturnScreen()),
             );
             if (mounted) {
               context.read<PurchaseReturnBloc>().add(LoadPurchaseReturns());
@@ -204,7 +205,7 @@ class _ViewPurchaseReturnScreenState extends State<ViewPurchaseReturnScreen> {
       onTap: () async {
         await Navigator.push(
           context,
-          MaterialPageRoute(
+          AppPageRoute(
             builder: (_) => PurchaseReturnDetailScreen(id: model.id!),
           ),
         );

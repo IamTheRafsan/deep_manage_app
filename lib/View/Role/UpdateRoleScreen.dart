@@ -175,7 +175,7 @@ class _UpdateRoleScreenState extends State<UpdateRoleScreen> {
                   height: 56,
                   child: PrimaryButton(
                     onPressed: isLoading ? null : _updateRole,
-                    text: 'Update',
+                    text: AppLocalizations.of(context)?.updateRole ?? 'Update',
                   ),
                 ),
               ],

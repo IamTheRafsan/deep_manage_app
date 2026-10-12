@@ -1,5 +1,6 @@
 import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
+import 'package:deep_manage_app/Utility/AppPageRoute.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../Bloc/WeightLess/WeightLessBloc.dart';
 import '../../Bloc/WeightLess/WeightLessState.dart';
@@ -80,7 +81,7 @@ class _ViewWeightLessScreenState extends State<ViewWeightLessScreen> {
                                       icon: Icons.scale_outlined,
                                       dateText: weightLess.createdDate ?? '',
                                       onTap: () async {
-                                        await Navigator.push(context, MaterialPageRoute(
+                                        await Navigator.push(context, AppPageRoute(
                                           builder: (_) => WeightLessDetailScreen(weightLessId: weightLess.id),
                                         ));
                                         context.read<WeightLessBloc>().add(LoadWeightLesses(showDeleted: _showDeleted));
@@ -103,7 +104,7 @@ class _ViewWeightLessScreenState extends State<ViewWeightLessScreen> {
                                       icon: Icons.scale_outlined,
                                       dateText: weightLess.createdDate ?? '',
                                       onTap: () async {
-                                        await Navigator.push(context, MaterialPageRoute(
+                                        await Navigator.push(context, AppPageRoute(
                                           builder: (_) => WeightLessDetailScreen(weightLessId: weightLess.id),
                                         ));
                                         context.read<WeightLessBloc>().add(LoadWeightLesses(showDeleted: _showDeleted));

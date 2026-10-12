@@ -138,8 +138,9 @@ class _UpdatePaymentTypeScreenState extends State<UpdatePaymentTypeScreen> {
                   width: double.infinity,
                   height: 56,
                   child: PrimaryButton(
-                    onPressed: _isLoading ? null : _updatePaymentType,
-                    text: _isLoading ? 'Updating...' : 'Update Payment Type',
+                    onPressed: _updatePaymentType,
+                    isLoading: _isLoading,
+                    text: AppLocalizations.of(context)?.updatePaymentType ?? 'Update Payment Type',
                   ),
                 ),
                 const SizedBox(height: 20),

@@ -1,22 +1,18 @@
 import 'package:dio/dio.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:flutter/foundation.dart' show kIsWeb;
-
-import '../Bloc/Authentication/AuthBloc.dart';
+import 'package:flutter/foundation.dart' show kDebugMode;
 import '../Bloc/Authentication/AuthEvent.dart';
 import 'GlobalBloc.dart';
 import 'SessionRefresher.dart';
 
 class AppSetup{
 
-  // Exposed so screens can build absolute URLs (e.g. product images) from
-  // relative paths returned by the backend.
-  static const String baseUrl =
-      //"http://10.0.2.2:8083";
-      //"http://192.168.240.1:8083";//waydroid
-      //"http://127.0.0.1:8083";//chrome
-      //"http://192.168.0.108:8083";//physical phone
-      'http://151.158.159.18:8085';//Vps
+  static const String baseUrl = String.fromEnvironment(
+    'BASE_URL',
+    defaultValue: 'http://151.158.159.18:8085', // VPS Server
+    //defaultValue: 'http://10.0.2.2:8083',    // Android Emulator
+    // defaultValue: 'http://127.0.0.1:8083',   // Chrome
+  );
 
   //Dio
   static Dio createDio(){
@@ -48,23 +44,24 @@ class AppSetup{
             }
           }
 
-          print('🌐 Request: ${options.method} ${options.path}');
-          print('📤 Headers: ${options.headers}');
-          if (options.data != null) {
-            print('📦 Body: ${options.data}');
+          if (kDebugMode) {
+            print('🌐 Request: ${options.method} ${options.path}');
+            // Intentionally omit headers & body to avoid leaking tokens.
           }
 
           return handler.next(options);
         },
         onResponse: (response, handler) {
-          print('✅ Response: ${response.statusCode} ${response.requestOptions.path}');
-          print('📥 Data: ${response.data}');
+          if (kDebugMode) {
+            print('✅ Response: ${response.statusCode} ${response.requestOptions.path}');
+          }
           return handler.next(response);
         },
         onError: (DioException error, handler) async {
 
-          print('❌ Error: ${error.response?.statusCode} ${error.requestOptions.path}');
-          print('📥 Error Data: ${error.response?.data}');
+          if (kDebugMode) {
+            print('❌ Error: ${error.response?.statusCode} ${error.requestOptions.path}');
+          }
 
           // A 401 on an authenticated endpoint means the access token is expired
           // A 401 or 403 status code on an authenticated endpoint means the access token is expired
@@ -80,7 +77,7 @@ class AppSetup{
               } on DioException catch (retryError) {
                 final retryStatus = retryError.response?.statusCode;
                 if (retryStatus == 401 || retryStatus == 403) {
-                  print("⚠️ Session refused after refresh ($retryStatus). Signing out.");
+                  if (kDebugMode) print("⚠️ Session refused after refresh ($retryStatus). Signing out.");
                   await _endSession();
                   return; // Don't propagate error to screen UI on logout
                 }
@@ -88,7 +85,7 @@ class AppSetup{
               }
             }
 
-            print("⚠️ Session expired and could not be renewed. Signing out.");
+            if (kDebugMode) print("⚠️ Session expired and could not be renewed. Signing out.");
             await _endSession();
             return; // Don't propagate error to screen UI on logout
           }

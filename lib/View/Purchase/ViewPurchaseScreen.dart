@@ -4,6 +4,7 @@ import 'package:deep_manage_app/Bloc/User/UserBloc.dart';
 import 'package:deep_manage_app/Bloc/User/UserEvent.dart';
 import 'package:deep_manage_app/Styles/Color.dart';
 import 'package:flutter/material.dart';
+import 'package:deep_manage_app/Utility/AppPageRoute.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../Bloc/Purchase/PurchaseBloc.dart';
 import '../../Bloc/Purchase/PurchaseState.dart';
@@ -220,7 +221,7 @@ class _ViewPurchaseScreenState extends State<ViewPurchaseScreen> {
       onTap: () async {
         await Navigator.push(
           context,
-          MaterialPageRoute(
+          AppPageRoute(
             builder: (_) => PurchaseDetailScreen(
               purchaseId: purchase.id,
             ),

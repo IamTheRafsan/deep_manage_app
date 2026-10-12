@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -431,14 +432,14 @@ class _AddWeightLessScreenState extends State<AddWeightLessScreen> {
     setState(() => _isLoading = true);
 
     // Debug: Print what we're sending
-    print("DEBUG: Creating weight loss for purchase: $_selectedPurchaseId");
-    print("DEBUG: User ID: $_currentUserId");
-    print("DEBUG: Reason: ${_reasonController.text}");
-    print("DEBUG: Items to send: $_weightLessItems");
+    if (kDebugMode) print("DEBUG: Creating weight loss for purchase: $_selectedPurchaseId");
+    if (kDebugMode) print("DEBUG: User ID: $_currentUserId");
+    if (kDebugMode) print("DEBUG: Reason: ${_reasonController.text}");
+    if (kDebugMode) print("DEBUG: Items to send: $_weightLessItems");
 
     // Create WeightLessModel object
     final weightLessItems = _weightLessItems.map((item) {
-      print("DEBUG: Item - purchaseItemId: ${item['purchaseItemId']}, quantity: ${item['quantity']}");
+      if (kDebugMode) print("DEBUG: Item - purchaseItemId: ${item['purchaseItemId']}, quantity: ${item['quantity']}");
 
       return WeightLessItemModel(
         id: '',
@@ -458,8 +459,8 @@ class _AddWeightLessScreenState extends State<AddWeightLessScreen> {
     );
 
     // Debug: Print the API JSON
-    print("DEBUG: API JSON being sent:");
-    print(weightLess.toApiJson());
+    if (kDebugMode) print("DEBUG: API JSON being sent:");
+    if (kDebugMode) print(weightLess.toApiJson());
 
     // Pass WeightLessModel to the event
     context.read<WeightLessBloc>().add(CreateWeightLess(weightLess));

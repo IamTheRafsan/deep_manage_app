@@ -1,6 +1,7 @@
 import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:deep_manage_app/Component/SafeArea/DetailScreenSafeArea.dart';
 import 'package:flutter/material.dart';
+import 'package:deep_manage_app/Utility/AppPageRoute.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../Bloc/Expense/ExpenseBloc.dart';
 import '../../Bloc/Expense/ExpenseEvent.dart';
@@ -13,6 +14,7 @@ import '../../Component/SnackBar/WarningSnackBar.dart';
 import '../../Styles/AppText.dart';
 import '../../Component/Cards/InfoCard.dart';
 import '../../Styles/Color.dart';
+import '../../Utility/ConfirmDialog.dart';
 import 'UpdateExpenseScreen.dart';
 
 class ExpenseDetailScreen extends StatefulWidget {
@@ -254,20 +256,23 @@ class _ExpenseDetailScreenState extends State<ExpenseDetailScreen> {
                     children: [
                       Expanded(
                         child: RedButton(
-                          text: 'Delete Expense',
-                          onPressed: () {
-                            context.read<ExpenseBloc>().add(DeleteExpense(expense.id));
+                          text: AppLocalizations.of(context)?.deleteExpense ?? 'Delete Expense',
+                          onPressed: () async {
+                            final confirmed = await ConfirmDialog.show(context);
+                            if (confirmed && context.mounted) {
+                              context.read<ExpenseBloc>().add(DeleteExpense(expense.id));
+                            }
                           },
                         ),
                       ),
                       const SizedBox(width: 12),
                       Expanded(
                         child: PrimaryButton(
-                          text: 'Update Expense',
+                          text: AppLocalizations.of(context)?.updateExpense ?? 'Update Expense',
                           onPressed: () {
                             Navigator.push(
                               context,
-                              MaterialPageRoute(
+                              AppPageRoute(
                                 builder: (context) => UpdateExpenseScreen(
                                   expenseId: expense.id,
                                 ),

@@ -2,6 +2,7 @@ import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:deep_manage_app/Component/Cards/ViewCard.dart';
 import 'package:deep_manage_app/Component/CircularIndicator/CustomCircularIndicator.dart';
 import 'package:flutter/material.dart';
+import 'package:deep_manage_app/Utility/AppPageRoute.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../Bloc/Brand/BrandBloc.dart';
 import '../../Bloc/Brand/BrandState.dart';
@@ -175,7 +176,7 @@ class _ViewBrandScreenState extends State<ViewBrandScreen> {
       onTap: () async {
         await Navigator.push(
           context,
-          MaterialPageRoute(
+          AppPageRoute(
             builder: (_) => BrandDetailScreen(brandId: brand.id),
           ),
         );

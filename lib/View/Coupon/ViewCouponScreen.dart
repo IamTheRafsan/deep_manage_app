@@ -2,6 +2,7 @@ import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:deep_manage_app/Component/Cards/ViewCard.dart';
 import 'package:deep_manage_app/Component/CircularIndicator/CustomCircularIndicator.dart';
 import 'package:flutter/material.dart';
+import 'package:deep_manage_app/Utility/AppPageRoute.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../Bloc/Coupon/CouponBloc.dart';
 import '../../Bloc/Coupon/CouponState.dart';
@@ -149,7 +150,7 @@ class _ViewCouponScreenState extends State<ViewCouponScreen> {
       const SizedBox(height: 24),
       ElevatedButton.icon(
         onPressed: () async {
-          await Navigator.push(context, MaterialPageRoute(builder: (_) => const AddCouponScreen()));
+          await Navigator.push(context, AppPageRoute(builder: (_) => const AddCouponScreen()));
           if (mounted) context.read<CouponBloc>().add(LoadCoupons());
         },
         icon: const Icon(Icons.add),

@@ -1,5 +1,6 @@
 import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
+import 'package:deep_manage_app/Utility/AppPageRoute.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../Bloc/Brand/BrandBloc.dart';
 import '../../Bloc/Brand/BrandEvent.dart';
@@ -36,7 +37,7 @@ class _AddBrandScreenState extends State<AddBrandScreen> {
             WidgetsBinding.instance.addPostFrameCallback((_) {
               Navigator.pushAndRemoveUntil(
                 context,
-                MaterialPageRoute(
+                AppPageRoute(
                   builder: (context) => ViewBrandScreen(),
                 ),
                     (route) => false,

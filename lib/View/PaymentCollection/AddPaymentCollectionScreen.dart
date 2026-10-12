@@ -1,5 +1,7 @@
+import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
+import 'package:deep_manage_app/Utility/AppPageRoute.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../Bloc/PaymentCollection/PaymentCollectionBloc.dart';
 import '../../Bloc/PaymentCollection/PaymentCollectionEvent.dart';
@@ -59,7 +61,7 @@ class _AddPaymentCollectionScreenState
         _isLoadingSales = false;
       });
     } catch (e) {
-      debugPrint("_fetchDueSales uncaught error: $e");
+      if (kDebugMode) debugPrint("_fetchDueSales uncaught error: $e");
       setState(() => _isLoadingSales = false);
     }
   }
@@ -80,7 +82,7 @@ class _AddPaymentCollectionScreenState
             WidgetsBinding.instance.addPostFrameCallback((_) {
               Navigator.pushAndRemoveUntil(
                 context,
-                MaterialPageRoute(
+                AppPageRoute(
                     builder: (context) => const ViewPaymentCollectionScreen()),
                 (route) => false,
               );

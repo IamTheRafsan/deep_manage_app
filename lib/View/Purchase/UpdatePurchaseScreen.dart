@@ -296,8 +296,9 @@ class _UpdatePurchaseScreenState extends State<UpdatePurchaseScreen> {
                   width: double.infinity,
                   height: 56,
                   child: PrimaryButton(
-                    text: _isLoading ? 'Updating...' : 'Update Purchase',
-                    onPressed: _isLoading ? null : _updatePurchase,
+                    text: AppLocalizations.of(context)?.updatePurchase ?? 'Update Purchase',
+                    isLoading: _isLoading,
+                    onPressed: _updatePurchase,
                   ),
                 ),
               ],

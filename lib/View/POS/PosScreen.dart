@@ -1,5 +1,6 @@
 import 'dart:io';
 import 'dart:typed_data';
+import 'package:deep_manage_app/Service/PosFeedbackService.dart';
 import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -9,6 +10,7 @@ import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 import 'package:printing/printing.dart';
 import 'package:intl/intl.dart';
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 
@@ -35,6 +37,7 @@ import '../../Model/Product/ProductModel.dart';
 import '../../Model/Sale/SaleModel.dart';
 import '../../Model/User/UserModel.dart';
 import '../../Service/AppSetup.dart';
+import '../../Component/Scanner/BarcodeScannerDialog.dart';
 import '../../Styles/Color.dart';
 
 class POSCartItem {
@@ -137,7 +140,37 @@ class _PosScreenState extends State<PosScreen> {
     }
   }
 
+  Future<void> _openBarcodeScanner() async {
+    final scannedCode = await BarcodeScannerDialog.scan(context);
+    if (scannedCode != null && scannedCode.isNotEmpty) {
+      _handleScannedCode(scannedCode);
+    }
+  }
+
+  void _handleScannedCode(String scannedCode) {
+    final state = context.read<ProductBloc>().state;
+    if (state is ProductLoaded) {
+      final codeClean = scannedCode.toLowerCase().trim();
+      final matchIndex = state.products.indexWhere(
+        (p) => p.code.toLowerCase().trim() == codeClean || (p.barcode != null && p.barcode!.toLowerCase().trim() == codeClean),
+      );
+      if (matchIndex != -1) {
+        final product = state.products[matchIndex];
+        _addToCart(product);
+        if (mounted) {
+          SuccessSnackBar.show(context, message: '${product.name} added to cart!');
+        }
+        return;
+      }
+    }
+    // Fallback: set search controller text
+    setState(() {
+      _searchController.text = scannedCode;
+    });
+  }
+
   void _addToCart(ProductModel product) {
+    PosFeedbackService.triggerFeedback();
     setState(() {
       final existingIndex = _cart.indexWhere((item) => item.product.id == product.id);
       if (existingIndex >= 0) {
@@ -153,6 +186,7 @@ class _PosScreenState extends State<PosScreen> {
   }
 
   void _updateQuantity(int index, int delta) {
+    PosFeedbackService.triggerFeedback();
     setState(() {
       _cart[index].quantity += delta;
       if (_cart[index].quantity <= 0) {
@@ -460,67 +494,289 @@ class _PosScreenState extends State<PosScreen> {
     }
   }
 
-  /// Builds a receipt PDF and returns the raw bytes.
+  String _getOutletName() {
+    if (_selectedOutletId != null) {
+      final outletState = context.read<OutletBloc>().state;
+      if (outletState is OutletLoaded) {
+        for (var o in outletState.outlets) {
+          if (o.id == _selectedOutletId) {
+            return o.name;
+          }
+        }
+      }
+    }
+    return '';
+  }
+
+  /// Builds a modern receipt PDF and returns the raw bytes.
   Future<Uint8List> _buildReceiptPdf(SaleModel sale, List<POSCartItem> cartItems) async {
     final pdf = pw.Document();
     final dateStr = DateFormat('dd MMM yyyy, hh:mm a').format(DateTime.now());
+    final currencyFormatter = NumberFormat('#,##0.00');
+
+    // Attempt to load ShopAide logo
+    pw.MemoryImage? logoImage;
+    try {
+      final logoBytes = await rootBundle.load('assets/images/shopaide_logo.png');
+      logoImage = pw.MemoryImage(logoBytes.buffer.asUint8List());
+    } catch (_) {
+      logoImage = null;
+    }
+
+    final outletName = _getOutletName();
+    final customerName = _selectedCustomerName;
+    final totalAmount = sale.totalAmount ?? 0.0;
 
     pdf.addPage(
       pw.Page(
         pageFormat: PdfPageFormat.roll80,
-        margin: const pw.EdgeInsets.all(10),
+        margin: const pw.EdgeInsets.all(6),
         build: (pw.Context ctx) {
-          return pw.Column(
-            crossAxisAlignment: pw.CrossAxisAlignment.center,
-            children: [
-              pw.Text('SMART RETAIL POS',
-                  style: pw.TextStyle(fontSize: 16, fontWeight: pw.FontWeight.bold)),
-              pw.SizedBox(height: 2),
-              pw.Text('Receipt #: ${sale.reference}', style: const pw.TextStyle(fontSize: 10)),
-              pw.Text('Date: $dateStr', style: const pw.TextStyle(fontSize: 9)),
-              pw.Divider(thickness: 1),
-              if (_selectedCustomerName != null)
-                pw.Align(
-                  alignment: pw.Alignment.centerLeft,
-                  child: pw.Text('Customer: $_selectedCustomerName',
-                      style: const pw.TextStyle(fontSize: 10)),
+          return pw.Container(
+            padding: const pw.EdgeInsets.symmetric(horizontal: 8, vertical: 10),
+            decoration: pw.BoxDecoration(
+              color: PdfColors.white,
+              borderRadius: pw.BorderRadius.circular(6),
+              border: pw.Border.all(color: PdfColors.black, width: 1.5),
+            ),
+            child: pw.Column(
+              crossAxisAlignment: pw.CrossAxisAlignment.stretch,
+              children: [
+                // ─── Header ───────────────────────────────────────────────
+                pw.Center(
+                  child: pw.Column(
+                    children: [
+                      if (logoImage != null) ...[
+                        pw.Container(
+                          width: 42,
+                          height: 42,
+                          child: pw.Image(logoImage),
+                        ),
+                        pw.SizedBox(height: 3),
+                      ],
+                      pw.Text(
+                        'ShopAide POS receipt',
+                        style: pw.TextStyle(
+                          fontSize: 15,
+                          fontWeight: pw.FontWeight.bold,
+                          color: PdfColors.black,
+                        ),
+                        textAlign: pw.TextAlign.center,
+                      ),
+                      pw.SizedBox(height: 2),
+                      pw.Text(
+                        'Intelligent Shop Assistant',
+                        style: const pw.TextStyle(
+                          fontSize: 7.5,
+                          color: PdfColors.grey700,
+                        ),
+                        textAlign: pw.TextAlign.center,
+                      ),
+                      if (outletName.isNotEmpty) ...[
+                        pw.SizedBox(height: 2),
+                        pw.Text(
+                          'Outlet: $outletName',
+                          style: pw.TextStyle(
+                            fontSize: 8,
+                            fontWeight: pw.FontWeight.bold,
+                            color: PdfColors.grey800,
+                          ),
+                          textAlign: pw.TextAlign.center,
+                        ),
+                      ],
+                      pw.SizedBox(height: 4),
+                      pw.Text(
+                        'Receipt #: ${sale.reference}',
+                        style: pw.TextStyle(
+                          fontSize: 9.5,
+                          fontWeight: pw.FontWeight.bold,
+                          color: PdfColors.black,
+                        ),
+                      ),
+                      pw.SizedBox(height: 1),
+                      pw.Text(
+                        'Date: $dateStr',
+                        style: const pw.TextStyle(
+                          fontSize: 8.5,
+                          color: PdfColors.grey800,
+                        ),
+                      ),
+                      if (customerName != null && customerName.isNotEmpty) ...[
+                        pw.SizedBox(height: 1),
+                        pw.Text(
+                          'Customer: $customerName',
+                          style: const pw.TextStyle(
+                            fontSize: 8.5,
+                            color: PdfColors.grey800,
+                          ),
+                        ),
+                      ],
+                    ],
+                  ),
                 ),
-              pw.SizedBox(height: 6),
-              pw.Row(
-                mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
-                children: [
-                  pw.Text('Item', style: pw.TextStyle(fontSize: 10, fontWeight: pw.FontWeight.bold)),
-                  pw.Text('Qty x Price', style: pw.TextStyle(fontSize: 10, fontWeight: pw.FontWeight.bold)),
-                  pw.Text('Total', style: pw.TextStyle(fontSize: 10, fontWeight: pw.FontWeight.bold)),
-                ],
-              ),
-              pw.Divider(thickness: 0.5),
-              ...cartItems.map((item) => pw.Padding(
-                    padding: const pw.EdgeInsets.symmetric(vertical: 2),
+
+                pw.SizedBox(height: 6),
+                pw.Divider(thickness: 1.2, color: PdfColors.black),
+                pw.SizedBox(height: 2),
+
+                // ─── Items Table Header ───────────────────────────────────
+                pw.Row(
+                  children: [
+                    pw.Expanded(
+                      flex: 4,
+                      child: pw.Text(
+                        'Item',
+                        style: pw.TextStyle(
+                          fontSize: 9.5,
+                          fontWeight: pw.FontWeight.bold,
+                          color: PdfColors.black,
+                        ),
+                      ),
+                    ),
+                    pw.Expanded(
+                      flex: 4,
+                      child: pw.Text(
+                        'Qty x Price',
+                        textAlign: pw.TextAlign.center,
+                        style: pw.TextStyle(
+                          fontSize: 9.5,
+                          fontWeight: pw.FontWeight.bold,
+                          color: PdfColors.black,
+                        ),
+                      ),
+                    ),
+                    pw.Expanded(
+                      flex: 3,
+                      child: pw.Text(
+                        'Total',
+                        textAlign: pw.TextAlign.right,
+                        style: pw.TextStyle(
+                          fontSize: 9.5,
+                          fontWeight: pw.FontWeight.bold,
+                          color: PdfColors.black,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                pw.SizedBox(height: 2),
+                pw.Divider(thickness: 0.8, color: PdfColors.black),
+                pw.SizedBox(height: 2),
+
+                // ─── Items List ───────────────────────────────────────────
+                ...cartItems.map((item) {
+                  return pw.Padding(
+                    padding: const pw.EdgeInsets.symmetric(vertical: 2.5),
                     child: pw.Row(
-                      mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
+                      crossAxisAlignment: pw.CrossAxisAlignment.center,
                       children: [
                         pw.Expanded(
-                            child: pw.Text(item.product.name, style: const pw.TextStyle(fontSize: 9))),
-                        pw.Text('${item.quantity} x BDT ${item.price.toStringAsFixed(2)}',
-                            style: const pw.TextStyle(fontSize: 9)),
-                        pw.SizedBox(width: 8),
-                        pw.Text('BDT ${item.total.toStringAsFixed(2)}', style: const pw.TextStyle(fontSize: 9)),
+                          flex: 4,
+                          child: pw.Text(
+                            item.product.name,
+                            style: pw.TextStyle(
+                              fontSize: 8.5,
+                              fontWeight: pw.FontWeight.bold,
+                              color: PdfColors.black,
+                            ),
+                          ),
+                        ),
+                        pw.Expanded(
+                          flex: 4,
+                          child: pw.Text(
+                            '${item.quantity} x BDT ${currencyFormatter.format(item.price)}',
+                            textAlign: pw.TextAlign.center,
+                            style: const pw.TextStyle(
+                              fontSize: 8,
+                              color: PdfColors.black,
+                            ),
+                          ),
+                        ),
+                        pw.Expanded(
+                          flex: 3,
+                          child: pw.Text(
+                            'BDT ${currencyFormatter.format(item.total)}',
+                            textAlign: pw.TextAlign.right,
+                            style: pw.TextStyle(
+                              fontSize: 8.5,
+                              fontWeight: pw.FontWeight.bold,
+                              color: PdfColors.black,
+                            ),
+                          ),
+                        ),
                       ],
                     ),
-                  )),
-              pw.Divider(thickness: 1),
-              pw.Row(
-                mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
-                children: [
-                  pw.Text('TOTAL:', style: pw.TextStyle(fontSize: 12, fontWeight: pw.FontWeight.bold)),
-                  pw.Text('BDT ${(sale.totalAmount ?? 0.0).toStringAsFixed(2)}',
-                      style: pw.TextStyle(fontSize: 12, fontWeight: pw.FontWeight.bold)),
-                ],
-              ),
-              pw.SizedBox(height: 12),
-              pw.Text('Thank you for shopping with us!', style: const pw.TextStyle(fontSize: 9)),
-            ],
+                  );
+                }),
+
+                pw.SizedBox(height: 4),
+                pw.Divider(thickness: 1.2, color: PdfColors.black),
+                pw.SizedBox(height: 4),
+
+                // ─── Total ────────────────────────────────────────────────
+                pw.Row(
+                  mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
+                  children: [
+                    pw.Text(
+                      'TOTAL:',
+                      style: pw.TextStyle(
+                        fontSize: 12,
+                        fontWeight: pw.FontWeight.bold,
+                        color: PdfColors.black,
+                      ),
+                    ),
+                    pw.Text(
+                      'BDT ${currencyFormatter.format(totalAmount)}',
+                      style: pw.TextStyle(
+                        fontSize: 12,
+                        fontWeight: pw.FontWeight.bold,
+                        color: PdfColors.black,
+                      ),
+                    ),
+                  ],
+                ),
+
+                pw.SizedBox(height: 8),
+
+                // ─── Barcode ──────────────────────────────────────────────
+                pw.Center(
+                  child: pw.BarcodeWidget(
+                    barcode: pw.Barcode.code128(),
+                    data: sale.reference,
+                    width: 130,
+                    height: 28,
+                    drawText: false,
+                  ),
+                ),
+
+                pw.SizedBox(height: 8),
+
+                // ─── Footer ───────────────────────────────────────────────
+                pw.Center(
+                  child: pw.Column(
+                    children: [
+                      pw.Text(
+                        'Thank you for shopping with us!',
+                        style: const pw.TextStyle(
+                          fontSize: 9,
+                          color: PdfColors.black,
+                        ),
+                        textAlign: pw.TextAlign.center,
+                      ),
+                      pw.SizedBox(height: 2),
+                      pw.Text(
+                        'Powered by ShopAide',
+                        style: const pw.TextStyle(
+                          fontSize: 6.5,
+                          color: PdfColors.grey600,
+                        ),
+                        textAlign: pw.TextAlign.center,
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
           );
         },
       ),
@@ -969,27 +1225,40 @@ class _PosScreenState extends State<PosScreen> {
             ),
           ),
 
-          // Search Bar
+          // Search Bar & Barcode Scanner
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-            child: TextField(
-              controller: _searchController,
-              decoration: InputDecoration(
-                hintText: l.searchByNameOrCode,
-                prefixIcon: const Icon(Icons.search),
-                suffixIcon: _searchController.text.isNotEmpty
-                    ? IconButton(
-                        icon: const Icon(Icons.clear),
-                        onPressed: () {
-                          _searchController.clear();
-                          setState(() {});
-                        },
-                      )
-                    : null,
-                border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
-                contentPadding: const EdgeInsets.symmetric(vertical: 0),
-              ),
-              onChanged: (val) => setState(() {}),
+            child: Row(
+              children: [
+                Expanded(
+                  child: TextField(
+                    controller: _searchController,
+                    decoration: InputDecoration(
+                      hintText: l.searchByNameOrCode,
+                      prefixIcon: const Icon(Icons.search),
+                      suffixIcon: _searchController.text.isNotEmpty
+                          ? IconButton(
+                              icon: const Icon(Icons.clear),
+                              onPressed: () {
+                                _searchController.clear();
+                                setState(() {});
+                              },
+                            )
+                          : null,
+                      border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
+                      contentPadding: const EdgeInsets.symmetric(vertical: 0),
+                    ),
+                    onChanged: (val) => setState(() {}),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                IconButton.filled(
+                  style: IconButton.styleFrom(backgroundColor: color.primaryColor),
+                  icon: const Icon(Icons.qr_code_scanner, color: Colors.white),
+                  tooltip: 'Scan Barcode',
+                  onPressed: _openBarcodeScanner,
+                ),
+              ],
             ),
           ),
 

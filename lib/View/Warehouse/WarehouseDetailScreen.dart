@@ -1,6 +1,7 @@
 import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:deep_manage_app/Component/SafeArea/DetailScreenSafeArea.dart';
 import 'package:flutter/material.dart';
+import 'package:deep_manage_app/Utility/AppPageRoute.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../Bloc/Warehouse/WarehouseBloc.dart';
@@ -17,6 +18,7 @@ import '../../Repository/WarehouseRepository.dart';
 import '../../Styles/AppText.dart';
 import '../../Component/Cards/InfoCard.dart';
 import '../../Styles/Color.dart';
+import '../../Utility/ConfirmDialog.dart';
 import 'UpdateWarehouseScreen.dart';
 
 class WarehouseDetailScreen extends StatefulWidget {
@@ -48,8 +50,11 @@ class _WarehouseDetailScreenState extends State<WarehouseDetailScreen> {
     });
   }
 
-  void _restoreWarehouse(WarehouseModel warehouse) {
-    context.read<WarehouseBloc>().add(RestoreWarehouse(warehouse.id));
+  void _restoreWarehouse(WarehouseModel warehouse) async {
+    final confirmed = await ConfirmDialog.showRestore(context);
+    if (confirmed && context.mounted) {
+      context.read<WarehouseBloc>().add(RestoreWarehouse(warehouse.id));
+    }
   }
 
   @override
@@ -351,20 +356,23 @@ class _WarehouseDetailScreenState extends State<WarehouseDetailScreen> {
                       children: [
                         Expanded(
                           child: RedButton(
-                            text: 'Delete Warehouse',
-                            onPressed: () => context
-                                .read<WarehouseBloc>()
-                                .add(DeleteWarehouse(warehouse.id)),
+                            text: AppLocalizations.of(context)?.deleteWarehouse ?? 'Delete Warehouse',
+                            onPressed: () async {
+                              final confirmed = await ConfirmDialog.show(context);
+                              if (confirmed && context.mounted) {
+                                context.read<WarehouseBloc>().add(DeleteWarehouse(warehouse.id));
+                              }
+                            },
                           ),
                         ),
                         const SizedBox(width: 12),
                         Expanded(
                           child: PrimaryButton(
-                            text: 'Update Warehouse',
+                            text: AppLocalizations.of(context)?.updateWarehouse ?? 'Update Warehouse',
                             onPressed: () {
                               Navigator.push(
                                 context,
-                                MaterialPageRoute(
+                                AppPageRoute(
                                   builder: (context) => UpdateWarehouseScreen(
                                       warehouseId: warehouse.id),
                                 ),

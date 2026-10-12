@@ -2,6 +2,7 @@ import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:deep_manage_app/Component/Cards/RoleCard.dart';
 import 'package:deep_manage_app/Styles/AppText.dart';
 import 'package:flutter/material.dart';
+import 'package:deep_manage_app/Utility/AppPageRoute.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../Bloc/Role/RoleBloc.dart';
 import '../../Bloc/Role/RoleState.dart';
@@ -76,7 +77,7 @@ class _ViewRoleScreenState extends State<ViewRoleScreen> {
                                       onTap: () async {
                                         await Navigator.push(
                                           context,
-                                          MaterialPageRoute(
+                                          AppPageRoute(
                                             builder: (_) => RoleDetailScreen(roleId: role.role_id),
                                           ),
                                         );
@@ -101,7 +102,7 @@ class _ViewRoleScreenState extends State<ViewRoleScreen> {
                                       onTap: () async {
                                         await Navigator.push(
                                           context,
-                                          MaterialPageRoute(
+                                          AppPageRoute(
                                             builder: (_) => RoleDetailScreen(roleId: role.role_id),
                                           ),
                                         );

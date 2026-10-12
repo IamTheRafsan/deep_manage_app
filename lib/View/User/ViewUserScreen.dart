@@ -4,6 +4,7 @@ import 'package:deep_manage_app/Component/Cards/ViewCard.dart';
 import 'package:deep_manage_app/Component/CircularIndicator/CustomCircularIndicator.dart';
 import 'package:deep_manage_app/Styles/Color.dart';
 import 'package:flutter/material.dart';
+import 'package:deep_manage_app/Utility/AppPageRoute.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../Bloc/User/UserBloc.dart';
 import '../../Bloc/User/UserState.dart';
@@ -280,7 +281,7 @@ class _ViewUserScreenState extends State<ViewUserScreen> {
       onTap: () async {
         await Navigator.push(
           context,
-          MaterialPageRoute(
+          AppPageRoute(
             builder: (_) => UserDetailScreen(userId: user.userId),
           ),
         );

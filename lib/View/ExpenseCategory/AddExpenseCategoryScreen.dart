@@ -1,6 +1,7 @@
 // lib/Screens/ExpenseCategory/AddExpenseCategoryScreen.dart
 import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
+import 'package:deep_manage_app/Utility/AppPageRoute.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../Bloc/ExpenseCategory/ExpenseCategoryBloc.dart';
 import '../../Bloc/ExpenseCategory/ExpenseCategoryEventBloc.dart';
@@ -35,7 +36,7 @@ class _AddExpenseCategoryScreenState extends State<AddExpenseCategoryScreen> {
             WidgetsBinding.instance.addPostFrameCallback((_) {
               Navigator.pushAndRemoveUntil(
                 context,
-                MaterialPageRoute(
+                AppPageRoute(
                   builder: (context) => ViewExpenseCategoryScreen(),
                 ),
                     (route) => false,

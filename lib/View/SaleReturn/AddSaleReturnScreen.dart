@@ -1,5 +1,6 @@
 import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
+import 'package:deep_manage_app/Utility/AppPageRoute.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../Bloc/Sale/SaleBloc.dart';
@@ -105,7 +106,7 @@ class _AddSaleReturnScreenState extends State<AddSaleReturnScreen> {
 
               Navigator.pushAndRemoveUntil(
                 context,
-                MaterialPageRoute(
+                AppPageRoute(
                   builder: (_) => const ViewSaleReturnScreen(),
                 ),
                     (route) => false,

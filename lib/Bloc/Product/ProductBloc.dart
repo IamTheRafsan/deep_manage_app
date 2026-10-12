@@ -3,6 +3,7 @@ import 'package:deep_manage_app/Bloc/Product/ProductEvent.dart';
 import 'package:deep_manage_app/Bloc/Product/ProductState.dart';
 import 'package:deep_manage_app/Repository/ProductRepository.dart';
 import 'package:deep_manage_app/Service/AppSetup.dart';
+import 'package:deep_manage_app/Service/OfflineDatabaseService.dart';
 import 'package:deep_manage_app/Utility/ErrorHandler.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -17,13 +18,25 @@ class ProductBloc extends Bloc<ProductEvent, ProductState> {
           searchQuery: event.searchQuery,
           showDeleted: event.showDeleted,
         );
-        // Filter deleted products if needed
         final filteredProducts = event.showDeleted
             ? products
             : products.where((p) => !p.deleted).toList();
+        // Cache fetched products locally for offline availability
+        await OfflineDatabaseService.cacheProducts(
+            filteredProducts.map((p) => p.toJson()).toList());
         emit(ProductLoaded(filteredProducts));
       } catch (e) {
-        emit(ProductError(ErrorHandler.parseErrorMessage(e)));
+        // Fallback to offline cached products if network fails
+        final cached = await OfflineDatabaseService.getCachedProducts();
+        if (cached.isNotEmpty) {
+          final cachedProducts = cached.map((j) => ProductModel.fromJson(j)).toList();
+          final filtered = event.showDeleted
+              ? cachedProducts
+              : cachedProducts.where((p) => !p.deleted).toList();
+          emit(ProductLoaded(filtered));
+        } else {
+          emit(ProductError(ErrorHandler.parseErrorMessage(e)));
+        }
       }
     });
 

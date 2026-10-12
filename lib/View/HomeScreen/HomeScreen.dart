@@ -1,5 +1,6 @@
 import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
+import 'package:deep_manage_app/Utility/AppPageRoute.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fl_chart/fl_chart.dart';
 import '../Sale/AddSaleScreen.dart';
@@ -18,8 +19,6 @@ import '../../Styles/Color.dart';
 import '../../Utility/NumberFormatter.dart';
 import '../../Component/Responsive/ResponsiveLayout.dart';
 
-/// Page background. Cards are white, so a plain white page makes them
-/// invisible apart from their shadow.
 const Color _kPageBackground = Color(0xFFF4F6F8);
 const Color _kCardBorder = Color(0x14000000);
 
@@ -1401,7 +1400,7 @@ class _HomeScreenState extends State<HomeScreen> {
         onTap: () {
           Navigator.push(
             context,
-            MaterialPageRoute(builder: (_) => action.builder()),
+            AppPageRoute(builder: (_) => action.builder()),
           ).then((_) {
             if (!mounted) return;
             context.read<HomeScreenBloc>().add(const LoadHomeDashboard());

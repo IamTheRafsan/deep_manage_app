@@ -9,6 +9,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../Bloc/Authentication/AuthBloc.dart';
 import '../../Bloc/Authentication/AuthEvent.dart';
 import '../../Bloc/Authentication/AuthState.dart';
+import '../../Bloc/Language/LanguageCubit.dart';
 import '../../Styles/AppText.dart';
 
 /// Creates a business and its owner in one step.
@@ -79,170 +80,258 @@ class _RegisterScreenState extends State<RegisterScreen> {
         appBar: AppBar(
           backgroundColor: color.backgroundColor,
           elevation: 0,
+          toolbarHeight: 48,
           iconTheme: IconThemeData(color: color.primaryColor),
+          actions: const [
+            Padding(
+              padding: EdgeInsets.only(right: 16.0, top: 4.0),
+              child: _LanguageSelector(),
+            ),
+          ],
         ),
-        body: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20.0),
-          child: SingleChildScrollView(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Text(
-                  "Create your shop",
-                  style: AppText.HeadingText(),
-                  textAlign: TextAlign.center,
+        body: SafeArea(
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 440),
+              child: SingleChildScrollView(
+                physics: const ClampingScrollPhysics(),
+                padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 12.0),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Text(
+                      l10n.createYourShopTitle,
+                      style: AppText.HeadingText(),
+                      textAlign: TextAlign.center,
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      l10n.createYourShopSubtitle,
+                      style: AppText.BodyText(),
+                      textAlign: TextAlign.center,
+                    ),
+                    const SizedBox(height: 24),
+
+                    Form(
+                      key: _formKey,
+                      child: Column(
+                        children: [
+                          TextInputField(
+                            label: l10n.businessName,
+                            controller: _businessNameController,
+                            prefixIcon: const Icon(Icons.storefront),
+                            validator: (value) {
+                              if (value == null || value.trim().isEmpty) {
+                                return l10n.pleaseEnterBusinessName;
+                              }
+                              if (value.trim().length > 200) {
+                                return l10n.businessNameTooLong;
+                              }
+                              return null;
+                            },
+                          ),
+                          const SizedBox(height: 15),
+
+                          TextInputField(
+                            label: l10n.yourName,
+                            controller: _nameController,
+                            prefixIcon: const Icon(Icons.person),
+                            validator: (value) {
+                              if (value == null || value.trim().isEmpty) {
+                                return l10n.pleaseEnterYourName;
+                              }
+                              if (value.trim().length > 100) {
+                                return l10n.nameTooLong;
+                              }
+                              return null;
+                            },
+                          ),
+                          const SizedBox(height: 15),
+
+                          TextInputField(
+                            label: l10n.email,
+                            controller: _emailController,
+                            keyboardType: TextInputType.emailAddress,
+                            prefixIcon: const Icon(Icons.email),
+                            validator: (value) {
+                              if (value == null || value.trim().isEmpty) {
+                                return l10n.pleaseEnterEmail;
+                              }
+                              final emailRegex = RegExp(r'^[^@]+@[^@]+\.[^@]+');
+                              if (!emailRegex.hasMatch(value.trim())) {
+                                return l10n.pleaseEnterAValidEmail;
+                              }
+                              return null;
+                            },
+                          ),
+                          const SizedBox(height: 15),
+
+                          TextInputField(
+                            label: l10n.password,
+                            controller: _passwordController,
+                            obscureText: _obscurePassword,
+                            prefixIcon: const Icon(Icons.lock),
+                            suffixIcon: Icon(
+                              _obscurePassword ? Icons.visibility : Icons.visibility_off,
+                            ),
+                            onSuffixPressed: () {
+                              setState(() => _obscurePassword = !_obscurePassword);
+                            },
+                            validator: (value) {
+                              if (value == null || value.isEmpty) {
+                                return l10n.pleaseEnterPassword;
+                              }
+                              if (value.length < 8) {
+                                return l10n.passwordMinLength;
+                              }
+                              if (!RegExp(r'[A-Z]').hasMatch(value)) {
+                                return l10n.passwordUppercase;
+                              }
+                              if (!RegExp(r'[a-z]').hasMatch(value)) {
+                                return l10n.passwordLowercase;
+                              }
+                              if (!RegExp(r'[0-9]').hasMatch(value)) {
+                                return l10n.passwordNumber;
+                              }
+                              if (value.length > 100) {
+                                return l10n.passwordTooLong;
+                              }
+                              return null;
+                            },
+                          ),
+                          const SizedBox(height: 15),
+
+                          TextInputField(
+                            label: l10n.confirmPassword,
+                            controller: _confirmPasswordController,
+                            obscureText: _obscureConfirmPassword,
+                            prefixIcon: const Icon(Icons.lock_outline),
+                            suffixIcon: Icon(
+                              _obscureConfirmPassword
+                                  ? Icons.visibility
+                                  : Icons.visibility_off,
+                            ),
+                            onSuffixPressed: () {
+                              setState(() =>
+                                  _obscureConfirmPassword = !_obscureConfirmPassword);
+                            },
+                            validator: (value) {
+                              if (value == null || value.isEmpty) {
+                                return l10n.pleaseConfirmPassword;
+                              }
+                              if (value != _passwordController.text) {
+                                return l10n.passwordsDoNotMatch;
+                              }
+                              return null;
+                            },
+                          ),
+                          const SizedBox(height: 25),
+
+                          BlocBuilder<AuthBloc, AuthState>(
+                            builder: (context, state) {
+                              final busy = state is AuthLoading;
+                              return PrimaryButton(
+                                text: busy ? l10n.creatingShop : l10n.createShop,
+                                isLoading: busy,
+                                onPressed: busy ? null : _handleRegister,
+                              );
+                            },
+                          ),
+                          const SizedBox(height: 15),
+
+                          TextButton(
+                            onPressed: () => Navigator.of(context).pop(),
+                            child: Text(
+                              l10n.alreadyHaveAnAccount,
+                              style: AppText.BodyText(),
+                            ),
+                          ),
+                          const SizedBox(height: 20),
+                        ],
+                      ),
+                    ),
+                  ],
                 ),
-                const SizedBox(height: 8),
-                Text(
-                  "Set up the business and the owner account that runs it.",
-                  style: AppText.BodyText(),
-                  textAlign: TextAlign.center,
-                ),
-                const SizedBox(height: 30),
-
-                Form(
-                  key: _formKey,
-                  child: Column(
-                    children: [
-                      TextInputField(
-                        label: "Business Name",
-                        controller: _businessNameController,
-                        prefixIcon: const Icon(Icons.storefront),
-                        validator: (value) {
-                          if (value == null || value.trim().isEmpty) {
-                            return 'Please enter your business name';
-                          }
-                          if (value.trim().length > 200) {
-                            return 'Business name must be 200 characters or fewer';
-                          }
-                          return null;
-                        },
-                      ),
-                      const SizedBox(height: 15),
-
-                      TextInputField(
-                        label: "Your Name",
-                        controller: _nameController,
-                        prefixIcon: const Icon(Icons.person),
-                        validator: (value) {
-                          if (value == null || value.trim().isEmpty) {
-                            return 'Please enter your name';
-                          }
-                          if (value.trim().length > 100) {
-                            return 'Name must be 100 characters or fewer';
-                          }
-                          return null;
-                        },
-                      ),
-                      const SizedBox(height: 15),
-
-                      TextInputField(
-                        label: l10n.email,
-                        controller: _emailController,
-                        keyboardType: TextInputType.emailAddress,
-                        prefixIcon: const Icon(Icons.email),
-                        validator: (value) {
-                          if (value == null || value.trim().isEmpty) {
-                            return 'Please enter email';
-                          }
-                          final emailRegex = RegExp(r'^[^@]+@[^@]+\.[^@]+');
-                          if (!emailRegex.hasMatch(value.trim())) {
-                            return l10n.pleaseEnterAValidEmail;
-                          }
-                          return null;
-                        },
-                      ),
-                      const SizedBox(height: 15),
-
-                      TextInputField(
-                        label: l10n.password,
-                        controller: _passwordController,
-                        obscureText: _obscurePassword,
-                        prefixIcon: const Icon(Icons.lock),
-                        suffixIcon: Icon(
-                          _obscurePassword ? Icons.visibility : Icons.visibility_off,
-                        ),
-                        onSuffixPressed: () {
-                          setState(() => _obscurePassword = !_obscurePassword);
-                        },
-                        validator: (value) {
-                          if (value == null || value.isEmpty) {
-                            return 'Please enter password';
-                          }
-                          if (value.length < 8) {
-                            return 'Password must be at least 8 characters';
-                          }
-                          if (!RegExp(r'[A-Z]').hasMatch(value)) {
-                            return 'Password must contain at least one uppercase letter';
-                          }
-                          if (!RegExp(r'[a-z]').hasMatch(value)) {
-                            return 'Password must contain at least one lowercase letter';
-                          }
-                          if (!RegExp(r'[0-9]').hasMatch(value)) {
-                            return 'Password must contain at least one number';
-                          }
-                          if (value.length > 100) {
-                            return 'Password must be 100 characters or fewer';
-                          }
-                          return null;
-                        },
-                      ),
-                      const SizedBox(height: 15),
-
-                      TextInputField(
-                        label: l10n.confirmPassword,
-                        controller: _confirmPasswordController,
-                        obscureText: _obscureConfirmPassword,
-                        prefixIcon: const Icon(Icons.lock_outline),
-                        suffixIcon: Icon(
-                          _obscureConfirmPassword
-                              ? Icons.visibility
-                              : Icons.visibility_off,
-                        ),
-                        onSuffixPressed: () {
-                          setState(() =>
-                              _obscureConfirmPassword = !_obscureConfirmPassword);
-                        },
-                        validator: (value) {
-                          if (value == null || value.isEmpty) {
-                            return 'Please confirm your password';
-                          }
-                          if (value != _passwordController.text) {
-                            return l10n.passwordsDoNotMatch;
-                          }
-                          return null;
-                        },
-                      ),
-                      const SizedBox(height: 25),
-
-                      BlocBuilder<AuthBloc, AuthState>(
-                        builder: (context, state) {
-                          final busy = state is AuthLoading;
-                          return PrimaryButton(
-                            text: busy ? "Creating Shop..." : "Create Shop",
-                            isLoading: busy,
-                            onPressed: busy ? null : _handleRegister,
-                          );
-                        },
-                      ),
-                      const SizedBox(height: 15),
-
-                      TextButton(
-                        onPressed: () => Navigator.of(context).pop(),
-                        child: Text(
-                          "Already have an account? Sign in",
-                          style: AppText.BodyText(),
-                        ),
-                      ),
-                      const SizedBox(height: 20),
-                    ],
-                  ),
-                ),
-              ],
+              ),
             ),
           ),
         ),
       ),
+    );
+  }
+}
+
+class _LanguageSelector extends StatelessWidget {
+  const _LanguageSelector();
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocBuilder<LanguageCubit, Locale>(
+      builder: (context, locale) {
+        final isBn = locale.languageCode == 'bn';
+        return PopupMenuButton<String>(
+          onSelected: (code) {
+            context.read<LanguageCubit>().setLocale(code);
+          },
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
+          ),
+          itemBuilder: (context) => [
+            const PopupMenuItem(
+              value: 'en',
+              child: Row(
+                children: [
+                  Text('🇺🇸 ', style: TextStyle(fontSize: 16)),
+                  SizedBox(width: 8),
+                  Text('English', style: TextStyle(fontWeight: FontWeight.w500)),
+                ],
+              ),
+            ),
+            const PopupMenuItem(
+              value: 'bn',
+              child: Row(
+                children: [
+                  Text('🇧🇩 ', style: TextStyle(fontSize: 16)),
+                  SizedBox(width: 8),
+                  Text('বাংলা', style: TextStyle(fontWeight: FontWeight.w500)),
+                ],
+              ),
+            ),
+          ],
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(20),
+              border: Border.all(color: Colors.grey.shade300),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withValues(alpha: 0.05),
+                  blurRadius: 4,
+                  offset: const Offset(0, 2),
+                ),
+              ],
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Icon(Icons.language, size: 18, color: color.primaryColor),
+                const SizedBox(width: 6),
+                Text(
+                  isBn ? 'বাংলা' : 'English',
+                  style: const TextStyle(
+                    fontWeight: FontWeight.w600,
+                    fontSize: 13,
+                    color: color.primaryColor,
+                  ),
+                ),
+                const SizedBox(width: 4),
+                const Icon(Icons.arrow_drop_down, size: 18, color: color.primaryColor),
+              ],
+            ),
+          ),
+        );
+      },
     );
   }
 }

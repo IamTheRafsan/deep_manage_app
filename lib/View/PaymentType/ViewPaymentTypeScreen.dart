@@ -1,5 +1,6 @@
 import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
+import 'package:deep_manage_app/Utility/AppPageRoute.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../Bloc/PaymentType/PaymentTypeBloc.dart';
 import '../../Bloc/PaymentType/PaymentTypeState.dart';
@@ -81,7 +82,7 @@ class _ViewPaymentTypeScreenState extends State<ViewPaymentTypeScreen> {
                                       icon: Icons.payment_outlined,
                                       dateText: paymentType.createdDate ?? '',
                                       onTap: () async {
-                                        await Navigator.push(context, MaterialPageRoute(
+                                        await Navigator.push(context, AppPageRoute(
                                           builder: (_) => PaymentTypeDetailScreen(paymentTypeId: paymentType.id),
                                         ));
                                         context.read<PaymentTypeBloc>().add(LoadPaymentTypes(showDeleted: _showDeleted));
@@ -104,7 +105,7 @@ class _ViewPaymentTypeScreenState extends State<ViewPaymentTypeScreen> {
                                       icon: Icons.payment_outlined,
                                       dateText: paymentType.createdDate ?? '',
                                       onTap: () async {
-                                        await Navigator.push(context, MaterialPageRoute(
+                                        await Navigator.push(context, AppPageRoute(
                                           builder: (_) => PaymentTypeDetailScreen(paymentTypeId: paymentType.id),
                                         ));
                                         context.read<PaymentTypeBloc>().add(LoadPaymentTypes(showDeleted: _showDeleted));

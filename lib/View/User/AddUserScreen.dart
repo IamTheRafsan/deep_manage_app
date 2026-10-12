@@ -1,5 +1,7 @@
+import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
+import 'package:deep_manage_app/Utility/AppPageRoute.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../Bloc/User/UserBloc.dart';
 import '../../Bloc/User/UserEvent.dart';
@@ -81,7 +83,7 @@ class _AddUserScreenState extends State<AddUserScreen> {
             WidgetsBinding.instance.addPostFrameCallback((_) {
               Navigator.pushAndRemoveUntil(
                 context,
-                MaterialPageRoute(
+                AppPageRoute(
                   builder: (context) => ViewUserScreen(),
                 ),
                     (route) => false,
@@ -425,7 +427,7 @@ class _AddUserScreenState extends State<AddUserScreen> {
       "outlet": [],
     };
 
-    print('📤 Creating user with data: $userData');
+    if (kDebugMode) print('📤 Creating user with data: $userData');
 
     try {
       context.read<UserBloc>().add(CreateUser(userData));

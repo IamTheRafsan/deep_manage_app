@@ -1,6 +1,7 @@
 import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:deep_manage_app/View/Profile/ProfileScreen.dart';
 import 'package:flutter/material.dart';
+import 'package:deep_manage_app/Utility/AppPageRoute.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../Bloc/User/UserBloc.dart';
 import '../../Bloc/User/UserEvent.dart';
@@ -50,7 +51,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
               if (mounted) {
                 Navigator.push(
                     context,
-                    MaterialPageRoute(builder: (context) => ProfileScreen())
+                    AppPageRoute(builder: (context) => ProfileScreen())
                 );
               }
             });

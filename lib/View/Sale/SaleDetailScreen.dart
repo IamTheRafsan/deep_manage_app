@@ -1,6 +1,8 @@
+import 'package:deep_manage_app/Utility/ConfirmDialog.dart';
 import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:deep_manage_app/Component/SafeArea/DetailScreenSafeArea.dart';
 import 'package:flutter/material.dart';
+import 'package:deep_manage_app/Utility/AppPageRoute.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../Bloc/Sale/SaleBloc.dart';
 import '../../Bloc/Sale/SaleEvent.dart';
@@ -426,20 +428,23 @@ class _SaleDetailScreenState extends State<SaleDetailScreen> {
                       children: [
                         Expanded(
                           child: RedButton(
-                            text: 'Delete Sale',
-                            onPressed: () => context
-                                .read<SaleBloc>()
-                                .add(DeleteSale(sale.id)),
+                            text: AppLocalizations.of(context)?.deleteSale ?? 'Delete Sale',
+                            onPressed: () async {
+                              final confirmed = await ConfirmDialog.show(context);
+                              if (confirmed && context.mounted) {
+                                context.read<SaleBloc>().add(DeleteSale(sale.id));
+                              }
+                            },
                           ),
                         ),
                         const SizedBox(width: 12),
                         Expanded(
                           child: PrimaryButton(
-                            text: 'Update Sale',
+                            text: AppLocalizations.of(context)?.updateSale ?? 'Update Sale',
                             onPressed: () {
                               Navigator.push(
                                 context,
-                                MaterialPageRoute(
+                                AppPageRoute(
                                   builder: (context) => UpdateSaleScreen(
                                       saleId: sale.id),
                                 ),

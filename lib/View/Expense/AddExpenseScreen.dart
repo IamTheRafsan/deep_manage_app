@@ -5,6 +5,7 @@ import 'package:deep_manage_app/Bloc/Outlet/OutletEvent.dart';
 import 'package:deep_manage_app/Bloc/Warehouse/WarehouseBloc.dart';
 import 'package:deep_manage_app/Bloc/Warehouse/WarehouseEvent.dart';
 import 'package:flutter/material.dart';
+import 'package:deep_manage_app/Utility/AppPageRoute.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../Bloc/Expense/ExpenseBloc.dart';
 import '../../Bloc/Expense/ExpenseEvent.dart';
@@ -87,7 +88,7 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
             WidgetsBinding.instance.addPostFrameCallback((_) {
               Navigator.pushAndRemoveUntil(
                 context,
-                MaterialPageRoute(
+                AppPageRoute(
                   builder: (context) => ViewExpenseScreen(),
                 ),
                     (route) => false,

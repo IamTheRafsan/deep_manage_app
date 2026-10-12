@@ -4,6 +4,7 @@ import 'package:deep_manage_app/Component/Cards/ViewCard.dart';
 import 'package:deep_manage_app/Component/CircularIndicator/CustomCircularIndicator.dart';
 import 'package:deep_manage_app/Styles/Color.dart';
 import 'package:flutter/material.dart';
+import 'package:deep_manage_app/Utility/AppPageRoute.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../Bloc/Product/ProductBloc.dart';
 import '../../Bloc/Product/ProductState.dart';
@@ -354,7 +355,7 @@ class _ViewProductScreenState extends State<ViewProductScreen> {
       onTap: () {
         Navigator.push(
           context,
-          MaterialPageRoute(
+          AppPageRoute(
             builder: (_) => ProductDetailScreen(productId: product.id),
           ),
         );

@@ -3,6 +3,7 @@ import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:deep_manage_app/Component/Cards/ViewCard.dart';
 import 'package:deep_manage_app/Component/CircularIndicator/CustomCircularIndicator.dart';
 import 'package:flutter/material.dart';
+import 'package:deep_manage_app/Utility/AppPageRoute.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../Bloc/Expense/ExpenseBloc.dart';
 import '../../Bloc/Expense/ExpenseState.dart';
@@ -89,7 +90,7 @@ class _ViewExpenseScreenState extends State<ViewExpenseScreen> {
                                       onTap: () async {
                                         await Navigator.push(
                                           context,
-                                          MaterialPageRoute(
+                                          AppPageRoute(
                                             builder: (_) => ExpenseDetailScreen(expenseId: expense.id),
                                           ),
                                         );
@@ -125,7 +126,7 @@ class _ViewExpenseScreenState extends State<ViewExpenseScreen> {
                                       onTap: () async {
                                         await Navigator.push(
                                           context,
-                                          MaterialPageRoute(
+                                          AppPageRoute(
                                             builder: (_) => ExpenseDetailScreen(expenseId: expense.id),
                                           ),
                                         );

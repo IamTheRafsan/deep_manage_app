@@ -12,6 +12,7 @@ import '../../Component/Inputs/TextInputField.dart';
 import '../../Component/SnackBar/SuccessSnackBar.dart';
 import '../../Component/SnackBar/WarningSnackBar.dart';
 import '../../Model/ShopSettings/ShopSettingsModel.dart';
+import '../Settings/NotificationSettingsScreen.dart';
 
 class SettingScreen extends StatefulWidget {
   const SettingScreen({super.key});
@@ -104,6 +105,7 @@ class _SettingScreenState extends State<SettingScreen> {
                   label: AppLocalizations.of(context).currencySymbol,
                   hintText: 'e.g. \$',
                 ),
+
                 const SizedBox(height: 40),
                 SizedBox(
                   width: double.infinity,
@@ -150,4 +152,5 @@ class _SettingScreenState extends State<SettingScreen> {
     _currencyController.dispose();
     super.dispose();
   }
+
 }

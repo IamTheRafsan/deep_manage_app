@@ -291,8 +291,9 @@ class _UpdateUserScreenState extends State<UpdateUserScreen> {
                     width: double.infinity,
                     height: 56,
                     child: PrimaryButton(
-                      onPressed: _isLoading ? null : _updateUser,
-                      text: _isLoading ? 'Updating...' : 'Update User',
+                      onPressed: _updateUser,
+                      isLoading: _isLoading,
+                      text: AppLocalizations.of(context)?.updateUser ?? 'Update User',
                     ),
                   ),
                   const SizedBox(height: 20),

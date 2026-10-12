@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -35,7 +36,7 @@ class _RolePermissionsScreenState extends State<RolePermissionsScreen> {
       setState(() {
         _userRoleNames = authState.user.roles;
       });
-      print('📋 User role names: $_userRoleNames');
+      if (kDebugMode) print('📋 User role names: $_userRoleNames');
 
       // Load all roles to find matching ones
       context.read<RoleBloc>().add(LoadRoles());
@@ -271,15 +272,15 @@ class _RolePermissionsScreenState extends State<RolePermissionsScreen> {
   void _extractUserRolePermissions(List<RoleModel> allRoles) {
     List<RoleModel> matchedRoles = [];
 
-    print('========== FINDING USER ROLES ==========');
-    print('User role names: $_userRoleNames');
+    if (kDebugMode) print('========== FINDING USER ROLES ==========');
+    if (kDebugMode) print('User role names: $_userRoleNames');
 
     for (var userRoleName in _userRoleNames) {
       // Find the role that matches the user's role name
       for (var role in allRoles) {
         if (role.name == userRoleName) {
-          print('✅ Found role: ${role.name}');
-          print('   Permissions: ${role.permission}');
+          if (kDebugMode) print('✅ Found role: ${role.name}');
+          if (kDebugMode) print('   Permissions: ${role.permission}');
           matchedRoles.add(role);
           break;
         }
@@ -291,8 +292,8 @@ class _RolePermissionsScreenState extends State<RolePermissionsScreen> {
       _isLoading = false;
     });
 
-    print('Total matched roles: ${matchedRoles.length}');
-    print('=========================================');
+    if (kDebugMode) print('Total matched roles: ${matchedRoles.length}');
+    if (kDebugMode) print('=========================================');
   }
 
   List<String> _getAllUniquePermissions() {

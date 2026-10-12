@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:flutter/foundation.dart';
 
 class PurchaseModel {
   final String id;
@@ -81,7 +82,7 @@ class PurchaseModel {
     }
 
 
-    print("DEBUG: Mapped Purchase Items -> $items");
+    if (kDebugMode) print("DEBUG: Mapped Purchase Items -> $items");
 
     // Supplier parsing
     final supplier = json['supplier'];

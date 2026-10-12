@@ -2,6 +2,7 @@ import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'dart:io';
 import 'package:image_picker/image_picker.dart';
 import 'package:flutter/material.dart';
+import 'package:deep_manage_app/Utility/AppPageRoute.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../Bloc/Product/ProductBloc.dart';
 import '../../Bloc/Product/ProductEvent.dart';
@@ -18,6 +19,7 @@ import '../../Component/Inputs/DropDownInputField.dart';
 import '../../Component/Inputs/TextInputField.dart';
 import '../../Component/SnackBar/SuccessSnackBar.dart';
 import '../../Component/SnackBar/WarningSnackBar.dart';
+import '../../Component/Scanner/BarcodeScannerDialog.dart';
 import '../../Styles/AppText.dart';
 import '../../Model/Brand/BrandModel.dart';
 import '../../Model/ProductCategory/ProductCategoryModel.dart';
@@ -94,7 +96,7 @@ class _AddProductScreenState extends State<AddProductScreen> {
             WidgetsBinding.instance.addPostFrameCallback((_) {
               Navigator.pushAndRemoveUntil(
                 context,
-                MaterialPageRoute(
+                AppPageRoute(
                   builder: (context) => ViewProductScreen(),
                 ),
                     (route) => false,
@@ -105,7 +107,7 @@ class _AddProductScreenState extends State<AddProductScreen> {
             WidgetsBinding.instance.addPostFrameCallback((_) {
               Navigator.pushAndRemoveUntil(
                 context,
-                MaterialPageRoute(
+                AppPageRoute(
                   builder: (context) => ViewProductScreen(),
                 ),
                     (route) => false,
@@ -206,6 +208,15 @@ class _AddProductScreenState extends State<AddProductScreen> {
                     controller: _barcodeController,
                     label: AppLocalizations.of(context).barcode,
                     hintText: AppLocalizations.of(context).optionalProductBarcode,
+                    suffixIcon: const Icon(Icons.qr_code_scanner, color: Colors.blue),
+                    onSuffixPressed: () async {
+                      final scanned = await BarcodeScannerDialog.scan(context);
+                      if (scanned != null && scanned.isNotEmpty) {
+                        setState(() {
+                          _barcodeController.text = scanned;
+                        });
+                      }
+                    },
                   ),
                   const SizedBox(height: 16),
 

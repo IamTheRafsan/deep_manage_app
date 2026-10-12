@@ -9,6 +9,7 @@ import 'package:deep_manage_app/Component/SnackBar/WarningSnackBar.dart';
 import 'package:deep_manage_app/Styles/AppText.dart';
 import 'package:deep_manage_app/Styles/Color.dart';
 import 'package:flutter/material.dart';
+import 'package:deep_manage_app/Utility/AppPageRoute.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../Bloc/SaleReturn/SaleReturnBloc.dart';
@@ -215,7 +216,7 @@ class _SaleReturnDetailScreenState extends State<SaleReturnDetailScreen> {
                           onPressed: () {
                             Navigator.push(
                               context,
-                              MaterialPageRoute(
+                              AppPageRoute(
                                 builder: (_) => UpdateSaleReturnScreen(
                                   saleReturnId: saleReturn.id,
                                 ),

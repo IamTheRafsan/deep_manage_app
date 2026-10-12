@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -284,8 +285,9 @@ class _UpdateWeightLessScreenState extends State<UpdateWeightLessScreen> {
                       width: double.infinity,
                       height: 56,
                       child: PrimaryButton(
-                        text: _isLoading ? 'Updating...' : 'Update Weight Loss',
-                        onPressed: _isLoading ? null : _updateWeightLess,
+                        text: AppLocalizations.of(context)?.updateWeightLess ?? 'Update Weight Loss',
+                        isLoading: _isLoading,
+                        onPressed: _updateWeightLess,
                       ),
                     ),
                   ],
@@ -473,15 +475,15 @@ class _UpdateWeightLessScreenState extends State<UpdateWeightLessScreen> {
     setState(() => _isLoading = true);
 
     // Debug: Print what we're sending
-    print("DEBUG: Updating weight loss ID: ${widget.weightLessId}");
-    print("DEBUG: Purchase ID: $_selectedPurchaseId");
-    print("DEBUG: User ID: $_currentUserId");
-    print("DEBUG: Reason: ${_reasonController.text}");
-    print("DEBUG: Items to update: $_weightLessItems");
+    if (kDebugMode) print("DEBUG: Updating weight loss ID: ${widget.weightLessId}");
+    if (kDebugMode) print("DEBUG: Purchase ID: $_selectedPurchaseId");
+    if (kDebugMode) print("DEBUG: User ID: $_currentUserId");
+    if (kDebugMode) print("DEBUG: Reason: ${_reasonController.text}");
+    if (kDebugMode) print("DEBUG: Items to update: $_weightLessItems");
 
     // Create weight less items
     final weightLessItems = _weightLessItems.map((item) {
-      print("DEBUG: Item - purchaseItemId: ${item['purchaseItemId']}, quantity: ${item['quantity']}");
+      if (kDebugMode) print("DEBUG: Item - purchaseItemId: ${item['purchaseItemId']}, quantity: ${item['quantity']}");
 
       return WeightLessItemModel(
         id: '', // For update, the backend will handle existing items
@@ -501,8 +503,8 @@ class _UpdateWeightLessScreenState extends State<UpdateWeightLessScreen> {
     );
 
     // Debug: Print the API JSON
-    print("DEBUG: API JSON being sent:");
-    print(weightLess.toApiJson());
+    if (kDebugMode) print("DEBUG: API JSON being sent:");
+    if (kDebugMode) print(weightLess.toApiJson());
 
     context.read<WeightLessBloc>().add(UpdateWeightLess(widget.weightLessId, weightLess));
   }

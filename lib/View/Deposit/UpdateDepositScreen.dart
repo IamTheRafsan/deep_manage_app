@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -384,8 +385,9 @@ class _UpdateDepositScreenState extends State<UpdateDepositScreen> {
                     width: double.infinity,
                     height: 56,
                     child: PrimaryButton(
-                      onPressed: _isLoading ? null : _updateDeposit,
-                      text: _isLoading ? 'Updating...' : 'Update Deposit',
+                      onPressed: _updateDeposit,
+                      isLoading: _isLoading,
+                      text: AppLocalizations.of(context)?.updateDeposit ?? 'Update Deposit',
                     ),
                   ),
                   const SizedBox(height: 20),
@@ -396,7 +398,7 @@ class _UpdateDepositScreenState extends State<UpdateDepositScreen> {
                       width: double.infinity,
                       child: ElevatedButton(
                         onPressed: () {
-                          print('Manually reloading categories...');
+                          if (kDebugMode) print('Manually reloading categories...');
                           setState(() {
                             _loadingCategories = true;
                             _categoriesError = false;
@@ -418,8 +420,8 @@ class _UpdateDepositScreenState extends State<UpdateDepositScreen> {
   // Helper method to update selected category from original ID
   void _updateSelectedCategoryFromOriginalId() {
     if (_originalCategoryId != null && _categories.isNotEmpty) {
-      print('Looking for category with ID: $_originalCategoryId');
-      print('Available IDs: ${_categories.map((c) => c.id.toString()).toList()}');
+      if (kDebugMode) print('Looking for category with ID: $_originalCategoryId');
+      if (kDebugMode) print('Available IDs: ${_categories.map((c) => c.id.toString()).toList()}');
 
       try {
         final matchingCategory = _categories.firstWhere(
@@ -429,9 +431,9 @@ class _UpdateDepositScreenState extends State<UpdateDepositScreen> {
         _selectedCategoryId = matchingCategory.id.toString();
         _selectedCategoryName = matchingCategory.name;
 
-        print('Found matching category: $_selectedCategoryId ($_selectedCategoryName)');
+        if (kDebugMode) print('Found matching category: $_selectedCategoryId ($_selectedCategoryName)');
       } catch (e) {
-        print('Category not found, using first category as fallback');
+        if (kDebugMode) print('Category not found, using first category as fallback');
         _selectedCategoryId = _categories.first.id.toString();
         _selectedCategoryName = _categories.first.name;
       }
@@ -441,11 +443,11 @@ class _UpdateDepositScreenState extends State<UpdateDepositScreen> {
   }
 
   Widget _buildCategoryDropdown() {
-    print('Building category dropdown');
-    print('_loadingCategories: $_loadingCategories');
-    print('_categoriesError: $_categoriesError');
-    print('_categories length: ${_categories.length}');
-    print('_selectedCategoryId: $_selectedCategoryId');
+    if (kDebugMode) print('Building category dropdown');
+    if (kDebugMode) print('_loadingCategories: $_loadingCategories');
+    if (kDebugMode) print('_categoriesError: $_categoriesError');
+    if (kDebugMode) print('_categories length: ${_categories.length}');
+    if (kDebugMode) print('_selectedCategoryId: $_selectedCategoryId');
 
     if (_loadingCategories) {
       return Column(
@@ -554,16 +556,16 @@ class _UpdateDepositScreenState extends State<UpdateDepositScreen> {
   }
 
   Future<void> _updateDeposit() async {
-    print('=== UPDATE DEPOSIT DEBUG ===');
-    print('Name: ${_nameController.text}');
-    print('Amount: ${_amountController.text}');
-    print('Category ID: $_selectedCategoryId');
-    print('Category Name: $_selectedCategoryName');
-    print('Original Category ID: $_originalCategoryId');
-    print('Status: $_selectedStatus');
-    print('Description: ${_descriptionController.text}');
-    print('Categories loaded: ${_categories.isNotEmpty}');
-    print('===========================');
+    if (kDebugMode) print('=== UPDATE DEPOSIT DEBUG ===');
+    if (kDebugMode) print('Name: ${_nameController.text}');
+    if (kDebugMode) print('Amount: ${_amountController.text}');
+    if (kDebugMode) print('Category ID: $_selectedCategoryId');
+    if (kDebugMode) print('Category Name: $_selectedCategoryName');
+    if (kDebugMode) print('Original Category ID: $_originalCategoryId');
+    if (kDebugMode) print('Status: $_selectedStatus');
+    if (kDebugMode) print('Description: ${_descriptionController.text}');
+    if (kDebugMode) print('Categories loaded: ${_categories.isNotEmpty}');
+    if (kDebugMode) print('===========================');
 
     // Validation
     if (_nameController.text.isEmpty ||
@@ -605,12 +607,12 @@ class _UpdateDepositScreenState extends State<UpdateDepositScreen> {
       "updated_time": "${now.hour.toString().padLeft(2, '0')}:${now.minute.toString().padLeft(2, '0')}:${now.second.toString().padLeft(2, '0')}",
     };
 
-    print('Sending update data: $updatedData');
+    if (kDebugMode) print('Sending update data: $updatedData');
 
     try {
       context.read<DepositBloc>().add(UpdateDeposit(widget.depositId, updatedData));
     } catch (e) {
-      print('Error updating deposit: $e');
+      if (kDebugMode) print('Error updating deposit: $e');
       WarningSnackBar.show(context, message: "Error: ${e.toString()}");
       setState(() => _isLoading = false);
     }

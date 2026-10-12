@@ -92,8 +92,9 @@ class _UpdateDepositCategoryScreenState extends State<UpdateDepositCategoryScree
                   width: double.infinity,
                   height: 56,
                   child: PrimaryButton(
-                    onPressed: _isLoading ? null : _updateDepositCategory,
-                    text: _isLoading ? 'Updating...' : 'Update Category',
+                    onPressed: _updateDepositCategory,
+                    isLoading: _isLoading,
+                    text: AppLocalizations.of(context)?.updateDepositCategory ?? AppLocalizations.of(context)?.updateCategory ?? 'Update Category',
                   ),
                 ),
                 const SizedBox(height: 20),

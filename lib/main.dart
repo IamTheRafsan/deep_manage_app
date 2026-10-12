@@ -91,6 +91,7 @@ import 'package:deep_manage_app/Repository/AuditLogRepository.dart';
 import 'package:deep_manage_app/Bloc/AuditLog/AuditLogBloc.dart';
 import 'package:deep_manage_app/Service/AppSetup.dart';
 import 'package:deep_manage_app/Styles/AppTheme.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../Bloc/Authentication/AuthBloc.dart';
@@ -122,11 +123,32 @@ import 'Service/AuthGate.dart';
 import 'Service/GlobalBloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'Bloc/Language/LanguageCubit.dart';
+import 'Service/LocalNotificationService.dart';
+import 'Service/ConnectivityService.dart';
+import 'Service/OfflineSyncService.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  // final prefs = await SharedPreferences.getInstance();
-  // await prefs.clear();
+  await LocalNotificationService.initialize();
+  // Schedule daily summary at 11pm Bangladesh time if user has it enabled
+  await LocalNotificationService.scheduleDailySummary();
+  ConnectivityService.initialize();
+  
+  // Setup global error handling for production safety
+  FlutterError.onError = (FlutterErrorDetails details) {
+    FlutterError.presentError(details);
+    if (kDebugMode) {
+      debugPrint('Caught Flutter Error: ${details.exception}');
+    }
+  };
+
+  PlatformDispatcher.instance.onError = (error, stack) {
+    if (kDebugMode) {
+      debugPrint('Caught Unhandled Platform Error: $error');
+    }
+    return true;
+  };
+
   runApp(const MyApp());
 }
 
@@ -152,6 +174,7 @@ class MyApp extends StatelessWidget {
     final paymentTypeApi = PaymentTypeApi(dio);
     final purchaseApi = PurchaseApi(dio);
     final saleApi = SaleApi(dio);
+    OfflineSyncService.initialize(saleApi);
     final saleReturnApi = SaleReturnApi(dio);
     final weightLessApi = WeightLessApi(dio);
     final weightWastageApi = WeightWastageApi(dio);
@@ -289,7 +312,10 @@ class MyApp extends StatelessWidget {
           create: (context) => PurchaseBloc(purchaseRepository: purchaseRepository),
         ),
         BlocProvider(
-          create: (context) => SaleBloc(saleRepository: saleRepository),
+          create: (context) => SaleBloc(
+            saleRepository: saleRepository,
+            productRepository: productRepository,
+          ),
         ),
         BlocProvider(
           create: (context) => SaleReturnBloc(saleReturnRepository: saleReturnRepository),

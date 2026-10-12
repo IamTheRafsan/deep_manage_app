@@ -2,6 +2,7 @@
 import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:deep_manage_app/Component/SafeArea/DetailScreenSafeArea.dart';
 import 'package:flutter/material.dart';
+import 'package:deep_manage_app/Utility/AppPageRoute.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../Bloc/Outlet/OutletBloc.dart';
 import '../../Bloc/Outlet/OutletEvent.dart';
@@ -10,6 +11,7 @@ import '../../Component/Buttons/PrimaryButton.dart';
 import '../../Component/Buttons/RedButton.dart';
 import '../../Component/GlobalScaffold/GlobalScaffold.dart';
 import '../../Component/SnackBar/SuccessSnackBar.dart';
+import '../../Utility/ConfirmDialog.dart';
 import '../../Component/SnackBar/WarningSnackBar.dart';
 import '../../Styles/AppText.dart';
 import '../../Component/Cards/InfoCard.dart';
@@ -288,20 +290,23 @@ class _OutletDetailScreenState extends State<OutletDetailScreen> {
                       children: [
                         Expanded(
                           child: RedButton(
-                            text: 'Delete Outlet',
-                            onPressed: () => context
-                                .read<OutletBloc>()
-                                .add(DeleteOutlet(outlet.id)),
+                            text: AppLocalizations.of(context)?.deleteOutlet ?? 'Delete Outlet',
+                            onPressed: () async {
+                              final confirmed = await ConfirmDialog.show(context);
+                              if (confirmed && context.mounted) {
+                                context.read<OutletBloc>().add(DeleteOutlet(outlet.id));
+                              }
+                            },
                           ),
                         ),
                         const SizedBox(width: 12),
                         Expanded(
                           child: PrimaryButton(
-                            text: 'Update Outlet',
+                            text: AppLocalizations.of(context)?.updateOutlet ?? 'Update Outlet',
                             onPressed: () {
                               Navigator.push(
                                 context,
-                                MaterialPageRoute(
+                                AppPageRoute(
                                   builder: (context) => UpdateOutletScreen(
                                       outletId: outlet.id),
                                 ),

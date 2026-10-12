@@ -1,5 +1,7 @@
+import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
+import 'package:deep_manage_app/Utility/AppPageRoute.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../Bloc/Deposit/DepositBloc.dart';
 import '../../Bloc/Deposit/DepositEvent.dart';
@@ -88,7 +90,7 @@ class _AddDepositScreenState extends State<AddDepositScreen> {
             WidgetsBinding.instance.addPostFrameCallback((_) {
               Navigator.pushAndRemoveUntil(
                 context,
-                MaterialPageRoute(
+                AppPageRoute(
                   builder: (context) => ViewDepositScreen(),
                 ),
                     (route) => false,
@@ -387,9 +389,9 @@ class _AddDepositScreenState extends State<AddDepositScreen> {
 
   Future<void> _createDeposit() async {
     // Debug logging
-    print('DEBUG: Category ID: $_selectedCategoryId');
-    print('DEBUG: Category Name: $_selectedCategoryName');
-    print('DEBUG: Categories loaded: ${_categories.length}');
+    if (kDebugMode) print('DEBUG: Category ID: $_selectedCategoryId');
+    if (kDebugMode) print('DEBUG: Category Name: $_selectedCategoryName');
+    if (kDebugMode) print('DEBUG: Categories loaded: ${_categories.length}');
 
     if (_nameController.text.isEmpty ||
         _amountController.text.isEmpty ||
@@ -422,7 +424,7 @@ class _AddDepositScreenState extends State<AddDepositScreen> {
       "created_time": "${now.hour.toString().padLeft(2, '0')}:${now.minute.toString().padLeft(2, '0')}:${now.second.toString().padLeft(2, '0')}",
     };
 
-    print('DEBUG: Deposit data to send: $depositData');
+    if (kDebugMode) print('DEBUG: Deposit data to send: $depositData');
 
     try {
       context.read<DepositBloc>().add(CreateDeposit(depositData));

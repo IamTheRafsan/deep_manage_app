@@ -253,8 +253,9 @@ class _UpdateWarehouseScreenState extends State<UpdateWarehouseScreen> {
                   width: double.infinity,
                   height: 56,
                   child: PrimaryButton(
-                    onPressed: _isLoading ? null : _updateWarehouse,
-                    text: _isLoading ? 'Updating...' : 'Update Warehouse',
+                    onPressed: _updateWarehouse,
+                    isLoading: _isLoading,
+                    text: AppLocalizations.of(context)?.updateWarehouse ?? 'Update Warehouse',
                   ),
                 ),
                 const SizedBox(height: 20),

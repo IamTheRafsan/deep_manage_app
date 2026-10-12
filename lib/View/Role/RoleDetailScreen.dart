@@ -5,7 +5,9 @@ import 'package:deep_manage_app/Component/SnackBar/SuccessSnackBar.dart';
 import 'package:deep_manage_app/Component/SnackBar/WarningSnackBar.dart';
 import 'package:deep_manage_app/Styles/AppText.dart';
 import 'package:deep_manage_app/Styles/Color.dart';
+import 'package:deep_manage_app/Utility/ConfirmDialog.dart';
 import 'package:flutter/material.dart';
+import 'package:deep_manage_app/Utility/AppPageRoute.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../Bloc/Role/RoleBloc.dart';
 import '../../Bloc/Role/RoleEvent.dart';
@@ -34,28 +36,11 @@ class _RoleDetailScreenState extends State<RoleDetailScreen> {
     context.read<RoleBloc>().add(LoadRoleById(widget.roleId));
   }
 
-  void _confirmDeleteRole(BuildContext context, String roleId, String roleName) {
-    showDialog(
-      context: context,
-      builder: (dialogContext) => AlertDialog(
-        title: const Text('Delete Role'),
-        content: Text('Are you sure you want to delete "$roleName"?'),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(dialogContext),
-            child: const Text('Cancel'),
-          ),
-          TextButton(
-            onPressed: () {
-              Navigator.pop(dialogContext);
-              context.read<RoleBloc>().add(DeleteRoleById(roleId));
-            },
-            style: TextButton.styleFrom(foregroundColor: color.warningColor),
-            child: const Text('Delete'),
-          ),
-        ],
-      ),
-    );
+  Future<void> _confirmDeleteRole(BuildContext context, String roleId, String roleName) async {
+    final confirmed = await ConfirmDialog.show(context);
+    if (confirmed && context.mounted) {
+      context.read<RoleBloc>().add(DeleteRoleById(roleId));
+    }
   }
 
   @override
@@ -174,18 +159,18 @@ class _RoleDetailScreenState extends State<RoleDetailScreen> {
                       children: [
                         Expanded(
                           child: RedButton(
-                            text: 'Delete Role',
+                            text: AppLocalizations.of(context)?.deleteRole ?? 'Delete Role',
                             onPressed: () => _confirmDeleteRole(context, role.role_id, role.name),
                           ),
                         ),
                         const SizedBox(width: 12),
                         Expanded(
                           child: PrimaryButton(
-                            text: 'Update Role',
+                            text: AppLocalizations.of(context)?.updateRole ?? 'Update Role',
                             onPressed: () {
                               Navigator.push(
                                 context,
-                                MaterialPageRoute(
+                                AppPageRoute(
                                   builder: (context) =>
                                       UpdateRoleScreen(roleId: role.role_id),
                                 ),

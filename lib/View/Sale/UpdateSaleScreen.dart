@@ -325,8 +325,9 @@ class _UpdateSaleScreenState extends State<UpdateSaleScreen> {
                   width: double.infinity,
                   height: 56,
                   child: PrimaryButton(
-                    text: _isLoading ? 'Updating...' : 'Update Sale',
-                    onPressed: _isLoading ? null : _updateSale,
+                    text: AppLocalizations.of(context)?.updateSale ?? 'Update Sale',
+                    isLoading: _isLoading,
+                    onPressed: _updateSale,
                   ),
                 ),
               ],

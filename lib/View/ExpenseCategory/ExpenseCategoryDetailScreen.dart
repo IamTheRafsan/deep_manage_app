@@ -1,6 +1,7 @@
 // lib/Screens/ExpenseCategory/ExpenseCategoryDetailScreen.dart
 import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
+import 'package:deep_manage_app/Utility/AppPageRoute.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../Bloc/ExpenseCategory/ExpenseCategoryBloc.dart';
 import '../../Bloc/ExpenseCategory/ExpenseCategoryEventBloc.dart';
@@ -13,6 +14,7 @@ import '../../Component/SnackBar/WarningSnackBar.dart';
 import '../../Styles/AppText.dart';
 import '../../Component/Cards/InfoCard.dart';
 import '../../Styles/Color.dart';
+import '../../Utility/ConfirmDialog.dart';
 import 'UpdateExpenseCategoryScreen.dart';
 
 class ExpenseCategoryDetailScreen extends StatefulWidget {
@@ -146,20 +148,23 @@ class _ExpenseCategoryDetailScreenState extends State<ExpenseCategoryDetailScree
                     children: [
                       Expanded(
                         child: RedButton(
-                          text: 'Delete Category',
-                          onPressed: () {
-                            context.read<ExpenseCategoryBloc>().add(DeleteExpenseCategory(category.id));
+                          text: AppLocalizations.of(context)?.deleteCategory ?? 'Delete Category',
+                          onPressed: () async {
+                            final confirmed = await ConfirmDialog.show(context);
+                            if (confirmed && context.mounted) {
+                              context.read<ExpenseCategoryBloc>().add(DeleteExpenseCategory(category.id));
+                            }
                           },
                         ),
                       ),
                       const SizedBox(width: 12),
                       Expanded(
                         child: PrimaryButton(
-                          text: 'Update Category',
+                          text: AppLocalizations.of(context)?.updateExpenseCategory ?? AppLocalizations.of(context)?.updateCategory ?? 'Update Category',
                           onPressed: () {
                             Navigator.push(
                               context,
-                              MaterialPageRoute(
+                              AppPageRoute(
                                 builder: (context) => UpdateExpenseCategoryScreen(
                                   expenseCategoryId: category.id,
                                 ),
