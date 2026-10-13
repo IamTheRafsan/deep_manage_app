@@ -219,15 +219,20 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                                           Text(
                                             product.name,
                                             style: AppText.HeadingText(),
+                                            maxLines: 2,
+                                            overflow: TextOverflow.ellipsis,
                                           ),
-                                          const SizedBox(height: 4),
-                                          Row(
+                                          const SizedBox(height: 6),
+                                          Wrap(
+                                            spacing: 8,
+                                            runSpacing: 6,
+                                            crossAxisAlignment: WrapCrossAlignment.center,
                                             children: [
                                               Container(
                                                 padding: const EdgeInsets.symmetric(
-                                                    horizontal: 12, vertical: 4),
+                                                    horizontal: 10, vertical: 4),
                                                 decoration: BoxDecoration(
-                                                  color: statusColor.withOpacity(0.1),
+                                                  color: statusColor.withValues(alpha: 0.1),
                                                   borderRadius: BorderRadius.circular(20),
                                                 ),
                                                 child: Text(
@@ -235,22 +240,25 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                                                   style: AppText.BodyText().copyWith(
                                                     color: statusColor,
                                                     fontWeight: FontWeight.w500,
+                                                    fontSize: 12,
                                                   ),
                                                 ),
                                               ),
-                                              const SizedBox(width: 8),
                                               Container(
                                                 padding: const EdgeInsets.symmetric(
-                                                    horizontal: 12, vertical: 4),
+                                                    horizontal: 10, vertical: 4),
                                                 decoration: BoxDecoration(
                                                   color: Colors.blue.shade100,
                                                   borderRadius: BorderRadius.circular(20),
                                                 ),
                                                 child: Text(
                                                   "Code: ${product.code}",
+                                                  maxLines: 1,
+                                                  overflow: TextOverflow.ellipsis,
                                                   style: AppText.BodyText().copyWith(
-                                                    color: Colors.blue,
+                                                    color: Colors.blue.shade800,
                                                     fontWeight: FontWeight.w500,
+                                                    fontSize: 12,
                                                   ),
                                                 ),
                                               ),
