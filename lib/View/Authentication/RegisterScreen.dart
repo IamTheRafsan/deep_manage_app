@@ -29,6 +29,7 @@ class RegisterScreen extends StatefulWidget {
 class _RegisterScreenState extends State<RegisterScreen> {
   final TextEditingController _businessNameController = TextEditingController();
   final TextEditingController _nameController = TextEditingController();
+  final TextEditingController _phoneController = TextEditingController();
   final TextEditingController _emailController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
   final TextEditingController _confirmPasswordController = TextEditingController();
@@ -41,6 +42,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
   void dispose() {
     _businessNameController.dispose();
     _nameController.dispose();
+    _phoneController.dispose();
     _emailController.dispose();
     _passwordController.dispose();
     _confirmPasswordController.dispose();
@@ -59,6 +61,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
             password: _passwordController.text,
             displayName: _nameController.text.trim(),
             businessName: _businessNameController.text.trim(),
+            phoneNumber: _phoneController.text.trim(),
           ),
         );
   }
@@ -142,6 +145,26 @@ class _RegisterScreenState extends State<RegisterScreen> {
                               }
                               if (value.trim().length > 100) {
                                 return l10n.nameTooLong;
+                              }
+                              return null;
+                            },
+                          ),
+                          const SizedBox(height: 15),
+
+                          TextInputField(
+                            label: l10n.phoneNumber,
+                            controller: _phoneController,
+                            keyboardType: TextInputType.phone,
+                            prefixIcon: const Icon(Icons.phone),
+                            validator: (value) {
+                              if (value == null || value.trim().isEmpty) {
+                                return l10n.pleaseEnterPhoneNumber;
+                              }
+                              // Accept digits, spaces, dashes, parentheses and
+                              // a leading + for international format.
+                              final phoneRegex = RegExp(r'^\+?[\d\s\-().]{6,20}$');
+                              if (!phoneRegex.hasMatch(value.trim())) {
+                                return l10n.invalidPhoneNumber;
                               }
                               return null;
                             },

@@ -15,11 +15,15 @@ class RegisterRequest {
   /// The shop's name. Becomes the tenant name shown after sign-in.
   final String businessName;
 
+  /// The owner's phone number, stored for reference. Not used in app logic.
+  final String phoneNumber;
+
   const RegisterRequest({
     required this.email,
     required this.password,
     required this.displayName,
     required this.businessName,
+    required this.phoneNumber,
   });
 
   Map<String, dynamic> toJson() => {
@@ -27,5 +31,6 @@ class RegisterRequest {
         'password': password,
         'displayName': displayName,
         'businessName': businessName,
+        'phoneNumber': phoneNumber,
       };
 }

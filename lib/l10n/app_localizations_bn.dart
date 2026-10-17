@@ -3030,6 +3030,12 @@ class AppLocalizationsBn extends AppLocalizations {
   String get nameTooLong => 'নাম ১০০ অক্ষরের মধ্যে হতে হবে';
 
   @override
+  String get pleaseEnterPhoneNumber => 'দয়া করে আপনার ফোন নম্বর লিখুন';
+
+  @override
+  String get invalidPhoneNumber => 'দয়া করে একটি সঠিক ফোন নম্বর লিখুন';
+
+  @override
   String get passwordMinLength => 'পাসওয়ার্ড কমপক্ষে ৮ অক্ষরের হতে হবে';
 
   @override

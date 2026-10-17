@@ -5930,6 +5930,18 @@ abstract class AppLocalizations {
   /// **'Name must be 100 characters or fewer'**
   String get nameTooLong;
 
+  /// No description provided for @pleaseEnterPhoneNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your phone number'**
+  String get pleaseEnterPhoneNumber;
+
+  /// No description provided for @invalidPhoneNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a valid phone number'**
+  String get invalidPhoneNumber;
+
   /// No description provided for @passwordMinLength.
   ///
   /// In en, this message translates to:

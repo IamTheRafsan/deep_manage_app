@@ -3049,6 +3049,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get nameTooLong => 'Name must be 100 characters or fewer';
 
   @override
+  String get pleaseEnterPhoneNumber => 'Please enter your phone number';
+
+  @override
+  String get invalidPhoneNumber => 'Please enter a valid phone number';
+
+  @override
   String get passwordMinLength => 'Password must be at least 8 characters';
 
   @override

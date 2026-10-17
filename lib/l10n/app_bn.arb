@@ -972,6 +972,8 @@
   "yourName": "আপনার নাম",
   "pleaseEnterYourName": "দয়া করে আপনার নাম লিখুন",
   "nameTooLong": "নাম ১০০ অক্ষরের মধ্যে হতে হবে",
+  "pleaseEnterPhoneNumber": "দয়া করে আপনার ফোন নম্বর লিখুন",
+  "invalidPhoneNumber": "দয়া করে একটি সঠিক ফোন নম্বর লিখুন",
   "passwordMinLength": "পাসওয়ার্ড কমপক্ষে ৮ অক্ষরের হতে হবে",
   "passwordUppercase": "পাসওয়ার্ডে অন্তত একটি বড় হাতের অক্ষর থাকতে হবে",
   "passwordLowercase": "পাসওয়ার্ডে অন্তত একটি ছোট হাতের অক্ষর থাকতে হবে",

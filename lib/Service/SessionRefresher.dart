@@ -21,6 +21,17 @@ class SessionRefresher {
   /// on the same call instead, and all retry with the one token it stores.
   static Future<bool>? _inFlight;
 
+  /// Clears any in-flight future left over from a previous app lifecycle.
+  ///
+  /// On Android, the Dart VM (and its static state) can survive between a
+  /// backgrounded close and a warm reopen. If a refresh was in progress when
+  /// the app was suspended, `_inFlight` may still point at a future that will
+  /// never complete. Calling this at app startup prevents [refresh] from
+  /// returning that stale handle and hanging the auth check indefinitely.
+  static void resetOnStartup() {
+    _inFlight = null;
+  }
+
   /// Whether the session was renewed. Never throws — the caller's next move is
   /// either "retry" or "sign out", and both are decisions, not errors.
   static Future<bool> refresh() {
@@ -42,14 +53,25 @@ class SessionRefresher {
       // A bare Dio on purpose: this one has no interceptors, so a 401 from the
       // refresh endpoint itself cannot come back round to trigger another
       // refresh. The recursion that guards against would be unbounded.
+      //
+      // The 20-second timeout here is intentionally shorter than the Dio
+      // connect/receive timeouts. This is the startup auth check: if the server
+      // doesn't answer within 20 s the user is better served by reaching the
+      // login screen than by a frozen splash screen.
       final response = await Dio(
         BaseOptions(
           baseUrl: AppSetup.baseUrl,
-          connectTimeout: const Duration(seconds: 30),
-          receiveTimeout: const Duration(seconds: 30),
+          connectTimeout: const Duration(seconds: 15),
+          receiveTimeout: const Duration(seconds: 15),
           headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
         ),
-      ).post('/auth/refresh', data: {'refreshToken': refreshToken});
+      ).post('/auth/refresh', data: {'refreshToken': refreshToken})
+          .timeout(const Duration(seconds: 20), onTimeout: () {
+        throw DioException(
+          requestOptions: RequestOptions(path: '/auth/refresh'),
+          type: DioExceptionType.connectionTimeout,
+        );
+      });
 
       final data = response.data;
       final accessToken = data is Map ? data['accessToken'] : null;
@@ -80,6 +102,9 @@ class SessionRefresher {
     } on DioException {
       // Expired, tampered with, or belonging to someone whose access has since
       // been withdrawn. All of them mean the same thing to the caller.
+      return false;
+    } catch (_) {
+      // Catches TimeoutException from .timeout() if DioException wrapping fails.
       return false;
     }
   }

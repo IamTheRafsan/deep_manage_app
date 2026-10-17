@@ -6,6 +6,8 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:deep_manage_app/Bloc/Authentication/AuthBloc.dart';
 import 'package:deep_manage_app/Bloc/Authentication/AuthState.dart';
+import 'package:deep_manage_app/Bloc/Language/LanguageCubit.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:deep_manage_app/Model/LoginModel/AuthResponse.dart';
 import 'package:deep_manage_app/Model/LoginModel/RegisterRequest.dart';
 import 'package:deep_manage_app/Model/User/UserModel.dart';
@@ -55,17 +57,21 @@ class _FakeAuthRepository extends AuthRepository {
 }
 
 Widget _harness(AuthBloc bloc) {
-  return BlocProvider<AuthBloc>.value(
-    value: bloc,
-    child: MaterialApp(
-      localizationsDelegates: const [
+  return MultiBlocProvider(
+    providers: [
+      BlocProvider<AuthBloc>.value(value: bloc),
+      BlocProvider<LanguageCubit>(create: (_) => LanguageCubit()),
+    ],
+    child: const MaterialApp(
+      locale: Locale('en'),
+      localizationsDelegates: [
         AppLocalizations.delegate,
         GlobalMaterialLocalizations.delegate,
         GlobalWidgetsLocalizations.delegate,
         GlobalCupertinoLocalizations.delegate,
       ],
-      supportedLocales: const [Locale('en'), Locale('bn')],
-      home: const RegisterScreen(),
+      supportedLocales: [Locale('en'), Locale('bn')],
+      home: RegisterScreen(),
     ),
   );
 }
@@ -74,20 +80,24 @@ Future<void> _fillForm(
   WidgetTester tester, {
   String business = 'Ana Store',
   String name = 'Ana Owner',
+  String phone = '01712345678',
   String email = 'ana@shop.com',
-  String password = 'secretpass',
+  String password = 'Secret123',
   String? confirm,
 }) async {
   await tester.enterText(find.byType(TextFormField).at(0), business);
   await tester.enterText(find.byType(TextFormField).at(1), name);
-  await tester.enterText(find.byType(TextFormField).at(2), email);
-  await tester.enterText(find.byType(TextFormField).at(3), password);
-  await tester.enterText(find.byType(TextFormField).at(4), confirm ?? password);
+  await tester.enterText(find.byType(TextFormField).at(2), phone);
+  await tester.enterText(find.byType(TextFormField).at(3), email);
+  await tester.enterText(find.byType(TextFormField).at(4), password);
+  await tester.enterText(find.byType(TextFormField).at(5), confirm ?? password);
   await tester.pumpAndSettle();
 }
 
 Future<void> _submit(WidgetTester tester) async {
-  await tester.tap(find.text('Create Shop'));
+  final submitFinder = find.text('Create Shop');
+  await tester.ensureVisible(submitFinder);
+  await tester.tap(submitFinder);
 
   // runAsync, not pumpAndSettle, for two independent reasons: the button swaps
   // in a CircularProgressIndicator whose animation never settles, and the
@@ -102,6 +112,7 @@ void main() {
   late AuthBloc bloc;
 
   setUp(() {
+    SharedPreferences.setMockInitialValues({});
     repository = _FakeAuthRepository();
     bloc = AuthBloc(authRepository: repository);
   });
@@ -117,6 +128,7 @@ void main() {
     expect(repository.lastRequest, isNotNull);
     expect(repository.lastRequest!.businessName, 'Ana Store');
     expect(repository.lastRequest!.displayName, 'Ana Owner');
+    expect(repository.lastRequest!.phoneNumber, '01712345678');
     expect(repository.lastRequest!.email, 'ana@shop.com');
     expect(bloc.state, isA<AuthSuccess>());
   });
@@ -132,15 +144,17 @@ void main() {
       tester,
       business: '  Ana Store  ',
       name: '  Ana Owner  ',
+      phone: '  01712345678  ',
       email: '  ana@shop.com  ',
-      password: ' secretpass ',
+      password: ' Secret123 ',
     );
     await _submit(tester);
 
     expect(repository.lastRequest!.email, 'ana@shop.com');
     expect(repository.lastRequest!.businessName, 'Ana Store');
     expect(repository.lastRequest!.displayName, 'Ana Owner');
-    expect(repository.lastRequest!.password, ' secretpass ');
+    expect(repository.lastRequest!.phoneNumber, '01712345678');
+    expect(repository.lastRequest!.password, ' Secret123 ');
   });
 
   testWidgets('an empty form does not reach the server', (tester) async {
@@ -153,7 +167,7 @@ void main() {
 
   testWidgets('mismatched passwords do not reach the server', (tester) async {
     await tester.pumpWidget(_harness(bloc));
-    await _fillForm(tester, password: 'secretpass', confirm: 'secretpasss');
+    await _fillForm(tester, password: 'Secret123', confirm: 'Secret124');
     await _submit(tester);
 
     expect(repository.lastRequest, isNull);

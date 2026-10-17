@@ -126,9 +126,17 @@ import 'Bloc/Language/LanguageCubit.dart';
 import 'Service/LocalNotificationService.dart';
 import 'Service/ConnectivityService.dart';
 import 'Service/OfflineSyncService.dart';
+import 'Service/SessionRefresher.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
+  // Clear any stale in-flight refresh future that Android's warm-restart may
+  // have left behind from a prior session. Without this, the auth check on
+  // reopening the app can await a future that will never complete, leaving the
+  // splash screen frozen indefinitely.
+  SessionRefresher.resetOnStartup();
+
   await LocalNotificationService.initialize();
   // Schedule daily summary at 11pm Bangladesh time if user has it enabled
   await LocalNotificationService.scheduleDailySummary();
@@ -383,7 +391,7 @@ class MyApp extends StatelessWidget {
                 AppLocalizations.of(context).inventoryManagement,
             theme: buildAppTheme(),
             locale: locale,
-            supportedLocales: const [Locale('en'), Locale('bn')],
+            supportedLocales: const [Locale('bn'), Locale('en')],
             localizationsDelegates: const [
               AppLocalizations.delegate,
               GlobalMaterialLocalizations.delegate,

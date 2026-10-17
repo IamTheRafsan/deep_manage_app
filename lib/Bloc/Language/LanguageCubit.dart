@@ -6,7 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 class LanguageCubit extends Cubit<Locale> {
   static const _prefsKey = 'app_locale';
 
-  LanguageCubit() : super(const Locale('en')) {
+  LanguageCubit() : super(const Locale('bn')) {
     _restore();
   }
 

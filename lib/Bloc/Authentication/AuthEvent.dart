@@ -23,16 +23,18 @@ class RegisterEvent extends AuthEvent {
   final String password;
   final String displayName;
   final String businessName;
+  final String phoneNumber;
 
   const RegisterEvent({
     required this.email,
     required this.password,
     required this.displayName,
     required this.businessName,
+    required this.phoneNumber,
   });
 
   @override
-  List<Object> get props => [email, password, displayName, businessName];
+  List<Object> get props => [email, password, displayName, businessName, phoneNumber];
 }
 
 class LogoutEvent extends AuthEvent {}

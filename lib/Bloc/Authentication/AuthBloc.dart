@@ -44,6 +44,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
           password: event.password,
           displayName: event.displayName,
           businessName: event.businessName,
+          phoneNumber: event.phoneNumber,
         ),
       );
 
