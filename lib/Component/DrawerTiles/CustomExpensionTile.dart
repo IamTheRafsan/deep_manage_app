@@ -31,6 +31,7 @@ class DrawerExpansionTile extends StatelessWidget {
             item.title,
             style: AppText.BodyText(),
           ),
+          trailing: item.trailing,
           onTap: () {
             Navigator.pop(context); // close drawer
             item.onTap?.call();
@@ -46,10 +47,13 @@ class DrawerSubMenuItem {
   final IconData icon;
   final String title;
   final VoidCallback? onTap;
+  /// Optional trailing widget, e.g. a premium lock icon.
+  final Widget? trailing;
 
   DrawerSubMenuItem({
     required this.icon,
     required this.title,
     this.onTap,
+    this.trailing,
   });
 }

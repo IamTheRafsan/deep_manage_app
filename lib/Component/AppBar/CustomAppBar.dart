@@ -1,3 +1,4 @@
+import 'package:deep_manage_app/View/Notifications/NotificationsScreen.dart';
 import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:deep_manage_app/Styles/AppText.dart';
 import 'package:flutter/material.dart';
@@ -40,9 +41,12 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
           builder: (context) => Padding(
             padding: const EdgeInsets.all(8.0),
             child: IconButton(
-              icon: const Icon(Icons.grid_view_outlined, color: Colors.white),
+              icon: const Icon(Icons.notifications_active, color: Colors.white),
               iconSize: 22.0,
-              onPressed: () => Scaffold.of(context).openEndDrawer(),
+              onPressed: () => Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const NotificationsScreen()),
+              ),
             ),
           ),
         ),

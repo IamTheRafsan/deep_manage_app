@@ -21,6 +21,7 @@ import 'package:deep_manage_app/ApiService/CouponApi/CouponApi.dart';
 import 'package:deep_manage_app/ApiService/PaymentCollectionApi/PaymentCollectionApi.dart';
 import 'package:deep_manage_app/ApiService/ShopSettingsApi/ShopSettingsApi.dart';
 import 'package:deep_manage_app/ApiService/WeightLessApi/WeightLessApi.dart';
+import 'package:deep_manage_app/ApiService/SubscriptionApi/SubscriptionApi.dart';
 import 'package:deep_manage_app/Bloc/Brand/BrandBloc.dart';
 import 'package:deep_manage_app/Bloc/Deposit/DepositBloc.dart';
 import 'package:deep_manage_app/Bloc/DepositCategory/DepositCategoryBloc.dart';
@@ -49,6 +50,7 @@ import 'package:deep_manage_app/Bloc/Coupon/CouponBloc.dart';
 import 'package:deep_manage_app/Bloc/PaymentCollection/PaymentCollectionBloc.dart';
 import 'package:deep_manage_app/Bloc/ShopSettings/ShopSettingsBloc.dart';
 import 'package:deep_manage_app/Bloc/WeightWastage/WeightWastageBloc.dart';
+import 'package:deep_manage_app/Bloc/Subscription/SubscriptionCubit.dart';
 import 'package:deep_manage_app/Repository/BrandRepository.dart';
 import 'package:deep_manage_app/Repository/DepositCategoryRespository.dart';
 import 'package:deep_manage_app/Repository/DepositRepository.dart';
@@ -205,6 +207,7 @@ class MyApp extends StatelessWidget {
     final stockLedgerApi = StockLedgerApi(dio);
     final purchaseReturnApi = PurchaseReturnApi(dio);
     final auditLogApi = AuditLogApi(dio);
+    final subscriptionApi = SubscriptionApi(dio);
 
     final authRepository = AuthRepository(dio);
     final roleRepository = RoleRepository(roleApi);
@@ -381,6 +384,9 @@ class MyApp extends StatelessWidget {
         ),
         BlocProvider(
             create: (context) => LanguageCubit()
+        ),
+        BlocProvider(
+            create: (context) => SubscriptionCubit(subscriptionApi)
         ),
 
       ],

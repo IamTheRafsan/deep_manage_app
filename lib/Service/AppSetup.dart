@@ -9,8 +9,8 @@ class AppSetup{
 
   static const String baseUrl = String.fromEnvironment(
     'BASE_URL',
-    defaultValue: 'https://shopaide.aloqbd.com', // VPS Server
-    //defaultValue: 'http://10.0.2.2:8083',    // Android Emulator
+    //defaultValue: 'https://shopaide.aloqbd.com', // VPS Server
+    defaultValue: 'http://10.0.2.2:8083',    // Android Emulator
     // defaultValue: 'http://127.0.0.1:8083',   // Chrome
   );
 

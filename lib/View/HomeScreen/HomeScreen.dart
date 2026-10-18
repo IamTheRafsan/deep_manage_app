@@ -11,6 +11,8 @@ import '../Reports/ProfitLossReportScreen.dart';
 import '../../Bloc/HomeScreen/HomeScreenBloc.dart';
 import '../../Bloc/HomeScreen/HomeScreenEvent.dart';
 import '../../Bloc/HomeScreen/HomeScreenState.dart';
+import '../../Bloc/Subscription/SubscriptionCubit.dart';
+import '../../Component/PremiumGate/PremiumGate.dart';
 import '../../Model/Dashboard/DashboardModel.dart';
 import '../../Component/CircularIndicator/CustomCircularIndicator.dart';
 import '../../Component/GlobalScaffold/GlobalScaffold.dart';
@@ -1329,7 +1331,7 @@ class _HomeScreenState extends State<HomeScreen> {
       _QuickAction(l10n.addProduct, Icons.inventory_2_rounded,
           Colors.orange.shade700, () => const AddProductScreen()),
       _QuickAction(l10n.reports, Icons.bar_chart_rounded, Colors.purple.shade400,
-          () => const ProfitLossReportScreen()),
+          () => const ProfitLossReportScreen(), isPremium: true),
     ];
 
     return Container(
@@ -1392,12 +1394,20 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Widget _buildActionButton(_QuickAction action) {
+    final isPremium = action.isPremium;
+    final sub = context.read<SubscriptionCubit>().state;
+    final locked = isPremium && !sub.isProfessional;
+
     return Material(
       color: Colors.white,
       borderRadius: BorderRadius.circular(12),
       child: InkWell(
         borderRadius: BorderRadius.circular(12),
         onTap: () {
+          if (locked) {
+            PremiumGate.showPaywall(context);
+            return;
+          }
           Navigator.push(
             context,
             AppPageRoute(builder: (_) => action.builder()),
@@ -1406,32 +1416,57 @@ class _HomeScreenState extends State<HomeScreen> {
             context.read<HomeScreenBloc>().add(const LoadHomeDashboard());
           });
         },
-        child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 8),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Container(
-                padding: const EdgeInsets.all(10),
-                decoration: BoxDecoration(
-                  color: action.color.withOpacity(0.12),
-                  shape: BoxShape.circle,
+        child: Opacity(
+          opacity: locked ? 0.6 : 1.0,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 8),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Stack(
+                  clipBehavior: Clip.none,
+                  children: [
+                    Container(
+                      padding: const EdgeInsets.all(10),
+                      decoration: BoxDecoration(
+                        color: action.color.withOpacity(0.12),
+                        shape: BoxShape.circle,
+                      ),
+                      child: Icon(action.icon, color: action.color, size: 22),
+                    ),
+                    if (locked)
+                      Positioned(
+                        top: -4,
+                        right: -4,
+                        child: Container(
+                          padding: const EdgeInsets.all(3),
+                          decoration: const BoxDecoration(
+                            color: color.primaryColor,
+                            shape: BoxShape.circle,
+                          ),
+                          child: const Icon(
+                            Icons.lock_rounded,
+                            color: Colors.white,
+                            size: 10,
+                          ),
+                        ),
+                      ),
+                  ],
                 ),
-                child: Icon(action.icon, color: action.color, size: 22),
-              ),
-              const SizedBox(height: 8),
-              Text(
-                action.title,
-                textAlign: TextAlign.center,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  fontSize: 11.5,
-                  fontWeight: FontWeight.w600,
-                  color: Colors.grey.shade800,
+                const SizedBox(height: 8),
+                Text(
+                  action.title,
+                  textAlign: TextAlign.center,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: 11.5,
+                    fontWeight: FontWeight.w600,
+                    color: Colors.grey.shade800,
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
@@ -1493,6 +1528,8 @@ class _QuickAction {
   final IconData icon;
   final Color color;
   final Widget Function() builder;
+  final bool isPremium;
 
-  _QuickAction(this.title, this.icon, this.color, this.builder);
+  _QuickAction(this.title, this.icon, this.color, this.builder,
+      {this.isPremium = false});
 }

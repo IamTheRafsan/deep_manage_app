@@ -38,9 +38,13 @@ class AppBottomBar extends StatelessWidget {
             child: BottomNavigationBar(
               currentIndex: state.currentTab,
               onTap: (index) {
-                context.read<NavigationBloc>().add(NavigationTabChanged(index));
-                if (popToRoot) {
-                  Navigator.of(context).popUntil((route) => route.isFirst);
+                if (index == 4) {
+                  Scaffold.of(context).openEndDrawer();
+                } else {
+                  context.read<NavigationBloc>().add(NavigationTabChanged(index));
+                  if (popToRoot) {
+                    Navigator.of(context).popUntil((route) => route.isFirst);
+                  }
                 }
               },
               type: BottomNavigationBarType.fixed,
@@ -67,13 +71,12 @@ class AppBottomBar extends StatelessWidget {
                   label: AppLocalizations.of(context).pos,
                 ),
                 BottomNavigationBarItem(
-                  icon: Icon(Icons.notifications_active,
-                      size: state.currentTab == 3 ? 30 : 25),
-                  label: AppLocalizations.of(context).notifications,
+                  icon: Icon(Icons.person, size: state.currentTab == 3 ? 30 : 25),
+                  label: AppLocalizations.of(context).profile,
                 ),
                 BottomNavigationBarItem(
-                  icon: Icon(Icons.person, size: state.currentTab == 4 ? 30 : 25),
-                  label: AppLocalizations.of(context).profile,
+                  icon: Icon(Icons.grid_view_sharp, size: state.currentTab == 4 ? 30 : 25),
+                  label: AppLocalizations.of(context).menu,
                 ),
               ],
             ),

@@ -19,4 +19,5 @@ class color{
   static const buttonTextPrimaryColor = Color(0xFFFFFFFF);
   static const buttonTextSecondaryColor = Color(0xFF000000);
   static const appMenuIconColor = Color(0xFFFFFFFF);
+  static const highlightColor = Color(0xFFEA580C);
 }

@@ -31,7 +31,6 @@ class _CustomBottomNavigationBarState extends State<CustomBottomNavigationBar> {
       const HomeScreen(),
       const ProductOverviewScreen(),
       const PosScreen(),
-      const NotificationsScreen(),
       const ProfileScreen()
     ];
 
@@ -105,7 +104,7 @@ class _CustomBottomNavigationBarState extends State<CustomBottomNavigationBar> {
                     ),
                     NavigationRailDestination(
                       icon: const Icon(Icons.person),
-                      label: Text(AppLocalizations.of(context).profile),
+                      label: Text(AppLocalizations.of(context).menu),
                     ),
                   ],
                 ),

@@ -6,6 +6,7 @@ import '../Bloc/Authentication/AuthBloc.dart';
 import '../Bloc/Authentication/AuthState.dart';
 import '../Bloc/Navigation/NavigationBloc.dart';
 import '../Bloc/Navigation/NavigationEvent.dart';
+import '../Bloc/Subscription/SubscriptionCubit.dart';
 import '../Component/NavigationBar/CustomBottomNavigationBar.dart';
 import '../Component/SnackBar/WarningSnackBar.dart';
 import '../View/Authentication/LoginScreen.dart';
@@ -39,6 +40,7 @@ class _AuthGateState extends State<AuthGate> {
           // keep covering the LoginScreen. Clear the stack down to this route.
           // Also covers logouts triggered by the 401 interceptor from any screen.
           Navigator.of(context).popUntil((route) => route.isFirst);
+          context.read<SubscriptionCubit>().reset();
         }
 
         if (state is AuthSuccess) {
@@ -48,6 +50,8 @@ class _AuthGateState extends State<AuthGate> {
           Navigator.of(context).popUntil((route) => route.isFirst);
           context.read<NavigationBloc>().add(NavigationTabChanged(0));
           setState(() => _contentKey = UniqueKey());
+          // Load subscription status so feature gates are correct immediately.
+          context.read<SubscriptionCubit>().loadStatus();
         }
       },
       child: BlocBuilder<AuthBloc, AuthState>(

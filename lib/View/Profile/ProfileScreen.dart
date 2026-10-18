@@ -1,16 +1,20 @@
 import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:deep_manage_app/l10n/app_localizations.dart';
+import 'package:deep_manage_app/Bloc/Subscription/SubscriptionCubit.dart';
 import 'package:deep_manage_app/Bloc/User/UserState.dart';
 import 'package:deep_manage_app/Component/Cards/ProfileScreenCard.dart';
 import 'package:deep_manage_app/Component/CircularIndicator/CustomCircularIndicator.dart';
 import 'package:deep_manage_app/Component/GlobalScaffold/GlobalScaffold.dart';
 import 'package:deep_manage_app/Component/SnackBar/WarningSnackBar.dart';
+import 'package:deep_manage_app/Model/Subscription/SubscriptionStatusModel.dart';
 import 'package:deep_manage_app/Model/User/UserModel.dart';
 import 'package:deep_manage_app/Styles/AppText.dart';
+import 'package:deep_manage_app/Styles/Color.dart';
 import 'package:deep_manage_app/View/Profile/ChangePasswordScreen.dart';
 import 'package:deep_manage_app/View/Profile/RolePermissionsScreen.dart';
 import 'package:deep_manage_app/View/Profile/SettingScreen.dart';
 import 'package:deep_manage_app/View/Profile/ConfigurationScreen.dart';
+import 'package:deep_manage_app/View/Subscription/SubscriptionScreen.dart';
 import 'package:deep_manage_app/View/User/UpdateUserScreen.dart';
 import 'package:deep_manage_app/View/AuditLog/AuditLogScreen.dart';
 import 'package:flutter/material.dart';
@@ -194,6 +198,13 @@ Widget _buildProfileScreen(BuildContext context, UserModel user){
                   AppPageRoute(builder: (context) => RolePermissionsScreen())
               );
             },),
+            BlocBuilder<LanguageCubit, Locale>(
+              builder: (context, locale) => ProfileScreenCard(
+                icon: Icons.language,
+                header: locale.languageCode == 'en' ? "ভাষা: বাংলা" : "Language: English",
+                onTap: () => context.read<LanguageCubit>().toggle(),
+              ),
+            ),
             ProfileScreenCard(icon: Icons.password, header: AppLocalizations.of(context).changePassword, onTap: (){
               Navigator.push(
                   context,
@@ -212,6 +223,19 @@ Widget _buildProfileScreen(BuildContext context, UserModel user){
                   AppPageRoute(builder: (context) => const ConfigurationScreen())
               );
             },),
+            // Subscription card
+            BlocBuilder<SubscriptionCubit, SubscriptionStatusModel>(
+              builder: (context, sub) => _SubscriptionCard(
+                sub: sub,
+                onTap: () => Navigator.push(
+                  context,
+                  AppPageRoute(builder: (_) => BlocProvider.value(
+                    value: context.read<SubscriptionCubit>(),
+                    child: const SubscriptionScreen(),
+                  )),
+                ).then((_) => context.read<SubscriptionCubit>().loadStatus()),
+              ),
+            ),
             ProfileScreenCard(icon: Icons.history_rounded, header: AppLocalizations.of(context).activityLog, onTap: (){
               Navigator.push(
                   context,
@@ -225,18 +249,10 @@ Widget _buildProfileScreen(BuildContext context, UserModel user){
             ),
             ProfileScreenCard(
               icon: Icons.delete_forever_outlined, 
-              header: "Delete Account", 
-              iconColor: Colors.orange.shade800, 
+              header: "Delete Account",
               onTap: () => _showDeleteAccountDialog(context),
             ),
-            BlocBuilder<LanguageCubit, Locale>(
-              builder: (context, locale) => ProfileScreenCard(
-                icon: Icons.language,
-                header: locale.languageCode == 'en' ? "ভাষা: বাংলা" : "Language: English",
-                onTap: () => context.read<LanguageCubit>().toggle(),
-              ),
-            ),
-            ProfileScreenCard(icon: Icons.logout, header: AppLocalizations.of(context).logout, iconColor: Colors.red, onTap: (){
+            ProfileScreenCard(icon: Icons.logout, header: AppLocalizations.of(context).logout, iconColor: color.primaryColor, onTap: (){
               _handleLogout(context);
             }),
                         FutureBuilder<PackageInfo>(
@@ -333,4 +349,67 @@ void _handleLogout(BuildContext context) async {
   // work guarded by `context.mounted` would silently never run and would leave
   // the dialog stuck on top of the login screen.
   context.read<AuthBloc>().add(LogoutEvent());
+}
+
+// ── Subscription Card ──────────────────────────────────────────────────────────
+
+class _SubscriptionCard extends StatelessWidget {
+  final SubscriptionStatusModel sub;
+  final VoidCallback onTap;
+
+  const _SubscriptionCard({required this.sub, required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    final String label = sub.isProfessional
+        ? 'সাবস্ক্রিপশন — প্রফেশনাল'
+        : 'সাবস্ক্রিপশন — প্রাথমিক (বিনামূল্যে)';
+
+    return Container(
+      padding: const EdgeInsets.all(16),
+      margin: const EdgeInsets.symmetric(horizontal: 20, vertical: 6),
+      decoration: BoxDecoration(
+        color: color.cardBackgroundColor,
+        borderRadius: BorderRadius.circular(8),
+        border: Border.all(
+          color: color.highlightColor.withOpacity(0.5),
+          width: 1.0,
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.grey.withOpacity(0.1),
+            blurRadius: 5,
+            offset: const Offset(0, 2),
+          ),
+        ],
+      ),
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(8),
+        child: Row(
+          children: [
+            Icon(
+              sub.isProfessional
+                  ? Icons.workspace_premium_rounded
+                  : Icons.lock_open_rounded,
+              color: color.highlightColor,
+              size: 20,
+            ),
+            const SizedBox(width: 16),
+            Expanded(
+              child: Text(
+                label,
+                style: TextStyle(
+                  fontSize: 14,
+                  color: color.highlightColor,
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
+            ),
+            Icon(Icons.arrow_right_outlined, color: color.highlightColor),
+          ],
+        ),
+      ),
+    );
+  }
 }
