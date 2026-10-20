@@ -160,10 +160,10 @@ class _RegisterScreenState extends State<RegisterScreen> {
                               if (value == null || value.trim().isEmpty) {
                                 return l10n.pleaseEnterPhoneNumber;
                               }
-                              // Accept digits, spaces, dashes, parentheses and
-                              // a leading + for international format.
-                              final phoneRegex = RegExp(r'^\+?[\d\s\-().]{6,20}$');
-                              if (!phoneRegex.hasMatch(value.trim())) {
+                              // Bangladeshi mobile phone numbers: 013-019 followed by 8 digits
+                              final phoneClean = value.trim().replaceAll(RegExp(r'[\s\-]'), '');
+                              final phoneRegex = RegExp(r'^(\+?88)?01[3-9]\d{8}$');
+                              if (!phoneRegex.hasMatch(phoneClean)) {
                                 return l10n.invalidPhoneNumber;
                               }
                               return null;

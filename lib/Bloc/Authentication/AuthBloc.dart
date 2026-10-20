@@ -73,21 +73,23 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
       CheckLoginStatusEvent event, Emitter<AuthState> emit) async {
     emit(AuthLoading());
 
-    final token = await authRepository.getToken();
-    final user = await authRepository.getUserData();
+    try {
+      final token = await authRepository.getToken();
+      final user = await authRepository.getUserData();
 
-    if (token == null || token.isEmpty || user == null) {
-      emit(AuthLoggedOut());
-      return;
-    }
+      if (token == null || token.isEmpty || user == null) {
+        emit(AuthLoggedOut());
+        return;
+      }
 
-    final isValid = await authRepository.validateToken();
-    if (isValid) {
-      // Re-read rather than reusing the one above: validating an expired token
-      // now renews it, and the token read a moment ago is the expired one.
-      // Emitting that would hand every screen a token the server refuses.
-      emit(AuthSuccess(token: await authRepository.getToken() ?? token, user: user));
-    } else {
+      final isValid = await authRepository.validateToken();
+      if (isValid) {
+        emit(AuthSuccess(token: await authRepository.getToken() ?? token, user: user));
+      } else {
+        await authRepository.logout();
+        emit(AuthLoggedOut());
+      }
+    } catch (_) {
       await authRepository.logout();
       emit(AuthLoggedOut());
     }

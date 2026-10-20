@@ -16,6 +16,7 @@ import '../../Component/PremiumGate/PremiumGate.dart';
 import '../../Model/Dashboard/DashboardModel.dart';
 import '../../Component/CircularIndicator/CustomCircularIndicator.dart';
 import '../../Component/GlobalScaffold/GlobalScaffold.dart';
+import '../../Service/LocalNotificationService.dart';
 import '../../Styles/AppText.dart';
 import '../../Styles/Color.dart';
 import '../../Utility/NumberFormatter.dart';
@@ -41,6 +42,11 @@ class _HomeScreenState extends State<HomeScreen> {
   void initState() {
     super.initState();
     context.read<HomeScreenBloc>().add(const LoadHomeDashboard());
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      LocalNotificationService.requestPermission().then((_) {
+        LocalNotificationService.scheduleDailySummary();
+      });
+    });
   }
 
   // ===========================================================================

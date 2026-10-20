@@ -43,16 +43,19 @@ class LocalNotificationService {
 
       await _plugin.initialize(initSettings);
 
-      // Request permission on Android 13+
-      await _plugin
-          .resolvePlatformSpecificImplementation<
-              AndroidFlutterLocalNotificationsPlugin>()
-          ?.requestNotificationsPermission();
-
       _initialized = true;
     } catch (e) {
       if (kDebugMode) print('[LocalNotificationService] init error: $e');
     }
+  }
+
+  static Future<void> requestPermission() async {
+    try {
+      await _plugin
+          .resolvePlatformSpecificImplementation<
+              AndroidFlutterLocalNotificationsPlugin>()
+          ?.requestNotificationsPermission();
+    } catch (_) {}
   }
 
   // ─── Low Stock Alert ────────────────────────────────────────────────────────

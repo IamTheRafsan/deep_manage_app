@@ -139,9 +139,7 @@ void main() async {
   // splash screen frozen indefinitely.
   SessionRefresher.resetOnStartup();
 
-  await LocalNotificationService.initialize();
-  // Schedule daily summary at 11pm Bangladesh time if user has it enabled
-  await LocalNotificationService.scheduleDailySummary();
+  LocalNotificationService.initialize();
   ConnectivityService.initialize();
   
   // Setup global error handling for production safety
