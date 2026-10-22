@@ -98,6 +98,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../Bloc/Authentication/AuthBloc.dart';
 import '../View/Authentication/LoginScreen.dart';
+import '../View/Authentication/WelcomeScreen.dart';
 import '../Repository/AuthRepository.dart';
 import 'ApiService/ProductApi/ProductApi.dart';
 import 'ApiService/RoleApi/RoleApi.dart';
@@ -405,8 +406,9 @@ class MyApp extends StatelessWidget {
             home: AuthGate(),
 
             routes: {
+              '/welcome': (context) => const WelcomeScreen(),
+              '/login': (context) => const LoginScreen(),
               '/home': (context) => const CustomBottomNavigationBar(),
-              '/login': (context) => LoginScreen(),
             },
           ),
         ),

@@ -6,6 +6,9 @@ class DashboardModel {
   final double todayExpenses;
   final double todayDeposits;
   final int totalProducts;
+  final int totalCategories;
+  final int totalBrands;
+  final int setup;
   final int lowStockCount;
   final int outOfStockCount;
   final double totalSalesDue;
@@ -27,6 +30,9 @@ class DashboardModel {
     required this.todayExpenses,
     required this.todayDeposits,
     required this.totalProducts,
+    this.totalCategories = 0,
+    this.totalBrands = 0,
+    this.setup = 0,
     required this.lowStockCount,
     required this.outOfStockCount,
     required this.totalSalesDue,
@@ -68,6 +74,9 @@ class DashboardModel {
       todayExpenses: (json['todayExpenses'] ?? 0.0).toDouble(),
       todayDeposits: (json['todayDeposits'] ?? 0.0).toDouble(),
       totalProducts: (json['totalProducts'] ?? 0).toInt(),
+      totalCategories: (json['totalCategories'] ?? 0).toInt(),
+      totalBrands: (json['totalBrands'] ?? 0).toInt(),
+      setup: (json['setup'] ?? 0).toInt(),
       lowStockCount: (json['lowStockCount'] ?? 0).toInt(),
       outOfStockCount: (json['outOfStockCount'] ?? 0).toInt(),
       totalSalesDue: (json['totalSalesDue'] ?? 0.0).toDouble(),

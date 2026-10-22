@@ -2,6 +2,10 @@ class RoleModel {
   final String role_id;
   final String name;
 
+  /// True for roles auto-provisioned during registration (Owner, Customer,
+  /// Supplier). The UI should disable delete and rename for these roles.
+  final bool systemRole;
+
   final String? created_by_id;
   final String? created_by_name;
 
@@ -25,6 +29,7 @@ class RoleModel {
   RoleModel({
     required this.role_id,
     required this.name,
+    this.systemRole = false,
     this.created_by_id,
     this.created_by_name,
     this.updated_by_id,
@@ -45,6 +50,7 @@ class RoleModel {
     return RoleModel(
       role_id: json['role_id'] ?? '',
       name: json['name'] ?? '',
+      systemRole: json['systemRole'] ?? false,
       created_by_id: json['created_by_id'],
       created_by_name: json['created_by_name'],
       updated_by_id: json['updated_by_id'],

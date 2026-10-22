@@ -148,7 +148,10 @@ class _AddPurchaseScreenState extends State<AddPurchaseScreen> {
                         label: AppLocalizations.of(context).supplier,
                         value: supplierId,
                         items: state.users
-                            .where((u) => !u.deleted) // Filter out deleted
+                            .where((u) =>
+                                !u.deleted &&
+                                (u.userType?.toUpperCase() == 'SUPPLIER' ||
+                                    u.roles.any((r) => r.toLowerCase() == 'supplier')))
                             .map((u) => DropdownMenuItem<String>(
                           value: u.userId,
                           child: Text("${u.firstName} ${u.lastName}"),

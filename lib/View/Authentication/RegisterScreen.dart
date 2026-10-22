@@ -10,7 +10,9 @@ import '../../Bloc/Authentication/AuthBloc.dart';
 import '../../Bloc/Authentication/AuthEvent.dart';
 import '../../Bloc/Authentication/AuthState.dart';
 import '../../Bloc/Language/LanguageCubit.dart';
+import '../../Service/ConnectivityService.dart';
 import '../../Styles/AppText.dart';
+import '../NoInternet/NoInternetScreen.dart';
 
 /// Creates a business and its owner in one step.
 ///
@@ -49,21 +51,40 @@ class _RegisterScreenState extends State<RegisterScreen> {
     super.dispose();
   }
 
-  void _handleRegister() {
+  Future<void> _handleRegister() async {
     if (!_formKey.currentState!.validate()) return;
 
-    context.read<AuthBloc>().add(
-          RegisterEvent(
-            email: _emailController.text.trim(),
-            // Not trimmed: a password's leading or trailing space is part of it,
-            // and silently dropping one here would store a different password
-            // than the one the person typed and will type again at sign-in.
-            password: _passwordController.text,
-            displayName: _nameController.text.trim(),
-            businessName: _businessNameController.text.trim(),
-            phoneNumber: _phoneController.text.trim(),
+    if (!ConnectivityService.isCurrentlyOnline) {
+      final reachable = await ConnectivityService.checkInternetReachability();
+      if (!reachable && mounted) {
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (_) => NoInternetScreen(
+              onRetry: () async {
+                _handleRegister();
+              },
+            ),
           ),
         );
+        return;
+      }
+    }
+
+    if (mounted) {
+      context.read<AuthBloc>().add(
+            RegisterEvent(
+              email: _emailController.text.trim(),
+              // Not trimmed: a password's leading or trailing space is part of it,
+              // and silently dropping one here would store a different password
+              // than the one the person typed and will type again at sign-in.
+              password: _passwordController.text,
+              displayName: _nameController.text.trim(),
+              businessName: _businessNameController.text.trim(),
+              phoneNumber: _phoneController.text.trim(),
+            ),
+          );
+    }
   }
 
   @override
@@ -75,7 +96,21 @@ class _RegisterScreenState extends State<RegisterScreen> {
         // AuthSuccess needs nothing here. AuthGate listens for it too and pops
         // back to the root route, which removes this screen and shows the app.
         if (state is AuthRegistrationFailure) {
-          WarningSnackBar.show(context, message: state.error);
+          final cleanError = state.error.replaceFirst(RegExp(r'^Exception:\s*'), '').trim();
+          if (cleanError == 'NO_INTERNET' || ConnectivityService.isConnectionError(cleanError)) {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (_) => NoInternetScreen(
+                  onRetry: () async {
+                    _handleRegister();
+                  },
+                ),
+              ),
+            );
+            return;
+          }
+          WarningSnackBar.show(context, message: cleanError.isNotEmpty ? cleanError : state.error);
         }
       },
       child: Scaffold(

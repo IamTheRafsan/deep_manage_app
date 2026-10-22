@@ -112,8 +112,13 @@ class UserModel {
       companyName: json['companyName'] != null ? _sanitizeStr(json['companyName']) : null,
       taxId: json['taxId'] != null ? _sanitizeStr(json['taxId']) : null,
       creditLimit: double.tryParse((json['creditLimit'] ?? 0).toString()),
-      outstandingBalance: double.tryParse((json['outstandingBalance'] ?? 0).toString()),
-      userType: json['userType']?.toString(),
+      userType: json['userType']?.toString().isNotEmpty == true
+          ? json['userType'].toString()
+          : (roleList.any((r) => r.toLowerCase() == 'customer')
+              ? 'CUSTOMER'
+              : (roleList.any((r) => r.toLowerCase() == 'supplier')
+                  ? 'SUPPLIER'
+                  : 'STAFF')),
       roles: roleList,
       permissions: permissionList,
       warehouses: warehouseList,

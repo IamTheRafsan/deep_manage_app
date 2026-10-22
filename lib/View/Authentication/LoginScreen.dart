@@ -12,7 +12,9 @@ import '../../Bloc/Authentication/AuthBloc.dart';
 import '../../Bloc/Authentication/AuthEvent.dart';
 import '../../Bloc/Authentication/AuthState.dart';
 import '../../Bloc/Language/LanguageCubit.dart';
+import '../../Service/ConnectivityService.dart';
 import '../../Styles/AppText.dart';
+import '../NoInternet/NoInternetScreen.dart';
 import 'RegisterScreen.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -46,8 +48,24 @@ class _LoginScreenState extends State<LoginScreen> {
     super.dispose();
   }
 
-  void _handleLogin() {
+  Future<void> _handleLogin() async {
     if (_formKey.currentState!.validate()) {
+      if (!ConnectivityService.isCurrentlyOnline) {
+        final reachable = await ConnectivityService.checkInternetReachability();
+        if (!reachable && mounted) {
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (_) => NoInternetScreen(
+                onRetry: () async {
+                  _handleLogin();
+                },
+              ),
+            ),
+          );
+          return;
+        }
+      }
       _authBloc.add(
         LoginEvent(
           email: _emailController.text.trim(),
@@ -130,6 +148,19 @@ class _LoginScreenState extends State<LoginScreen> {
         // AuthGate route itself, leaving nothing to react to a later logout.
         if (state is AuthFailure) {
           final cleanError = state.error.replaceFirst(RegExp(r'^Exception:\s*'), '').trim();
+          if (cleanError == 'NO_INTERNET' || ConnectivityService.isConnectionError(cleanError)) {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (_) => NoInternetScreen(
+                  onRetry: () async {
+                    _handleLogin();
+                  },
+                ),
+              ),
+            );
+            return;
+          }
           WarningSnackBar.show(
             context,
             message: cleanError.isNotEmpty

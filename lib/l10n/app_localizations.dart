@@ -6283,6 +6283,294 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Customize tactile vibration and audio beep feedback for POS scanning and cart operations.'**
   String get posFeedbackIntro;
+
+  /// No description provided for @alreadyUsingShopAideQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you already using ShopAide?'**
+  String get alreadyUsingShopAideQuestion;
+
+  /// No description provided for @welcomeLoginButtonTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Log In'**
+  String get welcomeLoginButtonTitle;
+
+  /// No description provided for @welcomeLoginButtonSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'I already have an account'**
+  String get welcomeLoginButtonSubtitle;
+
+  /// No description provided for @welcomeRegisterButtonTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Create New Account'**
+  String get welcomeRegisterButtonTitle;
+
+  /// No description provided for @welcomeRegisterButtonSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'m getting started for the first time'**
+  String get welcomeRegisterButtonSubtitle;
+
+  /// No description provided for @quickActionsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Most important daily actions'**
+  String get quickActionsSubtitle;
+
+  /// No description provided for @actionAddProduct.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Product'**
+  String get actionAddProduct;
+
+  /// No description provided for @actionAddCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Category'**
+  String get actionAddCategory;
+
+  /// No description provided for @actionAddBrand.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Brand'**
+  String get actionAddBrand;
+
+  /// No description provided for @actionAddPurchase.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Purchase'**
+  String get actionAddPurchase;
+
+  /// No description provided for @actionAddSale.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Sale'**
+  String get actionAddSale;
+
+  /// No description provided for @actionViewProduct.
+  ///
+  /// In en, this message translates to:
+  /// **'View Product'**
+  String get actionViewProduct;
+
+  /// No description provided for @actionViewCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'View Category'**
+  String get actionViewCategory;
+
+  /// No description provided for @actionViewBrand.
+  ///
+  /// In en, this message translates to:
+  /// **'View Brand'**
+  String get actionViewBrand;
+
+  /// No description provided for @actionViewPurchase.
+  ///
+  /// In en, this message translates to:
+  /// **'View Purchase'**
+  String get actionViewPurchase;
+
+  /// No description provided for @actionViewSale.
+  ///
+  /// In en, this message translates to:
+  /// **'View Sale'**
+  String get actionViewSale;
+
+  /// No description provided for @showAllActions.
+  ///
+  /// In en, this message translates to:
+  /// **'Show All Actions'**
+  String get showAllActions;
+
+  /// No description provided for @showLess.
+  ///
+  /// In en, this message translates to:
+  /// **'Show Less'**
+  String get showLess;
+
+  /// No description provided for @top5Actions.
+  ///
+  /// In en, this message translates to:
+  /// **'Top 5'**
+  String get top5Actions;
+
+  /// No description provided for @tenActions.
+  ///
+  /// In en, this message translates to:
+  /// **'10 Actions'**
+  String get tenActions;
+
+  /// No description provided for @setupGuideTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'5 Easy Steps to Launch Store'**
+  String get setupGuideTitle;
+
+  /// No description provided for @setupGuideProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{completed} / 5 Steps Completed'**
+  String setupGuideProgress(Object completed);
+
+  /// No description provided for @setupStep1Title.
+  ///
+  /// In en, this message translates to:
+  /// **'1. Create Category'**
+  String get setupStep1Title;
+
+  /// No description provided for @setupStep1Subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Create categories first to organize products'**
+  String get setupStep1Subtitle;
+
+  /// No description provided for @setupStep2Title.
+  ///
+  /// In en, this message translates to:
+  /// **'2. Add Brand'**
+  String get setupStep2Title;
+
+  /// No description provided for @setupStep2Subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add company or brand name for products'**
+  String get setupStep2Subtitle;
+
+  /// No description provided for @setupStep3Title.
+  ///
+  /// In en, this message translates to:
+  /// **'3. Add New Product'**
+  String get setupStep3Title;
+
+  /// No description provided for @setupStep3Subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Set product name, purchase & selling price'**
+  String get setupStep3Subtitle;
+
+  /// No description provided for @setupStep4Title.
+  ///
+  /// In en, this message translates to:
+  /// **'4. Buy Stock (Purchase)'**
+  String get setupStep4Title;
+
+  /// No description provided for @setupStep4Subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Stock in products to sell in your store'**
+  String get setupStep4Subtitle;
+
+  /// No description provided for @setupStep5Title.
+  ///
+  /// In en, this message translates to:
+  /// **'5. Make First Sale in POS'**
+  String get setupStep5Title;
+
+  /// No description provided for @setupStep5Subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Quickly sell & issue receipt at cash counter'**
+  String get setupStep5Subtitle;
+
+  /// No description provided for @stepCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed ✓'**
+  String get stepCompleted;
+
+  /// No description provided for @completePreviousStepFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete previous step first'**
+  String get completePreviousStepFirst;
+
+  /// No description provided for @startAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get startAction;
+
+  /// No description provided for @dismiss.
+  ///
+  /// In en, this message translates to:
+  /// **'Dismiss'**
+  String get dismiss;
+
+  /// No description provided for @dismissSetupGuideTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Dismiss Setup Guide?'**
+  String get dismissSetupGuideTitle;
+
+  /// No description provided for @dismissSetupGuideMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to dismiss the setup guide for this session?'**
+  String get dismissSetupGuideMessage;
+
+  /// No description provided for @yesDismiss.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, Dismiss'**
+  String get yesDismiss;
+
+  /// No description provided for @noKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'No'**
+  String get noKeep;
+
+  /// No description provided for @subscriptionProfessional.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscription — Professional'**
+  String get subscriptionProfessional;
+
+  /// No description provided for @subscriptionFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscription — Starter (Free)'**
+  String get subscriptionFree;
+
+  /// No description provided for @poweredBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Powered by '**
+  String get poweredBy;
+
+  /// No description provided for @allRightsReserved.
+  ///
+  /// In en, this message translates to:
+  /// **'© 2026 All Rights Reserved'**
+  String get allRightsReserved;
+
+  /// No description provided for @noInternetConnection.
+  ///
+  /// In en, this message translates to:
+  /// **'No Internet Connection'**
+  String get noInternetConnection;
+
+  /// No description provided for @noInternetHelpTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Please check your Wi-Fi or mobile data connection and try again.'**
+  String get noInternetHelpTip;
+
+  /// No description provided for @checkingConnection.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking connection...'**
+  String get checkingConnection;
+
+  /// No description provided for @connectionRestored.
+  ///
+  /// In en, this message translates to:
+  /// **'Internet connection restored!'**
+  String get connectionRestored;
 }
 
 class _AppLocalizationsDelegate

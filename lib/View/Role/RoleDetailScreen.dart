@@ -114,6 +114,32 @@ class _RoleDetailScreenState extends State<RoleDetailScreen> {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(role.name, style: AppText.HeadingText()),
+                                    if (role.systemRole) ...[
+                                      const SizedBox(height: 6),
+                                      Container(
+                                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+                                        decoration: BoxDecoration(
+                                          color: Colors.amber.shade100,
+                                          borderRadius: BorderRadius.circular(12),
+                                          border: Border.all(color: Colors.amber.shade300),
+                                        ),
+                                        child: Row(
+                                          mainAxisSize: MainAxisSize.min,
+                                          children: [
+                                            Icon(Icons.lock_outline_rounded, size: 13, color: Colors.amber.shade700),
+                                            const SizedBox(width: 4),
+                                            Text(
+                                              'System Role',
+                                              style: TextStyle(
+                                                fontSize: 11,
+                                                fontWeight: FontWeight.bold,
+                                                color: Colors.amber.shade800,
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    ],
                                   ],
                                 ),
                               ),
@@ -155,31 +181,57 @@ class _RoleDetailScreenState extends State<RoleDetailScreen> {
 
                 //Bottom Buttons
                 CustomSafeArea(
-                    child: Row(
-                      children: [
-                        Expanded(
-                          child: RedButton(
-                            text: AppLocalizations.of(context)?.deleteRole ?? 'Delete Role',
-                            onPressed: () => _confirmDeleteRole(context, role.role_id, role.name),
-                          ),
-                        ),
-                        const SizedBox(width: 12),
-                        Expanded(
-                          child: PrimaryButton(
-                            text: AppLocalizations.of(context)?.updateRole ?? 'Update Role',
-                            onPressed: () {
-                              Navigator.push(
-                                context,
-                                AppPageRoute(
-                                  builder: (context) =>
-                                      UpdateRoleScreen(roleId: role.role_id),
+                    child: role.systemRole
+                        ? Container(
+                            width: double.infinity,
+                            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                            margin: const EdgeInsets.symmetric(horizontal: 0),
+                            decoration: BoxDecoration(
+                              color: Colors.amber.shade50,
+                              borderRadius: BorderRadius.circular(10),
+                              border: Border.all(color: Colors.amber.shade300),
+                            ),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Icon(Icons.lock_outline_rounded, size: 18, color: Colors.amber.shade700),
+                                const SizedBox(width: 8),
+                                Text(
+                                  'System role — cannot be modified or deleted',
+                                  style: TextStyle(
+                                    color: Colors.amber.shade800,
+                                    fontWeight: FontWeight.w600,
+                                    fontSize: 13,
+                                  ),
                                 ),
-                              );
-                            },
+                              ],
+                            ),
+                          )
+                        : Row(
+                            children: [
+                              Expanded(
+                                child: RedButton(
+                                  text: AppLocalizations.of(context)?.deleteRole ?? 'Delete Role',
+                                  onPressed: () => _confirmDeleteRole(context, role.role_id, role.name),
+                                ),
+                              ),
+                              const SizedBox(width: 12),
+                              Expanded(
+                                child: PrimaryButton(
+                                  text: AppLocalizations.of(context)?.updateRole ?? 'Update Role',
+                                  onPressed: () {
+                                    Navigator.push(
+                                      context,
+                                      AppPageRoute(
+                                        builder: (context) =>
+                                            UpdateRoleScreen(roleId: role.role_id),
+                                      ),
+                                    );
+                                  },
+                                ),
+                              ),
+                            ],
                           ),
-                        ),
-                      ],
-                    ),
                 )
               ],
             );

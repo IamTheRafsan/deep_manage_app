@@ -9,7 +9,9 @@ import '../Bloc/Navigation/NavigationEvent.dart';
 import '../Bloc/Subscription/SubscriptionCubit.dart';
 import '../Component/NavigationBar/CustomBottomNavigationBar.dart';
 import '../Component/SnackBar/WarningSnackBar.dart';
+import '../Service/ConnectivityService.dart';
 import '../View/Authentication/LoginScreen.dart';
+import '../View/Authentication/WelcomeScreen.dart';
 
 class AuthGate extends StatefulWidget {
   const AuthGate({super.key});
@@ -23,15 +25,29 @@ class _AuthGateState extends State<AuthGate> {
   /// the previous session cached.
   Key _contentKey = UniqueKey();
 
+  /// Whether the initial startup login check has completed.
+  bool _isInitialized = false;
+
+  /// Tracks whether the user has logged out during this app session.
+  /// When true, [LoginScreen] is shown instead of [WelcomeScreen].
+  bool _hasLoggedOut = false;
+
   @override
   Widget build(BuildContext context) {
     return BlocListener<AuthBloc, AuthState>(
       listener: (context, state) {
+        if (state is! AuthInitial && state is! AuthLoading) {
+          _isInitialized = true;
+        }
+
         if (state is AuthFailure) {
-          WarningSnackBar.show(
-            context,
-            message: AppLocalizations.of(context).loginFailedPleaseEnterCorrectEmailAndPassword,
-          );
+          if (!state.error.contains('NO_INTERNET') &&
+              !ConnectivityService.isConnectionError(state.error)) {
+            WarningSnackBar.show(
+              context,
+              message: AppLocalizations.of(context).loginFailedPleaseEnterCorrectEmailAndPassword,
+            );
+          }
         }
 
         if (state is AuthLoggedOut) {
@@ -41,6 +57,9 @@ class _AuthGateState extends State<AuthGate> {
           // Also covers logouts triggered by the 401 interceptor from any screen.
           Navigator.of(context).popUntil((route) => route.isFirst);
           context.read<SubscriptionCubit>().reset();
+          setState(() {
+            _hasLoggedOut = true;
+          });
         }
 
         if (state is AuthSuccess) {
@@ -49,14 +68,17 @@ class _AuthGateState extends State<AuthGate> {
           // previous session's screens and cached lists show through.
           Navigator.of(context).popUntil((route) => route.isFirst);
           context.read<NavigationBloc>().add(NavigationTabChanged(0));
-          setState(() => _contentKey = UniqueKey());
+          setState(() {
+            _contentKey = UniqueKey();
+            _hasLoggedOut = false;
+          });
           // Load subscription status so feature gates are correct immediately.
           context.read<SubscriptionCubit>().loadStatus();
         }
       },
       child: BlocBuilder<AuthBloc, AuthState>(
         builder: (context, state) {
-          if (state is AuthLoading || state is AuthInitial) {
+          if (!_isInitialized && (state is AuthLoading || state is AuthInitial)) {
             return const SplashScreen();
           }
 
@@ -64,7 +86,11 @@ class _AuthGateState extends State<AuthGate> {
             return CustomBottomNavigationBar(key: _contentKey);
           }
 
-          return const LoginScreen(); // AuthLoggedOut or AuthFailure
+          if (_hasLoggedOut || state is AuthLoggedOut) {
+            return const LoginScreen();
+          }
+
+          return const WelcomeScreen(); // AuthUnauthenticated or fresh cold start
         },
       ),
     );

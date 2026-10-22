@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter/foundation.dart' show kDebugMode;
 import '../Bloc/Authentication/AuthEvent.dart';
+import 'ConnectivityService.dart';
 import 'GlobalBloc.dart';
 import 'SessionRefresher.dart';
 
@@ -9,8 +10,8 @@ class AppSetup{
 
   static const String baseUrl = String.fromEnvironment(
     'BASE_URL',
-    defaultValue: 'https://shopaide.aloqbd.com', // VPS Server
-    //defaultValue: 'http://10.0.2.2:8083',    // Android Emulator
+    //defaultValue: 'https://shopaide.aloqbd.com', // VPS Server
+    defaultValue: 'http://10.0.2.2:8083',    // Android Emulator
     // defaultValue: 'http://127.0.0.1:8083',   // Chrome
   );
 
@@ -58,6 +59,9 @@ class AppSetup{
           return handler.next(response);
         },
         onError: (DioException error, handler) async {
+          if (ConnectivityService.isConnectionError(error)) {
+            ConnectivityService.setOnline(false);
+          }
 
           if (kDebugMode) {
             print('❌ Error: ${error.response?.statusCode} ${error.requestOptions.path}');

@@ -78,7 +78,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
       final user = await authRepository.getUserData();
 
       if (token == null || token.isEmpty || user == null) {
-        emit(AuthLoggedOut());
+        emit(AuthUnauthenticated());
         return;
       }
 
@@ -87,11 +87,11 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
         emit(AuthSuccess(token: await authRepository.getToken() ?? token, user: user));
       } else {
         await authRepository.logout();
-        emit(AuthLoggedOut());
+        emit(AuthUnauthenticated());
       }
     } catch (_) {
       await authRepository.logout();
-      emit(AuthLoggedOut());
+      emit(AuthUnauthenticated());
     }
   }
 }

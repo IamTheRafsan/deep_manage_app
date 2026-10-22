@@ -60,12 +60,14 @@ class RoleCard extends StatelessWidget {
         Container(
           padding: const EdgeInsets.all(12),
           decoration: BoxDecoration(
-            color: Theme.of(context).primaryColor.withOpacity(0.1),
+            color: role.systemRole
+                ? Colors.amber.shade100
+                : Theme.of(context).primaryColor.withOpacity(0.1),
             shape: BoxShape.circle,
           ),
           child: Icon(
-            Icons.badge_outlined,
-            color: color.primaryColor,
+            role.systemRole ? Icons.lock_outline_rounded : Icons.badge_outlined,
+            color: role.systemRole ? Colors.amber.shade700 : color.primaryColor,
             size: 20,
           ),
         ),
@@ -75,9 +77,30 @@ class RoleCard extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Text(role.name, style: AppText.SubHeadingText()),
-              //const SizedBox(height: 4),
-              //Text("ID: ${role.role_id}", style: AppText.BodyText()),
+              Row(
+                children: [
+                  Text(role.name, style: AppText.SubHeadingText()),
+                  if (role.systemRole) ...[
+                    const SizedBox(width: 8),
+                    Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+                      decoration: BoxDecoration(
+                        color: Colors.amber.shade100,
+                        borderRadius: BorderRadius.circular(12),
+                        border: Border.all(color: Colors.amber.shade300),
+                      ),
+                      child: Text(
+                        'System',
+                        style: TextStyle(
+                          fontSize: 10,
+                          fontWeight: FontWeight.bold,
+                          color: Colors.amber.shade800,
+                        ),
+                      ),
+                    ),
+                  ],
+                ],
+              ),
             ],
           ),
         ),

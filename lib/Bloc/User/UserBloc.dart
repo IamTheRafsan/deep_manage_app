@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:deep_manage_app/Bloc/User/UserEvent.dart';
 import 'package:deep_manage_app/Bloc/User/UserState.dart';
 import 'package:deep_manage_app/Repository/UserRepository.dart';
+import 'package:deep_manage_app/Service/ConnectivityService.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class UserBloc extends Bloc<UserEvent, UserState> {
@@ -97,6 +98,9 @@ class UserBloc extends Bloc<UserEvent, UserState> {
   }
 
   String _cleanError(dynamic e) {
+    if (ConnectivityService.isConnectionError(e)) {
+      ConnectivityService.setOnline(false);
+    }
     if (e is DioException) {
       if (e.response?.statusCode == 403) {
         return 'You do not have permission to view or manage user details.';

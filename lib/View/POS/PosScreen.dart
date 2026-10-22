@@ -271,16 +271,45 @@ class _PosScreenState extends State<PosScreen> {
   Future<void> _createCustomer() async {
     final l = AppLocalizations.of(context);
     try {
+      // Find customer role id by fetching /role/view
+      String? customerRoleId;
+      try {
+        final roleRes = await _dio.get('/role/view');
+        final data = roleRes.data;
+        List content = [];
+        if (data is Map && data['content'] is List) {
+          content = data['content'];
+        } else if (data is List) {
+          content = data;
+        }
+        for (var r in content) {
+          if ((r['name']?.toString() ?? '').toLowerCase() == 'customer') {
+            customerRoleId = r['role_id']?.toString();
+            break;
+          }
+        }
+      } catch (_) {}
+
+      final firstName = _custFirstNameController.text.trim();
+      final phone = _custPhoneController.text.trim();
+      final emailInput = _custEmailController.text.trim();
+      final email = emailInput.isNotEmpty
+          ? emailInput
+          : 'cust_${DateTime.now().millisecondsSinceEpoch}@customer.local';
+
       final payload = {
-        'firstName': _custFirstNameController.text.trim(),
-        'mobileNumber': _custPhoneController.text.trim(),
-        'email': _custEmailController.text.trim(),
-        'role': {'role_name': 'Customer'},
+        'firstName': firstName,
+        'lastName': 'Customer',
+        'email': email,
+        'mobile': phone,
+        'gender': 'OTHER',
+        'password': 'Customer@123',
+        'role_id': customerRoleId != null ? [customerRoleId] : [],
       };
 
-      final response = await _dio.post('/users', data: payload);
+      final response = await _dio.post('/user/add', data: payload);
       final newCustId = response.data['user_id']?.toString() ?? response.data['id']?.toString();
-      final newCustName = _custFirstNameController.text.trim();
+      final newCustName = firstName;
 
       if (mounted) {
         context.read<UserBloc>().add(LoadUser());
@@ -1181,7 +1210,12 @@ class _PosScreenState extends State<PosScreen> {
                         builder: (ctx, state) {
                           List<UserModel> customers = [];
                           if (state is UserLoaded) {
-                            customers = state.users;
+                            customers = state.users
+                                .where((u) =>
+                                    !u.deleted &&
+                                    (u.userType?.toUpperCase() == 'CUSTOMER' ||
+                                        u.roles.any((r) => r.toLowerCase() == 'customer')))
+                                .toList();
                           }
                           return DropdownButtonFormField<String>(
                             isExpanded: true,

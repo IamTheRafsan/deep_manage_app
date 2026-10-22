@@ -5,7 +5,6 @@ import 'package:deep_manage_app/Bloc/User/UserState.dart';
 import 'package:deep_manage_app/Component/Cards/ProfileScreenCard.dart';
 import 'package:deep_manage_app/Component/CircularIndicator/CustomCircularIndicator.dart';
 import 'package:deep_manage_app/Component/GlobalScaffold/GlobalScaffold.dart';
-import 'package:deep_manage_app/Component/SnackBar/WarningSnackBar.dart';
 import 'package:deep_manage_app/Model/Subscription/SubscriptionStatusModel.dart';
 import 'package:deep_manage_app/Model/User/UserModel.dart';
 import 'package:deep_manage_app/Styles/AppText.dart';
@@ -28,6 +27,8 @@ import 'package:package_info_plus/package_info_plus.dart';
 
 import '../../Bloc/Authentication/AuthBloc.dart';
 import '../../Bloc/Authentication/AuthEvent.dart';
+import '../../Service/ConnectivityService.dart';
+import '../NoInternet/NoInternetScreen.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class ProfileScreen extends StatefulWidget {
@@ -114,30 +115,54 @@ class _ProfileScreenState extends State<ProfileScreen> {
         }
 
         if (state is UserLoading || _isLoadingUserId) {
-          return const Scaffold(
-            body: Center(
+          return GlobalScaffold(
+            title: AppLocalizations.of(context).userProfile,
+            showBackButton: false,
+            body: const Center(
               child: CustomCircularIndicator(),
             ),
           );
         }
 
         if (state is UserError) {
-          return Scaffold(
+          final bool isConnectionErr = !ConnectivityService.isCurrentlyOnline ||
+              ConnectivityService.isConnectionError(state.message);
+          if (isConnectionErr) {
+            ConnectivityService.setOnline(false);
+          }
+
+          return GlobalScaffold(
+            title: AppLocalizations.of(context).userProfile,
+            showBackButton: false,
+            onRetry: () {
+              if (_userId != null) {
+                context.read<UserBloc>().add(LoadUserById(_userId!));
+              }
+            },
             body: Center(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text(state.message, style: const TextStyle(color: Colors.red)),
-                  const SizedBox(height: 16),
-                  if (_userId != null)
-                    ElevatedButton(
-                      onPressed: () {
-                        context.read<UserBloc>().add(LoadUserById(_userId!));
+              child: isConnectionErr
+                  ? NoInternetWidget(
+                      showLanguageToggle: true,
+                      onRetry: () async {
+                        if (_userId != null) {
+                          context.read<UserBloc>().add(LoadUserById(_userId!));
+                        }
                       },
-                      child: Text(AppLocalizations.of(context).retry),
+                    )
+                  : Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(state.message, style: const TextStyle(color: Colors.red)),
+                        const SizedBox(height: 16),
+                        if (_userId != null)
+                          ElevatedButton(
+                            onPressed: () {
+                              context.read<UserBloc>().add(LoadUserById(_userId!));
+                            },
+                            child: Text(AppLocalizations.of(context).retry),
+                          ),
+                      ],
                     ),
-                ],
-              ),
             ),
           );
         }
@@ -150,8 +175,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
           });
         }
 
-        return const Scaffold(
-          body: Center(
+        return GlobalScaffold(
+          title: AppLocalizations.of(context).userProfile,
+          showBackButton: false,
+          body: const Center(
             child: CustomCircularIndicator(),
           ),
         );
@@ -164,6 +191,9 @@ Widget _buildProfileScreen(BuildContext context, UserModel user){
   return GlobalScaffold(
       title: AppLocalizations.of(context).userProfile,
       showBackButton: false,
+      onRetry: () {
+        context.read<UserBloc>().add(LoadUserById(user.userId));
+      },
       body: SingleChildScrollView(
         child: Column(
           children: [
@@ -361,9 +391,10 @@ class _SubscriptionCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final String label = sub.isProfessional
-        ? 'সাবস্ক্রিপশন — প্রফেশনাল'
-        : 'সাবস্ক্রিপশন — প্রাথমিক (বিনামূল্যে)';
+        ? l10n.subscriptionProfessional
+        : l10n.subscriptionFree;
 
     return Container(
       padding: const EdgeInsets.all(16),

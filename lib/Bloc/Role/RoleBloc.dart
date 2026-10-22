@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../Repository/RoleRepository.dart';
+import '../../Service/ConnectivityService.dart';
 import 'RoleEvent.dart';
 import 'RoleState.dart';
 
@@ -50,6 +51,9 @@ class RoleBloc extends Bloc<RoleEvent, RoleState> {
   }
 
   String _cleanError(dynamic e) {
+    if (ConnectivityService.isConnectionError(e)) {
+      ConnectivityService.setOnline(false);
+    }
     if (e is DioException) {
       if (e.response?.data is Map && e.response?.data['message'] != null) {
         return e.response?.data['message'].toString() ?? 'An error occurred';

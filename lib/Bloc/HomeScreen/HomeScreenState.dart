@@ -50,6 +50,9 @@ class HomeDashboardData {
   final int lowStockCount;
   final int outOfStockCount;
   final int totalProducts;
+  final int totalCategories;
+  final int totalBrands;
+  final int setup;
   final List<double> revenueTrend;
   final List<RecentTransaction> recentSales;
   final List<RecentTransaction> recentPurchases;
@@ -70,6 +73,9 @@ class HomeDashboardData {
     required this.lowStockCount,
     required this.outOfStockCount,
     required this.totalProducts,
+    this.totalCategories = 0,
+    this.totalBrands = 0,
+    this.setup = 0,
     required this.revenueTrend,
     required this.recentSales,
     required this.recentPurchases,

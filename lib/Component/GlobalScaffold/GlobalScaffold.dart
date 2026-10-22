@@ -1,6 +1,5 @@
 import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:deep_manage_app/Bloc/Authentication/AuthBloc.dart';
-import 'package:deep_manage_app/Bloc/Authentication/AuthEvent.dart';
 import 'package:deep_manage_app/Bloc/Authentication/AuthState.dart';
 import 'package:deep_manage_app/Bloc/Subscription/SubscriptionCubit.dart';
 import 'package:deep_manage_app/Component/DrawerTiles/CustomExpensionTile.dart';
@@ -52,12 +51,12 @@ import 'package:deep_manage_app/View/StockTransfer/AddStockTransferScreen.dart';
 import 'package:deep_manage_app/View/StockLedger/StockLedgerScreen.dart';
 import 'package:deep_manage_app/View/PurchaseReturn/ViewPurchaseReturnScreen.dart';
 import 'package:deep_manage_app/View/PurchaseReturn/AddPurchaseReturnScreen.dart';
-import 'package:deep_manage_app/Component/Offline/OfflineBannerWidget.dart';
+import 'package:deep_manage_app/Service/ConnectivityService.dart';
+import 'package:deep_manage_app/View/NoInternet/NoInternetScreen.dart';
 import 'package:flutter/material.dart';
 import 'package:deep_manage_app/Utility/AppPageRoute.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../Styles/AppText.dart';
-import '../../View/Authentication/LoginScreen.dart';
 import '../../View/Deposit/AddDepositScreen.dart';
 import '../../View/Deposit/ViewDepositScreen.dart';
 import '../../View/Expense/AddExpenseScreen.dart';
@@ -72,21 +71,25 @@ import '../AppBar/CustomAppBar.dart';
 import '../NavigationBar/AppBottomBar.dart';
 
 class GlobalScaffold extends StatelessWidget{
-  final String title;
+  final String? title;
+  final Widget? titleWidget;
   final Widget body;
   final List<Widget>? actions;
   final bool showBackButton;
   final VoidCallback? onBackPressed;
   final bool showNavBar;
+  final VoidCallback? onRetry;
 
   GlobalScaffold({
     super.key,
-    required this.title,
+    this.title,
+    this.titleWidget,
     required this.body,
     this.actions,
     this.showBackButton = true,
     this.onBackPressed,
-    this.showNavBar = true
+    this.showNavBar = true,
+    this.onRetry,
   });
 
   @override
@@ -395,6 +398,7 @@ class GlobalScaffold extends StatelessWidget{
       backgroundColor: color.backgroundColor,
       appBar: CustomAppBar(
         title: title,
+        titleWidget: titleWidget,
         actions: actions,
         showBackButton: showBackButton,
         onBackPressed: onBackPressed,
@@ -427,11 +431,30 @@ class GlobalScaffold extends StatelessWidget{
             ),
           );
 
-    return Column(
-      children: [
-        const OfflineBannerWidget(),
-        Expanded(child: mainContent),
-      ],
+    return StreamBuilder<bool>(
+      stream: ConnectivityService.onConnectivityChanged,
+      initialData: ConnectivityService.isCurrentlyOnline,
+      builder: (context, snapshot) {
+        final isOnline = snapshot.data ?? true;
+        if (!isOnline) {
+          return Center(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
+              child: NoInternetWidget(
+                showLanguageToggle: true,
+                onRetry: () async {
+                  final reachable = await ConnectivityService.checkConnectivity();
+                  if (reachable) {
+                    onRetry?.call();
+                  }
+                },
+              ),
+            ),
+          );
+        }
+
+        return mainContent;
+      },
     );
   }
 

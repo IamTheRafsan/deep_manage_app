@@ -3241,4 +3241,155 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get posFeedbackIntro =>
       'Customize tactile vibration and audio beep feedback for POS scanning and cart operations.';
+
+  @override
+  String get alreadyUsingShopAideQuestion => 'Are you already using ShopAide?';
+
+  @override
+  String get welcomeLoginButtonTitle => 'Log In';
+
+  @override
+  String get welcomeLoginButtonSubtitle => 'I already have an account';
+
+  @override
+  String get welcomeRegisterButtonTitle => 'Create New Account';
+
+  @override
+  String get welcomeRegisterButtonSubtitle =>
+      'I\'m getting started for the first time';
+
+  @override
+  String get quickActionsSubtitle => 'Most important daily actions';
+
+  @override
+  String get actionAddProduct => 'Add Product';
+
+  @override
+  String get actionAddCategory => 'Add Category';
+
+  @override
+  String get actionAddBrand => 'Add Brand';
+
+  @override
+  String get actionAddPurchase => 'Add Purchase';
+
+  @override
+  String get actionAddSale => 'Add Sale';
+
+  @override
+  String get actionViewProduct => 'View Product';
+
+  @override
+  String get actionViewCategory => 'View Category';
+
+  @override
+  String get actionViewBrand => 'View Brand';
+
+  @override
+  String get actionViewPurchase => 'View Purchase';
+
+  @override
+  String get actionViewSale => 'View Sale';
+
+  @override
+  String get showAllActions => 'Show All Actions';
+
+  @override
+  String get showLess => 'Show Less';
+
+  @override
+  String get top5Actions => 'Top 5';
+
+  @override
+  String get tenActions => '10 Actions';
+
+  @override
+  String get setupGuideTitle => '5 Easy Steps to Launch Store';
+
+  @override
+  String setupGuideProgress(Object completed) {
+    return '$completed / 5 Steps Completed';
+  }
+
+  @override
+  String get setupStep1Title => '1. Create Category';
+
+  @override
+  String get setupStep1Subtitle =>
+      'Create categories first to organize products';
+
+  @override
+  String get setupStep2Title => '2. Add Brand';
+
+  @override
+  String get setupStep2Subtitle => 'Add company or brand name for products';
+
+  @override
+  String get setupStep3Title => '3. Add New Product';
+
+  @override
+  String get setupStep3Subtitle => 'Set product name, purchase & selling price';
+
+  @override
+  String get setupStep4Title => '4. Buy Stock (Purchase)';
+
+  @override
+  String get setupStep4Subtitle => 'Stock in products to sell in your store';
+
+  @override
+  String get setupStep5Title => '5. Make First Sale in POS';
+
+  @override
+  String get setupStep5Subtitle =>
+      'Quickly sell & issue receipt at cash counter';
+
+  @override
+  String get stepCompleted => 'Completed ✓';
+
+  @override
+  String get completePreviousStepFirst => 'Complete previous step first';
+
+  @override
+  String get startAction => 'Start';
+
+  @override
+  String get dismiss => 'Dismiss';
+
+  @override
+  String get dismissSetupGuideTitle => 'Dismiss Setup Guide?';
+
+  @override
+  String get dismissSetupGuideMessage =>
+      'Are you sure you want to dismiss the setup guide for this session?';
+
+  @override
+  String get yesDismiss => 'Yes, Dismiss';
+
+  @override
+  String get noKeep => 'No';
+
+  @override
+  String get subscriptionProfessional => 'Subscription — Professional';
+
+  @override
+  String get subscriptionFree => 'Subscription — Starter (Free)';
+
+  @override
+  String get poweredBy => 'Powered by ';
+
+  @override
+  String get allRightsReserved => '© 2026 All Rights Reserved';
+
+  @override
+  String get noInternetConnection => 'No Internet Connection';
+
+  @override
+  String get noInternetHelpTip =>
+      'Please check your Wi-Fi or mobile data connection and try again.';
+
+  @override
+  String get checkingConnection => 'Checking connection...';
+
+  @override
+  String get connectionRestored => 'Internet connection restored!';
 }

@@ -5,7 +5,8 @@ import 'package:flutter/material.dart';
 import 'package:deep_manage_app/Styles/Color.dart';
 
 class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
-  final String title;
+  final String? title;
+  final Widget? titleWidget;
   final Widget? leading;
   final List<Widget>? actions;
   final VoidCallback? onBackPressed;
@@ -13,7 +14,8 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
 
   const CustomAppBar({
     super.key,
-    required this.title,
+    this.title,
+    this.titleWidget,
     this.leading,
     this.actions,
     this.onBackPressed,
@@ -27,10 +29,16 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   @override
   Widget build(BuildContext context) {
     return AppBar(
-      title: Padding(
-        padding: const EdgeInsets.all(0.0),
-        child: Text(title, style: AppText.AppBarHeading(),),
-      ),
+      title: titleWidget != null
+          ? FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: Alignment.centerLeft,
+              child: titleWidget!,
+            )
+          : Padding(
+              padding: const EdgeInsets.all(0.0),
+              child: Text(title ?? '', style: AppText.AppBarHeading()),
+            ),
       backgroundColor: color.primaryColor,
       elevation: 2,
       shadowColor: Colors.black.withOpacity(0.1),

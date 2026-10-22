@@ -53,3 +53,6 @@ class AuthRegistrationFailure extends AuthState {
 }
 
 class AuthLoggedOut extends AuthState {}
+
+/// Emitted on startup when no valid saved session is found.
+class AuthUnauthenticated extends AuthState {}

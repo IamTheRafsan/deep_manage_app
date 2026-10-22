@@ -5,6 +5,7 @@ import '../Model/LoginModel/AuthResponse.dart';
 import '../Model/LoginModel/LoginRequest.dart';
 import '../Model/LoginModel/RegisterRequest.dart';
 import '../Model/User/UserModel.dart';
+import '../Service/ConnectivityService.dart';
 import '../Service/SessionRefresher.dart';
 
 class AuthRepository {
@@ -22,6 +23,14 @@ class AuthRepository {
     // and cached profile in prefs, and a failed login would leave the device
     // looking like the old session was still valid.
     await logout();
+
+    if (!ConnectivityService.isCurrentlyOnline) {
+      final reachable = await ConnectivityService.checkInternetReachability();
+      if (!reachable) {
+        throw Exception('NO_INTERNET');
+      }
+    }
+
     try {
       final response = await _dio.post(
         '/auth/login',
@@ -56,6 +65,13 @@ class AuthRepository {
   /// everyone else. One extra round trip, once, in exchange for a signed-up
   /// owner landing in exactly the state a returning owner does.
   Future<AuthResponse> register(RegisterRequest request) async {
+    if (!ConnectivityService.isCurrentlyOnline) {
+      final reachable = await ConnectivityService.checkInternetReachability();
+      if (!reachable) {
+        throw Exception('NO_INTERNET');
+      }
+    }
+
     try {
       await _dio.post('/auth/register', data: request.toJson());
     } on DioException catch (e) {
@@ -76,6 +92,10 @@ class AuthRepository {
   /// holds the HTTP reason phrase, so reading it first would show the user
   /// "Bad Request" and throw away the sentence that says what to change.
   String _messageFrom(DioException e, String fallback) {
+    if (ConnectivityService.isConnectionError(e)) {
+      ConnectivityService.setOnline(false);
+      return 'NO_INTERNET';
+    }
     final data = e.response?.data;
     if (data is Map) {
       for (final reason in [data['message'], data['error']]) {
@@ -183,6 +203,7 @@ class AuthRepository {
     await prefs.remove('address');
     await prefs.remove('roles');
     await prefs.remove('permissions');
+    await prefs.remove('setup_completed');
   }
 
   /// Whether this device still has a usable session, renewing it if it can.

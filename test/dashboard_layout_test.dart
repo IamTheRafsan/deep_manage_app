@@ -19,6 +19,8 @@ import 'package:deep_manage_app/Model/StockReport/ProductStockModel.dart';
 import 'package:deep_manage_app/Model/User/UserModel.dart';
 import 'package:deep_manage_app/View/HomeScreen/HomeScreen.dart';
 import 'package:deep_manage_app/View/ProductOverview/ProductOverviewScreen.dart';
+import 'package:deep_manage_app/Bloc/Subscription/SubscriptionCubit.dart';
+import 'package:deep_manage_app/Model/Subscription/SubscriptionStatusModel.dart';
 import 'package:deep_manage_app/l10n/app_localizations.dart';
 
 class _FakeHomeBloc extends Bloc<HomeScreenEvent, HomeScreenState>
@@ -44,6 +46,14 @@ class _FakeOverviewBloc
 
 class _FakeAuthBloc extends Bloc<AuthEvent, AuthState> implements AuthBloc {
   _FakeAuthBloc(super.initial);
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
+class _FakeSubscriptionCubit extends Cubit<SubscriptionStatusModel>
+    implements SubscriptionCubit {
+  _FakeSubscriptionCubit() : super(SubscriptionStatusModel.free());
 
   @override
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
@@ -175,6 +185,9 @@ Widget _wrap(Widget child, {required List<BlocProvider> providers}) {
       ...providers,
       BlocProvider<NavigationBloc>(create: (_) => NavigationBloc()),
       BlocProvider<LanguageCubit>(create: (_) => LanguageCubit()),
+      BlocProvider<SubscriptionCubit>(
+        create: (_) => _FakeSubscriptionCubit(),
+      ),
       BlocProvider<AuthBloc>(
         create: (_) => _FakeAuthBloc(
           AuthSuccess(token: 'dummy', user: _dummyUser()),

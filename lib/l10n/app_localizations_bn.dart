@@ -3221,4 +3221,154 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get posFeedbackIntro =>
       'পিওএস স্ক্যানিং এবং কার্ট অপারেশনের জন্য ভাইব্রেশন ও সাউন্ড সেটিংস পরিবর্তন করুন।';
+
+  @override
+  String get alreadyUsingShopAideQuestion =>
+      'আপনি কি আগে থেকেই ShopAide ব্যবহার করেন?';
+
+  @override
+  String get welcomeLoginButtonTitle => 'লগ ইন';
+
+  @override
+  String get welcomeLoginButtonSubtitle => 'আগে থেকেই আমার অ্যাকাউন্ট আছে';
+
+  @override
+  String get welcomeRegisterButtonTitle => 'নতুন অ্যাকাউন্ট খুলুন';
+
+  @override
+  String get welcomeRegisterButtonSubtitle => 'আমি প্রথমবার শুরু করছি';
+
+  @override
+  String get quickActionsSubtitle => 'প্রয়োজনীয় কাজগুলো দ্রুত সম্পন্ন করুন';
+
+  @override
+  String get actionAddProduct => 'পণ্য যোগ';
+
+  @override
+  String get actionAddCategory => 'ক্যাটাগরি যোগ';
+
+  @override
+  String get actionAddBrand => 'ব্র্যান্ড যোগ';
+
+  @override
+  String get actionAddPurchase => 'ক্রয় যোগ';
+
+  @override
+  String get actionAddSale => 'বিক্রয় যোগ';
+
+  @override
+  String get actionViewProduct => 'পণ্য দেখুন';
+
+  @override
+  String get actionViewCategory => 'ক্যাটাগরি দেখুন';
+
+  @override
+  String get actionViewBrand => 'ব্র্যান্ড দেখুন';
+
+  @override
+  String get actionViewPurchase => 'ক্রয় দেখুন';
+
+  @override
+  String get actionViewSale => 'বিক্রয় দেখুন';
+
+  @override
+  String get showAllActions => 'সব অ্যাকশন দেখুন';
+
+  @override
+  String get showLess => 'কম দেখান';
+
+  @override
+  String get top5Actions => 'প্রধান ৫টি';
+
+  @override
+  String get tenActions => '১০টি অ্যাকশন';
+
+  @override
+  String get setupGuideTitle => 'দোকান চালুর ৫টি সহজ ধাপ';
+
+  @override
+  String setupGuideProgress(Object completed) {
+    return '$completed / ৫ ধাপ সম্পন্ন';
+  }
+
+  @override
+  String get setupStep1Title => '১. ক্যাটাগরি তৈরি করুন';
+
+  @override
+  String get setupStep1Subtitle => 'পণ্য সাজানোর জন্য প্রথমে ক্যাটাগরি বানান';
+
+  @override
+  String get setupStep2Title => '২. ব্র্যান্ড যুক্ত করুন';
+
+  @override
+  String get setupStep2Subtitle => 'পণ্যের কোম্পানি বা ব্র্যান্ড নাম যোগ করুন';
+
+  @override
+  String get setupStep3Title => '৩. নতুন পণ্য যোগ করুন';
+
+  @override
+  String get setupStep3Subtitle =>
+      'পণ্যের নাম, ক্রয় ও বিক্রয়মূল্য নির্ধারণ করুন';
+
+  @override
+  String get setupStep4Title => '৪. স্টক কিনুন (পারচেজ)';
+
+  @override
+  String get setupStep4Subtitle => 'দোকানে বিক্রির জন্য পণ্য স্টক ইন করুন';
+
+  @override
+  String get setupStep5Title => '৫. পিওএস-এ প্রথম বিক্রি করুন';
+
+  @override
+  String get setupStep5Subtitle => 'ক্যাশ কাউন্টারে দ্রুত সেল ও রসিদ দিন';
+
+  @override
+  String get stepCompleted => 'সম্পন্ন হয়েছে ✓';
+
+  @override
+  String get completePreviousStepFirst => 'আগের ধাপটি সম্পন্ন করুন';
+
+  @override
+  String get startAction => 'করুন';
+
+  @override
+  String get dismiss => 'বাদ দিন';
+
+  @override
+  String get dismissSetupGuideTitle => 'সেটআপ গাইড বন্ধ করবেন?';
+
+  @override
+  String get dismissSetupGuideMessage =>
+      'আপনি কি নিশ্চিত যে সেটআপ গাইডটি এই সেশনের জন্য বন্ধ করতে চান?';
+
+  @override
+  String get yesDismiss => 'হ্যাঁ, বন্ধ করুন';
+
+  @override
+  String get noKeep => 'না';
+
+  @override
+  String get subscriptionProfessional => 'সাবস্ক্রিপশন — প্রফেশনাল';
+
+  @override
+  String get subscriptionFree => 'সাবস্ক্রিপশন — প্রাথমিক (বিনামূল্যে)';
+
+  @override
+  String get poweredBy => 'সহযোগিতায় ';
+
+  @override
+  String get allRightsReserved => '© ২০২৬ সর্বস্বত্ব সংরক্ষিত';
+
+  @override
+  String get noInternetConnection => 'ইন্টারনেট সংযোগ নেই';
+
+  @override
+  String get noInternetHelpTip =>
+      'আপনার ওয়াই-ফাই বা মোবাইল ডেটা সংযোগ চেক করে পুনরায় চেষ্টা করুন।';
+
+  @override
+  String get checkingConnection => 'সংযোগ পরীক্ষা করা হচ্ছে...';
+
+  @override
+  String get connectionRestored => 'ইন্টারনেট সংযোগ চালু হয়েছে!';
 }

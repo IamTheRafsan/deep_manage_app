@@ -6,7 +6,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:deep_manage_app/Bloc/Authentication/AuthBloc.dart';
 import 'package:deep_manage_app/Bloc/Authentication/AuthEvent.dart';
 import 'package:deep_manage_app/Bloc/Authentication/AuthState.dart';
+import 'package:deep_manage_app/ApiService/SubscriptionApi/SubscriptionApi.dart';
 import 'package:deep_manage_app/Bloc/Language/LanguageCubit.dart';
+import 'package:deep_manage_app/Bloc/Subscription/SubscriptionCubit.dart';
 import 'package:deep_manage_app/Component/GlobalScaffold/GlobalScaffold.dart';
 import 'package:deep_manage_app/Model/User/UserModel.dart';
 import 'package:deep_manage_app/l10n/app_localizations.dart';
@@ -14,6 +16,11 @@ import 'package:deep_manage_app/l10n/app_localizations.dart';
 class _FakeAuthBloc extends Bloc<AuthEvent, AuthState> implements AuthBloc {
   _FakeAuthBloc(super.initial);
 
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
+class _FakeSubscriptionApi implements SubscriptionApi {
   @override
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
@@ -42,6 +49,7 @@ Widget _wrapWithAuth(Widget child, AuthState authState) {
     providers: [
       BlocProvider<AuthBloc>(create: (_) => _FakeAuthBloc(authState)),
       BlocProvider<LanguageCubit>(create: (_) => LanguageCubit()),
+      BlocProvider<SubscriptionCubit>(create: (_) => SubscriptionCubit(_FakeSubscriptionApi())),
     ],
     child: MaterialApp(
       localizationsDelegates: const [

@@ -154,7 +154,10 @@ class _AddSaleScreenState extends State<AddSaleScreen> {
                         label: AppLocalizations.of(context).customer,
                         value: customerId,
                         items: state.users
-                            .where((u) => !u.deleted)
+                            .where((u) =>
+                                !u.deleted &&
+                                (u.userType?.toUpperCase() == 'CUSTOMER' ||
+                                    u.roles.any((r) => r.toLowerCase() == 'customer')))
                             .map((u) => DropdownMenuItem<String>(
                           value: u.userId,
                           child: Text("${u.firstName} ${u.lastName}"),
