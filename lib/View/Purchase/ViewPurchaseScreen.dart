@@ -251,7 +251,9 @@ class _ViewPurchaseScreenState extends State<ViewPurchaseScreen> {
           ),
           const SizedBox(height: 24),
           Text(
-            showDeleted ? "No Deleted Purchases Found" : "No Purchases Found",
+            showDeleted
+                ? AppLocalizations.of(context).noDeletedPurchasesFound
+                : AppLocalizations.of(context).noPurchasesFound,
             style: Theme.of(context).textTheme.titleLarge?.copyWith(
               fontWeight: FontWeight.w600,
             ),
@@ -259,8 +261,8 @@ class _ViewPurchaseScreenState extends State<ViewPurchaseScreen> {
           const SizedBox(height: 12),
           Text(
             showDeleted
-                ? "There are no deleted purchases to show"
-                : "Create your first purchase to get started",
+                ? AppLocalizations.of(context).noDeletedPurchasesToShow
+                : AppLocalizations.of(context).createYourFirstPurchaseToGetStarted,
             style: TextStyle(
               color: Colors.grey[600],
               fontSize: 16,

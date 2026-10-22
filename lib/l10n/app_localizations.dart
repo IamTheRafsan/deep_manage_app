@@ -6571,6 +6571,210 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Internet connection restored!'**
   String get connectionRestored;
+
+  /// No description provided for @createCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Create Category'**
+  String get createCategory;
+
+  /// No description provided for @creatingEllipsis.
+  ///
+  /// In en, this message translates to:
+  /// **'Creating...'**
+  String get creatingEllipsis;
+
+  /// No description provided for @savingEllipsis.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving...'**
+  String get savingEllipsis;
+
+  /// No description provided for @createBrand.
+  ///
+  /// In en, this message translates to:
+  /// **'Create Brand'**
+  String get createBrand;
+
+  /// No description provided for @createProduct.
+  ///
+  /// In en, this message translates to:
+  /// **'Create Product'**
+  String get createProduct;
+
+  /// No description provided for @createPurchase.
+  ///
+  /// In en, this message translates to:
+  /// **'Create Purchase'**
+  String get createPurchase;
+
+  /// No description provided for @createSale.
+  ///
+  /// In en, this message translates to:
+  /// **'Create Sale'**
+  String get createSale;
+
+  /// No description provided for @noProductCategoriesFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No Product Categories Found'**
+  String get noProductCategoriesFound;
+
+  /// No description provided for @noDeletedCategoriesFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No Deleted Categories Found'**
+  String get noDeletedCategoriesFound;
+
+  /// No description provided for @noDeletedCategoriesToShow.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no deleted categories to show'**
+  String get noDeletedCategoriesToShow;
+
+  /// No description provided for @createYourFirstProductCategoryToGetStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Create your first product category to get started'**
+  String get createYourFirstProductCategoryToGetStarted;
+
+  /// No description provided for @noDeletedProductsFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No Deleted Products Found'**
+  String get noDeletedProductsFound;
+
+  /// No description provided for @noDeletedProductsMatchSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'No deleted products match your search'**
+  String get noDeletedProductsMatchSearch;
+
+  /// No description provided for @noProductsMatchSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'No products match your search'**
+  String get noProductsMatchSearch;
+
+  /// No description provided for @noDeletedProductsToShow.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no deleted products to show'**
+  String get noDeletedProductsToShow;
+
+  /// No description provided for @tryDifferentSearchTerm.
+  ///
+  /// In en, this message translates to:
+  /// **'Try a different search term'**
+  String get tryDifferentSearchTerm;
+
+  /// No description provided for @createYourFirstProductToGetStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Create your first product to get started'**
+  String get createYourFirstProductToGetStarted;
+
+  /// No description provided for @clearSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear Search'**
+  String get clearSearch;
+
+  /// No description provided for @noPurchasesFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No Purchases Found'**
+  String get noPurchasesFound;
+
+  /// No description provided for @noDeletedPurchasesFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No Deleted Purchases Found'**
+  String get noDeletedPurchasesFound;
+
+  /// No description provided for @noDeletedPurchasesToShow.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no deleted purchases to show'**
+  String get noDeletedPurchasesToShow;
+
+  /// No description provided for @createYourFirstPurchaseToGetStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Create your first purchase to get started'**
+  String get createYourFirstPurchaseToGetStarted;
+
+  /// No description provided for @noSalesFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No Sales Found'**
+  String get noSalesFound;
+
+  /// No description provided for @noDeletedSalesFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No Deleted Sales Found'**
+  String get noDeletedSalesFound;
+
+  /// No description provided for @noDeletedSalesToShow.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no deleted sales to show'**
+  String get noDeletedSalesToShow;
+
+  /// No description provided for @createYourFirstSaleToGetStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Create your first sale to get started'**
+  String get createYourFirstSaleToGetStarted;
+
+  /// No description provided for @noDeletedBrandsFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No Deleted Brands Found'**
+  String get noDeletedBrandsFound;
+
+  /// No description provided for @noDeletedBrandsToShow.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no deleted brands to show'**
+  String get noDeletedBrandsToShow;
+
+  /// No description provided for @paymentStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment Status'**
+  String get paymentStatus;
+
+  /// No description provided for @paymentStatusPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'PAID (Full Payment)'**
+  String get paymentStatusPaid;
+
+  /// No description provided for @paymentStatusPartial.
+  ///
+  /// In en, this message translates to:
+  /// **'PARTIAL (Partial Payment)'**
+  String get paymentStatusPartial;
+
+  /// No description provided for @paymentStatusUnpaid.
+  ///
+  /// In en, this message translates to:
+  /// **'UNPAID (Due Sale)'**
+  String get paymentStatusUnpaid;
+
+  /// No description provided for @paidAmountWithCurrency.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid Amount (৳)'**
+  String get paidAmountWithCurrency;
+
+  /// No description provided for @cash.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash'**
+  String get cash;
 }
 
 class _AppLocalizationsDelegate

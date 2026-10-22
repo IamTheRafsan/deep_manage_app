@@ -59,6 +59,17 @@ void main() {
       expect(l10n.subscriptionFree, 'Subscription — Starter (Free)');
       expect(l10n.poweredBy, 'Powered by ');
       expect(l10n.allRightsReserved, '© 2026 All Rights Reserved');
+
+      // Create buttons & empty states
+      expect(l10n.createCategory, 'Create Category');
+      expect(l10n.createBrand, 'Create Brand');
+      expect(l10n.createProduct, 'Create Product');
+      expect(l10n.createPurchase, 'Create Purchase');
+      expect(l10n.createSale, 'Create Sale');
+      expect(l10n.noProductCategoriesFound, 'No Product Categories Found');
+      expect(l10n.noProductsFound, 'No Products Found');
+      expect(l10n.noPurchasesFound, 'No Purchases Found');
+      expect(l10n.noSalesFound, 'No Sales Found');
     });
 
     testWidgets('Bengali localizations provide expected strings', (tester) async {
@@ -116,6 +127,17 @@ void main() {
       expect(l10n.subscriptionFree, 'সাবস্ক্রিপশন — প্রাথমিক (বিনামূল্যে)');
       expect(l10n.poweredBy, 'সহযোগিতায় ');
       expect(l10n.allRightsReserved, '© ২০২৬ সর্বস্বত্ব সংরক্ষিত');
+
+      // Create buttons & empty states
+      expect(l10n.createCategory, 'ক্যাটেগরি তৈরি করুন');
+      expect(l10n.createBrand, 'ব্র্যান্ড তৈরি করুন');
+      expect(l10n.createProduct, 'পণ্য তৈরি করুন');
+      expect(l10n.createPurchase, 'ক্রয় তৈরি করুন');
+      expect(l10n.createSale, 'বিক্রয় তৈরি করুন');
+      expect(l10n.noProductCategoriesFound, 'কোনো পণ্যের ক্যাটেগরি পাওয়া যায়নি');
+      expect(l10n.noProductsFound, 'কোনো পণ্য পাওয়া যায়নি');
+      expect(l10n.noPurchasesFound, 'কোনো ক্রয় পাওয়া যায়নি');
+      expect(l10n.noSalesFound, 'কোনো বিক্রয় পাওয়া যায়নি');
     });
   });
 }

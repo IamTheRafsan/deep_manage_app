@@ -194,7 +194,9 @@ class _AddSaleScreenState extends State<AddSaleScreen> {
                             .where((p) => !p.deleted)
                             .map((p) => DropdownMenuItem<String>(
                           value: p.id,
-                          child: Text(p.name),
+                          child: Text(p.name.toLowerCase() == 'cash'
+                              ? AppLocalizations.of(context).cash
+                              : p.name),
                         ))
                             .toList(),
                         onChanged: (v) {
@@ -220,12 +222,12 @@ class _AddSaleScreenState extends State<AddSaleScreen> {
 
                 /// Payment Status Dropdown
                 DropDownInputField<String>(
-                  label: "Payment Status",
+                  label: AppLocalizations.of(context).paymentStatus,
                   value: paymentStatus,
-                  items: const [
-                    DropdownMenuItem(value: "PAID", child: Text("PAID (Full Payment)")),
-                    DropdownMenuItem(value: "PARTIAL", child: Text("PARTIAL (Partial Payment)")),
-                    DropdownMenuItem(value: "UNPAID", child: Text("UNPAID (Due Sale)")),
+                  items: [
+                    DropdownMenuItem(value: "PAID", child: Text(AppLocalizations.of(context).paymentStatusPaid)),
+                    DropdownMenuItem(value: "PARTIAL", child: Text(AppLocalizations.of(context).paymentStatusPartial)),
+                    DropdownMenuItem(value: "UNPAID", child: Text(AppLocalizations.of(context).paymentStatusUnpaid)),
                   ],
                   onChanged: (v) {
                     if (v != null) {
@@ -245,7 +247,7 @@ class _AddSaleScreenState extends State<AddSaleScreen> {
                   const SizedBox(height: 16),
                   TextInputField(
                     controller: _paidAmountController,
-                    label: "Paid Amount (৳)",
+                    label: AppLocalizations.of(context).paidAmountWithCurrency,
                     keyboardType: const TextInputType.numberWithOptions(decimal: true),
                   ),
                 ],
@@ -382,7 +384,9 @@ class _AddSaleScreenState extends State<AddSaleScreen> {
                 const SizedBox(height: 30),
 
                 PrimaryButton(
-                  text: isLoading ? "Saving..." : "Create Sale",
+                  text: isLoading
+                      ? AppLocalizations.of(context).savingEllipsis
+                      : AppLocalizations.of(context).createSale,
                   onPressed: isLoading ? null : _submit,
                 ),
               ],

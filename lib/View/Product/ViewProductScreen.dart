@@ -414,18 +414,22 @@ class _ViewProductScreenState extends State<ViewProductScreen> {
           const SizedBox(height: 24),
           Text(
             showDeleted
-                ? (_searchController.text.isNotEmpty ? 'No deleted products match your search' : 'No Deleted Products Found')
-                : (_searchController.text.isNotEmpty ? 'No products match your search' : 'No Products Found'),
+                ? (_searchController.text.isNotEmpty
+                    ? AppLocalizations.of(context).noDeletedProductsMatchSearch
+                    : AppLocalizations.of(context).noDeletedProductsFound)
+                : (_searchController.text.isNotEmpty
+                    ? AppLocalizations.of(context).noProductsMatchSearch
+                    : AppLocalizations.of(context).noProductsFound),
             style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w600),
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: 12),
           Text(
             showDeleted
-                ? 'There are no deleted products to show'
+                ? AppLocalizations.of(context).noDeletedProductsToShow
                 : (_searchController.text.isNotEmpty
-                    ? 'Try a different search term'
-                    : 'Create your first product to get started'),
+                    ? AppLocalizations.of(context).tryDifferentSearchTerm
+                    : AppLocalizations.of(context).createYourFirstProductToGetStarted),
             style: TextStyle(color: Colors.grey[600], fontSize: 16),
             textAlign: TextAlign.center,
           ),
@@ -437,7 +441,7 @@ class _ViewProductScreenState extends State<ViewProductScreen> {
                 _onSearchChanged('');
               },
               icon: const Icon(Icons.clear),
-              label: const Text('Clear Search'),
+              label: Text(AppLocalizations.of(context).clearSearch),
             ),
           ]
         ],

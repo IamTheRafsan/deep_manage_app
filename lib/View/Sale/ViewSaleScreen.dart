@@ -182,10 +182,16 @@ class _ViewSaleScreenState extends State<ViewSaleScreen> {
         child: Icon(showDeleted ? Icons.delete_outline : Icons.shopping_bag_outlined, size: 64,
           color: showDeleted ? Colors.red : Theme.of(context).primaryColor)),
       const SizedBox(height: 24),
-      Text(showDeleted ? "No Deleted Sales Found" : "No Sales Found",
+      Text(
+        showDeleted
+            ? AppLocalizations.of(context).noDeletedSalesFound
+            : AppLocalizations.of(context).noSalesFound,
         style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w600)),
       const SizedBox(height: 12),
-      Text(showDeleted ? "There are no deleted sales to show" : "Create your first sale to get started",
+      Text(
+        showDeleted
+            ? AppLocalizations.of(context).noDeletedSalesToShow
+            : AppLocalizations.of(context).createYourFirstSaleToGetStarted,
         style: TextStyle(color: Colors.grey[600], fontSize: 16), textAlign: TextAlign.center),
     ]));
   }

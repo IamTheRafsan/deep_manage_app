@@ -3392,4 +3392,113 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get connectionRestored => 'Internet connection restored!';
+
+  @override
+  String get createCategory => 'Create Category';
+
+  @override
+  String get creatingEllipsis => 'Creating...';
+
+  @override
+  String get savingEllipsis => 'Saving...';
+
+  @override
+  String get createBrand => 'Create Brand';
+
+  @override
+  String get createProduct => 'Create Product';
+
+  @override
+  String get createPurchase => 'Create Purchase';
+
+  @override
+  String get createSale => 'Create Sale';
+
+  @override
+  String get noProductCategoriesFound => 'No Product Categories Found';
+
+  @override
+  String get noDeletedCategoriesFound => 'No Deleted Categories Found';
+
+  @override
+  String get noDeletedCategoriesToShow =>
+      'There are no deleted categories to show';
+
+  @override
+  String get createYourFirstProductCategoryToGetStarted =>
+      'Create your first product category to get started';
+
+  @override
+  String get noDeletedProductsFound => 'No Deleted Products Found';
+
+  @override
+  String get noDeletedProductsMatchSearch =>
+      'No deleted products match your search';
+
+  @override
+  String get noProductsMatchSearch => 'No products match your search';
+
+  @override
+  String get noDeletedProductsToShow => 'There are no deleted products to show';
+
+  @override
+  String get tryDifferentSearchTerm => 'Try a different search term';
+
+  @override
+  String get createYourFirstProductToGetStarted =>
+      'Create your first product to get started';
+
+  @override
+  String get clearSearch => 'Clear Search';
+
+  @override
+  String get noPurchasesFound => 'No Purchases Found';
+
+  @override
+  String get noDeletedPurchasesFound => 'No Deleted Purchases Found';
+
+  @override
+  String get noDeletedPurchasesToShow =>
+      'There are no deleted purchases to show';
+
+  @override
+  String get createYourFirstPurchaseToGetStarted =>
+      'Create your first purchase to get started';
+
+  @override
+  String get noSalesFound => 'No Sales Found';
+
+  @override
+  String get noDeletedSalesFound => 'No Deleted Sales Found';
+
+  @override
+  String get noDeletedSalesToShow => 'There are no deleted sales to show';
+
+  @override
+  String get createYourFirstSaleToGetStarted =>
+      'Create your first sale to get started';
+
+  @override
+  String get noDeletedBrandsFound => 'No Deleted Brands Found';
+
+  @override
+  String get noDeletedBrandsToShow => 'There are no deleted brands to show';
+
+  @override
+  String get paymentStatus => 'Payment Status';
+
+  @override
+  String get paymentStatusPaid => 'PAID (Full Payment)';
+
+  @override
+  String get paymentStatusPartial => 'PARTIAL (Partial Payment)';
+
+  @override
+  String get paymentStatusUnpaid => 'UNPAID (Due Sale)';
+
+  @override
+  String get paidAmountWithCurrency => 'Paid Amount (৳)';
+
+  @override
+  String get cash => 'Cash';
 }

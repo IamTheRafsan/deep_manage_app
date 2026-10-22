@@ -302,7 +302,9 @@ class _AddProductScreenState extends State<AddProductScreen> {
                     height: 56,
                     child: PrimaryButton(
                       onPressed: _isLoading ? null : _createProduct,
-                      text: _isLoading ? 'Creating...' : 'Create Product',
+                      text: _isLoading
+                          ? AppLocalizations.of(context).creatingEllipsis
+                          : AppLocalizations.of(context).createProduct,
                     ),
                   ),
                   const SizedBox(height: 20),

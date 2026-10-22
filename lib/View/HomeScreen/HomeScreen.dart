@@ -1692,14 +1692,6 @@ class _HomeScreenState extends State<HomeScreen> {
     final allActions = <_QuickAction>[
       // Row 1: Add actions (Vibrant solid gradients with white icons and colorful glow)
       _QuickAction(
-        title: l10n.actionAddProduct,
-        icon: Icons.inventory_2_rounded,
-        gradientColors: const [Color(0xFFF59E0B), Color(0xFFD97706)],
-        iconColor: Colors.white,
-        isSolid: true,
-        builder: () => const AddProductScreen(),
-      ),
-      _QuickAction(
         title: l10n.actionAddCategory,
         icon: Icons.category_rounded,
         gradientColors: const [Color(0xFF14B8A6), Color(0xFF0E8290)],
@@ -1714,6 +1706,14 @@ class _HomeScreenState extends State<HomeScreen> {
         iconColor: Colors.white,
         isSolid: true,
         builder: () => const AddBrandScreen(),
+      ),
+      _QuickAction(
+        title: l10n.actionAddProduct,
+        icon: Icons.inventory_2_rounded,
+        gradientColors: const [Color(0xFFF59E0B), Color(0xFFD97706)],
+        iconColor: Colors.white,
+        isSolid: true,
+        builder: () => const AddProductScreen(),
       ),
       _QuickAction(
         title: l10n.actionAddPurchase,
@@ -1743,15 +1743,6 @@ class _HomeScreenState extends State<HomeScreen> {
         builder: () => const ViewProductScreen(),
       ),
       _QuickAction(
-        title: l10n.actionViewCategory,
-        icon: Icons.grid_view_rounded,
-        gradientColors: const [Color(0xFFF0FDFA), Color(0xFFCCFBF1)],
-        iconColor: const Color(0xFF0E8290),
-        borderColor: const Color(0xFF14B8A6).withValues(alpha: 0.35),
-        isSolid: false,
-        builder: () => const ViewProductCategoryScreen(),
-      ),
-      _QuickAction(
         title: l10n.actionViewBrand,
         icon: Icons.branding_watermark_rounded,
         gradientColors: const [Color(0xFFFAF5FF), Color(0xFFF3E8FF)],
@@ -1759,6 +1750,15 @@ class _HomeScreenState extends State<HomeScreen> {
         borderColor: const Color(0xFFA855F7).withValues(alpha: 0.35),
         isSolid: false,
         builder: () => const ViewBrandScreen(),
+      ),
+      _QuickAction(
+        title: l10n.actionViewCategory,
+        icon: Icons.grid_view_rounded,
+        gradientColors: const [Color(0xFFF0FDFA), Color(0xFFCCFBF1)],
+        iconColor: const Color(0xFF0E8290),
+        borderColor: const Color(0xFF14B8A6).withValues(alpha: 0.35),
+        isSolid: false,
+        builder: () => const ViewProductCategoryScreen(),
       ),
       _QuickAction(
         title: l10n.actionViewPurchase,

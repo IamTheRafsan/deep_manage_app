@@ -188,7 +188,9 @@ class _AddPurchaseScreenState extends State<AddPurchaseScreen> {
                             .where((p) => !p.deleted) // Filter out deleted
                             .map((p) => DropdownMenuItem<String>(
                           value: p.id,
-                          child: Text(p.name),
+                          child: Text(p.name.toLowerCase() == 'cash'
+                              ? AppLocalizations.of(context).cash
+                              : p.name),
                         ))
                             .toList(),
                         onChanged: (v) {
@@ -313,7 +315,9 @@ class _AddPurchaseScreenState extends State<AddPurchaseScreen> {
                 const SizedBox(height: 30),
 
                 PrimaryButton(
-                  text: isLoading ? "Saving..." : "Create Purchase",
+                  text: isLoading
+                      ? AppLocalizations.of(context).savingEllipsis
+                      : AppLocalizations.of(context).createPurchase,
                   onPressed: isLoading ? null : _submit,
                 ),
               ],

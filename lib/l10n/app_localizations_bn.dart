@@ -3371,4 +3371,114 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get connectionRestored => 'ইন্টারনেট সংযোগ চালু হয়েছে!';
+
+  @override
+  String get createCategory => 'ক্যাটেগরি তৈরি করুন';
+
+  @override
+  String get creatingEllipsis => 'তৈরি হচ্ছে...';
+
+  @override
+  String get savingEllipsis => 'সংরক্ষণ হচ্ছে...';
+
+  @override
+  String get createBrand => 'ব্র্যান্ড তৈরি করুন';
+
+  @override
+  String get createProduct => 'পণ্য তৈরি করুন';
+
+  @override
+  String get createPurchase => 'ক্রয় তৈরি করুন';
+
+  @override
+  String get createSale => 'বিক্রয় তৈরি করুন';
+
+  @override
+  String get noProductCategoriesFound => 'কোনো পণ্যের ক্যাটেগরি পাওয়া যায়নি';
+
+  @override
+  String get noDeletedCategoriesFound =>
+      'কোনো ডিলিট করা ক্যাটেগরি পাওয়া যায়নি';
+
+  @override
+  String get noDeletedCategoriesToShow =>
+      'দেখানোর মতো কোনো ডিলিট করা ক্যাটেগরি নেই';
+
+  @override
+  String get createYourFirstProductCategoryToGetStarted =>
+      'শুরু করতে আপনার প্রথম পণ্যের ক্যাটেগরি তৈরি করুন';
+
+  @override
+  String get noDeletedProductsFound => 'কোনো ডিলিট করা পণ্য পাওয়া যায়নি';
+
+  @override
+  String get noDeletedProductsMatchSearch =>
+      'অনুসন্ধানের সাথে কোনো ডিলিট করা পণ্য মেলেনি';
+
+  @override
+  String get noProductsMatchSearch => 'অনুসন্ধানের সাথে কোনো পণ্য মেলেনি';
+
+  @override
+  String get noDeletedProductsToShow => 'দেখানোর মতো কোনো ডিলিট করা পণ্য নেই';
+
+  @override
+  String get tryDifferentSearchTerm => 'অন্য কোনো শব্দ দিয়ে অনুসন্ধান করুন';
+
+  @override
+  String get createYourFirstProductToGetStarted =>
+      'শুরু করতে আপনার প্রথম পণ্য তৈরি করুন';
+
+  @override
+  String get clearSearch => 'অনুসন্ধান মুছুন';
+
+  @override
+  String get noPurchasesFound => 'কোনো ক্রয় পাওয়া যায়নি';
+
+  @override
+  String get noDeletedPurchasesFound => 'কোনো ডিলিট করা ক্রয় পাওয়া যায়নি';
+
+  @override
+  String get noDeletedPurchasesToShow => 'দেখানোর মতো কোনো ডিলিট করা ক্রয় নেই';
+
+  @override
+  String get createYourFirstPurchaseToGetStarted =>
+      'শুরু করতে আপনার প্রথম ক্রয় তৈরি করুন';
+
+  @override
+  String get noSalesFound => 'কোনো বিক্রয় পাওয়া যায়নি';
+
+  @override
+  String get noDeletedSalesFound => 'কোনো ডিলিট করা বিক্রয় পাওয়া যায়নি';
+
+  @override
+  String get noDeletedSalesToShow => 'দেখানোর মতো কোনো ডিলিট করা বিক্রয় নেই';
+
+  @override
+  String get createYourFirstSaleToGetStarted =>
+      'শুরু করতে আপনার প্রথম বিক্রয় তৈরি করুন';
+
+  @override
+  String get noDeletedBrandsFound => 'কোনো ডিলিট করা ব্র্যান্ড পাওয়া যায়নি';
+
+  @override
+  String get noDeletedBrandsToShow =>
+      'দেখানোর মতো কোনো ডিলিট করা ব্র্যান্ড নেই';
+
+  @override
+  String get paymentStatus => 'পেমেন্ট স্ট্যাটাস';
+
+  @override
+  String get paymentStatusPaid => 'পরিশোধিত (সম্পূর্ণ পরিশোধ)';
+
+  @override
+  String get paymentStatusPartial => 'আংশিক পরিশোধ (কিছু অংশ পরিশোধ)';
+
+  @override
+  String get paymentStatusUnpaid => 'অপরিশোধিত (বাকি বিক্রয়)';
+
+  @override
+  String get paidAmountWithCurrency => 'পরিশোধিত পরিমাণ (৳)';
+
+  @override
+  String get cash => 'নগদ (Cash)';
 }

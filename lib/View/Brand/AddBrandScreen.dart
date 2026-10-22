@@ -87,7 +87,9 @@ class _AddBrandScreenState extends State<AddBrandScreen> {
                   height: 56,
                   child: PrimaryButton(
                     onPressed: _isLoading ? null : _createBrand,
-                    text: _isLoading ? 'Creating...' : 'Create Brand',
+                    text: _isLoading
+                        ? AppLocalizations.of(context).creatingEllipsis
+                        : AppLocalizations.of(context).createBrand,
                   ),
                 ),
                 const SizedBox(height: 20),

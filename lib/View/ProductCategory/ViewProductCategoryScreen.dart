@@ -223,7 +223,9 @@ class _ViewProductCategoryScreenState extends State<ViewProductCategoryScreen> {
           ),
           const SizedBox(height: 24),
           Text(
-            showDeleted ? "No Deleted Categories Found" : "No Product Categories Found",
+            showDeleted
+                ? AppLocalizations.of(context).noDeletedCategoriesFound
+                : AppLocalizations.of(context).noProductCategoriesFound,
             style: Theme.of(context).textTheme.titleLarge?.copyWith(
               fontWeight: FontWeight.w600,
             ),
@@ -231,8 +233,8 @@ class _ViewProductCategoryScreenState extends State<ViewProductCategoryScreen> {
           const SizedBox(height: 12),
           Text(
             showDeleted
-                ? "There are no deleted categories to show"
-                : "Create your first product category to get started",
+                ? AppLocalizations.of(context).noDeletedCategoriesToShow
+                : AppLocalizations.of(context).createYourFirstProductCategoryToGetStarted,
             style: TextStyle(
               color: Colors.grey[600],
               fontSize: 16,

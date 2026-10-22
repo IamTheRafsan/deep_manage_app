@@ -87,7 +87,9 @@ class _AddProductCategoryScreenState extends State<AddProductCategoryScreen> {
                   height: 56,
                   child: PrimaryButton(
                     onPressed: _isLoading ? null : _createProductCategory,
-                    text: _isLoading ? 'Creating...' : 'Create Category',
+                    text: _isLoading
+                        ? AppLocalizations.of(context).creatingEllipsis
+                        : AppLocalizations.of(context).createCategory,
                   ),
                 ),
                 const SizedBox(height: 20),
