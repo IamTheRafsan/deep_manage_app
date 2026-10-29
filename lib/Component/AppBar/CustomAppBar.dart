@@ -1,3 +1,5 @@
+import 'package:deep_manage_app/Component/NavigationBar/CustomBottomNavigationBar.dart';
+import 'package:deep_manage_app/Utility/AppPageRoute.dart';
 import 'package:deep_manage_app/View/Notifications/NotificationsScreen.dart';
 import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:deep_manage_app/Styles/AppText.dart';
@@ -69,7 +71,16 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
       return IconButton(
         icon: const Icon(Icons.arrow_back_ios_new, color: color.buttonTextPrimaryColor,),
         iconSize: 20.0,
-        onPressed: onBackPressed ?? () => Navigator.of(context).pop(),
+        onPressed: onBackPressed ?? () {
+          if (Navigator.of(context).canPop()) {
+            Navigator.of(context).pop();
+          } else {
+            Navigator.of(context).pushAndRemoveUntil(
+              AppPageRoute(builder: (_) => const CustomBottomNavigationBar()),
+              (route) => false,
+            );
+          }
+        },
         tooltip: AppLocalizations.of(context).back,
       );
     }

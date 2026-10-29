@@ -69,6 +69,7 @@ import '../../View/User/ViewUserScreen.dart';
 import '../../View/Settings/TrashScreen.dart';
 import '../AppBar/CustomAppBar.dart';
 import '../NavigationBar/AppBottomBar.dart';
+import '../NavigationBar/CustomBottomNavigationBar.dart';
 
 class GlobalScaffold extends StatelessWidget{
   final String? title;
@@ -394,25 +395,36 @@ class GlobalScaffold extends StatelessWidget{
       ]),
     ].whereType<Widget>().toList();
 
-    return Scaffold(
-      backgroundColor: color.backgroundColor,
-      appBar: CustomAppBar(
-        title: title,
-        titleWidget: titleWidget,
-        actions: actions,
-        showBackButton: showBackButton,
-        onBackPressed: onBackPressed,
-      ),
-      endDrawer: Drawer(
+    return PopScope(
+      canPop: ModalRoute.of(context)?.canPop ?? false,
+      onPopInvokedWithResult: (didPop, result) {
+        if (!didPop && showBackButton) {
+          Navigator.of(context).pushAndRemoveUntil(
+            AppPageRoute(builder: (_) => const CustomBottomNavigationBar()),
+            (route) => false,
+          );
+        }
+      },
+      child: Scaffold(
         backgroundColor: color.backgroundColor,
-        child: ListView(
-          padding: const EdgeInsets.only(bottom: 100),
-          children: drawerItems,
+        appBar: CustomAppBar(
+          title: title,
+          titleWidget: titleWidget,
+          actions: actions,
+          showBackButton: showBackButton,
+          onBackPressed: onBackPressed,
         ),
+        endDrawer: Drawer(
+          backgroundColor: color.backgroundColor,
+          child: ListView(
+            padding: const EdgeInsets.only(bottom: 100),
+            children: drawerItems,
+          ),
+        ),
+        body: _constrainedBody(context),
+        bottomNavigationBar:
+            showNavBar ? const AppBottomBar(popToRoot: true) : null,
       ),
-      body: _constrainedBody(context),
-      bottomNavigationBar:
-          showNavBar ? const AppBottomBar(popToRoot: true) : null,
     );
   }
 

@@ -109,7 +109,7 @@ class _AddSaleReturnScreenState extends State<AddSaleReturnScreen> {
                 AppPageRoute(
                   builder: (_) => const ViewSaleReturnScreen(),
                 ),
-                    (route) => false,
+                    (route) => route.isFirst,
               );
             }
 

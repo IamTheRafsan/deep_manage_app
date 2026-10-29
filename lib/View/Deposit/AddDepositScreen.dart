@@ -93,7 +93,7 @@ class _AddDepositScreenState extends State<AddDepositScreen> {
                 AppPageRoute(
                   builder: (context) => ViewDepositScreen(),
                 ),
-                    (route) => false,
+                    (route) => route.isFirst,
               );
             });
           }

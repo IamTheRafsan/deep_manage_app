@@ -91,7 +91,7 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
                 AppPageRoute(
                   builder: (context) => ViewExpenseScreen(),
                 ),
-                    (route) => false,
+                    (route) => route.isFirst,
               );
             });
           }

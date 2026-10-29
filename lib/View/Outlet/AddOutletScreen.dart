@@ -90,7 +90,7 @@ class _AddOutletScreenState extends State<AddOutletScreen> {
                 AppPageRoute(
                   builder: (context) => ViewOutletScreen(),
                 ),
-                    (route) => false,
+                    (route) => route.isFirst,
               );
             });
           }

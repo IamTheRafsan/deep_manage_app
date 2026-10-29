@@ -1905,21 +1905,43 @@ class _HomeScreenState extends State<HomeScreen> {
             alignment: Alignment.topCenter,
             child: LayoutBuilder(
               builder: (context, constraints) {
-                final int columns = constraints.maxWidth >= 700
-                    ? 5
-                    : (constraints.maxWidth >= 340 ? 5 : 3);
-                final double spacing = constraints.maxWidth < 360 ? 4 : 6;
-                final double itemWidth =
-                    (constraints.maxWidth - spacing * (columns - 1)) / columns;
+                const int columns = 5;
+                final double spacing = constraints.maxWidth < 360 ? 4 : 8;
 
-                return Wrap(
-                  spacing: spacing,
-                  runSpacing: 10,
+                // floorToDouble avoids sub-pixel overflow from rounding.
+                final double itemWidth =
+                ((constraints.maxWidth - spacing * (columns - 1)) / columns)
+                    .floorToDouble();
+
+                // Chunk the actions into rows of 5.
+                final rows = <List<_QuickAction>>[
+                  for (int i = 0; i < visibleActions.length; i += columns)
+                    visibleActions.sublist(
+                      i,
+                      (i + columns).clamp(0, visibleActions.length),
+                    ),
+                ];
+
+                return Column(
                   children: [
-                    for (final action in visibleActions)
-                      SizedBox(
-                        width: itemWidth,
-                        child: _buildActionTile(action),
+                    for (int r = 0; r < rows.length; r++)
+                      Padding(
+                        padding: EdgeInsets.only(top: r == 0 ? 0 : 10),
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            for (int c = 0; c < columns; c++) ...[
+                              if (c > 0) SizedBox(width: spacing),
+                              SizedBox(
+                                width: itemWidth,
+                                // Empty slot keeps the last row aligned to the grid.
+                                child: c < rows[r].length
+                                    ? _buildActionTile(rows[r][c], itemWidth)
+                                    : null,
+                              ),
+                            ],
+                          ],
+                        ),
                       ),
                   ],
                 );
@@ -1996,7 +2018,13 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  Widget _buildActionTile(_QuickAction action) {
+  Widget _buildActionTile(_QuickAction action, double tileWidth) {
+    // Icon box shrinks on small phones, caps on tablets/desktop.
+    final double boxSize = (tileWidth * 0.92).clamp(38.0, 56.0);
+    final double iconSize = boxSize * 0.48;
+    final double fontSize = tileWidth < 56 ? 9.5 : 10.5;
+    final double radius = boxSize * 0.30;
+
     return Material(
       color: Colors.transparent,
       child: InkWell(
@@ -2011,38 +2039,35 @@ class _HomeScreenState extends State<HomeScreen> {
           });
         },
         child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 2),
+          padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 1),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
               Container(
-                width: 46,
-                height: 46,
+                width: boxSize,
+                height: boxSize,
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
                     colors: action.gradientColors,
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
                   ),
-                  borderRadius: BorderRadius.circular(14),
+                  borderRadius: BorderRadius.circular(radius),
                   border: action.borderColor != null
                       ? Border.all(color: action.borderColor!, width: 1.2)
                       : null,
                   boxShadow: action.isSolid
                       ? [
-                          BoxShadow(
-                            color: action.gradientColors.last.withValues(alpha: 0.32),
-                            blurRadius: 8,
-                            offset: const Offset(0, 3),
-                          ),
-                        ]
+                    BoxShadow(
+                      color: action.gradientColors.last
+                          .withValues(alpha: 0.32),
+                      blurRadius: 8,
+                      offset: const Offset(0, 3),
+                    ),
+                  ]
                       : null,
                 ),
-                child: Icon(
-                  action.icon,
-                  color: action.iconColor,
-                  size: 22,
-                ),
+                child: Icon(action.icon, color: action.iconColor, size: iconSize),
               ),
               const SizedBox(height: 6),
               Text(
@@ -2051,7 +2076,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
-                  fontSize: 10.5,
+                  fontSize: fontSize,
                   fontWeight: FontWeight.w600,
                   color: action.isSolid
                       ? const Color(0xFF1E293B)

@@ -40,7 +40,7 @@ class _AddBrandScreenState extends State<AddBrandScreen> {
                 AppPageRoute(
                   builder: (context) => ViewBrandScreen(),
                 ),
-                    (route) => false,
+                    (route) => route.isFirst,
               );
             });
           }

@@ -43,7 +43,7 @@ class _AddCouponScreenState extends State<AddCouponScreen> {
               Navigator.pushAndRemoveUntil(
                 context,
                 AppPageRoute(builder: (context) => const ViewCouponScreen()),
-                (route) => false,
+                (route) => route.isFirst,
               );
             });
           }

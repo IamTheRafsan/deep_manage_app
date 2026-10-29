@@ -40,7 +40,7 @@ class _AddProductCategoryScreenState extends State<AddProductCategoryScreen> {
                 AppPageRoute(
                   builder: (context) => ViewProductCategoryScreen(),
                 ),
-                    (route) => false,
+                    (route) => route.isFirst,
               );
             });
           }

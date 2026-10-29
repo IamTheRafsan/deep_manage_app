@@ -86,7 +86,7 @@ class _AddUserScreenState extends State<AddUserScreen> {
                 AppPageRoute(
                   builder: (context) => ViewUserScreen(),
                 ),
-                    (route) => false,
+                    (route) => route.isFirst,
               );
             });
           }

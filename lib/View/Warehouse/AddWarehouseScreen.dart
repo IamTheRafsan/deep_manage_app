@@ -83,7 +83,7 @@ class _AddWarehouseScreenState extends State<AddWarehouseScreen> {
                 AppPageRoute(
                   builder: (context) => ViewWarehouseScreen(),
                 ),
-                    (route) => false,
+                    (route) => route.isFirst,
               );
             });
           }

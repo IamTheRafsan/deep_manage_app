@@ -38,7 +38,7 @@ class _AddTaxRateScreenState extends State<AddTaxRateScreen> {
               Navigator.pushAndRemoveUntil(
                 context,
                 AppPageRoute(builder: (context) => const ViewTaxRateScreen()),
-                (route) => false,
+                (route) => route.isFirst,
               );
             });
           }

@@ -1602,7 +1602,7 @@ class _PosScreenState extends State<PosScreen> {
 
     return GlobalScaffold(
       title: l.quickPosCounter,
-      showBackButton: true,
+      showBackButton: false,
       showNavBar: true,
       body: posContent(),
     );

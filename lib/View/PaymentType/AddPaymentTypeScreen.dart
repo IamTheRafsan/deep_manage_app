@@ -53,7 +53,7 @@ class _AddPaymentTypeScreenState extends State<AddPaymentTypeScreen> {
                 AppPageRoute(
                   builder: (context) => ViewPaymentTypeScreen(),
                 ),
-                    (route) => false,
+                    (route) => route.isFirst,
               );
             });
           }

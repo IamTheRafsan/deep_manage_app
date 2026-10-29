@@ -99,7 +99,7 @@ class _AddProductScreenState extends State<AddProductScreen> {
                 AppPageRoute(
                   builder: (context) => ViewProductScreen(),
                 ),
-                    (route) => false,
+                    (route) => route.isFirst,
               );
             });
           } else if (state is ProductCreatedImageFailed) {
@@ -110,7 +110,7 @@ class _AddProductScreenState extends State<AddProductScreen> {
                 AppPageRoute(
                   builder: (context) => ViewProductScreen(),
                 ),
-                    (route) => false,
+                    (route) => route.isFirst,
               );
             });
           }

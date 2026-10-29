@@ -84,7 +84,7 @@ class _AddPaymentCollectionScreenState
                 context,
                 AppPageRoute(
                     builder: (context) => const ViewPaymentCollectionScreen()),
-                (route) => false,
+                (route) => route.isFirst,
               );
             });
           }

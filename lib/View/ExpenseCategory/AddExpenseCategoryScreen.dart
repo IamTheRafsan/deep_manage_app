@@ -39,7 +39,7 @@ class _AddExpenseCategoryScreenState extends State<AddExpenseCategoryScreen> {
                 AppPageRoute(
                   builder: (context) => ViewExpenseCategoryScreen(),
                 ),
-                    (route) => false,
+                    (route) => route.isFirst,
               );
             });
           }

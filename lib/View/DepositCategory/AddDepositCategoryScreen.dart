@@ -39,7 +39,7 @@ class _AddDepositCategoryScreenState extends State<AddDepositCategoryScreen> {
                 AppPageRoute(
                   builder: (context) => ViewDepositCategoryScreen(),
                 ),
-                    (route) => false,
+                    (route) => route.isFirst,
               );
             });
           }
