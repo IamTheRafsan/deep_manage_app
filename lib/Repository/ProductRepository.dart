@@ -1,4 +1,5 @@
 import 'package:deep_manage_app/Model/Product/ProductModel.dart';
+import 'package:deep_manage_app/Service/AppSetup.dart';
 import '../ApiService/ProductApi/ProductApi.dart';
 import 'package:deep_manage_app/Model/PaginatedResponse.dart';
 import 'dart:io';
@@ -85,5 +86,29 @@ class ProductRepository {
 
   Future<ProductModel> uploadImage(String id, File file) {
     return productApi.uploadImage(id, file);
+  }
+
+  /// Fetches outlet-specific stock for all products in one call.
+  /// Returns a map of productId -> combinedStock (outlet + linked warehouse).
+  /// Products not present in the map have 0 stock at the given outlet.
+  Future<Map<String, double>> getPosStock(String outletId) async {
+    try {
+      final dio = AppSetup.createDio();
+      final res = await dio.get('/product/pos-stock', queryParameters: {'outletId': outletId});
+      final map = <String, double>{};
+      if (res.data is Map) {
+        (res.data as Map).forEach((key, value) {
+          final stock = (value is num)
+              ? value.toDouble()
+              : (double.tryParse(value?.toString() ?? '0') ?? 0.0);
+          if (stock > 0) {
+            map[key.toString()] = stock;
+          }
+        });
+      }
+      return map;
+    } catch (_) {
+      return {};
+    }
   }
 }

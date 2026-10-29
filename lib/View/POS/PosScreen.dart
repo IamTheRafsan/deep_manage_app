@@ -19,6 +19,7 @@ import '../../Bloc/Product/ProductEvent.dart';
 import '../../Bloc/Product/ProductState.dart';
 import '../../Bloc/Sale/SaleBloc.dart';
 import '../../Bloc/Sale/SaleEvent.dart';
+import '../../Bloc/Sale/SaleState.dart';
 import '../../Bloc/User/UserBloc.dart';
 import '../../Bloc/User/UserEvent.dart';
 import '../../Bloc/User/UserState.dart';
@@ -80,6 +81,11 @@ class _PosScreenState extends State<PosScreen> {
 
   String _currentUserId = '';
   bool _isSubmittingSale = false;
+
+  // Held across the async bloc response so the receipt sheet can use them
+  // once SaleCreated is confirmed by the backend.
+  List<POSCartItem>? _pendingCartSnapshot;
+  SaleModel? _pendingSaleModel;
 
   late final Dio _dio;
 
@@ -451,9 +457,9 @@ class _PosScreenState extends State<PosScreen> {
                         ),
                         onPressed: _isSubmittingSale
                             ? null
-                            : () async {
+                            : () {
                                 Navigator.pop(ctx);
-                                await _submitPosSale();
+                                _submitPosSale();
                               },
                       ),
                     )
@@ -467,7 +473,7 @@ class _PosScreenState extends State<PosScreen> {
     );
   }
 
-  Future<void> _submitPosSale() async {
+  void _submitPosSale() {
     final l = AppLocalizations.of(context);
     if (_selectedOutletId == null || _selectedOutletId!.isEmpty) {
       WarningSnackBar.show(context, message: l.pleaseSelectOutletBeforeSale);
@@ -502,25 +508,13 @@ class _PosScreenState extends State<PosScreen> {
           .toList(),
     );
 
-    try {
-      context.read<SaleBloc>().add(CreateSale(saleModel));
+    // Store pending data so the BlocListener can use it once the backend
+    // confirms success (SaleCreated) or failure (SaleError).
+    _pendingSaleModel = saleModel;
+    _pendingCartSnapshot = List<POSCartItem>.from(_cart);
 
-      if (mounted) {
-        SuccessSnackBar.show(context, message: l.saleCompletedSuccessfully);
-        // DO NOT Navigator.pop here — the button already closed the checkout sheet
-        // Snapshot the cart BEFORE clearing it
-        final cartSnapshot = List<POSCartItem>.from(_cart);
-        _clearCart();
-        // Show receipt options sheet
-        _showReceiptOptionsSheet(saleModel, cartSnapshot);
-      }
-    } catch (e) {
-      if (mounted) {
-        WarningSnackBar.show(context, message: '${l.checkoutFailed}: $e');
-      }
-    } finally {
-      if (mounted) setState(() => _isSubmittingSale = false);
-    }
+    // Dispatch to SaleBloc — UI feedback is handled in the BlocListener.
+    context.read<SaleBloc>().add(CreateSale(saleModel));
   }
 
   String _getOutletName() {
@@ -1600,11 +1594,34 @@ class _PosScreenState extends State<PosScreen> {
             );
     }
 
-    return GlobalScaffold(
-      title: l.quickPosCounter,
-      showBackButton: false,
-      showNavBar: true,
-      body: posContent(),
+    return BlocListener<SaleBloc, SaleState>(
+      listener: (context, state) {
+        if (state is SaleCreated) {
+          if (!mounted) return;
+          setState(() => _isSubmittingSale = false);
+          final cartSnap = _pendingCartSnapshot;
+          final saleSnap = _pendingSaleModel;
+          _pendingCartSnapshot = null;
+          _pendingSaleModel = null;
+          _clearCart();
+          SuccessSnackBar.show(context, message: l.saleCompletedSuccessfully);
+          if (cartSnap != null && saleSnap != null) {
+            _showReceiptOptionsSheet(saleSnap, cartSnap);
+          }
+        } else if (state is SaleError) {
+          if (!mounted) return;
+          setState(() => _isSubmittingSale = false);
+          _pendingCartSnapshot = null;
+          _pendingSaleModel = null;
+          WarningSnackBar.show(context, message: state.message);
+        }
+      },
+      child: GlobalScaffold(
+        title: l.quickPosCounter,
+        showBackButton: false,
+        showNavBar: true,
+        body: posContent(),
+      ),
     );
   }
 }

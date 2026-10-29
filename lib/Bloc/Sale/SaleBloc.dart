@@ -4,6 +4,7 @@ import 'package:deep_manage_app/Repository/ProductRepository.dart';
 import 'package:deep_manage_app/Repository/SaleRepository.dart';
 import 'package:deep_manage_app/Service/LocalNotificationService.dart';
 import 'package:deep_manage_app/Utility/ErrorHandler.dart';
+import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:deep_manage_app/Service/OfflineDatabaseService.dart';
@@ -56,9 +57,23 @@ class SaleBloc extends Bloc<SaleEvent, SaleState> {
         // After successful online sale, check stock levels for each sold product
         _checkLowStockAfterSale(event.sale);
       } catch (e) {
-        // Fallback to offline queue if network request fails
-        await _processOfflineSale(event.sale);
-        emit(SaleCreated());
+        // Only fall back to offline for genuine network / connectivity errors.
+        // HTTP 4xx/5xx responses from the server (e.g. insufficient stock) must
+        // surface as SaleError so the UI can show the rejection message.
+        bool isNetworkError = false;
+        if (e is DioException) {
+          isNetworkError = e.response == null ||
+              e.type == DioExceptionType.connectionError ||
+              e.type == DioExceptionType.connectionTimeout ||
+              e.type == DioExceptionType.receiveTimeout ||
+              e.type == DioExceptionType.sendTimeout;
+        }
+        if (isNetworkError) {
+          await _processOfflineSale(event.sale);
+          emit(SaleCreated());
+        } else {
+          emit(SaleError(ErrorHandler.parseErrorMessage(e)));
+        }
       }
     });
 

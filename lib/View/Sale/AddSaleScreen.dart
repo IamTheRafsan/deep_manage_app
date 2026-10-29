@@ -647,65 +647,23 @@ class _ProductDialogState extends State<_ProductDialog> {
     }
     _priceController = TextEditingController(text: price.toString());
     _quantityController = TextEditingController(text: quantity.toString());
-    if (productId != null) {
-      _fetchOutletStock(productId!);
-    }
+    // Bulk-load outlet stock for ALL products in one API call (same as POS screen)
+    _fetchAllOutletStock();
   }
 
-  Future<void> _fetchOutletStock(String pId) async {
+  Future<void> _fetchAllOutletStock() async {
     if (widget.outletId == null) return;
     setState(() => isLoadingStock = true);
     try {
-      final breakdown = await context.read<ProductRepository>().getProductStockBreakdown(pId);
-
-      // Find selected outlet's linked warehouseId
-      String? linkedWarehouseId;
-      final outletState = context.read<OutletBloc>().state;
-      if (outletState is OutletLoaded) {
-        final foundOutlet = outletState.outlets.where((o) => o.id == widget.outletId).firstOrNull;
-        if (foundOutlet != null) {
-          linkedWarehouseId = foundOutlet.warehouseId;
-        }
-      }
-
-      double foundStock = 0.0;
-      bool foundOutletStock = false;
-
-      for (var item in breakdown) {
-        if (item is Map &&
-            item['locationType'] == 'OUTLET' &&
-            item['locationId']?.toString() == widget.outletId) {
-          foundStock = (item['stock'] as num?)?.toDouble() ?? 0.0;
-          foundOutletStock = true;
-          break;
-        }
-      }
-
-      // If no explicit outlet stock record exists, fallback to linked warehouse stock
-      if (!foundOutletStock && linkedWarehouseId != null && linkedWarehouseId.isNotEmpty) {
-        for (var item in breakdown) {
-          if (item is Map &&
-              item['locationType'] == 'WAREHOUSE' &&
-              item['locationId']?.toString() == linkedWarehouseId) {
-            foundStock = (item['stock'] as num?)?.toDouble() ?? 0.0;
-            break;
-          }
-        }
-      }
-
+      final map = await context.read<ProductRepository>().getPosStock(widget.outletId!);
       if (mounted) {
         setState(() {
-          outletStockMap[pId] = foundStock;
+          outletStockMap = map;
           isLoadingStock = false;
         });
       }
     } catch (_) {
-      if (mounted) {
-        setState(() {
-          outletStockMap[pId] = 0.0;
-          isLoadingStock = false;
-        });
-      }
+      if (mounted) setState(() => isLoadingStock = false);
     }
   }
 
@@ -720,7 +678,7 @@ class _ProductDialogState extends State<_ProductDialog> {
   Widget build(BuildContext context) {
     return BlocBuilder<ProductBloc, ProductState>(
       builder: (context, state) {
-        if (state is ProductLoading) {
+        if (state is ProductLoading || isLoadingStock) {
           return const AlertDialog(
             content: Center(child: CircularProgressIndicator()),
           );
@@ -740,12 +698,19 @@ class _ProductDialogState extends State<_ProductDialog> {
         }
 
         if (state is ProductLoaded) {
-          final products = state.products.where((p) => !p.deleted).toList();
+          // Filter to products that have stock > 0 at the selected outlet.
+          // If editing an existing item, preserve that product even if stock was consumed.
+          final allActive = state.products.where((p) => !p.deleted).toList();
+          final products = allActive
+              .where((p) =>
+                  (outletStockMap[p.id] ?? 0.0) > 0 ||
+                  (widget.existingItem != null && p.id == productId))
+              .toList();
 
           if (products.isEmpty) {
             return AlertDialog(
               title: Text(AppLocalizations.of(context).noProducts),
-              content: Text(AppLocalizations.of(context).noProductsAvailablePleaseAddProductsFirst),
+              content: const Text("No products with available stock at this outlet."),
               actions: [
                 TextButton(
                   onPressed: () => Navigator.pop(context),
@@ -755,16 +720,18 @@ class _ProductDialogState extends State<_ProductDialog> {
             );
           }
 
-          if (productId == null && products.isNotEmpty) {
+          if ((productId == null || !products.any((p) => p.id == productId)) && products.isNotEmpty) {
             WidgetsBinding.instance.addPostFrameCallback((_) {
-              setState(() {
-                productId = products[0].id;
-                productName = products[0].name;
-                productCode = products[0].code;
-                productUnit = products[0].unitOfMeasure;
-                price = products[0].price;
-                _priceController.text = price.toString();
-              });
+              if (mounted) {
+                setState(() {
+                  productId = products[0].id;
+                  productName = products[0].name;
+                  productCode = products[0].code;
+                  productUnit = products[0].unitOfMeasure;
+                  price = products[0].price;
+                  _priceController.text = price.toString();
+                });
+              }
             });
           }
 
@@ -802,20 +769,23 @@ class _ProductDialogState extends State<_ProductDialog> {
                     value: productId,
                     items: products
                         .map((p) {
-                      final currentOutletStock = outletStockMap[p.id] ?? p.stock;
+                      // All outlet stocks are bulk-loaded upfront; fall back to
+                      // 0.0 for any product not present in the map.
+                      final currentOutletStock = outletStockMap[p.id] ?? 0.0;
                       final isOut = currentOutletStock <= 0;
+                      final int dp = currentOutletStock.truncateToDouble() == currentOutletStock ? 0 : 2;
+                      final codeStr = p.code.isNotEmpty ? p.code : 'No Code';
                       return DropdownMenuItem<String>(
                         value: p.id,
                         child: Text(
-                          "${p.name} (${p.code ?? 'No Code'}) - Outlet Stock: ${currentOutletStock.toStringAsFixed(currentOutletStock.truncateToDouble() == currentOutletStock ? 0 : 2)}${isOut ? ' [OUT OF STOCK]' : ''}",
+                          "${p.name} ($codeStr) - Outlet Stock: ${currentOutletStock.toStringAsFixed(dp)}${isOut ? ' [OUT OF STOCK]' : ''}",
                           style: TextStyle(
                             color: isOut ? Colors.red : Colors.black,
                             fontWeight: isOut ? FontWeight.bold : FontWeight.normal,
                           ),
                         ),
                       );
-                    })
-                        .toList(),
+                    }).toList(),
                     onChanged: (v) {
                       if (v != null) {
                         final selectedProduct = products.firstWhere((p) => p.id == v);
@@ -827,7 +797,7 @@ class _ProductDialogState extends State<_ProductDialog> {
                           price = selectedProduct.price;
                           _priceController.text = price.toString();
                         });
-                        _fetchOutletStock(v);
+                        // Outlet stock is already bulk-loaded; no extra API call needed.
                       }
                     },
                   ),
@@ -877,7 +847,7 @@ class _ProductDialogState extends State<_ProductDialog> {
                             ...state.taxRates.where((t) => !t.deleted).map((t) => DropdownMenuItem<String>(
                               value: t.id,
                               child: Text("${t.name} (${t.rate}%)"),
-                            )).toList()
+                            ))
                           ],
                           onChanged: (v) {
                             setState(() {
@@ -942,7 +912,7 @@ class _ProductDialogState extends State<_ProductDialog> {
                   }
 
                   final selectedProduct = products.firstWhere((p) => p.id == productId);
-                  final availableStock = outletStockMap[productId!] ?? selectedProduct.stock;
+                  final availableStock = outletStockMap[productId!] ?? 0.0;
 
                   if (availableStock <= 0) {
                     setState(() => errorMessage = "Selected product '${selectedProduct.name}' is out of stock at this outlet (Available: ${availableStock.toStringAsFixed(0)}).");
