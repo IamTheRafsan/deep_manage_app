@@ -679,6 +679,7 @@
   "selectProduct": "Select Product",
   "selectPurchase": "Select Purchase",
   "selectPurchaseItem": "Select Purchase Item",
+  "selectSale": "Select Sale",
   "selectRole": "Select Role",
   "selectWarehouse": "Select Warehouse *",
   "selectAtLeastOnePermission": "Select at least one permission",

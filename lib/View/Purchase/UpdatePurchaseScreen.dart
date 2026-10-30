@@ -20,6 +20,7 @@ import '../../Bloc/PaymentType/PaymentTypeState.dart';
 import '../../Component/Buttons/PrimaryButton.dart';
 import '../../Component/GlobalScaffold/GlobalScaffold.dart';
 import '../../Component/Inputs/DropDownInputField.dart';
+import '../../Component/Inputs/ProductSearchableSelector.dart';
 import '../../Component/Inputs/TextInputField.dart';
 import '../../Component/SnackBar/SuccessSnackBar.dart';
 import '../../Component/SnackBar/WarningSnackBar.dart';
@@ -534,19 +535,20 @@ class _ProductDialogState extends State<_ProductDialog> {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  DropDownInputField<String>(
+                  ProductSearchableSelector(
                     label: AppLocalizations.of(context).product2,
-                    value: productId,
-                    items: products.map((p) => DropdownMenuItem(value: p.id, child: Text("${p.name} (${p.code ?? 'No Code'})"))).toList(),
-                    onChanged: (v) {
-                      if (v != null) {
-                        final p = products.firstWhere((p) => p.id == v);
-                        setState(() {
-                          productId = v;
-                          productName = p.name;
-                          productCode = p.code;
-                        });
-                      }
+                    selectedProductId: productId,
+                    products: products,
+                    isSale: false,
+                    onProductSelected: (p) {
+                      setState(() {
+                        productId = p.id;
+                        productName = p.name;
+                        productCode = p.code;
+                        if (price == 0.0 && p.costPrice != null && p.costPrice! > 0) {
+                          price = p.costPrice!;
+                        }
+                      });
                     },
                   ),
                   const SizedBox(height: 16),

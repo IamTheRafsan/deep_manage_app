@@ -2131,6 +2131,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get selectPurchaseItem => 'Select Purchase Item';
 
   @override
+  String get selectSale => 'Select Sale';
+
+  @override
   String get selectRole => 'Select Role';
 
   @override

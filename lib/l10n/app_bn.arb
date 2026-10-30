@@ -679,6 +679,7 @@
   "selectProduct": "পণ্য নির্বাচন করুন",
   "selectPurchase": "ক্রয় নির্বাচন করুন",
   "selectPurchaseItem": "ক্রয়ের আইটেম নির্বাচন করুন",
+  "selectSale": "বিক্রয় নির্বাচন করুন",
   "selectRole": "রোল নির্বাচন করুন",
   "selectWarehouse": "গুদাম * নির্বাচন করুন",
   "selectAtLeastOnePermission": "কমপক্ষে একটি অনুমতি নির্বাচন করুন",

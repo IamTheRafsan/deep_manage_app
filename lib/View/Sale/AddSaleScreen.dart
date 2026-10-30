@@ -29,6 +29,7 @@ import '../../Bloc/ProductCategory/ProductCategoryState.dart';
 import '../../Component/Buttons/PrimaryButton.dart';
 import '../../Component/GlobalScaffold/GlobalScaffold.dart';
 import '../../Component/Inputs/DropDownInputField.dart';
+import '../../Component/Inputs/ProductSearchableSelector.dart';
 import '../../Component/Inputs/TextInputField.dart';
 import '../../Component/SnackBar/SuccessSnackBar.dart';
 import '../../Component/SnackBar/WarningSnackBar.dart';
@@ -916,38 +917,22 @@ class _ProductDialogState extends State<_ProductDialog> {
                         ],
                       ),
                     ),
-                  DropDownInputField<String>(
+                  ProductSearchableSelector(
                     label: AppLocalizations.of(context).product2,
-                    value: productId,
-                    items: products
-                        .map((p) {
-                      final currentOutletStock = outletStockMap[p.id] ?? 0.0;
-                      final isOut = currentOutletStock <= 0;
-                      final int dp = currentOutletStock.truncateToDouble() == currentOutletStock ? 0 : 2;
-                      final codeStr = p.code.isNotEmpty ? p.code : 'No Code';
-                      return DropdownMenuItem<String>(
-                        value: p.id,
-                        child: Text(
-                          "${p.name} ($codeStr) - Outlet Stock: ${currentOutletStock.toStringAsFixed(dp)}${isOut ? ' [OUT OF STOCK]' : ''}",
-                          style: TextStyle(
-                            color: isOut ? Colors.red : Colors.black,
-                            fontWeight: isOut ? FontWeight.bold : FontWeight.normal,
-                          ),
-                        ),
-                      );
-                    }).toList(),
-                    onChanged: (v) {
-                      if (v != null) {
-                        final selectedProduct = products.firstWhere((p) => p.id == v);
-                        setState(() {
-                          productId = v;
-                          productName = selectedProduct.name;
-                          productCode = selectedProduct.code;
-                          productUnit = selectedProduct.unitOfMeasure;
-                          price = selectedProduct.price;
-                          _priceController.text = price.toString();
-                        });
-                      }
+                    selectedProductId: productId,
+                    products: products,
+                    stockMap: outletStockMap,
+                    stockLabel: 'Outlet Stock',
+                    isSale: true,
+                    onProductSelected: (selectedProduct) {
+                      setState(() {
+                        productId = selectedProduct.id;
+                        productName = selectedProduct.name;
+                        productCode = selectedProduct.code;
+                        productUnit = selectedProduct.unitOfMeasure;
+                        price = selectedProduct.price;
+                        _priceController.text = price.toString();
+                      });
                     },
                   ),
                   // const SizedBox(height: 8),

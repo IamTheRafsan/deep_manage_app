@@ -12,9 +12,11 @@ import '../../Bloc/Product/ProductBloc.dart';
 import '../../Bloc/Product/ProductEvent.dart';
 import '../../Component/Buttons/CustomButton.dart';
 import '../../Component/GlobalScaffold/GlobalScaffold.dart';
+import '../../Component/Inputs/PurchaseSearchableSelector.dart';
 import '../../Component/SnackBar/ErrorSnackBar.dart';
 import '../../Component/SnackBar/SuccessSnackBar.dart';
 import '../../Component/SnackBar/WarningSnackBar.dart';
+import '../../Model/Purchase/PurchaseModel.dart';
 
 class AddPurchaseReturnScreen extends StatefulWidget {
   const AddPurchaseReturnScreen({super.key});
@@ -30,6 +32,7 @@ class _AddPurchaseReturnScreenState extends State<AddPurchaseReturnScreen> {
   final _dateController = TextEditingController(text: DateFormat('yyyy-MM-dd').format(DateTime.now()));
 
   String? _selectedPurchaseId;
+  List<PurchaseModel> _cachedPurchases = [];
   List<Map<String, dynamic>> _selectedPurchaseItems = [];
   final List<Map<String, dynamic>> _returnItems = [];
 
@@ -129,37 +132,30 @@ class _AddPurchaseReturnScreenState extends State<AddPurchaseReturnScreen> {
             const SizedBox(height: 16),
             BlocConsumer<PurchaseBloc, PurchaseState>(
               listener: (context, state) {
-                if (state is PurchaseLoadedSingle) {
+                if (state is PurchaseLoaded) {
+                  _cachedPurchases = state.purchases.where((p) => !p.deleted).toList();
+                } else if (state is PurchaseLoadedSingle) {
                   setState(() {
-                    _selectedPurchaseItems = List<Map<String, dynamic>>.from(state.purchase.purchaseItems ?? []);
+                    _selectedPurchaseItems = List<Map<String, dynamic>>.from(state.purchase.purchaseItems);
                   });
                 }
               },
               builder: (context, state) {
-                List<DropdownMenuItem<String>> items = [];
                 if (state is PurchaseLoaded) {
-                  items = state.purchases.where((p) => !(p.deleted ?? false)).map((p) {
-                    return DropdownMenuItem<String>(
-                      value: p.id.toString(),
-                      child: Text("${p.reference ?? p.id} - ${p.purchaseDate ?? ''}"),
-                    );
-                  }).toList();
+                  _cachedPurchases = state.purchases.where((p) => !p.deleted).toList();
                 }
 
-                return DropdownButtonFormField<String>(
-                  decoration: InputDecoration(labelText: AppLocalizations.of(context).selectPurchase, border: OutlineInputBorder()),
-                  value: _selectedPurchaseId,
-                  items: items,
-                  onChanged: (val) {
+                return PurchaseSearchableSelector(
+                  selectedPurchaseId: _selectedPurchaseId,
+                  purchases: _cachedPurchases,
+                  isLoading: state is PurchaseLoading && _cachedPurchases.isEmpty,
+                  onPurchaseSelected: (p) {
                     setState(() {
-                      _selectedPurchaseId = val;
+                      _selectedPurchaseId = p.id;
                       _returnItems.clear(); // Reset items on purchase change
                     });
-                    if (val != null) {
-                      context.read<PurchaseBloc>().add(LoadPurchaseById(val));
-                    }
+                    context.read<PurchaseBloc>().add(LoadPurchaseById(p.id));
                   },
-                  validator: (val) => val == null ? 'Required' : null,
                 );
               },
             ),

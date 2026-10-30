@@ -17,9 +17,11 @@ import '../../Bloc/Outlet/OutletState.dart';
 import '../../Component/Buttons/PrimaryButton.dart';
 import '../../Component/GlobalScaffold/GlobalScaffold.dart';
 import '../../Component/Inputs/DropDownInputField.dart';
+import '../../Component/Inputs/ProductSearchableSelector.dart';
 import '../../Component/Inputs/TextInputField.dart';
 import '../../Component/SnackBar/SuccessSnackBar.dart';
 import '../../Component/SnackBar/WarningSnackBar.dart';
+import '../../Model/Product/ProductModel.dart';
 import '../../Model/WeightWastage/WeightWastageItemModel.dart';
 import '../../Styles/AppText.dart';
 import '../../Model/WeightWastage/WeightWastageModel.dart';
@@ -47,6 +49,7 @@ class _AddWeightWastageScreenState extends State<AddWeightWastageScreen> {
     _loadUser();
     context.read<WarehouseBloc>().add(LoadWarehouse(showDeleted: false));
     context.read<OutletBloc>().add(LoadOutlet(showDeleted: false));
+    context.read<ProductBloc>().add(LoadProduct());
   }
 
   Future<void> _loadUser() async {
@@ -396,6 +399,8 @@ class _WeightWastageItemDialogState extends State<_WeightWastageItemDialog> {
   String? _productCode;
   double _weightWastage = 0.0;
   final TextEditingController _itemReasonController = TextEditingController();
+  final TextEditingController _weightController = TextEditingController();
+  List<ProductModel> _cachedProducts = [];
 
   @override
   void initState() {
@@ -406,8 +411,16 @@ class _WeightWastageItemDialogState extends State<_WeightWastageItemDialog> {
       _productName = widget.existingItem!['productName']?.toString();
       _productCode = widget.existingItem!['productCode']?.toString();
       _weightWastage = widget.existingItem!['quantity'] ?? 0.0;
+      _weightController.text = _weightWastage > 0 ? _weightWastage.toString() : '';
       _itemReasonController.text = widget.existingItem!['reason']?.toString() ?? '';
     }
+  }
+
+  @override
+  void dispose() {
+    _itemReasonController.dispose();
+    _weightController.dispose();
+    super.dispose();
   }
 
   @override
@@ -422,40 +435,30 @@ class _WeightWastageItemDialogState extends State<_WeightWastageItemDialog> {
             BlocBuilder<ProductBloc, ProductState>(
               builder: (context, state) {
                 if (state is ProductLoaded) {
-                  return DropDownInputField<String>(
-                    label: AppLocalizations.of(context).product2,
-                    value: _selectedProductId,
-                    items: state.products
-                        .where((p) => !p.deleted)
-                        .map((product) => DropdownMenuItem<String>(
-                      value: product.id,
-                      child: SizedBox(
-                        width: MediaQuery.of(context).size.width * 0.6,
-                        child: Text(
-                          "${product.name} ${product.code.isNotEmpty ? '(${product.code})' : ''}",
-                          overflow: TextOverflow.ellipsis,
-                          maxLines: 1,
-                          style: const TextStyle(fontWeight: FontWeight.w500, fontSize: 13),
-                        ),
-                      ),
-                    ))
-                        .toList(),
-                    onChanged: (v) {
-                      if (v != null) {
-                        final selectedProduct = state.products.firstWhere((p) => p.id == v);
-                        setState(() {
-                          _selectedProductId = v;
-                          _productName = selectedProduct.name;
-                          _productCode = selectedProduct.code;
-                        });
-                      }
-                    },
-                  );
+                  _cachedProducts = state.products.where((p) => !p.deleted).toList();
                 }
-                if (state is ProductLoading) {
+
+                if (state is ProductLoading && _cachedProducts.isEmpty) {
                   return const Center(child: CircularProgressIndicator());
                 }
-                return Text(AppLocalizations.of(context).errorLoadingProducts2);
+
+                if (_cachedProducts.isEmpty && state is! ProductLoading) {
+                  return Text(AppLocalizations.of(context).errorLoadingProducts2);
+                }
+
+                return ProductSearchableSelector(
+                  label: AppLocalizations.of(context).product2,
+                  selectedProductId: _selectedProductId,
+                  products: _cachedProducts,
+                  isSale: false,
+                  onProductSelected: (selectedProduct) {
+                    setState(() {
+                      _selectedProductId = selectedProduct.id;
+                      _productName = selectedProduct.name;
+                      _productCode = selectedProduct.code;
+                    });
+                  },
+                );
               },
             ),
 
@@ -463,6 +466,7 @@ class _WeightWastageItemDialogState extends State<_WeightWastageItemDialog> {
 
             // Weight Wastage Input
             TextInputField(
+              controller: _weightController,
               label: AppLocalizations.of(context).weightWastage2,
               keyboardType: TextInputType.number,
               hintText: AppLocalizations.of(context).enterWeightWastageAmount,

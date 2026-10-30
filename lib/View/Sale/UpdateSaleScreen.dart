@@ -20,6 +20,7 @@ import '../../Bloc/PaymentType/PaymentTypeState.dart';
 import '../../Component/Buttons/PrimaryButton.dart';
 import '../../Component/GlobalScaffold/GlobalScaffold.dart';
 import '../../Component/Inputs/DropDownInputField.dart';
+import '../../Component/Inputs/ProductSearchableSelector.dart';
 import '../../Component/Inputs/TextInputField.dart';
 import '../../Component/SnackBar/SuccessSnackBar.dart';
 import '../../Component/SnackBar/WarningSnackBar.dart';
@@ -665,35 +666,22 @@ class _ProductDialogState extends State<_ProductDialog> {
                         ],
                       ),
                     ),
-                  DropDownInputField<String>(
+                  ProductSearchableSelector(
                     label: AppLocalizations.of(context).product2,
-                    value: productId,
-                    items: products.map((p) {
-                      final currentOutletStock = outletStockMap[p.id] ?? p.stock;
-                      final isOut = currentOutletStock <= 0;
-                      return DropdownMenuItem(
-                        value: p.id,
-                        child: Text(
-                          "${p.name} (${p.code ?? 'No Code'}) - Outlet Stock: ${currentOutletStock.toStringAsFixed(currentOutletStock.truncateToDouble() == currentOutletStock ? 0 : 2)}${isOut ? ' [OUT OF STOCK]' : ''}",
-                          style: TextStyle(
-                            color: isOut ? Colors.red : Colors.black,
-                            fontWeight: isOut ? FontWeight.bold : FontWeight.normal,
-                          ),
-                        ),
-                      );
-                    }).toList(),
-                    onChanged: (v) {
-                      if (v != null) {
-                        final p = products.firstWhere((p) => p.id == v);
-                        setState(() {
-                          productId = v;
-                          productName = p.name;
-                          productCode = p.code;
-                          price = p.price;
-                          _priceController.text = price.toString();
-                        });
-                        _fetchOutletStock(v);
-                      }
+                    selectedProductId: productId,
+                    products: products,
+                    stockMap: outletStockMap,
+                    stockLabel: 'Outlet Stock',
+                    isSale: true,
+                    onProductSelected: (p) {
+                      setState(() {
+                        productId = p.id;
+                        productName = p.name;
+                        productCode = p.code;
+                        price = p.price;
+                        _priceController.text = price.toString();
+                      });
+                      _fetchOutletStock(p.id);
                     },
                   ),
                   const SizedBox(height: 16),

@@ -4172,6 +4172,12 @@ abstract class AppLocalizations {
   /// **'Select Purchase Item'**
   String get selectPurchaseItem;
 
+  /// No description provided for @selectSale.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Sale'**
+  String get selectSale;
+
   /// No description provided for @selectRole.
   ///
   /// In en, this message translates to:

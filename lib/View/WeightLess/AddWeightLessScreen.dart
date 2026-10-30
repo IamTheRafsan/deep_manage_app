@@ -12,6 +12,7 @@ import '../../Bloc/Purchase/PurchaseState.dart';
 import '../../Component/Buttons/PrimaryButton.dart';
 import '../../Component/GlobalScaffold/GlobalScaffold.dart';
 import '../../Component/Inputs/DropDownInputField.dart';
+import '../../Component/Inputs/PurchaseSearchableSelector.dart';
 import '../../Component/Inputs/TextInputField.dart';
 import '../../Component/SnackBar/SuccessSnackBar.dart';
 import '../../Component/SnackBar/WarningSnackBar.dart';
@@ -34,6 +35,7 @@ class _AddWeightLessScreenState extends State<AddWeightLessScreen> {
   String? _selectedPurchaseReference;
   PurchaseModel? _selectedPurchase;
   List<Map<String, dynamic>> _weightLessItems = [];
+  List<PurchaseModel> _cachedPurchases = [];
 
   bool _isLoading = false;
   String _currentUserId = '';
@@ -79,41 +81,22 @@ class _AddWeightLessScreenState extends State<AddWeightLessScreen> {
                 BlocBuilder<PurchaseBloc, PurchaseState>(
                   builder: (context, state) {
                     if (state is PurchaseLoaded) {
-                      return DropDownInputField<String>(
-                        label: AppLocalizations.of(context).purchase2,
-                        value: _selectedPurchaseId,
-                        items: state.purchases
-                            .where((p) => !p.deleted)
-                            .map((p) => DropdownMenuItem<String>(
-                          value: p.id,
-                          child: SizedBox(
-                            width: MediaQuery.of(context).size.width * 0.7,
-                            child: Text(
-                              "${p.reference} - ${p.purchaseDate ?? ''}",
-                              overflow: TextOverflow.ellipsis,
-                              maxLines: 1,
-                            ),
-                          ),
-                        ))
-                            .toList(),
-                        onChanged: (v) {
-                          if (v != null) {
-                            final selectedPurchase = state.purchases
-                                .firstWhere((p) => p.id == v);
-                            setState(() {
-                              _selectedPurchaseId = v;
-                              _selectedPurchaseReference = selectedPurchase.reference;
-                              _selectedPurchase = selectedPurchase;
-                              _weightLessItems.clear(); // Clear items when purchase changes
-                            });
-                          }
-                        },
-                      );
+                      _cachedPurchases = state.purchases.where((p) => !p.deleted).toList();
                     }
-                    if (state is PurchaseLoading) {
-                      return const Center(child: CircularProgressIndicator());
-                    }
-                    return Text(AppLocalizations.of(context).errorLoadingPurchases2);
+
+                    return PurchaseSearchableSelector(
+                      selectedPurchaseId: _selectedPurchaseId,
+                      purchases: _cachedPurchases,
+                      isLoading: state is PurchaseLoading && _cachedPurchases.isEmpty,
+                      onPurchaseSelected: (selectedPurchase) {
+                        setState(() {
+                          _selectedPurchaseId = selectedPurchase.id;
+                          _selectedPurchaseReference = selectedPurchase.reference;
+                          _selectedPurchase = selectedPurchase;
+                          _weightLessItems.clear(); // Clear items when purchase changes
+                        });
+                      },
+                    );
                   },
                 ),
                 const SizedBox(height: 16),
@@ -551,7 +534,6 @@ class _WeightLessItemDialogState extends State<_WeightLessItemDialog> {
                   final productName = item['productName'] ?? 'Unknown Product';
                   final productCode = item['productCode'] ?? '';
                   final quantity = item['quantity'] ?? 0.0;
-                  final price = item['purchasePrice'] ?? 0.0;
 
                   return DropdownMenuItem<String>(
                     value: purchaseItemId,
@@ -693,10 +675,5 @@ class _WeightLessItemDialogState extends State<_WeightLessItemDialog> {
         ),
       ],
     );
-  }
-
-  bool _isProductAlreadyAdded(String productId) {
-    // Check if this product is already in the weight loss items
-    return false;
   }
 }

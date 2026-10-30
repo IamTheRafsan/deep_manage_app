@@ -2117,6 +2117,9 @@ class AppLocalizationsBn extends AppLocalizations {
   String get selectPurchaseItem => 'ক্রয়ের আইটেম নির্বাচন করুন';
 
   @override
+  String get selectSale => 'বিক্রয় নির্বাচন করুন';
+
+  @override
   String get selectRole => 'রোল নির্বাচন করুন';
 
   @override

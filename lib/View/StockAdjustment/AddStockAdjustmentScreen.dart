@@ -17,9 +17,11 @@ import '../../Bloc/Outlet/OutletState.dart';
 import '../../Component/Buttons/PrimaryButton.dart';
 import '../../Component/GlobalScaffold/GlobalScaffold.dart';
 import '../../Component/Inputs/DropDownInputField.dart';
+import '../../Component/Inputs/ProductSearchableSelector.dart';
 import '../../Component/Inputs/TextInputField.dart';
 import '../../Component/SnackBar/SuccessSnackBar.dart';
 import '../../Component/SnackBar/WarningSnackBar.dart';
+import '../../Model/Product/ProductModel.dart';
 import '../../Styles/AppText.dart';
 import '../../Model/StockAdjustment/StockAdjustmentModel.dart';
 
@@ -306,7 +308,6 @@ class _AddStockAdjustmentScreenState extends State<AddStockAdjustmentScreen> {
     final productName = item['productName'] ?? 'Unknown Product';
     final productCode = item['productCode'] ?? '';
     final quantity = item['quantity'] ?? 0.0;
-    final type = item['type'] ?? '';
 
     return Card(
       margin: const EdgeInsets.only(bottom: 12),
@@ -452,6 +453,8 @@ class _StockAdjustmentItemDialogState extends State<_StockAdjustmentItemDialog> 
   String? _productCode;
   double _quantity = 0.0;
   late String _type;
+  final TextEditingController _quantityController = TextEditingController();
+  List<ProductModel> _cachedProducts = [];
 
   @override
   void initState() {
@@ -462,109 +465,97 @@ class _StockAdjustmentItemDialogState extends State<_StockAdjustmentItemDialog> 
       _productName = widget.existingItem!['productName']?.toString();
       _productCode = widget.existingItem!['productCode']?.toString();
       _quantity = widget.existingItem!['quantity'] ?? 0.0;
+      _quantityController.text = _quantity > 0 ? _quantity.toString() : '';
       _type = widget.existingItem!['type'] ?? widget.defaultType;
     }
+  }
+
+  @override
+  void dispose() {
+    _quantityController.dispose();
+    super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<ProductBloc, ProductState>(
       builder: (context, state) {
-        if (state is ProductLoading) {
+        if (state is ProductLoaded) {
+          _cachedProducts = state.products.where((p) => !p.deleted).toList();
+        }
+
+        if (state is ProductLoading && _cachedProducts.isEmpty) {
           return const AlertDialog(content: Center(child: CircularProgressIndicator()));
         }
-        if (state is ProductLoaded) {
-          final products = state.products.where((p) => !p.deleted).toList();
-          
-          if (_productId == null && products.isNotEmpty) {
-            WidgetsBinding.instance.addPostFrameCallback((_) {
-              setState(() {
-                _productId = products.first.id;
-                _productName = products.first.name;
-                _productCode = products.first.code;
-              });
-            });
-          }
 
-          return AlertDialog(
-            title: Text(widget.existingItem == null ? "Add Adjustment Item" : "Edit Adjustment Item"),
-            content: SingleChildScrollView(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  DropDownInputField<String>(
-                    label: AppLocalizations.of(context).product2,
-                    value: _productId,
-                    items: products
-                        .map((p) => DropdownMenuItem<String>(
-                              value: p.id,
-                              child: SizedBox(
-                                width: MediaQuery.of(context).size.width * 0.6,
-                                child: Text(
-                                  "${p.name} (${p.code ?? ''})",
-                                  overflow: TextOverflow.ellipsis,
-                                  maxLines: 1,
-                                ),
-                              ),
-                            ))
-                        .toList(),
-                    onChanged: (v) {
-                      if (v != null) {
-                        final selectedProduct = products.firstWhere((p) => p.id == v);
-                        setState(() {
-                          _productId = v;
-                          _productName = selectedProduct.name;
-                          _productCode = selectedProduct.code;
-                        });
-                      }
-                    },
-                  ),
-                  const SizedBox(height: 16),
-                  
-                  TextInputField(
-                    label: AppLocalizations.of(context).quantity2,
-                    keyboardType: TextInputType.number,
-                    hintText: _quantity > 0 ? _quantity.toString() : "Enter quantity",
-                    onChanged: (v) {
-                      final parsed = double.tryParse(v) ?? 0.0;
-                      setState(() => _quantity = parsed);
-                    },
-                  ),
-                ],
-              ),
-            ),
-            actions: [
-              TextButton(
-                onPressed: () => Navigator.pop(context),
-                child: Text(AppLocalizations.of(context).cancel),
-              ),
-              ElevatedButton(
-                onPressed: () {
-                  if (_productId == null || _productId!.isEmpty) {
-                    WarningSnackBar.show(context, message: AppLocalizations.of(context).pleaseSelectAProduct);
-                    return;
-                  }
-                  if (_quantity <= 0) {
-                    WarningSnackBar.show(context, message: AppLocalizations.of(context).quantityMustBeGreaterThan0);
-                    return;
-                  }
-
-                  widget.onSave({
-                    'productId': _productId!,
-                    'productName': _productName ?? 'Unknown Product',
-                    'productCode': _productCode ?? '',
-                    'quantity': _quantity,
-                    'type': _type,
-                  });
-
-                  Navigator.pop(context);
-                },
-                child: Text(AppLocalizations.of(context).save),
-              ),
-            ],
-          );
+        if (_cachedProducts.isEmpty && state is! ProductLoading) {
+          return AlertDialog(content: Center(child: Text(AppLocalizations.of(context).errorLoadingProducts2)));
         }
-        return AlertDialog(content: Center(child: Text(AppLocalizations.of(context).errorLoadingProducts2)));
+
+        return AlertDialog(
+          title: Text(widget.existingItem == null ? "Add Adjustment Item" : "Edit Adjustment Item"),
+          content: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                ProductSearchableSelector(
+                  label: AppLocalizations.of(context).product2,
+                  selectedProductId: _productId,
+                  products: _cachedProducts,
+                  isSale: false,
+                  onProductSelected: (selectedProduct) {
+                    setState(() {
+                      _productId = selectedProduct.id;
+                      _productName = selectedProduct.name;
+                      _productCode = selectedProduct.code;
+                    });
+                  },
+                ),
+                const SizedBox(height: 16),
+                
+                TextInputField(
+                  controller: _quantityController,
+                  label: AppLocalizations.of(context).quantity2,
+                  keyboardType: TextInputType.number,
+                  hintText: "Enter quantity",
+                  onChanged: (v) {
+                    final parsed = double.tryParse(v) ?? 0.0;
+                    setState(() => _quantity = parsed);
+                  },
+                ),
+              ],
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: Text(AppLocalizations.of(context).cancel),
+            ),
+            ElevatedButton(
+              onPressed: () {
+                if (_productId == null || _productId!.isEmpty) {
+                  WarningSnackBar.show(context, message: AppLocalizations.of(context).pleaseSelectAProduct);
+                  return;
+                }
+                if (_quantity <= 0) {
+                  WarningSnackBar.show(context, message: AppLocalizations.of(context).quantityMustBeGreaterThan0);
+                  return;
+                }
+
+                widget.onSave({
+                  'productId': _productId!,
+                  'productName': _productName ?? 'Unknown Product',
+                  'productCode': _productCode ?? '',
+                  'quantity': _quantity,
+                  'type': _type,
+                });
+
+                Navigator.pop(context);
+              },
+              child: Text(AppLocalizations.of(context).save),
+            ),
+          ],
+        );
       },
     );
   }

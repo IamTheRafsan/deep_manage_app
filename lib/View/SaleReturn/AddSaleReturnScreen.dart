@@ -12,10 +12,11 @@ import '../../Bloc/SaleReturn/SaleReturnState.dart';
 import '../../Component/Buttons/PrimaryButton.dart';
 import '../../Component/GlobalScaffold/GlobalScaffold.dart';
 import '../../Component/Inputs/DateInputField.dart';
-import '../../Component/Inputs/DropDownInputField.dart';
+import '../../Component/Inputs/SaleSearchableSelector.dart';
 import '../../Component/Inputs/TextInputField.dart';
 import '../../Component/SnackBar/SuccessSnackBar.dart';
 import '../../Component/SnackBar/WarningSnackBar.dart';
+import '../../Model/Sale/SaleModel.dart';
 import '../../Styles/AppText.dart';
 import 'ViewSaleReturnScreen.dart';
 
@@ -35,12 +36,11 @@ class _AddSaleReturnScreenState extends State<AddSaleReturnScreen> {
   String? saleReference;
 
   /// Stores the full selected sale loaded by LoadSaleById.
-  /// Kept as dynamic so this file does not need your exact SaleModel import.
-  dynamic _selectedSaleDetails;
+  SaleModel? _selectedSaleDetails;
 
   /// Stores the sale dropdown list from LoadSales().
-  /// This prevents the dropdown from disappearing when LoadSaleById emits SaleLoading.
-  List<dynamic> _sales = [];
+  /// This prevents the list from disappearing when LoadSaleById emits SaleLoading.
+  List<SaleModel> _sales = [];
 
   List<Map<String, dynamic>> returnItems = [];
 
@@ -140,27 +140,14 @@ class _AddSaleReturnScreenState extends State<AddSaleReturnScreen> {
               ),
               const SizedBox(height: 16),
 
-              DropDownInputField<String>(
-                label: AppLocalizations.of(context).sale2,
-                value: saleId,
-                items: _sales
-                    .map(
-                      (sale) => DropdownMenuItem<String>(
-                    value: sale.id.toString(),
-                    child: Text(sale.reference.toString()),
-                  ),
-                )
-                    .toList(),
-                onChanged: (v) {
-                  if (v == null) return;
-
-                  final selectedSale = _sales.firstWhere(
-                        (s) => s.id.toString() == v,
-                  );
-
+              SaleSearchableSelector(
+                selectedSaleId: saleId,
+                sales: _sales,
+                isLoading: _sales.isEmpty && isSaleDetailsLoading,
+                onSaleSelected: (selectedSale) {
                   setState(() {
-                    saleId = selectedSale.id.toString();
-                    saleReference = selectedSale.reference.toString();
+                    saleId = selectedSale.id;
+                    saleReference = selectedSale.reference;
                     returnItems.clear();
                     _selectedSaleDetails = null;
                     isSaleDetailsLoading = true;
@@ -276,8 +263,8 @@ class _AddSaleReturnScreenState extends State<AddSaleReturnScreen> {
     if (isSaleDetailsLoading) return false;
     if (_selectedSaleDetails == null) return false;
 
-    final saleItems = _selectedSaleDetails.saleItems;
-    return saleItems != null && saleItems.isNotEmpty;
+    final saleItems = _selectedSaleDetails!.saleItems;
+    return saleItems.isNotEmpty;
   }
 
   Widget _itemCard(int index, Map<String, dynamic> item) {
@@ -528,7 +515,7 @@ class _SaleReturnItemDialogState extends State<_SaleReturnItemDialog> {
           mainAxisSize: MainAxisSize.min,
           children: [
             DropdownButtonFormField<int>(
-              value: selectedIndex,
+              initialValue: selectedIndex,
               decoration: InputDecoration(
                 labelText: AppLocalizations.of(context).saleItem,
                 border: OutlineInputBorder(),
@@ -725,46 +712,7 @@ class _SaleReturnItemDialogState extends State<_SaleReturnItemDialog> {
     return int.tryParse(id.toString());
   }
 
-  dynamic _readValue(dynamic item, List<String> keys) {
-    for (final key in keys) {
-      try {
-        if (item is Map && item.containsKey(key)) {
-          return item[key];
-        }
 
-        switch (key) {
-          case 'id':
-            return item.id;
-          case 'saleItemId':
-            return item.saleItemId;
-          case 'productId':
-            return item.productId;
-          case 'productName':
-            return item.productName;
-          case 'productCode':
-            return item.productCode;
-          case 'salePrice':
-            return item.salePrice;
-          case 'price':
-            return item.price;
-          case 'quantity':
-            return item.quantity;
-          case 'soldQuantity':
-            return item.soldQuantity;
-        }
-      } catch (_) {
-        // Ignore missing dynamic fields.
-      }
-    }
-
-    return null;
-  }
-
-  double _toDouble(dynamic value) {
-    if (value == null) return 0;
-    if (value is num) return value.toDouble();
-    return double.tryParse(value.toString()) ?? 0;
-  }
 
   @override
   void dispose() {

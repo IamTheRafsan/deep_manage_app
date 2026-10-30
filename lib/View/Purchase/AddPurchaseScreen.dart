@@ -21,6 +21,7 @@ import '../../Bloc/User/UserState.dart';
 import '../../Component/Buttons/PrimaryButton.dart';
 import '../../Component/GlobalScaffold/GlobalScaffold.dart';
 import '../../Component/Inputs/DropDownInputField.dart';
+import '../../Component/Inputs/ProductSearchableSelector.dart';
 import '../../Component/Inputs/TextInputField.dart';
 import '../../Component/SnackBar/SuccessSnackBar.dart';
 import '../../Component/SnackBar/WarningSnackBar.dart';
@@ -637,26 +638,20 @@ class _ProductDialogState extends State<_ProductDialog> {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  DropDownInputField<String>(
+                  ProductSearchableSelector(
                     label: AppLocalizations.of(context).product2,
-                    value: productId,
-                    items: products
-                        .map((p) => DropdownMenuItem<String>(
-                      value: p.id,
-                      child: Text("${p.name} (${p.code ?? 'No Code'})"),
-                    ))
-                        .toList(),
-                    onChanged: (v) {
-                      if (v != null) {
-                        final selectedProduct = products.firstWhere((p) => p.id == v);
-                        setState(() {
-                          productId = v;
-                          productName = selectedProduct.name;
-                          productCode = selectedProduct.code;
-                          // productUnit = selectedProduct.unit;
-                          // price = selectedProduct.purchasePrice ?? 0.0;
-                        });
-                      }
+                    selectedProductId: productId,
+                    products: products,
+                    isSale: false,
+                    onProductSelected: (selectedProduct) {
+                      setState(() {
+                        productId = selectedProduct.id;
+                        productName = selectedProduct.name;
+                        productCode = selectedProduct.code;
+                        if (price == 0.0 && selectedProduct.costPrice != null && selectedProduct.costPrice! > 0) {
+                          price = selectedProduct.costPrice!;
+                        }
+                      });
                     },
                   ),
                   const SizedBox(height: 16),
