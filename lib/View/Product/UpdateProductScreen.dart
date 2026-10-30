@@ -479,7 +479,7 @@ class _UpdateProductScreenState extends State<UpdateProductScreen> {
 
   Future<void> _updateProduct() async {
     if (_nameController.text.trim().isEmpty) {
-      WarningSnackBar.show(context, message: 'Product name is required.');
+      WarningSnackBar.show(context, message: AppLocalizations.of(context).productNameIsRequired);
       return;
     }
 
@@ -495,13 +495,13 @@ class _UpdateProductScreenState extends State<UpdateProductScreen> {
     }
 
     if (_selectedCategoryId == null) {
-      WarningSnackBar.show(context, message: 'Category is required. Please select a category.');
+      WarningSnackBar.show(context, message: AppLocalizations.of(context).categoryIsRequiredPleaseSelect);
       return;
     }
 
     final costPrice = double.tryParse(_costPriceController.text.trim());
     if (_costPriceController.text.trim().isEmpty || costPrice == null || costPrice < 0) {
-      WarningSnackBar.show(context, message: 'Cost price is required. Please enter a valid cost price.');
+      WarningSnackBar.show(context, message: AppLocalizations.of(context).costPriceIsRequiredValid);
       return;
     }
 

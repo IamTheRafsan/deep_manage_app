@@ -3697,4 +3697,223 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cardView => 'Card View';
+
+  @override
+  String get couldNotOpenPrivacyPolicy => 'Could not open Privacy Policy link';
+
+  @override
+  String get requestAccountDeletion => 'Request Account Deletion';
+
+  @override
+  String get userRestoredSuccessfully => 'User restored successfully';
+
+  @override
+  String get passwordResetGiveNew =>
+      'Password reset. Give the new one to the user.';
+
+  @override
+  String get searchByPurchaseReference => 'Search by purchase reference';
+
+  @override
+  String get searchByReferenceOrSaleReference =>
+      'Search by reference or sale reference';
+
+  @override
+  String get searchByCategoryName => 'Search by category name';
+
+  @override
+  String get searchByCategoryNameOrCode => 'Search by category name or code';
+
+  @override
+  String get searchByReferenceOrWarehouse => 'Search by reference or warehouse';
+
+  @override
+  String get searchByReferenceWarehouseOrOutlet =>
+      'Search by reference, warehouse or outlet';
+
+  @override
+  String get searchByExpenseNameOrCategory =>
+      'Search by expense name or category';
+
+  @override
+  String get searchByPaymentTypeName => 'Search by payment type name';
+
+  @override
+  String get searchByOutletNameCityOrEmail =>
+      'Search by outlet name, city or email';
+
+  @override
+  String get searchByWarehouseNameCityOrEmail =>
+      'Search by warehouse name, city or email';
+
+  @override
+  String get searchByReferenceOrSoldBy => 'Search by reference or sold by';
+
+  @override
+  String get searchByCouponCode => 'Search by coupon code';
+
+  @override
+  String get searchByTaxRateName => 'Search by tax rate name';
+
+  @override
+  String get searchByBrandNameOrCode => 'Search by brand name or code';
+
+  @override
+  String get searchByRoleName => 'Search by role name';
+
+  @override
+  String get searchByDepositNameOrCategory =>
+      'Search by deposit name or category';
+
+  @override
+  String get pleaseSelectWarehouseForStockAdjustment =>
+      'Please select a warehouse for stock adjustment.';
+
+  @override
+  String get enterQuantity => 'Enter quantity';
+
+  @override
+  String get noCategoryCreatedCreateFirst =>
+      'No category created. Create first.';
+
+  @override
+  String get applyCoupon => 'Apply Coupon';
+
+  @override
+  String get noCoupon => 'No Coupon (None)';
+
+  @override
+  String get selectSaleUnpaidPartial => 'Select Sale (Unpaid / Partial)';
+
+  @override
+  String get pleaseSelectSaleToRecordPayment =>
+      'Please select a sale order to record payment for.';
+
+  @override
+  String get editProduct => 'Edit Product';
+
+  @override
+  String get restoreProduct => 'Restore Product';
+
+  @override
+  String get productRestoredSuccessfully => 'Product restored successfully.';
+
+  @override
+  String get productNameIsRequired => 'Product name is required.';
+
+  @override
+  String get categoryIsRequiredPleaseSelect =>
+      'Category is required. Please select a category.';
+
+  @override
+  String get costPriceIsRequiredValid =>
+      'Cost price is required. Please enter a valid cost price.';
+
+  @override
+  String get warehouseStock => 'Warehouse Stock';
+
+  @override
+  String get addAdjustmentItem => 'Add Adjustment Item';
+
+  @override
+  String get editAdjustmentItem => 'Edit Adjustment Item';
+
+  @override
+  String get addWeightWastageItem => 'Add Weight Wastage Item';
+
+  @override
+  String get editWeightWastageItem => 'Edit Weight Wastage Item';
+
+  @override
+  String get addWeightLossItem => 'Add Weight Loss Item';
+
+  @override
+  String get editWeightLossItem => 'Edit Weight Loss Item';
+
+  @override
+  String get addReturnItem => 'Add Return Item';
+
+  @override
+  String get editReturnItem => 'Edit Return Item';
+
+  @override
+  String get enterBarcodeManually => 'Enter barcode manually...';
+
+  @override
+  String get searchPurchasePlaceholder =>
+      'Search by reference, supplier, date, warehouse...';
+
+  @override
+  String get searchProductPlaceholder => 'Search by name, code or barcode...';
+
+  @override
+  String get searchSalePlaceholder =>
+      'Search by reference, customer, outlet, date...';
+
+  @override
+  String get caughtUpActivities =>
+      'You\'re all caught up!\nNew activities will appear here';
+
+  @override
+  String get caughtUpNotifications =>
+      'You\'re all caught up!\nNew notifications will appear here';
+
+  @override
+  String get recordWeightLoss => 'Record Weight Loss';
+
+  @override
+  String get recordWeightWastage => 'Record Weight Wastage';
+
+  @override
+  String get recordAdjustment => 'Record Adjustment';
+
+  @override
+  String get recordCollection => 'Record Collection';
+
+  @override
+  String get createSaleReturn => 'Create Sale Return';
+
+  @override
+  String get saveSettings => 'Save Settings';
+
+  @override
+  String get changingPasswordEllipsis => 'Changing Password...';
+
+  @override
+  String get update => 'Update';
+
+  @override
+  String get createUser => 'Create User';
+
+  @override
+  String get createExpense => 'Create Expense';
+
+  @override
+  String get createPaymentType => 'Create Payment Type';
+
+  @override
+  String get createOutlet => 'Create Outlet';
+
+  @override
+  String get createCoupon => 'Create Coupon';
+
+  @override
+  String get createTaxRate => 'Create Tax Rate';
+
+  @override
+  String get createDeposit => 'Create Deposit';
+
+  @override
+  String get createWarehouse => 'Create Warehouse';
+
+  @override
+  String get tapToSearchAndSelectPurchase =>
+      'Tap to search and select purchase...';
+
+  @override
+  String get tapToSearchAndSelectSale => 'Tap to search and select sale...';
+
+  @override
+  String get tapToSearchAndSelectProduct =>
+      'Tap to search and select product...';
 }

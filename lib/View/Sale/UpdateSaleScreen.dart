@@ -166,7 +166,7 @@ class _UpdateSaleScreenState extends State<UpdateSaleScreen> {
                       return DropDownInputField<String>(
                         label: AppLocalizations.of(context).outlet2,
                         value: _selectedOutletId,
-                        hintText: "Select Outlet First",
+                        hintText: AppLocalizations.of(context).selectOutletFirst,
                         items: state.outlets
                             .where((o) => !o.deleted)
                             .map((o) => DropdownMenuItem(value: o.id, child: Text(o.name)))
@@ -253,12 +253,12 @@ class _UpdateSaleScreenState extends State<UpdateSaleScreen> {
                 ),
                 const SizedBox(height: 16),
                 DropDownInputField<String>(
-                  label: "Payment Status",
+                  label: AppLocalizations.of(context).paymentStatus,
                   value: _selectedPaymentStatus,
-                  items: const [
-                    DropdownMenuItem(value: 'UNPAID', child: Text('UNPAID')),
-                    DropdownMenuItem(value: 'PARTIAL', child: Text('PARTIAL')),
-                    DropdownMenuItem(value: 'PAID', child: Text('PAID')),
+                  items: [
+                    DropdownMenuItem(value: 'UNPAID', child: Text(AppLocalizations.of(context).paymentStatusUnpaid)),
+                    DropdownMenuItem(value: 'PARTIAL', child: Text(AppLocalizations.of(context).paymentStatusPartial)),
+                    DropdownMenuItem(value: 'PAID', child: Text(AppLocalizations.of(context).paymentStatusPaid)),
                   ],
                   onChanged: (v) {
                     if (v != null) {
@@ -638,7 +638,7 @@ class _ProductDialogState extends State<_ProductDialog> {
             });
           }
           return AlertDialog(
-            title: Text(widget.existingItem == null ? "Add Product" : "Edit Product"),
+            title: Text(widget.existingItem == null ? AppLocalizations.of(context).addProduct : AppLocalizations.of(context).editProduct),
             content: SingleChildScrollView(
               child: Column(
                 mainAxisSize: MainAxisSize.min,

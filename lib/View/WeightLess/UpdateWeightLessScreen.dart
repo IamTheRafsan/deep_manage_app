@@ -577,7 +577,7 @@ class _WeightLessItemDialogState extends State<_WeightLessItemDialog> {
     final maxLoss = _originalQuantity * 0.3;
 
     return AlertDialog(
-      title: Text(widget.existingItem == null ? "Add Weight Loss Item" : "Edit Weight Loss Item"),
+      title: Text(widget.existingItem == null ? AppLocalizations.of(context).addWeightLossItem : AppLocalizations.of(context).editWeightLossItem),
       content: SingleChildScrollView(
         child: Column(
           mainAxisSize: MainAxisSize.min,

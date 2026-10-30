@@ -329,7 +329,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                               if (snapshot.hasError || !snapshot.hasData || snapshot.data!.isEmpty) {
                                 return InfoCard(
                                   icon: Icons.inventory_2_outlined,
-                                  title: "Warehouse Stock",
+                                  title: AppLocalizations.of(context).warehouseStock,
                                   value: "${product.stock} units (Default/Global)",
                                 );
                               }
@@ -340,7 +340,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                               if (list.isEmpty) {
                                 return InfoCard(
                                   icon: Icons.inventory_2_outlined,
-                                  title: "Warehouse Stock",
+                                  title: AppLocalizations.of(context).warehouseStock,
                                   value: "${product.stock} units (Default/Global)",
                                 );
                               }

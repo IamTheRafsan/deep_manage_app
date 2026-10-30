@@ -95,8 +95,8 @@ class _ViewProductScreenState extends State<ViewProductScreen> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (_) => AlertDialog(
-        title: const Text('Restore Product'),
-        content: Text('Restore "${product.name}"? It will become active again.'),
+        title: Text(AppLocalizations.of(context).restoreProduct),
+        content: Text('${AppLocalizations.of(context).restore} "${product.name}"?'),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
@@ -104,7 +104,7 @@ class _ViewProductScreenState extends State<ViewProductScreen> {
           ),
           TextButton(
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('Restore'),
+            child: Text(AppLocalizations.of(context).restore),
           ),
         ],
       ),
@@ -128,7 +128,7 @@ class _ViewProductScreenState extends State<ViewProductScreen> {
       body: BlocConsumer<ProductBloc, ProductState>(
         listener: (context, state) {
           if (state is ProductRestored) {
-            SuccessSnackBar.show(context, message: 'Product restored successfully.');
+            SuccessSnackBar.show(context, message: AppLocalizations.of(context).productRestoredSuccessfully);
             context.read<ProductBloc>().add(LoadProduct(showDeleted: _showDeleted));
           }
           if (state is ProductLoaded) {
@@ -339,7 +339,7 @@ class _ViewProductScreenState extends State<ViewProductScreen> {
           ),
           trailing: TextButton.icon(
             icon: const Icon(Icons.restore, size: 18),
-            label: const Text('Restore'),
+            label: Text(AppLocalizations.of(context).restore),
             style: TextButton.styleFrom(foregroundColor: Colors.green.shade700),
             onPressed: () => _confirmRestore(context, product),
           ),

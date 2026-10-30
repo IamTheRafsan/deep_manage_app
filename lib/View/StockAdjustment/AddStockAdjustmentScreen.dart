@@ -293,7 +293,7 @@ class _AddStockAdjustmentScreenState extends State<AddStockAdjustmentScreen> {
                 const SizedBox(height: 30),
 
                 PrimaryButton(
-                  text: _isLoading ? "Saving..." : "Record Adjustment",
+                  text: _isLoading ? AppLocalizations.of(context).savingEllipsis : AppLocalizations.of(context).recordAdjustment,
                   onPressed: _isLoading ? null : _submit,
                 ),
               ],
@@ -384,7 +384,7 @@ class _AddStockAdjustmentScreenState extends State<AddStockAdjustmentScreen> {
 
   void _submit() async {
     if (_selectedWarehouseId == null || _selectedWarehouseId!.isEmpty) {
-      WarningSnackBar.show(context, message: "Please select a warehouse for stock adjustment.");
+      WarningSnackBar.show(context, message: AppLocalizations.of(context).pleaseSelectWarehouseForStockAdjustment);
       return;
     }
 
@@ -493,7 +493,7 @@ class _StockAdjustmentItemDialogState extends State<_StockAdjustmentItemDialog> 
         }
 
         return AlertDialog(
-          title: Text(widget.existingItem == null ? "Add Adjustment Item" : "Edit Adjustment Item"),
+          title: Text(widget.existingItem == null ? AppLocalizations.of(context).addAdjustmentItem : AppLocalizations.of(context).editAdjustmentItem),
           content: SingleChildScrollView(
             child: Column(
               mainAxisSize: MainAxisSize.min,
@@ -517,7 +517,7 @@ class _StockAdjustmentItemDialogState extends State<_StockAdjustmentItemDialog> 
                   controller: _quantityController,
                   label: AppLocalizations.of(context).quantity2,
                   keyboardType: TextInputType.number,
-                  hintText: "Enter quantity",
+                  hintText: AppLocalizations.of(context).enterQuantity,
                   onChanged: (v) {
                     final parsed = double.tryParse(v) ?? 0.0;
                     setState(() => _quantity = parsed);

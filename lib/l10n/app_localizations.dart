@@ -7153,6 +7153,408 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Card View'**
   String get cardView;
+
+  /// No description provided for @couldNotOpenPrivacyPolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open Privacy Policy link'**
+  String get couldNotOpenPrivacyPolicy;
+
+  /// No description provided for @requestAccountDeletion.
+  ///
+  /// In en, this message translates to:
+  /// **'Request Account Deletion'**
+  String get requestAccountDeletion;
+
+  /// No description provided for @userRestoredSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'User restored successfully'**
+  String get userRestoredSuccessfully;
+
+  /// No description provided for @passwordResetGiveNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Password reset. Give the new one to the user.'**
+  String get passwordResetGiveNew;
+
+  /// No description provided for @searchByPurchaseReference.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by purchase reference'**
+  String get searchByPurchaseReference;
+
+  /// No description provided for @searchByReferenceOrSaleReference.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by reference or sale reference'**
+  String get searchByReferenceOrSaleReference;
+
+  /// No description provided for @searchByCategoryName.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by category name'**
+  String get searchByCategoryName;
+
+  /// No description provided for @searchByCategoryNameOrCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by category name or code'**
+  String get searchByCategoryNameOrCode;
+
+  /// No description provided for @searchByReferenceOrWarehouse.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by reference or warehouse'**
+  String get searchByReferenceOrWarehouse;
+
+  /// No description provided for @searchByReferenceWarehouseOrOutlet.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by reference, warehouse or outlet'**
+  String get searchByReferenceWarehouseOrOutlet;
+
+  /// No description provided for @searchByExpenseNameOrCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by expense name or category'**
+  String get searchByExpenseNameOrCategory;
+
+  /// No description provided for @searchByPaymentTypeName.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by payment type name'**
+  String get searchByPaymentTypeName;
+
+  /// No description provided for @searchByOutletNameCityOrEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by outlet name, city or email'**
+  String get searchByOutletNameCityOrEmail;
+
+  /// No description provided for @searchByWarehouseNameCityOrEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by warehouse name, city or email'**
+  String get searchByWarehouseNameCityOrEmail;
+
+  /// No description provided for @searchByReferenceOrSoldBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by reference or sold by'**
+  String get searchByReferenceOrSoldBy;
+
+  /// No description provided for @searchByCouponCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by coupon code'**
+  String get searchByCouponCode;
+
+  /// No description provided for @searchByTaxRateName.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by tax rate name'**
+  String get searchByTaxRateName;
+
+  /// No description provided for @searchByBrandNameOrCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by brand name or code'**
+  String get searchByBrandNameOrCode;
+
+  /// No description provided for @searchByRoleName.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by role name'**
+  String get searchByRoleName;
+
+  /// No description provided for @searchByDepositNameOrCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by deposit name or category'**
+  String get searchByDepositNameOrCategory;
+
+  /// No description provided for @pleaseSelectWarehouseForStockAdjustment.
+  ///
+  /// In en, this message translates to:
+  /// **'Please select a warehouse for stock adjustment.'**
+  String get pleaseSelectWarehouseForStockAdjustment;
+
+  /// No description provided for @enterQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter quantity'**
+  String get enterQuantity;
+
+  /// No description provided for @noCategoryCreatedCreateFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'No category created. Create first.'**
+  String get noCategoryCreatedCreateFirst;
+
+  /// No description provided for @applyCoupon.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply Coupon'**
+  String get applyCoupon;
+
+  /// No description provided for @noCoupon.
+  ///
+  /// In en, this message translates to:
+  /// **'No Coupon (None)'**
+  String get noCoupon;
+
+  /// No description provided for @selectSaleUnpaidPartial.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Sale (Unpaid / Partial)'**
+  String get selectSaleUnpaidPartial;
+
+  /// No description provided for @pleaseSelectSaleToRecordPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Please select a sale order to record payment for.'**
+  String get pleaseSelectSaleToRecordPayment;
+
+  /// No description provided for @editProduct.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Product'**
+  String get editProduct;
+
+  /// No description provided for @restoreProduct.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore Product'**
+  String get restoreProduct;
+
+  /// No description provided for @productRestoredSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Product restored successfully.'**
+  String get productRestoredSuccessfully;
+
+  /// No description provided for @productNameIsRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Product name is required.'**
+  String get productNameIsRequired;
+
+  /// No description provided for @categoryIsRequiredPleaseSelect.
+  ///
+  /// In en, this message translates to:
+  /// **'Category is required. Please select a category.'**
+  String get categoryIsRequiredPleaseSelect;
+
+  /// No description provided for @costPriceIsRequiredValid.
+  ///
+  /// In en, this message translates to:
+  /// **'Cost price is required. Please enter a valid cost price.'**
+  String get costPriceIsRequiredValid;
+
+  /// No description provided for @warehouseStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Warehouse Stock'**
+  String get warehouseStock;
+
+  /// No description provided for @addAdjustmentItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Adjustment Item'**
+  String get addAdjustmentItem;
+
+  /// No description provided for @editAdjustmentItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Adjustment Item'**
+  String get editAdjustmentItem;
+
+  /// No description provided for @addWeightWastageItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Weight Wastage Item'**
+  String get addWeightWastageItem;
+
+  /// No description provided for @editWeightWastageItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Weight Wastage Item'**
+  String get editWeightWastageItem;
+
+  /// No description provided for @addWeightLossItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Weight Loss Item'**
+  String get addWeightLossItem;
+
+  /// No description provided for @editWeightLossItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Weight Loss Item'**
+  String get editWeightLossItem;
+
+  /// No description provided for @addReturnItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Return Item'**
+  String get addReturnItem;
+
+  /// No description provided for @editReturnItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Return Item'**
+  String get editReturnItem;
+
+  /// No description provided for @enterBarcodeManually.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter barcode manually...'**
+  String get enterBarcodeManually;
+
+  /// No description provided for @searchPurchasePlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by reference, supplier, date, warehouse...'**
+  String get searchPurchasePlaceholder;
+
+  /// No description provided for @searchProductPlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by name, code or barcode...'**
+  String get searchProductPlaceholder;
+
+  /// No description provided for @searchSalePlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by reference, customer, outlet, date...'**
+  String get searchSalePlaceholder;
+
+  /// No description provided for @caughtUpActivities.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re all caught up!\nNew activities will appear here'**
+  String get caughtUpActivities;
+
+  /// No description provided for @caughtUpNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re all caught up!\nNew notifications will appear here'**
+  String get caughtUpNotifications;
+
+  /// No description provided for @recordWeightLoss.
+  ///
+  /// In en, this message translates to:
+  /// **'Record Weight Loss'**
+  String get recordWeightLoss;
+
+  /// No description provided for @recordWeightWastage.
+  ///
+  /// In en, this message translates to:
+  /// **'Record Weight Wastage'**
+  String get recordWeightWastage;
+
+  /// No description provided for @recordAdjustment.
+  ///
+  /// In en, this message translates to:
+  /// **'Record Adjustment'**
+  String get recordAdjustment;
+
+  /// No description provided for @recordCollection.
+  ///
+  /// In en, this message translates to:
+  /// **'Record Collection'**
+  String get recordCollection;
+
+  /// No description provided for @createSaleReturn.
+  ///
+  /// In en, this message translates to:
+  /// **'Create Sale Return'**
+  String get createSaleReturn;
+
+  /// No description provided for @saveSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Save Settings'**
+  String get saveSettings;
+
+  /// No description provided for @changingPasswordEllipsis.
+  ///
+  /// In en, this message translates to:
+  /// **'Changing Password...'**
+  String get changingPasswordEllipsis;
+
+  /// No description provided for @update.
+  ///
+  /// In en, this message translates to:
+  /// **'Update'**
+  String get update;
+
+  /// No description provided for @createUser.
+  ///
+  /// In en, this message translates to:
+  /// **'Create User'**
+  String get createUser;
+
+  /// No description provided for @createExpense.
+  ///
+  /// In en, this message translates to:
+  /// **'Create Expense'**
+  String get createExpense;
+
+  /// No description provided for @createPaymentType.
+  ///
+  /// In en, this message translates to:
+  /// **'Create Payment Type'**
+  String get createPaymentType;
+
+  /// No description provided for @createOutlet.
+  ///
+  /// In en, this message translates to:
+  /// **'Create Outlet'**
+  String get createOutlet;
+
+  /// No description provided for @createCoupon.
+  ///
+  /// In en, this message translates to:
+  /// **'Create Coupon'**
+  String get createCoupon;
+
+  /// No description provided for @createTaxRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create Tax Rate'**
+  String get createTaxRate;
+
+  /// No description provided for @createDeposit.
+  ///
+  /// In en, this message translates to:
+  /// **'Create Deposit'**
+  String get createDeposit;
+
+  /// No description provided for @createWarehouse.
+  ///
+  /// In en, this message translates to:
+  /// **'Create Warehouse'**
+  String get createWarehouse;
+
+  /// No description provided for @tapToSearchAndSelectPurchase.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to search and select purchase...'**
+  String get tapToSearchAndSelectPurchase;
+
+  /// No description provided for @tapToSearchAndSelectSale.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to search and select sale...'**
+  String get tapToSearchAndSelectSale;
+
+  /// No description provided for @tapToSearchAndSelectProduct.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to search and select product...'**
+  String get tapToSearchAndSelectProduct;
 }
 
 class _AppLocalizationsDelegate

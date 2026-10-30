@@ -87,7 +87,7 @@ class _AddPaymentTypeScreenState extends State<AddPaymentTypeScreen> {
                   height: 56,
                   child: PrimaryButton(
                     onPressed: _isLoading ? null : _createPaymentType,
-                    text: _isLoading ? 'Creating...' : 'Create Payment Type',
+                    text: _isLoading ? AppLocalizations.of(context).creatingEllipsis : AppLocalizations.of(context).createPaymentType,
                   ),
                 ),
                 const SizedBox(height: 20),

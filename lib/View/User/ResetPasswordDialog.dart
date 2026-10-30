@@ -1,3 +1,4 @@
+import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 import '../../Component/Buttons/PrimaryButton.dart';
@@ -80,7 +81,7 @@ class _ResetPasswordDialogState extends State<_ResetPasswordDialog> {
         children: [
           Icon(Icons.lock_reset, color: color.primaryColor),
           const SizedBox(width: 12),
-          Expanded(child: Text('Reset Password', style: AppText.SubHeadingText())),
+          Expanded(child: Text(AppLocalizations.of(context).resetPassword, style: AppText.SubHeadingText())),
         ],
       ),
       content: SingleChildScrollView(
@@ -99,7 +100,7 @@ class _ResetPasswordDialogState extends State<_ResetPasswordDialog> {
             const SizedBox(height: 20),
             TextInputField(
               controller: _passwordController,
-              label: 'New Password',
+              label: AppLocalizations.of(context).newPassword,
               obscureText: _obscurePassword,
               autofocus: true,
               onChanged: (_) {
@@ -117,7 +118,7 @@ class _ResetPasswordDialogState extends State<_ResetPasswordDialog> {
             const SizedBox(height: 16),
             TextInputField(
               controller: _confirmController,
-              label: 'Confirm New Password',
+              label: AppLocalizations.of(context).confirmNewPassword,
               obscureText: _obscureConfirm,
               onChanged: (_) {
                 if (_error != null) setState(() => _error = null);
@@ -145,13 +146,13 @@ class _ResetPasswordDialogState extends State<_ResetPasswordDialog> {
       // which an AlertDialog's action row cannot lay out.
       actions: [
         SecondaryButton(
-          text: 'Cancel',
+          text: AppLocalizations.of(context).cancel,
           width: 110,
           height: 44,
           onPressed: () => Navigator.of(context).pop(),
         ),
         PrimaryButton(
-          text: 'Reset Password',
+          text: AppLocalizations.of(context).resetPassword,
           width: 160,
           height: 44,
           onPressed: _submit,

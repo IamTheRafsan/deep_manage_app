@@ -243,7 +243,7 @@ class _AddWeightWastageScreenState extends State<AddWeightWastageScreen> {
                 const SizedBox(height: 30),
 
                 PrimaryButton(
-                  text: _isLoading ? "Saving..." : "Record Weight Wastage",
+                  text: _isLoading ? AppLocalizations.of(context).savingEllipsis : AppLocalizations.of(context).recordWeightWastage,
                   onPressed: _isLoading ? null : _submit,
                 ),
               ],
@@ -426,7 +426,7 @@ class _WeightWastageItemDialogState extends State<_WeightWastageItemDialog> {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      title: Text(widget.existingItem == null ? "Add Weight Wastage Item" : "Edit Weight Wastage Item"),
+      title: Text(widget.existingItem == null ? AppLocalizations.of(context).addWeightWastageItem : AppLocalizations.of(context).editWeightWastageItem),
       content: SingleChildScrollView(
         child: Column(
           mainAxisSize: MainAxisSize.min,

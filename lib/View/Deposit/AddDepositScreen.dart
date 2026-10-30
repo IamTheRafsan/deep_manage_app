@@ -326,7 +326,7 @@ class _AddDepositScreenState extends State<AddDepositScreen> {
                     height: 56,
                     child: PrimaryButton(
                       onPressed: _isLoading ? null : _createDeposit,
-                      text: _isLoading ? 'Creating...' : 'Create Deposit',
+                      text: _isLoading ? AppLocalizations.of(context).creatingEllipsis : AppLocalizations.of(context).createDeposit,
                     ),
                   ),
                   const SizedBox(height: 20),
@@ -351,7 +351,7 @@ class _AddDepositScreenState extends State<AddDepositScreen> {
         items: const [],
         onChanged: (value) {},
         enabled: false,
-        hintText: 'No category created. Create first.',
+        hintText: AppLocalizations.of(context).noCategoryCreatedCreateFirst,
       );
     }
 

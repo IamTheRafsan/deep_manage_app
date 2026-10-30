@@ -484,7 +484,7 @@ class _UpdateExpenseScreenState extends State<UpdateExpenseScreen> {
         value: null,
         label: AppLocalizations.of(context).category2,
         items: const [],
-        hintText: 'No category created. Create first.',
+        hintText: AppLocalizations.of(context).noCategoryCreatedCreateFirst,
         enabled: false,
         onChanged: (_) {},
       );

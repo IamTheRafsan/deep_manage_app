@@ -190,7 +190,7 @@ class _AddWarehouseScreenState extends State<AddWarehouseScreen> {
                   height: 56,
                   child: PrimaryButton(
                     onPressed: _isLoading ? null : _createWarehouse,
-                    text: _isLoading ? 'Creating...' : 'Create Warehouse',
+                    text: _isLoading ? AppLocalizations.of(context).creatingEllipsis : AppLocalizations.of(context).createWarehouse,
                   ),
                 ),
                 const SizedBox(height: 20),

@@ -124,7 +124,7 @@ class _ViewUserScreenState extends State<ViewUserScreen> {
             });
           }
           if (state is UserRestored) {
-            SuccessSnackBar.show(context, message: 'User restored successfully.');
+            SuccessSnackBar.show(context, message: AppLocalizations.of(context).userRestoredSuccessfully);
             context.read<UserBloc>().add(LoadUser(showDeleted: _showDeleted));
           }
           if (state is UserError) {
@@ -366,7 +366,7 @@ class _ViewUserScreenState extends State<ViewUserScreen> {
                 _onSearchChanged('');
               },
               icon: const Icon(Icons.clear),
-              label: const Text('Clear Search'),
+              label: Text(AppLocalizations.of(context).clearSearch),
             ),
           ],
         ],

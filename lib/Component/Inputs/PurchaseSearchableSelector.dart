@@ -144,7 +144,7 @@ class PurchaseSearchableSelector extends StatelessWidget {
                               ],
                             )
                           : Text(
-                              hintText ?? 'Tap to search and select purchase...',
+                              hintText ?? l.tapToSearchAndSelectPurchase,
                               style: TextStyle(
                                 fontSize: 13,
                                 color: Colors.grey.shade500,
@@ -292,7 +292,7 @@ class _PurchaseSelectionSheetState extends State<_PurchaseSelectionSheet> {
                 controller: _searchController,
                 autofocus: false,
                 decoration: InputDecoration(
-                  hintText: 'Search by reference, supplier, date, warehouse...',
+                  hintText: l.searchPurchasePlaceholder,
                   prefixIcon: const Icon(Icons.search, size: 20),
                   suffixIcon: _searchController.text.isNotEmpty
                       ? IconButton(

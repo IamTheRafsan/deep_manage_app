@@ -51,7 +51,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                 context,
                 icon: Icons.notifications_none_outlined,
                 title: AppLocalizations.of(context).noNotifications,
-                subtitle: "You're all caught up!\nNew notifications will appear here",
+                subtitle: AppLocalizations.of(context).caughtUpNotifications,
               );
             }
 

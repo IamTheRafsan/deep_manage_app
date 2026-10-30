@@ -513,7 +513,7 @@ class _UpdateDepositScreenState extends State<UpdateDepositScreen> {
         items: const [],
         onChanged: (value) {},
         enabled: false,
-        hintText: 'No category created. Create first.',
+        hintText: AppLocalizations.of(context).noCategoryCreatedCreateFirst,
       );
     }
 

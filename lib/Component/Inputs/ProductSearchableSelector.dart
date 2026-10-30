@@ -148,7 +148,7 @@ class ProductSearchableSelector extends StatelessWidget {
                           ],
                         )
                       : Text(
-                          hintText ?? 'Tap to search and select product...',
+                          hintText ?? l.tapToSearchAndSelectProduct,
                           style: TextStyle(
                             fontSize: 13,
                             color: Colors.grey.shade500,
@@ -300,7 +300,7 @@ class _ProductSelectionSheetState extends State<_ProductSelectionSheet> {
                 controller: _searchController,
                 autofocus: false,
                 decoration: InputDecoration(
-                  hintText: 'Search by name, code or barcode...',
+                  hintText: l.searchProductPlaceholder,
                   prefixIcon: const Icon(Icons.search, size: 20),
                   suffixIcon: _searchController.text.isNotEmpty
                       ? IconButton(

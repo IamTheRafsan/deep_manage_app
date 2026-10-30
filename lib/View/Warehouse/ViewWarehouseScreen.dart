@@ -196,7 +196,7 @@ class _ViewWarehouseScreenState extends State<ViewWarehouseScreen> {
         controller: _searchController,
         onChanged: (val) => setState(() => _searchQuery = val.trim()),
         decoration: InputDecoration(
-          hintText: 'Search by warehouse name, city or email',
+          hintText: AppLocalizations.of(context).searchByWarehouseNameCityOrEmail,
           prefixIcon: const Icon(Icons.search),
           suffixIcon: _searchController.text.isNotEmpty
               ? IconButton(

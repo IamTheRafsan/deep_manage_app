@@ -191,7 +191,7 @@ class _ViewOutletScreenState extends State<ViewOutletScreen> {
         controller: _searchController,
         onChanged: (val) => setState(() => _searchQuery = val.trim()),
         decoration: InputDecoration(
-          hintText: 'Search by outlet name, city or email',
+          hintText: AppLocalizations.of(context).searchByOutletNameCityOrEmail,
           prefixIcon: const Icon(Icons.search),
           suffixIcon: _searchController.text.isNotEmpty
               ? IconButton(

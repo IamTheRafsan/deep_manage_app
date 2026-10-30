@@ -216,7 +216,7 @@ class _AddOutletScreenState extends State<AddOutletScreen> {
                     height: 56,
                     child: PrimaryButton(
                       onPressed: _isLoading ? null : _createOutlet,
-                      text: _isLoading ? 'Creating...' : 'Create Outlet',
+                      text: _isLoading ? AppLocalizations.of(context).creatingEllipsis : AppLocalizations.of(context).createOutlet,
                     ),
                   ),
                   const SizedBox(height: 20),

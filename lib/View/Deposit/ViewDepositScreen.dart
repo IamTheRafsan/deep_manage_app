@@ -191,7 +191,7 @@ class _ViewDepositScreenState extends State<ViewDepositScreen> {
         controller: _searchController,
         onChanged: (val) => setState(() => _searchQuery = val.trim()),
         decoration: InputDecoration(
-          hintText: 'Search by deposit name or category',
+          hintText: AppLocalizations.of(context).searchByDepositNameOrCategory,
           prefixIcon: const Icon(Icons.search),
           suffixIcon: _searchController.text.isNotEmpty
               ? IconButton(

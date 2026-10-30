@@ -319,7 +319,7 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
                     height: 56,
                     child: PrimaryButton(
                       onPressed: _isLoading ? null : _createExpense,
-                      text: _isLoading ? 'Creating...' : 'Create Expense',
+                      text: _isLoading ? AppLocalizations.of(context).creatingEllipsis : AppLocalizations.of(context).createExpense,
                     ),
                   ),
                   const SizedBox(height: 20),
@@ -342,7 +342,7 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
         value: null,
         label: AppLocalizations.of(context).category2,
         items: const [],
-        hintText: 'No category created. Create first.',
+        hintText: AppLocalizations.of(context).noCategoryCreatedCreateFirst,
         enabled: false,
         onChanged: (_) {},
       );

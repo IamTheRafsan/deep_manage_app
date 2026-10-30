@@ -72,7 +72,7 @@ class _AddTaxRateScreenState extends State<AddTaxRateScreen> {
                   height: 56,
                   child: PrimaryButton(
                     onPressed: _isLoading ? null : _createTaxRate,
-                    text: _isLoading ? 'Creating...' : 'Create Tax Rate',
+                    text: _isLoading ? AppLocalizations.of(context).creatingEllipsis : AppLocalizations.of(context).createTaxRate,
                   ),
                 ),
                 const SizedBox(height: 20),

@@ -212,7 +212,7 @@ class _SaleReturnDetailScreenState extends State<SaleReturnDetailScreen> {
                       const SizedBox(width: 12),
                       Expanded(
                         child: PrimaryButton(
-                          text: "Update",
+                          text: AppLocalizations.of(context).update,
                           onPressed: () {
                             Navigator.push(
                               context,

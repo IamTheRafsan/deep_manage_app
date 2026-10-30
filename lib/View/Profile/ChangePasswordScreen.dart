@@ -265,7 +265,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                 height: 56,
                 child: PrimaryButton(
                   onPressed: _isLoading ? null : _changePassword,
-                  text: _isLoading ? 'Changing Password...' : 'Change Password',
+                  text: _isLoading ? AppLocalizations.of(context).changingPasswordEllipsis : AppLocalizations.of(context).changePassword,
                 ),
               ),
               const SizedBox(height: 20),

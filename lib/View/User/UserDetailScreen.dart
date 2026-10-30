@@ -88,13 +88,13 @@ class _UserDetailScreenState extends State<UserDetailScreen> {
           }
 
           if (state is UserRestored) {
-            SuccessSnackBar.show(context, message: 'User restored successfully');
+            SuccessSnackBar.show(context, message: AppLocalizations.of(context).userRestoredSuccessfully);
             context.read<UserBloc>().add(LoadUserById(widget.userId));
           }
 
           if (state is UserPasswordReset) {
             SuccessSnackBar.show(context,
-                message: 'Password reset. Give the new one to the user.');
+                message: AppLocalizations.of(context).passwordResetGiveNew);
             // Back to the detail view: UserPasswordReset carries no user, so
             // the builder below would otherwise fall through to "no user
             // information available" and the screen would appear to break.

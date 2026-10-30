@@ -100,7 +100,7 @@ class _AddCouponScreenState extends State<AddCouponScreen> {
                   height: 56,
                   child: PrimaryButton(
                     onPressed: _isLoading ? null : _createCoupon,
-                    text: _isLoading ? 'Creating...' : 'Create Coupon',
+                    text: _isLoading ? AppLocalizations.of(context).creatingEllipsis : AppLocalizations.of(context).createCoupon,
                   ),
                 ),
                 const SizedBox(height: 20),

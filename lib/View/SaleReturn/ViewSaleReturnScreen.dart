@@ -128,7 +128,7 @@ class _ViewSaleReturnScreenState extends State<ViewSaleReturnScreen> {
         controller: _searchController,
         onChanged: (val) => setState(() => _searchQuery = val.trim()),
         decoration: InputDecoration(
-          hintText: 'Search by reference or sale reference',
+          hintText: AppLocalizations.of(context).searchByReferenceOrSaleReference,
           prefixIcon: const Icon(Icons.search),
           suffixIcon: _searchController.text.isNotEmpty
               ? IconButton(icon: const Icon(Icons.clear), onPressed: () { _searchController.clear(); setState(() => _searchQuery = ''); })

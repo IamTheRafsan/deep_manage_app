@@ -248,7 +248,7 @@ class _AddSaleReturnScreenState extends State<AddSaleReturnScreen> {
               const SizedBox(height: 30),
 
               PrimaryButton(
-                text: isLoading ? "Saving..." : "Create Sale Return",
+                text: isLoading ? AppLocalizations.of(context).savingEllipsis : AppLocalizations.of(context).createSaleReturn,
                 onPressed: isLoading ? null : _submit,
               ),
             ],
@@ -508,7 +508,7 @@ class _SaleReturnItemDialogState extends State<_SaleReturnItemDialog> {
 
     return AlertDialog(
       title: Text(
-        widget.existingItem == null ? "Add Return Item" : "Edit Return Item",
+        widget.existingItem == null ? AppLocalizations.of(context).addReturnItem : AppLocalizations.of(context).editReturnItem,
       ),
       content: SingleChildScrollView(
         child: Column(

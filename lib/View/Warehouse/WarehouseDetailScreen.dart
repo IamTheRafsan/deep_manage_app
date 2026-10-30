@@ -234,7 +234,7 @@ class _WarehouseDetailScreenState extends State<WarehouseDetailScreen> {
                               if (snapshot.hasError || !snapshot.hasData || snapshot.data!.isEmpty) {
                                 return InfoCard(
                                   icon: Icons.inventory_2_outlined,
-                                  title: "No Products",
+                                  title: AppLocalizations.of(context).noProducts,
                                   value: "No stock records found for this warehouse",
                                 );
                               }
@@ -245,7 +245,7 @@ class _WarehouseDetailScreenState extends State<WarehouseDetailScreen> {
                               if (list.isEmpty) {
                                 return InfoCard(
                                   icon: Icons.inventory_2_outlined,
-                                  title: "No Products",
+                                  title: AppLocalizations.of(context).noProducts,
                                   value: "No stock records found for this warehouse",
                                 );
                               }

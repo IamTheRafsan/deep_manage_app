@@ -160,7 +160,7 @@ class _ViewProductCategoryScreenState extends State<ViewProductCategoryScreen> {
         controller: _searchController,
         onChanged: (val) => setState(() => _searchQuery = val.trim()),
         decoration: InputDecoration(
-          hintText: 'Search by category name or code',
+          hintText: AppLocalizations.of(context).searchByCategoryNameOrCode,
           prefixIcon: const Icon(Icons.search),
           suffixIcon: _searchController.text.isNotEmpty
               ? IconButton(

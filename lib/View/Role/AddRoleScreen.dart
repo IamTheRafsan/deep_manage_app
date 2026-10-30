@@ -132,7 +132,7 @@ class _AddRoleScreenState extends State<AddRoleScreen> {
               width: double.infinity,
               height: 56,
               child: PrimaryButton(
-                text: "Create",
+                text: AppLocalizations.of(context).create,
                 onPressed: isLoading ? null : _createRole,
               ),
             ),

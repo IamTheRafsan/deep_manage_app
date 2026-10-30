@@ -312,14 +312,14 @@ void _launchPrivacyPolicy(BuildContext context) async {
     if (!await launchUrl(url, mode: LaunchMode.externalApplication)) {
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text("Could not open Privacy Policy link")),
+          SnackBar(content: Text(AppLocalizations.of(context).couldNotOpenPrivacyPolicy)),
         );
       }
     }
   } catch (e) {
     if (context.mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text("Could not open Privacy Policy link")),
+        SnackBar(content: Text(AppLocalizations.of(context).couldNotOpenPrivacyPolicy)),
       );
     }
   }
@@ -329,7 +329,7 @@ void _showDeleteAccountDialog(BuildContext context) {
   showDialog(
     context: context,
     builder: (context) => AlertDialog(
-      title: const Text("Request Account Deletion"),
+      title: Text(AppLocalizations.of(context).requestAccountDeletion),
       content: const Text(
         "To permanently delete your account and associated personal data, please contact your business administrator or email support at support@aloqbd.com.\n\nAccount deletion requests are processed within 48 hours."
       ),

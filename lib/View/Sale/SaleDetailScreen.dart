@@ -276,7 +276,7 @@ class _SaleDetailScreenState extends State<SaleDetailScreen> {
 
                           InfoCard(
                             icon: Icons.info_outline,
-                            title: "Payment Status",
+                            title: AppLocalizations.of(context).paymentStatus,
                             value: sale.paymentStatus ?? 'UNPAID',
                           ),
                           const SizedBox(height: 12),

@@ -3677,4 +3677,233 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get cardView => 'কার্ড ভিউ';
+
+  @override
+  String get couldNotOpenPrivacyPolicy => 'গোপনীয়তা নীতি লিঙ্কটি খোলা যায়নি';
+
+  @override
+  String get requestAccountDeletion => 'অ্যাকাউন্ট মুছে ফেলার অনুরোধ';
+
+  @override
+  String get userRestoredSuccessfully =>
+      'ব্যবহারকারী সফলভাবে পুনরুদ্ধার করা হয়েছে';
+
+  @override
+  String get passwordResetGiveNew =>
+      'পাসওয়ার্ড রিসেট হয়েছে। নতুন পাসওয়ার্ডটি ব্যবহারকারীকে দিন।';
+
+  @override
+  String get searchByPurchaseReference =>
+      'ক্রয় রেফারেন্স দিয়ে অনুসন্ধান করুন';
+
+  @override
+  String get searchByReferenceOrSaleReference =>
+      'রেফারেন্স বা বিক্রয় রেফারেন্স দিয়ে অনুসন্ধান করুন';
+
+  @override
+  String get searchByCategoryName => 'ক্যাটাগরির নাম দিয়ে অনুসন্ধান করুন';
+
+  @override
+  String get searchByCategoryNameOrCode =>
+      'ক্যাটাগরির নাম বা কোড দিয়ে অনুসন্ধান করুন';
+
+  @override
+  String get searchByReferenceOrWarehouse =>
+      'রেফারেন্স বা গুদাম দিয়ে অনুসন্ধান করুন';
+
+  @override
+  String get searchByReferenceWarehouseOrOutlet =>
+      'রেফারেন্স, গুদাম বা আউটলেট দিয়ে অনুসন্ধান করুন';
+
+  @override
+  String get searchByExpenseNameOrCategory =>
+      'ব্যয়ের নাম বা ক্যাটাগরি দিয়ে অনুসন্ধান করুন';
+
+  @override
+  String get searchByPaymentTypeName =>
+      'পেমেন্ট পদ্ধতির নাম দিয়ে অনুসন্ধান করুন';
+
+  @override
+  String get searchByOutletNameCityOrEmail =>
+      'আউটলেটের নাম, শহর বা ইমেল দিয়ে অনুসন্ধান করুন';
+
+  @override
+  String get searchByWarehouseNameCityOrEmail =>
+      'গুদামের নাম, শহর বা ইমেল দিয়ে অনুসন্ধান করুন';
+
+  @override
+  String get searchByReferenceOrSoldBy =>
+      'রেফারেন্স বা বিক্রেতা দিয়ে অনুসন্ধান করুন';
+
+  @override
+  String get searchByCouponCode => 'কুপন কোড দিয়ে অনুসন্ধান করুন';
+
+  @override
+  String get searchByTaxRateName => 'ট্যাক্স হারের নাম দিয়ে অনুসন্ধান করুন';
+
+  @override
+  String get searchByBrandNameOrCode =>
+      'ব্র্যান্ড নাম বা কোড দিয়ে অনুসন্ধান করুন';
+
+  @override
+  String get searchByRoleName => 'রোলের নাম দিয়ে অনুসন্ধান করুন';
+
+  @override
+  String get searchByDepositNameOrCategory =>
+      'জমার নাম বা ক্যাটাগরি দিয়ে অনুসন্ধান করুন';
+
+  @override
+  String get pleaseSelectWarehouseForStockAdjustment =>
+      'স্টক সমন্বয়ের জন্য অনুগ্রহ করে একটি গুদাম নির্বাচন করুন।';
+
+  @override
+  String get enterQuantity => 'পরিমাণ লিখুন';
+
+  @override
+  String get noCategoryCreatedCreateFirst =>
+      'কোনো ক্যাটাগরি তৈরি হয়নি। প্রথমে তৈরি করুন।';
+
+  @override
+  String get applyCoupon => 'কুপন প্রয়োগ করুন';
+
+  @override
+  String get noCoupon => 'কোনো কুপন নেই';
+
+  @override
+  String get selectSaleUnpaidPartial =>
+      'বিক্রয় নির্বাচন করুন (বকেয়া / আংশিক)';
+
+  @override
+  String get pleaseSelectSaleToRecordPayment =>
+      'পেমেন্ট রেকর্ড করার জন্য অনুগ্রহ করে একটি বিক্রয় অর্ডার নির্বাচন করুন।';
+
+  @override
+  String get editProduct => 'পণ্য সম্পাদনা করুন';
+
+  @override
+  String get restoreProduct => 'পণ্য পুনরুদ্ধার করুন';
+
+  @override
+  String get productRestoredSuccessfully =>
+      'পণ্য সফলভাবে পুনরুদ্ধার করা হয়েছে।';
+
+  @override
+  String get productNameIsRequired => 'পণ্যের নাম আবশ্যক।';
+
+  @override
+  String get categoryIsRequiredPleaseSelect =>
+      'ক্যাটাগরি আবশ্যক। অনুগ্রহ করে একটি ক্যাটাগরি নির্বাচন করুন।';
+
+  @override
+  String get costPriceIsRequiredValid =>
+      'ক্রয়মূল্য আবশ্যক। অনুগ্রহ করে একটি সঠিক ক্রয়মূল্য লিখুন।';
+
+  @override
+  String get warehouseStock => 'গুদাম স্টক';
+
+  @override
+  String get addAdjustmentItem => 'সমন্বয় আইটেম যোগ করুন';
+
+  @override
+  String get editAdjustmentItem => 'সমন্বয় আইটেম সম্পাদনা করুন';
+
+  @override
+  String get addWeightWastageItem => 'ওজন অপচয় আইটেম যোগ করুন';
+
+  @override
+  String get editWeightWastageItem => 'ওজন অপচয় আইটেম সম্পাদনা করুন';
+
+  @override
+  String get addWeightLossItem => 'ওজন ঘাটতি আইটেম যোগ করুন';
+
+  @override
+  String get editWeightLossItem => 'ওজন ঘাটতি আইটেম সম্পাদনা করুন';
+
+  @override
+  String get addReturnItem => 'ফেরত আইটেম যোগ করুন';
+
+  @override
+  String get editReturnItem => 'ফেরত আইটেম সম্পাদনা করুন';
+
+  @override
+  String get enterBarcodeManually => 'ম্যানুয়ালি বারকোড লিখুন...';
+
+  @override
+  String get searchPurchasePlaceholder =>
+      'রেফারেন্স, সরবরাহকারী, তারিখ, গুদাম দিয়ে খুঁজুন...';
+
+  @override
+  String get searchProductPlaceholder => 'নাম, কোড বা বারকোড দিয়ে খুঁজুন...';
+
+  @override
+  String get searchSalePlaceholder =>
+      'রেফারেন্স, গ্রাহক, আউটলেট, তারিখ দিয়ে খুঁজুন...';
+
+  @override
+  String get caughtUpActivities =>
+      'আপনার সব দেখা শেষ!\nনতুন কার্যক্রম এখানে প্রদর্শিত হবে';
+
+  @override
+  String get caughtUpNotifications =>
+      'আপনার সব দেখা শেষ!\nনতুন বিজ্ঞপ্তি এখানে প্রদর্শিত হবে';
+
+  @override
+  String get recordWeightLoss => 'ওজন হ্রাস সংরক্ষণ করুন';
+
+  @override
+  String get recordWeightWastage => 'ওজন অপচয় সংরক্ষণ করুন';
+
+  @override
+  String get recordAdjustment => 'সমন্বয় সংরক্ষণ করুন';
+
+  @override
+  String get recordCollection => 'কালেকশন সংরক্ষণ করুন';
+
+  @override
+  String get createSaleReturn => 'বিক্রয় ফেরত তৈরি করুন';
+
+  @override
+  String get saveSettings => 'সেটিংস সংরক্ষণ করুন';
+
+  @override
+  String get changingPasswordEllipsis => 'পাসওয়ার্ড পরিবর্তন হচ্ছে...';
+
+  @override
+  String get update => 'আপডেট করুন';
+
+  @override
+  String get createUser => 'ইউজার তৈরি করুন';
+
+  @override
+  String get createExpense => 'খরচ তৈরি করুন';
+
+  @override
+  String get createPaymentType => 'পেমেন্ট পদ্ধতি তৈরি করুন';
+
+  @override
+  String get createOutlet => 'আউটলেট তৈরি করুন';
+
+  @override
+  String get createCoupon => 'কুপন তৈরি করুন';
+
+  @override
+  String get createTaxRate => 'ট্যাক্স হার তৈরি করুন';
+
+  @override
+  String get createDeposit => 'জমা তৈরি করুন';
+
+  @override
+  String get createWarehouse => 'গুদাম তৈরি করুন';
+
+  @override
+  String get tapToSearchAndSelectPurchase =>
+      'অনুসন্ধান ও ক্রয় নির্বাচন করতে ট্যাপ করুন...';
+
+  @override
+  String get tapToSearchAndSelectSale =>
+      'অনুসন্ধান ও বিক্রয় নির্বাচন করতে ট্যাপ করুন...';
+
+  @override
+  String get tapToSearchAndSelectProduct =>
+      'অনুসন্ধান ও পণ্য নির্বাচন করতে ট্যাপ করুন...';
 }

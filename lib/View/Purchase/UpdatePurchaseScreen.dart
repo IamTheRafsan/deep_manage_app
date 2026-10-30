@@ -530,7 +530,7 @@ class _ProductDialogState extends State<_ProductDialog> {
             });
           }
           return AlertDialog(
-            title: Text(widget.existingItem == null ? "Add Product" : "Edit Product"),
+            title: Text(widget.existingItem == null ? AppLocalizations.of(context).addProduct : AppLocalizations.of(context).editProduct),
             content: SingleChildScrollView(
               child: Column(
                 mainAxisSize: MainAxisSize.min,

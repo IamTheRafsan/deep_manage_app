@@ -140,7 +140,7 @@ class _ViewBrandScreenState extends State<ViewBrandScreen> {
         controller: _searchController,
         onChanged: (val) => setState(() => _searchQuery = val.trim()),
         decoration: InputDecoration(
-          hintText: 'Search by brand name or code',
+          hintText: AppLocalizations.of(context).searchByBrandNameOrCode,
           prefixIcon: const Icon(Icons.search),
           suffixIcon: _searchController.text.isNotEmpty
               ? IconButton(

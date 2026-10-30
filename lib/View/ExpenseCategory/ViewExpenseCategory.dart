@@ -138,7 +138,7 @@ class _ViewExpenseCategoryScreenState extends State<ViewExpenseCategoryScreen> {
         controller: _searchController,
         onChanged: (val) => setState(() => _searchQuery = val.trim()),
         decoration: InputDecoration(
-          hintText: 'Search by category name',
+          hintText: AppLocalizations.of(context).searchByCategoryName,
           prefixIcon: const Icon(Icons.search),
           suffixIcon: _searchController.text.isNotEmpty
               ? IconButton(

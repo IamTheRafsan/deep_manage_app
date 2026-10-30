@@ -215,7 +215,7 @@ class _AddWeightLessScreenState extends State<AddWeightLessScreen> {
                 const SizedBox(height: 30),
 
                 PrimaryButton(
-                  text: _isLoading ? "Saving..." : "Record Weight Loss",
+                  text: _isLoading ? AppLocalizations.of(context).savingEllipsis : AppLocalizations.of(context).recordWeightLoss,
                   onPressed: _isLoading ? null : _submit,
                 ),
               ],
@@ -517,7 +517,7 @@ class _WeightLessItemDialogState extends State<_WeightLessItemDialog> {
     final maxLoss = _originalQuantity * 0.3;
 
     return AlertDialog(
-      title: Text(widget.existingItem == null ? "Add Weight Loss Item" : "Edit Weight Loss Item"),
+      title: Text(widget.existingItem == null ? AppLocalizations.of(context).addWeightLossItem : AppLocalizations.of(context).editWeightLossItem),
       content: SingleChildScrollView(
         child: Column(
           mainAxisSize: MainAxisSize.min,

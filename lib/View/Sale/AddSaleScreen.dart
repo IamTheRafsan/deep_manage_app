@@ -309,12 +309,12 @@ class _AddSaleScreenState extends State<AddSaleScreen> {
                       }
                       return DropDownInputField<CouponModel>(
                         value: selectedCoupon,
-                        label: 'Apply Coupon',
+                        label: AppLocalizations.of(context).applyCoupon,
                         hintText: activeCoupons.isEmpty ? 'No active coupons' : 'Select a coupon',
                         items: [
-                          const DropdownMenuItem<CouponModel>(
+                          DropdownMenuItem<CouponModel>(
                             value: null,
-                            child: Text('No Coupon (None)'),
+                            child: Text(AppLocalizations.of(context).noCoupon),
                           ),
                           ...activeCoupons.map((c) => DropdownMenuItem<CouponModel>(
                                 value: c,
@@ -340,7 +340,7 @@ class _AddSaleScreenState extends State<AddSaleScreen> {
                   /// Cart Discount % Input
                   TextInputField(
                     controller: _cartDiscountPercentController,
-                    label: 'Cart Discount %',
+                    label: AppLocalizations.of(context).cartDiscount,
                     keyboardType: TextInputType.number,
                     onChanged: (v) {
                       setState(() {

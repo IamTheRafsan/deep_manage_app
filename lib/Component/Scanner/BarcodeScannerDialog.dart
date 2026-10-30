@@ -1,3 +1,4 @@
+import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 import '../../Service/PosFeedbackService.dart';
@@ -199,8 +200,8 @@ class _BarcodeScannerDialogState extends State<BarcodeScannerDialog> {
                   Expanded(
                     child: TextField(
                       controller: _manualInputController,
-                      decoration: const InputDecoration(
-                        hintText: 'Enter barcode manually...',
+                      decoration: InputDecoration(
+                        hintText: AppLocalizations.of(context).enterBarcodeManually,
                         isDense: true,
                         border: OutlineInputBorder(),
                         contentPadding: EdgeInsets.symmetric(horizontal: 10, vertical: 10),

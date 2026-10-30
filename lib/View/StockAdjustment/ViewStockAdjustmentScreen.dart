@@ -105,7 +105,7 @@ class _ViewStockAdjustmentScreenState extends State<ViewStockAdjustmentScreen> {
         controller: _searchController,
         onChanged: (val) => setState(() => _searchQuery = val.trim()),
         decoration: InputDecoration(
-          hintText: 'Search by reference or warehouse',
+          hintText: AppLocalizations.of(context).searchByReferenceOrWarehouse,
           prefixIcon: const Icon(Icons.search),
           suffixIcon: _searchController.text.isNotEmpty
               ? IconButton(icon: const Icon(Icons.clear), onPressed: () { _searchController.clear(); setState(() => _searchQuery = ''); })

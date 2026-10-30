@@ -107,7 +107,7 @@ class _AddPaymentCollectionScreenState
                     ? const Center(child: CircularProgressIndicator())
                     : DropDownInputField<String>(
                         value: _selectedSale?.id.toString(),
-                        label: 'Select Sale (Unpaid / Partial)',
+                        label: AppLocalizations.of(context).selectSaleUnpaidPartial,
                         hintText: _dueSales.isEmpty ? 'No due sales found' : 'Select a sale order',
                         items: _dueSales.map((sale) {
                           final due = (sale.totalAmount ?? 0.0) - (sale.paidAmount ?? 0.0);
@@ -199,7 +199,7 @@ class _AddPaymentCollectionScreenState
                   height: 56,
                   child: PrimaryButton(
                     onPressed: _isLoading ? null : _create,
-                    text: _isLoading ? 'Saving...' : 'Record Collection',
+                    text: _isLoading ? AppLocalizations.of(context).savingEllipsis : AppLocalizations.of(context).recordCollection,
                   ),
                 ),
                 const SizedBox(height: 20),
@@ -213,7 +213,7 @@ class _AddPaymentCollectionScreenState
 
   Future<void> _create() async {
     if (_selectedSale == null) {
-      WarningSnackBar.show(context, message: "Please select a sale order to record payment for.");
+      WarningSnackBar.show(context, message: AppLocalizations.of(context).pleaseSelectSaleToRecordPayment);
       return;
     }
 

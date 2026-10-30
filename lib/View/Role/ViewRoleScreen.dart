@@ -165,7 +165,7 @@ class _ViewRoleScreenState extends State<ViewRoleScreen> {
         controller: _searchController,
         onChanged: (val) => setState(() => _searchQuery = val.trim()),
         decoration: InputDecoration(
-          hintText: 'Search by role name',
+          hintText: AppLocalizations.of(context).searchByRoleName,
           prefixIcon: const Icon(Icons.search),
           suffixIcon: _searchController.text.isNotEmpty
               ? IconButton(

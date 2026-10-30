@@ -279,7 +279,7 @@ class _AddUserScreenState extends State<AddUserScreen> {
                     height: 56,
                     child: PrimaryButton(
                       onPressed: _isLoading ? null : _createUser,
-                      text: _isLoading ? 'Creating...' : 'Create User',
+                      text: _isLoading ? AppLocalizations.of(context).creatingEllipsis : AppLocalizations.of(context).createUser,
                     ),
                   ),
                   const SizedBox(height: 20),

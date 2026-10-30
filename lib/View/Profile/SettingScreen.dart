@@ -112,7 +112,7 @@ class _SettingScreenState extends State<SettingScreen> {
                   height: 56,
                   child: PrimaryButton(
                     onPressed: _isSaving ? null : _save,
-                    text: _isSaving ? 'Saving...' : 'Save Settings',
+                    text: _isSaving ? AppLocalizations.of(context).savingEllipsis : AppLocalizations.of(context).saveSettings,
                   ),
                 ),
                 const SizedBox(height: 20),

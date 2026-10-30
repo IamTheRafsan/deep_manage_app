@@ -126,7 +126,7 @@ class _TrashScreenState extends State<TrashScreen> {
       context: context,
       builder: (_) => AlertDialog(
         title: Text(AppLocalizations.of(context).restoreRecord),
-        content: Text('Restore "${item.displayName}"?'),
+        content: Text('${AppLocalizations.of(context).restore} "${item.displayName}"?'),
         actions: [
           TextButton(onPressed: () => Navigator.pop(context, false), child: Text(AppLocalizations.of(context).cancel)),
           TextButton(onPressed: () => Navigator.pop(context, true), child: Text(AppLocalizations.of(context).restore)),

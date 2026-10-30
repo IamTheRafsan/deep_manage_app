@@ -66,7 +66,7 @@ class _AuditLogScreenState extends State<AuditLogScreen> {
                 context,
                 icon: Icons.history_outlined,
                 title: AppLocalizations.of(context).noActivity,
-                subtitle: "You're all caught up!\nNew activities will appear here",
+                subtitle: AppLocalizations.of(context).caughtUpActivities,
               );
             }
 

@@ -71,7 +71,7 @@ class _AddDepositCategoryScreenState extends State<AddDepositCategoryScreen> {
                   height: 56,
                   child: PrimaryButton(
                     onPressed: _isLoading ? null : _createDepositCategory,
-                    text: _isLoading ? 'Creating...' : 'Create Category',
+                    text: _isLoading ? AppLocalizations.of(context).creatingEllipsis : AppLocalizations.of(context).createCategory,
                   ),
                 ),
                 const SizedBox(height: 20),
