@@ -31,6 +31,9 @@ import '../../Bloc/Outlet/OutletEvent.dart';
 import '../../Bloc/Outlet/OutletState.dart';
 import '../../Bloc/PaymentType/PaymentTypeBloc.dart';
 import '../../Bloc/PaymentType/PaymentTypeEvent.dart';
+import '../../Bloc/ShopSettings/ShopSettingsBloc.dart';
+import '../../Bloc/ShopSettings/ShopSettingsEvent.dart';
+import '../../Bloc/ShopSettings/ShopSettingsState.dart';
 import '../../Component/GlobalScaffold/GlobalScaffold.dart';
 import '../../Component/CircularIndicator/CustomCircularIndicator.dart';
 import '../../Component/Responsive/ResponsiveLayout.dart';
@@ -79,10 +82,12 @@ class _PosScreenState extends State<PosScreen> {
 
   String? _selectedCustomerId;
   String? _selectedCustomerName;
+  String? _selectedCustomerPhone;
   String? _selectedOutletId;
   String? _selectedPaymentTypeId;
 
   String _currentUserId = '';
+  String _cachedShopName = '';
   bool _isSubmittingSale = false;
 
   // Held across the async bloc response so the receipt sheet can use them
@@ -109,6 +114,10 @@ class _PosScreenState extends State<PosScreen> {
     final prefs = await SharedPreferences.getInstance();
     setState(() {
       _currentUserId = prefs.getString('userId') ?? '';
+      _cachedShopName = prefs.getString('shopName') ??
+          prefs.getString('tenantName') ??
+          prefs.getString('businessName') ??
+          '';
     });
 
     if (mounted) {
@@ -117,6 +126,7 @@ class _PosScreenState extends State<PosScreen> {
       context.read<OutletBloc>().add(LoadOutlet());
       context.read<PaymentTypeBloc>().add(LoadPaymentTypes());
       context.read<RoleBloc>().add(LoadRoles());
+      context.read<ShopSettingsBloc>().add(LoadShopSettings());
     }
   }
 
@@ -365,6 +375,7 @@ class _PosScreenState extends State<PosScreen> {
         setState(() {
           _selectedCustomerId = newCustId;
           _selectedCustomerName = newCustName;
+          _selectedCustomerPhone = phone;
         });
         SuccessSnackBar.show(context, message: l.customerCreatedAndSelected);
       }
@@ -382,6 +393,36 @@ class _PosScreenState extends State<PosScreen> {
         WarningSnackBar.show(context, message: '${l.failedToAddCustomer}: $errorMsg');
       }
     }
+  }
+
+  void _showCustomerSelectionModal() {
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (ctx) {
+        return _CustomerSelectionSheet(
+          selectedCustomerId: _selectedCustomerId,
+          onCustomerSelected: (UserModel? customer) {
+            setState(() {
+              if (customer != null) {
+                _selectedCustomerId = customer.userId;
+                _selectedCustomerName = '${customer.firstName} ${customer.lastName}'.trim();
+                _selectedCustomerPhone = customer.mobile;
+              } else {
+                _selectedCustomerId = null;
+                _selectedCustomerName = null;
+                _selectedCustomerPhone = null;
+              }
+            });
+          },
+          onAddNewCustomer: () {
+            Navigator.pop(ctx);
+            _showAddCustomerDialog();
+          },
+        );
+      },
+    );
   }
 
   void _openCheckoutModal() {
@@ -583,6 +624,19 @@ class _PosScreenState extends State<PosScreen> {
     return '';
   }
 
+  String _getShopName() {
+    final settingsState = context.read<ShopSettingsBloc>().state;
+    if (settingsState is ShopSettingsLoaded &&
+        settingsState.settings.shopName != null &&
+        settingsState.settings.shopName!.trim().isNotEmpty) {
+      return settingsState.settings.shopName!.trim();
+    }
+    if (_cachedShopName.trim().isNotEmpty) {
+      return _cachedShopName.trim();
+    }
+    return '';
+  }
+
   /// Builds a modern receipt PDF and returns the raw bytes.
   Future<Uint8List> _buildReceiptPdf(SaleModel sale, List<POSCartItem> cartItems) async {
     final pdf = pw.Document();
@@ -601,6 +655,18 @@ class _PosScreenState extends State<PosScreen> {
     final outletName = _getOutletName();
     final customerName = _selectedCustomerName;
     final totalAmount = sale.totalAmount ?? 0.0;
+
+    String shopName = _getShopName();
+    if (shopName.isEmpty) {
+      final prefs = await SharedPreferences.getInstance();
+      shopName = prefs.getString('shopName') ??
+          prefs.getString('tenantName') ??
+          prefs.getString('businessName') ??
+          '';
+    }
+    final receiptTitle = shopName.isNotEmpty
+        ? '$shopName POS receipt'
+        : 'ShopAide POS receipt';
 
     pdf.addPage(
       pw.Page(
@@ -630,7 +696,7 @@ class _PosScreenState extends State<PosScreen> {
                         pw.SizedBox(height: 3),
                       ],
                       pw.Text(
-                        'ShopAide POS receipt',
+                        receiptTitle,
                         style: pw.TextStyle(
                           fontSize: 15,
                           fontWeight: pw.FontWeight.bold,
@@ -1250,52 +1316,78 @@ class _PosScreenState extends State<PosScreen> {
                 const SizedBox(height: 8),
                 Row(
                   children: [
-                    // Customer Select Dropdown
+                    // Customer Searchable Selector Tile
                     Expanded(
-                      child: BlocBuilder<UserBloc, UserState>(
-                        builder: (ctx, state) {
-                          List<UserModel> customers = [];
-                          if (state is UserLoaded) {
-                            customers = state.users
-                                .where((u) =>
-                                    !u.deleted &&
-                                    (u.userType?.toUpperCase() == 'CUSTOMER' ||
-                                        u.roles.any((r) => r.toLowerCase() == 'customer')))
-                                .toList();
-                          }
-                          return DropdownButtonFormField<String>(
-                            isExpanded: true,
-                            value: _selectedCustomerId,
-                            decoration: InputDecoration(
-                              contentPadding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-                              hintText: '${l.selectCustomer} (${l.optional})',
-                              prefixIcon: const Icon(Icons.person_outline, color: color.primaryColor, size: 20),
-                              border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
+                      child: InkWell(
+                        onTap: _showCustomerSelectionModal,
+                        borderRadius: BorderRadius.circular(8),
+                        child: Container(
+                          height: 48,
+                          padding: const EdgeInsets.symmetric(horizontal: 10),
+                          decoration: BoxDecoration(
+                            border: Border.all(
+                              color: _selectedCustomerId != null ? color.primaryColor : Colors.grey.shade400,
+                              width: _selectedCustomerId != null ? 1.5 : 1.0,
                             ),
-                            items: customers.map((c) {
-                              return DropdownMenuItem<String>(
-                                value: c.userId,
+                            borderRadius: BorderRadius.circular(8),
+                            color: _selectedCustomerId != null
+                                ? color.primaryColor.withValues(alpha: 0.04)
+                                : Colors.white,
+                          ),
+                          child: Row(
+                            children: [
+                              Icon(
+                                _selectedCustomerId != null ? Icons.person : Icons.person_outline,
+                                color: color.primaryColor,
+                                size: 20,
+                              ),
+                              const SizedBox(width: 8),
+                              Expanded(
                                 child: Text(
-                                  '${c.firstName} ${c.lastName} (${c.mobile.isNotEmpty ? c.mobile : l.noMobile})',
+                                  _selectedCustomerId != null
+                                      ? '$_selectedCustomerName${(_selectedCustomerPhone != null && _selectedCustomerPhone!.isNotEmpty) ? ' ($_selectedCustomerPhone)' : ''}'
+                                      : '${l.selectCustomer} (${l.optional})',
+                                  style: TextStyle(
+                                    fontSize: 13,
+                                    fontWeight: _selectedCustomerId != null ? FontWeight.w600 : FontWeight.normal,
+                                    color: _selectedCustomerId != null ? Colors.black87 : Colors.grey.shade600,
+                                  ),
                                   overflow: TextOverflow.ellipsis,
                                 ),
-                              );
-                            }).toList(),
-                            onChanged: (val) {
-                              final cust = customers.firstWhere((c) => c.userId == val);
-                              setState(() {
-                                _selectedCustomerId = val;
-                                _selectedCustomerName = cust.firstName;
-                              });
-                            },
-                          );
-                        },
+                              ),
+                              if (_selectedCustomerId != null)
+                                InkWell(
+                                  onTap: () {
+                                    setState(() {
+                                      _selectedCustomerId = null;
+                                      _selectedCustomerName = null;
+                                      _selectedCustomerPhone = null;
+                                    });
+                                  },
+                                  borderRadius: BorderRadius.circular(12),
+                                  child: Container(
+                                    padding: const EdgeInsets.all(4.0),
+                                    decoration: BoxDecoration(
+                                      color: Colors.grey.shade200,
+                                      shape: BoxShape.circle,
+                                    ),
+                                    child: Icon(Icons.close, size: 14, color: Colors.grey.shade700),
+                                  ),
+                                )
+                              else
+                                Icon(Icons.search, size: 18, color: Colors.grey.shade500),
+                            ],
+                          ),
+                        ),
                       ),
                     ),
                     const SizedBox(width: 8),
                     IconButton.filled(
-                      style: IconButton.styleFrom(backgroundColor: color.primaryColor),
-                      icon: const Icon(Icons.person_add_alt_1, color: Colors.white),
+                      style: IconButton.styleFrom(
+                        backgroundColor: color.primaryColor,
+                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                      ),
+                      icon: const Icon(Icons.person_add_alt_1, color: Colors.white, size: 20),
                       tooltip: l.quickRegisterCustomer,
                       onPressed: _showAddCustomerDialog,
                     ),
@@ -1683,4 +1775,343 @@ class _PosScreenState extends State<PosScreen> {
     );
   }
 }
+
+class _CustomerSelectionSheet extends StatefulWidget {
+  final String? selectedCustomerId;
+  final ValueChanged<UserModel?> onCustomerSelected;
+  final VoidCallback onAddNewCustomer;
+
+  const _CustomerSelectionSheet({
+    required this.selectedCustomerId,
+    required this.onCustomerSelected,
+    required this.onAddNewCustomer,
+  });
+
+  @override
+  State<_CustomerSelectionSheet> createState() => _CustomerSelectionSheetState();
+}
+
+class _CustomerSelectionSheetState extends State<_CustomerSelectionSheet> {
+  final TextEditingController _searchController = TextEditingController();
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final userState = context.watch<UserBloc>().state;
+
+    List<UserModel> allCustomers = [];
+    if (userState is UserLoaded) {
+      allCustomers = userState.users
+          .where((u) =>
+              !u.deleted &&
+              (u.userType?.toUpperCase() == 'CUSTOMER' ||
+                  u.roles.any((r) => r.toLowerCase() == 'customer')))
+          .toList();
+    }
+
+    final query = _searchController.text.trim().toLowerCase();
+    final filteredCustomers = query.isEmpty
+        ? allCustomers
+        : allCustomers.where((c) {
+            final fullName = '${c.firstName} ${c.lastName}'.toLowerCase();
+            final phone = c.mobile.toLowerCase();
+            final email = c.email.toLowerCase();
+            return fullName.contains(query) || phone.contains(query) || email.contains(query);
+          }).toList();
+
+    final keyboardHeight = MediaQuery.of(context).viewInsets.bottom;
+    final screenHeight = MediaQuery.of(context).size.height;
+    final targetHeight = keyboardHeight > 0 ? (screenHeight * 0.90) : (screenHeight * 0.85);
+
+    final showWalkInOption = query.isEmpty || 'walk-in guest'.contains(query);
+
+    return Container(
+      height: targetHeight,
+      decoration: const BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      ),
+      padding: EdgeInsets.only(bottom: keyboardHeight),
+      child: SafeArea(
+        top: false,
+        child: Column(
+          children: [
+            // Drag Handle
+            const SizedBox(height: 10),
+            Container(
+              width: 40,
+              height: 4,
+              decoration: BoxDecoration(
+                color: Colors.grey.shade300,
+                borderRadius: BorderRadius.circular(2),
+              ),
+            ),
+            const SizedBox(height: 12),
+
+            // Header
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: Row(
+                children: [
+                  const Icon(Icons.people_alt_rounded, color: color.primaryColor, size: 22),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Row(
+                      children: [
+                        Flexible(
+                          child: Text(
+                            l.selectCustomer,
+                            style: const TextStyle(fontSize: 17, fontWeight: FontWeight.bold),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                        const SizedBox(width: 6),
+                        Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                          decoration: BoxDecoration(
+                            color: color.primaryColor.withValues(alpha: 0.1),
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                          child: Text(
+                            '${filteredCustomers.length}',
+                            style: const TextStyle(
+                              fontSize: 11,
+                              fontWeight: FontWeight.bold,
+                              color: color.primaryColor,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  IconButton(
+                    icon: const Icon(Icons.person_add_alt_1, color: color.primaryColor, size: 22),
+                    tooltip: l.quickAddCustomer,
+                    onPressed: widget.onAddNewCustomer,
+                  ),
+                  IconButton(
+                    icon: const Icon(Icons.close),
+                    onPressed: () => Navigator.pop(context),
+                  ),
+                ],
+              ),
+            ),
+
+            const SizedBox(height: 8),
+
+            // Search Bar
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+              child: TextField(
+                controller: _searchController,
+                autofocus: false,
+                decoration: InputDecoration(
+                  hintText: l.searchByNameEmailOrPhone,
+                  prefixIcon: const Icon(Icons.search, size: 20),
+                  suffixIcon: _searchController.text.isNotEmpty
+                      ? IconButton(
+                          icon: const Icon(Icons.clear, size: 18),
+                          onPressed: () {
+                            _searchController.clear();
+                            setState(() {});
+                          },
+                        )
+                      : null,
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide: BorderSide(color: Colors.grey.shade300),
+                  ),
+                  enabledBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide: BorderSide(color: Colors.grey.shade300),
+                  ),
+                  focusedBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide: const BorderSide(color: color.primaryColor, width: 1.5),
+                  ),
+                  contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                  filled: true,
+                  fillColor: Colors.grey.shade50,
+                ),
+                onChanged: (val) => setState(() {}),
+              ),
+            ),
+
+            if (showWalkInOption) ...[
+              const SizedBox(height: 4),
+
+              // Walk-in / Guest Option
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+                child: InkWell(
+                  onTap: () {
+                    widget.onCustomerSelected(null);
+                    Navigator.pop(context);
+                  },
+                  borderRadius: BorderRadius.circular(10),
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                    decoration: BoxDecoration(
+                      color: widget.selectedCustomerId == null
+                          ? color.primaryColor.withValues(alpha: 0.08)
+                          : Colors.grey.shade50,
+                      borderRadius: BorderRadius.circular(10),
+                      border: Border.all(
+                        color: widget.selectedCustomerId == null
+                            ? color.primaryColor.withValues(alpha: 0.5)
+                            : Colors.grey.shade200,
+                      ),
+                    ),
+                    child: Row(
+                      children: [
+                        CircleAvatar(
+                          radius: 18,
+                          backgroundColor: widget.selectedCustomerId == null
+                              ? color.primaryColor.withValues(alpha: 0.15)
+                              : Colors.grey.shade200,
+                          child: Icon(
+                            Icons.person_off_outlined,
+                            size: 18,
+                            color: widget.selectedCustomerId == null
+                                ? color.primaryColor
+                                : Colors.grey.shade700,
+                          ),
+                        ),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                '${l.selectCustomer} (${l.optional})',
+                                style: TextStyle(
+                                  fontWeight: FontWeight.w600,
+                                  fontSize: 14,
+                                  color: widget.selectedCustomerId == null
+                                      ? color.primaryColor
+                                      : Colors.black87,
+                                ),
+                              ),
+                              Text(
+                                'Walk-in / Guest sale without customer account',
+                                style: TextStyle(fontSize: 11, color: Colors.grey.shade600),
+                              ),
+                            ],
+                          ),
+                        ),
+                        if (widget.selectedCustomerId == null)
+                          const Icon(Icons.check_circle, color: color.primaryColor, size: 20),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ],
+
+            const Divider(height: 16, thickness: 0.8),
+
+            // Customer List
+            Expanded(
+              child: userState is UserLoading
+                  ? const Center(child: CircularProgressIndicator())
+                  : filteredCustomers.isEmpty
+                      ? Center(
+                          child: SingleChildScrollView(
+                            padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 12.0),
+                            child: Column(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Icon(Icons.person_search_outlined, size: 36, color: Colors.grey.shade400),
+                                const SizedBox(height: 6),
+                                Text(
+                                  query.isEmpty
+                                      ? 'No customers found'
+                                      : 'No customers found matching "$query"',
+                                  style: TextStyle(color: Colors.grey.shade600, fontSize: 13),
+                                  textAlign: TextAlign.center,
+                                ),
+                                const SizedBox(height: 10),
+                                ElevatedButton.icon(
+                                  style: ElevatedButton.styleFrom(
+                                    backgroundColor: color.primaryColor,
+                                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                                  ),
+                                  icon: const Icon(Icons.person_add, color: Colors.white, size: 16),
+                                  label: Text(l.quickAddCustomer, style: const TextStyle(color: Colors.white, fontSize: 13)),
+                                  onPressed: widget.onAddNewCustomer,
+                                ),
+                              ],
+                            ),
+                          ),
+                        )
+                      : ListView.separated(
+                          itemCount: filteredCustomers.length,
+                          separatorBuilder: (_, __) => Divider(
+                            height: 1,
+                            thickness: 0.5,
+                            indent: 64,
+                            color: Colors.grey.shade200,
+                          ),
+                          itemBuilder: (ctx, idx) {
+                            final cust = filteredCustomers[idx];
+                            final isSelected = cust.userId == widget.selectedCustomerId;
+                            final initials = (cust.firstName.isNotEmpty ? cust.firstName[0] : '') +
+                                (cust.lastName.isNotEmpty ? cust.lastName[0] : '');
+
+                            return ListTile(
+                              leading: CircleAvatar(
+                                backgroundColor: isSelected
+                                    ? color.primaryColor
+                                    : color.primaryColor.withValues(alpha: 0.12),
+                                child: Text(
+                                  initials.toUpperCase(),
+                                  style: TextStyle(
+                                    color: isSelected ? Colors.white : color.primaryColor,
+                                    fontWeight: FontWeight.bold,
+                                    fontSize: 13,
+                                  ),
+                                ),
+                              ),
+                              title: Text(
+                                '${cust.firstName} ${cust.lastName}',
+                                style: TextStyle(
+                                  fontWeight: isSelected ? FontWeight.bold : FontWeight.w600,
+                                  fontSize: 14,
+                                ),
+                              ),
+                              subtitle: Text(
+                                [
+                                  if (cust.mobile.isNotEmpty) cust.mobile,
+                                  if (cust.email.isNotEmpty && !cust.email.contains('@customer.local') && !cust.email.contains('@shopaide.com')) cust.email,
+                                ].join(' • '),
+                                style: TextStyle(fontSize: 12, color: Colors.grey.shade700),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                              trailing: isSelected
+                                  ? const Icon(Icons.check_circle, color: color.primaryColor, size: 22)
+                                  : null,
+                              onTap: () {
+                                widget.onCustomerSelected(cust);
+                                Navigator.pop(ctx);
+                              },
+                            );
+                          },
+                        ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
 

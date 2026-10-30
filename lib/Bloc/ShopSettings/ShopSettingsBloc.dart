@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:deep_manage_app/Repository/ShopSettingsRepository.dart';
 import 'ShopSettingsEvent.dart';
 import 'ShopSettingsState.dart';
@@ -12,6 +13,10 @@ class ShopSettingsBloc extends Bloc<ShopSettingsEvent, ShopSettingsState> {
       emit(ShopSettingsLoading());
       try {
         final settings = await shopSettingsRepository.getShopSettings();
+        if (settings.shopName != null && settings.shopName!.trim().isNotEmpty) {
+          final prefs = await SharedPreferences.getInstance();
+          await prefs.setString('shopName', settings.shopName!.trim());
+        }
         emit(ShopSettingsLoaded(settings));
       } catch (e) {
         emit(ShopSettingsError(e.toString()));
@@ -24,6 +29,10 @@ class ShopSettingsBloc extends Bloc<ShopSettingsEvent, ShopSettingsState> {
         await shopSettingsRepository.saveShopSettings(event.data);
         emit(ShopSettingsSaved());
         final settings = await shopSettingsRepository.getShopSettings();
+        if (settings.shopName != null && settings.shopName!.trim().isNotEmpty) {
+          final prefs = await SharedPreferences.getInstance();
+          await prefs.setString('shopName', settings.shopName!.trim());
+        }
         emit(ShopSettingsLoaded(settings));
       } catch (e) {
         emit(ShopSettingsError(e.toString()));

@@ -1,3 +1,4 @@
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:deep_manage_app/Bloc/Authentication/AuthEvent.dart';
 import 'package:deep_manage_app/Bloc/Authentication/AuthState.dart';
 import 'package:deep_manage_app/Model/LoginModel/RegisterRequest.dart';
@@ -47,6 +48,12 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
           phoneNumber: event.phoneNumber,
         ),
       );
+
+      if (event.businessName.trim().isNotEmpty) {
+        final prefs = await SharedPreferences.getInstance();
+        await prefs.setString('shopName', event.businessName.trim());
+        await prefs.setString('tenantName', event.businessName.trim());
+      }
 
       final user = await authRepository.getUserData();
       if (user == null) throw Exception('User data not found after registration');

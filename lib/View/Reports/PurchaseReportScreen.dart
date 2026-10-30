@@ -926,15 +926,18 @@ class _PurchaseReportState extends State<PurchaseReport> {
                           ),
                           const SizedBox(height: 6),
                           Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              Text(
-                                "${l10n.quantity}: ${item.netQuantity} × ${_money(item.price)}",
-                                style: TextStyle(
-                                  fontSize: 12,
-                                  color: Colors.grey[700],
+                              Expanded(
+                                child: Text(
+                                  "${l10n.quantity}: ${item.netQuantity} × ${_money(item.price)}",
+                                  style: TextStyle(
+                                    fontSize: 12,
+                                    color: Colors.grey[700],
+                                  ),
+                                  overflow: TextOverflow.ellipsis,
                                 ),
                               ),
+                              const SizedBox(width: 8),
                               Text(
                                 _money(item.netTotal),
                                 style: AppText.BodyText().copyWith(

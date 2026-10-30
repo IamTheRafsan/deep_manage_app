@@ -42,6 +42,11 @@ class AuthRepository {
         await _saveToken(authResponse.accessToken!);
         await _saveRefreshToken(authResponse.refreshToken);
         await _saveTenantIdFromToken(authResponse.accessToken!);
+        if (authResponse.tenant != null && authResponse.tenant!.name.isNotEmpty) {
+          final prefs = await SharedPreferences.getInstance();
+          await prefs.setString('shopName', authResponse.tenant!.name);
+          await prefs.setString('tenantName', authResponse.tenant!.name);
+        }
         if (authResponse.user != null) {
           await saveUserData(authResponse.user!);
         }
