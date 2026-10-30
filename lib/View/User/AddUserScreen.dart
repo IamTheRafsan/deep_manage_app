@@ -40,6 +40,8 @@ class _AddUserScreenState extends State<AddUserScreen> {
   final List<String> _selectedRoleIds = [];
   final List<String> _selectedRoleNames = [];
   bool _isLoading = false;
+  bool _showPassword = false;
+  bool _showConfirmPassword = false;
 
   List<RoleModel> _availableRoles = [];
   bool _loadingRoles = true;
@@ -197,14 +199,26 @@ class _AddUserScreenState extends State<AddUserScreen> {
                   TextInputField(
                     controller: _passwordController,
                     label: AppLocalizations.of(context).password2,
-                    obscureText: true,
+                    obscureText: !_showPassword,
+                    suffixIcon: Icon(
+                      _showPassword ? Icons.visibility_off : Icons.visibility,
+                    ),
+                    onSuffixPressed: () {
+                      setState(() => _showPassword = !_showPassword);
+                    },
                   ),
                   const SizedBox(height: 16),
 
                   TextInputField(
                     controller: _confirmPasswordController,
                     label: AppLocalizations.of(context).confirmPassword,
-                    obscureText: true,
+                    obscureText: !_showConfirmPassword,
+                    suffixIcon: Icon(
+                      _showConfirmPassword ? Icons.visibility_off : Icons.visibility,
+                    ),
+                    onSuffixPressed: () {
+                      setState(() => _showConfirmPassword = !_showConfirmPassword);
+                    },
                   ),
 
                   const SizedBox(height: 24),

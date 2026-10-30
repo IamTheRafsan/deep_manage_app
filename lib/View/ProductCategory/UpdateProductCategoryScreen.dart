@@ -22,7 +22,9 @@ class UpdateProductCategoryScreen extends StatefulWidget {
 
 class _UpdateProductCategoryScreenState extends State<UpdateProductCategoryScreen> {
   final TextEditingController _nameController = TextEditingController();
-  final TextEditingController _codeController = TextEditingController();
+
+  // Keeps the existing code unchanged on update to avoid breaking references
+  String _existingCode = '';
 
   bool _isLoading = false;
   bool _initialDataLoaded = false;
@@ -42,7 +44,7 @@ class _UpdateProductCategoryScreenState extends State<UpdateProductCategoryScree
           if (state is ProductCategoryLoadedSingle && !_initialDataLoaded) {
             final category = state.productCategory;
             _nameController.text = category.name;
-            _codeController.text = category.code;
+            _existingCode = category.code;
             _initialDataLoaded = true;
           }
 
@@ -89,20 +91,6 @@ class _UpdateProductCategoryScreenState extends State<UpdateProductCategoryScree
                   controller: _nameController,
                   label: AppLocalizations.of(context).categoryName,
                 ),
-                const SizedBox(height: 16),
-
-                TextInputField(
-                  controller: _codeController,
-                  label: AppLocalizations.of(context).categoryCode2,
-                ),
-                const SizedBox(height: 8),
-                Text(AppLocalizations.of(context).noteCategoryCodeMustBeUnique,
-                  style: TextStyle(
-                    fontSize: 12,
-                    color: Colors.grey[600],
-                    fontStyle: FontStyle.italic,
-                  ),
-                ),
 
                 const SizedBox(height: 40),
 
@@ -125,13 +113,8 @@ class _UpdateProductCategoryScreenState extends State<UpdateProductCategoryScree
   }
 
   Future<void> _updateProductCategory() async {
-    if (_nameController.text.isEmpty || _codeController.text.isEmpty) {
+    if (_nameController.text.trim().isEmpty) {
       WarningSnackBar.show(context, message: AppLocalizations.of(context).pleaseFillAllRequiredFields);
-      return;
-    }
-
-    if (_codeController.text.trim().isEmpty) {
-      WarningSnackBar.show(context, message: AppLocalizations.of(context).categoryCodeCannotBeEmpty);
       return;
     }
 
@@ -140,7 +123,7 @@ class _UpdateProductCategoryScreenState extends State<UpdateProductCategoryScree
     final now = DateTime.now();
     final updatedData = {
       "name": _nameController.text.trim(),
-      "code": _codeController.text.trim(),
+      "code": _existingCode,
       "updated_date": "${now.year}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}",
       "updated_time": "${now.hour.toString().padLeft(2, '0')}:${now.minute.toString().padLeft(2, '0')}:${now.second.toString().padLeft(2, '0')}",
     };
@@ -156,7 +139,6 @@ class _UpdateProductCategoryScreenState extends State<UpdateProductCategoryScree
   @override
   void dispose() {
     _nameController.dispose();
-    _codeController.dispose();
     super.dispose();
   }
 }

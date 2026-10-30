@@ -189,8 +189,8 @@ class _AddPaymentCollectionScreenState
                 const SizedBox(height: 16),
                 TextInputField(
                   controller: _referenceController,
-                  label: "Receipt / Ref (Optional)",
-                  hintText: "e.g. REC-10023",
+                  label: AppLocalizations.of(context).referenceOptional,
+                  hintText: AppLocalizations.of(context).optionalLeaveBlankToSkip,
                 ),
 
                 const SizedBox(height: 40),

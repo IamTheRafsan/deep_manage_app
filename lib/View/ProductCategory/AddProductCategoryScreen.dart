@@ -22,9 +22,15 @@ class AddProductCategoryScreen extends StatefulWidget {
 
 class _AddProductCategoryScreenState extends State<AddProductCategoryScreen> {
   final TextEditingController _nameController = TextEditingController();
-  final TextEditingController _codeController = TextEditingController();
 
   bool _isLoading = false;
+
+  /// Auto-generates a category code from the name, e.g. "Fresh Produce" → "FRESH_PRODUCE_12345"
+  String _generateCode(String name) {
+    final base = name.trim().toUpperCase().replaceAll(RegExp(r'[^A-Z0-9]+'), '_');
+    final ts = DateTime.now().millisecondsSinceEpoch % 100000;
+    return '${base}_$ts';
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -65,14 +71,9 @@ class _AddProductCategoryScreenState extends State<AddProductCategoryScreen> {
                   controller: _nameController,
                   label: AppLocalizations.of(context).categoryName,
                 ),
-                const SizedBox(height: 16),
-
-                TextInputField(
-                  controller: _codeController,
-                  label: AppLocalizations.of(context).categoryCode2,
-                ),
                 const SizedBox(height: 8),
-                Text(AppLocalizations.of(context).noteCategoryCodeMustBeUnique,
+                Text(
+                  'A unique code will be generated automatically from the name.',
                   style: TextStyle(
                     fontSize: 12,
                     color: Colors.grey[600],
@@ -102,13 +103,8 @@ class _AddProductCategoryScreenState extends State<AddProductCategoryScreen> {
   }
 
   Future<void> _createProductCategory() async {
-    if (_nameController.text.isEmpty || _codeController.text.isEmpty) {
+    if (_nameController.text.trim().isEmpty) {
       WarningSnackBar.show(context, message: AppLocalizations.of(context).pleaseFillAllRequiredFields);
-      return;
-    }
-
-    if (_codeController.text.trim().isEmpty) {
-      WarningSnackBar.show(context, message: AppLocalizations.of(context).categoryCodeCannotBeEmpty);
       return;
     }
 
@@ -117,7 +113,7 @@ class _AddProductCategoryScreenState extends State<AddProductCategoryScreen> {
     final now = DateTime.now();
     final categoryData = {
       "name": _nameController.text.trim(),
-      "code": _codeController.text.trim(),
+      "code": _generateCode(_nameController.text.trim()),
       "created_date": "${now.year}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}",
       "created_time": "${now.hour.toString().padLeft(2, '0')}:${now.minute.toString().padLeft(2, '0')}:${now.second.toString().padLeft(2, '0')}",
       "updated_date": "${now.year}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}",
@@ -135,7 +131,6 @@ class _AddProductCategoryScreenState extends State<AddProductCategoryScreen> {
   @override
   void dispose() {
     _nameController.dispose();
-    _codeController.dispose();
     super.dispose();
   }
 }

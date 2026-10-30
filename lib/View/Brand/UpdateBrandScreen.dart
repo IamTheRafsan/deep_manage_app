@@ -22,7 +22,9 @@ class UpdateBrandScreen extends StatefulWidget {
 
 class _UpdateBrandScreenState extends State<UpdateBrandScreen> {
   final TextEditingController _nameController = TextEditingController();
-  final TextEditingController _codeController = TextEditingController();
+
+  // Stores the existing code; updated automatically if the user renames the brand
+  String _existingCode = '';
 
   bool _isLoading = false;
   bool _initialDataLoaded = false;
@@ -42,7 +44,7 @@ class _UpdateBrandScreenState extends State<UpdateBrandScreen> {
           if (state is BrandLoadedSingle && !_initialDataLoaded) {
             final brand = state.brand;
             _nameController.text = brand.name;
-            _codeController.text = brand.code;
+            _existingCode = brand.code;
             _initialDataLoaded = true;
           }
 
@@ -89,20 +91,6 @@ class _UpdateBrandScreenState extends State<UpdateBrandScreen> {
                   controller: _nameController,
                   label: AppLocalizations.of(context).brandName,
                 ),
-                const SizedBox(height: 16),
-
-                TextInputField(
-                  controller: _codeController,
-                  label: AppLocalizations.of(context).brandCode2,
-                ),
-                const SizedBox(height: 8),
-                Text(AppLocalizations.of(context).noteBrandCodeMustBeUnique,
-                  style: TextStyle(
-                    fontSize: 12,
-                    color: Colors.grey[600],
-                    fontStyle: FontStyle.italic,
-                  ),
-                ),
 
                 const SizedBox(height: 40),
 
@@ -125,13 +113,8 @@ class _UpdateBrandScreenState extends State<UpdateBrandScreen> {
   }
 
   Future<void> _updateBrand() async {
-    if (_nameController.text.isEmpty || _codeController.text.isEmpty) {
+    if (_nameController.text.trim().isEmpty) {
       WarningSnackBar.show(context, message: AppLocalizations.of(context).pleaseFillAllRequiredFields);
-      return;
-    }
-
-    if (_codeController.text.trim().isEmpty) {
-      WarningSnackBar.show(context, message: AppLocalizations.of(context).brandCodeCannotBeEmpty);
       return;
     }
 
@@ -140,7 +123,8 @@ class _UpdateBrandScreenState extends State<UpdateBrandScreen> {
     final now = DateTime.now();
     final updatedData = {
       "name": _nameController.text.trim(),
-      "code": _codeController.text.trim(),
+      // Keep existing code; it should not change on update to avoid breaking references
+      "code": _existingCode,
       "updated_date": "${now.year}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}",
       "updated_time": "${now.hour.toString().padLeft(2, '0')}:${now.minute.toString().padLeft(2, '0')}:${now.second.toString().padLeft(2, '0')}",
     };
@@ -156,7 +140,6 @@ class _UpdateBrandScreenState extends State<UpdateBrandScreen> {
   @override
   void dispose() {
     _nameController.dispose();
-    _codeController.dispose();
     super.dispose();
   }
 }

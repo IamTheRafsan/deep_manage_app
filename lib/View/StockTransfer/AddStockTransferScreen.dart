@@ -76,11 +76,11 @@ class _AddStockTransferScreenState extends State<AddStockTransferScreen> {
       return;
     }
     if (_selectedDestinationWarehouse == null) {
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("Please select a destination warehouse")));
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(AppLocalizations.of(context).pleaseSelectADestinationWarehouse)));
       return;
     }
     if (_selectedWarehouse!.id == _selectedDestinationWarehouse!.id) {
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("Source and Destination warehouses cannot be the same")));
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(AppLocalizations.of(context).sourceAndDestinationCannotBeSame)));
       return;
     }
     if (_transferItems.isEmpty) {
@@ -180,9 +180,10 @@ class _AddStockTransferScreenState extends State<AddStockTransferScreen> {
             TextFormField(
               controller: _referenceController,
               decoration: InputDecoration(
-                labelText: AppLocalizations.of(context).referenceNoOptional,
-                prefixIcon: Icon(Icons.numbers),
-                border: OutlineInputBorder(),
+                labelText: AppLocalizations.of(context).referenceOptional,
+                hintText: AppLocalizations.of(context).optionalLeaveBlankToSkip,
+                prefixIcon: const Icon(Icons.numbers),
+                border: const OutlineInputBorder(),
               ),
             ),
             const SizedBox(height: 16),
@@ -224,10 +225,10 @@ class _AddStockTransferScreenState extends State<AddStockTransferScreen> {
         } else if (state is WarehouseLoaded) {
           final activeWarehouses = state.warehouses.where((w) => !w.deleted).toList();
           return DropdownButtonFormField<WarehouseModel>(
-            decoration: const InputDecoration(
-              labelText: "From Warehouse *",
-              border: OutlineInputBorder(),
-              prefixIcon: Icon(Icons.warehouse),
+            decoration: InputDecoration(
+              labelText: "${AppLocalizations.of(context).fromWarehouse} *",
+              border: const OutlineInputBorder(),
+              prefixIcon: const Icon(Icons.warehouse),
             ),
             value: _selectedWarehouse,
             items: activeWarehouses.map((w) {
@@ -238,7 +239,7 @@ class _AddStockTransferScreenState extends State<AddStockTransferScreen> {
                 _selectedWarehouse = val;
               });
             },
-            validator: (value) => value == null ? 'Please select a source warehouse' : null,
+            validator: (value) => value == null ? AppLocalizations.of(context).pleaseSelectASourceWarehouse : null,
           );
         }
         return Text(AppLocalizations.of(context).errorLoadingWarehouses2);
@@ -254,10 +255,10 @@ class _AddStockTransferScreenState extends State<AddStockTransferScreen> {
         } else if (state is WarehouseLoaded) {
           final activeWarehouses = state.warehouses.where((w) => !w.deleted).toList();
           return DropdownButtonFormField<WarehouseModel>(
-            decoration: const InputDecoration(
-              labelText: "To Warehouse *",
-              border: OutlineInputBorder(),
-              prefixIcon: Icon(Icons.warehouse),
+            decoration: InputDecoration(
+              labelText: "${AppLocalizations.of(context).toWarehouse} *",
+              border: const OutlineInputBorder(),
+              prefixIcon: const Icon(Icons.warehouse),
             ),
             value: _selectedDestinationWarehouse,
             items: activeWarehouses.map((w) {
@@ -268,7 +269,7 @@ class _AddStockTransferScreenState extends State<AddStockTransferScreen> {
                 _selectedDestinationWarehouse = val;
               });
             },
-            validator: (value) => value == null ? 'Please select a destination warehouse' : null,
+            validator: (value) => value == null ? AppLocalizations.of(context).pleaseSelectADestinationWarehouse : null,
           );
         }
         return Text(AppLocalizations.of(context).errorLoadingWarehouses2);
@@ -286,13 +287,21 @@ class _AddStockTransferScreenState extends State<AddStockTransferScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text(AppLocalizations.of(context).transferItems, style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold)),
+                Expanded(
+                  child: Text(
+                    AppLocalizations.of(context).transferItems,
+                    style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
+                  ),
+                ),
+                const SizedBox(width: 8),
                 ElevatedButton.icon(
                   onPressed: _showProductSelectionModal,
-                  icon: const Icon(Icons.add),
+                  icon: const Icon(Icons.add, size: 18),
                   label: Text(AppLocalizations.of(context).addProduct),
+                  style: ElevatedButton.styleFrom(
+                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                  ),
                 )
               ],
             ),
@@ -384,7 +393,7 @@ class _AddStockTransferScreenState extends State<AddStockTransferScreen> {
                           return ListTile(
                             leading: const Icon(Icons.inventory_2),
                             title: Text(product.name ?? ''),
-                            subtitle: Text("Code: ${product.code ?? ''}"),
+                            subtitle: Text("${AppLocalizations.of(context).productCode}: ${product.code ?? ''}"),
                             onTap: () {
                               if (!_transferItems.any((e) => e.productId == product.id)) {
                                 setState(() {

@@ -22,9 +22,15 @@ class AddBrandScreen extends StatefulWidget {
 
 class _AddBrandScreenState extends State<AddBrandScreen> {
   final TextEditingController _nameController = TextEditingController();
-  final TextEditingController _codeController = TextEditingController();
 
   bool _isLoading = false;
+
+  /// Auto-generates a brand code from the name, e.g. "Nike Sports" → "NIKE_SPORTS"
+  String _generateCode(String name) {
+    final base = name.trim().toUpperCase().replaceAll(RegExp(r'[^A-Z0-9]+'), '_');
+    final ts = DateTime.now().millisecondsSinceEpoch % 100000;
+    return '${base}_$ts';
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -65,14 +71,9 @@ class _AddBrandScreenState extends State<AddBrandScreen> {
                   controller: _nameController,
                   label: AppLocalizations.of(context).brandName,
                 ),
-                const SizedBox(height: 16),
-
-                TextInputField(
-                  controller: _codeController,
-                  label: AppLocalizations.of(context).brandCode2,
-                ),
                 const SizedBox(height: 8),
-                Text(AppLocalizations.of(context).noteBrandCodeMustBeUnique,
+                Text(
+                  'A unique code will be generated automatically from the name.',
                   style: TextStyle(
                     fontSize: 12,
                     color: Colors.grey[600],
@@ -102,13 +103,8 @@ class _AddBrandScreenState extends State<AddBrandScreen> {
   }
 
   Future<void> _createBrand() async {
-    if (_nameController.text.isEmpty || _codeController.text.isEmpty) {
+    if (_nameController.text.trim().isEmpty) {
       WarningSnackBar.show(context, message: AppLocalizations.of(context).pleaseFillAllRequiredFields);
-      return;
-    }
-
-    if (_codeController.text.trim().isEmpty) {
-      WarningSnackBar.show(context, message: AppLocalizations.of(context).brandCodeCannotBeEmpty);
       return;
     }
 
@@ -117,7 +113,7 @@ class _AddBrandScreenState extends State<AddBrandScreen> {
     final now = DateTime.now();
     final brandData = {
       "name": _nameController.text.trim(),
-      "code": _codeController.text.trim(),
+      "code": _generateCode(_nameController.text.trim()),
       "created_date": "${now.year}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}",
       "created_time": "${now.hour.toString().padLeft(2, '0')}:${now.minute.toString().padLeft(2, '0')}:${now.second.toString().padLeft(2, '0')}",
       "updated_date": "${now.year}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}",
@@ -135,7 +131,6 @@ class _AddBrandScreenState extends State<AddBrandScreen> {
   @override
   void dispose() {
     _nameController.dispose();
-    _codeController.dispose();
     super.dispose();
   }
 }

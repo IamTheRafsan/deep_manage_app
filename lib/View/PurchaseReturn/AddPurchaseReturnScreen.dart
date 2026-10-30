@@ -120,7 +120,11 @@ class _AddPurchaseReturnScreenState extends State<AddPurchaseReturnScreen> {
           children: [
             TextFormField(
               controller: _referenceController,
-              decoration: InputDecoration(labelText: AppLocalizations.of(context).reference, border: OutlineInputBorder()),
+              decoration: InputDecoration(
+                labelText: AppLocalizations.of(context).referenceOptional,
+                hintText: AppLocalizations.of(context).optionalLeaveBlankToSkip,
+                border: const OutlineInputBorder(),
+              ),
             ),
             const SizedBox(height: 16),
             BlocConsumer<PurchaseBloc, PurchaseState>(
@@ -197,13 +201,21 @@ class _AddPurchaseReturnScreenState extends State<AddPurchaseReturnScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text(AppLocalizations.of(context).returnItems, style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
+                Expanded(
+                  child: Text(
+                    AppLocalizations.of(context).returnItems,
+                    style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
+                  ),
+                ),
+                const SizedBox(width: 8),
                 ElevatedButton.icon(
                   onPressed: _selectedPurchaseId != null ? _showItemSelectionModal : null,
-                  icon: const Icon(Icons.add),
+                  icon: const Icon(Icons.add, size: 18),
                   label: Text(AppLocalizations.of(context).addItem),
+                  style: ElevatedButton.styleFrom(
+                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                  ),
                 )
               ],
             ),

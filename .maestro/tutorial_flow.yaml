@@ -1,0 +1,406 @@
+# ============================================================================
+# ShopAide Tutorial Video — Automated Maestro Flow (English UI)
+# ============================================================================
+# Usage:
+#   maestro test .maestro/tutorial_flow.yaml       (dry run)
+#   maestro record .maestro/tutorial_flow.yaml      (run + save .mp4 video)
+#
+# Demo account: demo@example.com / Demo12345
+# Bengali voiceover/captions will be added in post-production.
+# ============================================================================
+
+appId: com.aloq.shopaide
+
+---
+
+# ╔══════════════════════════════════════════════════════════════════════════╗
+# ║  PHASE 1: LOGIN (~20 seconds)                                         ║
+# ╚══════════════════════════════════════════════════════════════════════════╝
+
+- clearState
+- launchApp
+
+- extendedWaitUntil:
+    visible: "Sign In"
+    timeout: 15000
+
+- evalScript: ${output.DELAY_MS = '2000'}
+- runScript: delay.js
+
+# Email
+- tapOn: "Email"
+- evalScript: ${output.DELAY_MS = '500'}
+- runScript: delay.js
+- inputText: "demo@example.com"
+- evalScript: ${output.DELAY_MS = '800'}
+- runScript: delay.js
+- hideKeyboard
+
+# Password
+- tapOn: "Password"
+- evalScript: ${output.DELAY_MS = '500'}
+- runScript: delay.js
+- inputText: "Demo12345"
+- evalScript: ${output.DELAY_MS = '800'}
+- runScript: delay.js
+- hideKeyboard
+
+- evalScript: ${output.DELAY_MS = '1000'}
+- runScript: delay.js
+
+# Sign In
+- tapOn: "Sign In"
+
+- evalScript: ${output.DELAY_MS = '5000'}
+- runScript: delay.js
+
+
+# ╔══════════════════════════════════════════════════════════════════════════╗
+# ║  PHASE 2: DASHBOARD TOUR (~30 seconds)                                ║
+# ╚══════════════════════════════════════════════════════════════════════════╝
+
+- extendedWaitUntil:
+    visible: "Home"
+    timeout: 15000
+
+- evalScript: ${output.DELAY_MS = '2000'}
+- runScript: delay.js
+
+# Scroll down to show charts
+- scroll
+- evalScript: ${output.DELAY_MS = '1500'}
+- runScript: delay.js
+
+# Scroll more for alerts
+- scroll
+- evalScript: ${output.DELAY_MS = '1500'}
+- runScript: delay.js
+
+# Scroll for quick actions
+- scroll
+- evalScript: ${output.DELAY_MS = '2000'}
+- runScript: delay.js
+
+# Scroll back to top
+- swipe:
+    direction: DOWN
+    duration: 1500
+- swipe:
+    direction: DOWN
+    duration: 1500
+
+- evalScript: ${output.DELAY_MS = '1000'}
+- runScript: delay.js
+
+
+# ╔══════════════════════════════════════════════════════════════════════════╗
+# ║  PHASE 3: ADD A PRODUCT (~60 seconds)                                 ║
+# ╚══════════════════════════════════════════════════════════════════════════╝
+
+# Open side menu (endDrawer) — grid icon top-right
+- tapOn:
+    point: "95%,6%"
+
+- evalScript: ${output.DELAY_MS = '1500'}
+- runScript: delay.js
+
+# Tap "Product"
+- tapOn: "Product"
+- evalScript: ${output.DELAY_MS = '800'}
+- runScript: delay.js
+
+# Tap "Add Product"
+- tapOn: "Add Product"
+- evalScript: ${output.DELAY_MS = '2000'}
+- runScript: delay.js
+
+# Product Name
+- tapOn: "Product Name *"
+- evalScript: ${output.DELAY_MS = '500'}
+- runScript: delay.js
+- inputText: "Horlicks 500g"
+- evalScript: ${output.DELAY_MS = '800'}
+- runScript: delay.js
+- hideKeyboard
+
+# Product Code
+- tapOn: "Product Code *"
+- evalScript: ${output.DELAY_MS = '500'}
+- runScript: delay.js
+- inputText: "HRL-500"
+- evalScript: ${output.DELAY_MS = '800'}
+- runScript: delay.js
+- hideKeyboard
+
+# Price
+- tapOn: "Price *"
+- evalScript: ${output.DELAY_MS = '500'}
+- runScript: delay.js
+- inputText: "280"
+- evalScript: ${output.DELAY_MS = '800'}
+- runScript: delay.js
+- hideKeyboard
+
+# Cost Price
+- tapOn: "Cost Price"
+- evalScript: ${output.DELAY_MS = '500'}
+- runScript: delay.js
+- inputText: "250"
+- evalScript: ${output.DELAY_MS = '800'}
+- runScript: delay.js
+- hideKeyboard
+
+# Stock
+- tapOn: "Stock *"
+- evalScript: ${output.DELAY_MS = '500'}
+- runScript: delay.js
+- inputText: "50"
+- evalScript: ${output.DELAY_MS = '800'}
+- runScript: delay.js
+- hideKeyboard
+
+# Scroll to submit
+- scroll
+- evalScript: ${output.DELAY_MS = '1000'}
+- runScript: delay.js
+
+# Create Product
+- tapOn: "Create Product"
+- evalScript: ${output.DELAY_MS = '3000'}
+- runScript: delay.js
+
+
+# ╔══════════════════════════════════════════════════════════════════════════╗
+# ║  PHASE 4: POS SALE (~90 seconds)                                      ║
+# ╚══════════════════════════════════════════════════════════════════════════╝
+
+- tapOn: "POS"
+- evalScript: ${output.DELAY_MS = '3000'}
+- runScript: delay.js
+
+# Search product
+- tapOn:
+    text: ".*Search.*"
+    optional: true
+- evalScript: ${output.DELAY_MS = '500'}
+- runScript: delay.js
+- inputText: "Horlicks"
+- evalScript: ${output.DELAY_MS = '2000'}
+- runScript: delay.js
+
+# Tap product to add to cart
+- tapOn: "Horlicks 500g"
+- evalScript: ${output.DELAY_MS = '1500'}
+- runScript: delay.js
+
+- hideKeyboard
+- evalScript: ${output.DELAY_MS = '1000'}
+- runScript: delay.js
+
+# Scroll to cart
+- scroll
+- evalScript: ${output.DELAY_MS = '1500'}
+- runScript: delay.js
+
+# Proceed to Checkout
+- tapOn: "PROCEED TO CHECKOUT"
+- evalScript: ${output.DELAY_MS = '2000'}
+- runScript: delay.js
+
+# Payment Type
+- tapOn: "Select payment type"
+- evalScript: ${output.DELAY_MS = '1000'}
+- runScript: delay.js
+
+- tapOn:
+    index: 0
+- evalScript: ${output.DELAY_MS = '1000'}
+- runScript: delay.js
+
+# Received Amount
+- tapOn: "Received Amount (৳)"
+- evalScript: ${output.DELAY_MS = '500'}
+- runScript: delay.js
+- inputText: "300"
+- evalScript: ${output.DELAY_MS = '1500'}
+- runScript: delay.js
+
+# Complete Sale
+- tapOn: "Complete Sale & Generate Receipt"
+- evalScript: ${output.DELAY_MS = '5000'}
+- runScript: delay.js
+
+
+# ╔══════════════════════════════════════════════════════════════════════════╗
+# ║  PHASE 5: PRODUCT OVERVIEW (~20 seconds)                              ║
+# ╚══════════════════════════════════════════════════════════════════════════╝
+
+- tapOn: "Overview"
+- evalScript: ${output.DELAY_MS = '2500'}
+- runScript: delay.js
+
+- tapOn: "In Stock"
+- evalScript: ${output.DELAY_MS = '1500'}
+- runScript: delay.js
+
+- tapOn: "Out of Stock"
+- evalScript: ${output.DELAY_MS = '1500'}
+- runScript: delay.js
+
+- tapOn: "Products"
+- evalScript: ${output.DELAY_MS = '1500'}
+- runScript: delay.js
+
+- scroll
+- evalScript: ${output.DELAY_MS = '1000'}
+- runScript: delay.js
+
+
+# ╔══════════════════════════════════════════════════════════════════════════╗
+# ║  PHASE 6: ADD AN EXPENSE (~20 seconds)                                ║
+# ╚══════════════════════════════════════════════════════════════════════════╝
+
+- tapOn:
+    point: "95%,6%"
+- evalScript: ${output.DELAY_MS = '1500'}
+- runScript: delay.js
+
+- tapOn: "Expense"
+- evalScript: ${output.DELAY_MS = '800'}
+- runScript: delay.js
+
+- tapOn: "Add Expense"
+- evalScript: ${output.DELAY_MS = '2000'}
+- runScript: delay.js
+
+# Amount
+- tapOn: "Amount"
+- evalScript: ${output.DELAY_MS = '500'}
+- runScript: delay.js
+- inputText: "5000"
+- evalScript: ${output.DELAY_MS = '800'}
+- runScript: delay.js
+- hideKeyboard
+
+# Description
+- tapOn: "Description"
+- evalScript: ${output.DELAY_MS = '500'}
+- runScript: delay.js
+- inputText: "Shop Rent - September 2026"
+- evalScript: ${output.DELAY_MS = '800'}
+- runScript: delay.js
+- hideKeyboard
+
+- scroll
+- evalScript: ${output.DELAY_MS = '1000'}
+- runScript: delay.js
+
+# Reference
+- tapOn: "Reference"
+- evalScript: ${output.DELAY_MS = '500'}
+- runScript: delay.js
+- inputText: "RENT-SEP-2026"
+- evalScript: ${output.DELAY_MS = '800'}
+- runScript: delay.js
+- hideKeyboard
+
+- scroll
+- evalScript: ${output.DELAY_MS = '2000'}
+- runScript: delay.js
+
+# Go back
+- back
+- evalScript: ${output.DELAY_MS = '1000'}
+- runScript: delay.js
+
+
+# ╔══════════════════════════════════════════════════════════════════════════╗
+# ║  PHASE 7: NOTIFICATIONS (~15 seconds)                                 ║
+# ╚══════════════════════════════════════════════════════════════════════════╝
+
+- tapOn: "Notifications"
+- evalScript: ${output.DELAY_MS = '3000'}
+- runScript: delay.js
+
+- scroll
+- evalScript: ${output.DELAY_MS = '1500'}
+- runScript: delay.js
+
+
+# ╔══════════════════════════════════════════════════════════════════════════╗
+# ║  PHASE 8: REPORTS (~20 seconds)                                       ║
+# ╚══════════════════════════════════════════════════════════════════════════╝
+
+- tapOn: "Home"
+- evalScript: ${output.DELAY_MS = '2000'}
+- runScript: delay.js
+
+- tapOn:
+    point: "95%,6%"
+- evalScript: ${output.DELAY_MS = '1500'}
+- runScript: delay.js
+
+- tapOn: "Reports"
+- evalScript: ${output.DELAY_MS = '800'}
+- runScript: delay.js
+
+- tapOn: "Profit Loss Reports"
+- evalScript: ${output.DELAY_MS = '3000'}
+- runScript: delay.js
+
+- scroll
+- evalScript: ${output.DELAY_MS = '2000'}
+- runScript: delay.js
+
+- scroll
+- evalScript: ${output.DELAY_MS = '2000'}
+- runScript: delay.js
+
+
+# ╔══════════════════════════════════════════════════════════════════════════╗
+# ║  PHASE 9: WRAP UP (~30 seconds)                                       ║
+# ╚══════════════════════════════════════════════════════════════════════════╝
+
+- back
+- evalScript: ${output.DELAY_MS = '1000'}
+- runScript: delay.js
+
+- tapOn: "Home"
+- evalScript: ${output.DELAY_MS = '2000'}
+- runScript: delay.js
+
+# Scroll dashboard
+- scroll
+- evalScript: ${output.DELAY_MS = '1500'}
+- runScript: delay.js
+
+# Scroll back up
+- swipe:
+    direction: DOWN
+    duration: 2000
+- evalScript: ${output.DELAY_MS = '1500'}
+- runScript: delay.js
+
+# Open menu one final time
+- tapOn:
+    point: "95%,6%"
+- evalScript: ${output.DELAY_MS = '2000'}
+- runScript: delay.js
+
+# Scroll through all drawer items
+- scroll
+- evalScript: ${output.DELAY_MS = '1500'}
+- runScript: delay.js
+
+- scroll
+- evalScript: ${output.DELAY_MS = '1500'}
+- runScript: delay.js
+
+# Close drawer
+- back
+- evalScript: ${output.DELAY_MS = '3000'}
+- runScript: delay.js
+
+# ============================================================================
+# END — Total ~5 minutes
+# ============================================================================

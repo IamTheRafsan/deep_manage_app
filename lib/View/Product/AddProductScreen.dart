@@ -34,7 +34,6 @@ class AddProductScreen extends StatefulWidget {
 
 class _AddProductScreenState extends State<AddProductScreen> {
   final TextEditingController _nameController = TextEditingController();
-  final TextEditingController _codeController = TextEditingController();
   final TextEditingController _barcodeController = TextEditingController();
   final TextEditingController _priceController = TextEditingController();
   final TextEditingController _costPriceController = TextEditingController();
@@ -52,6 +51,9 @@ class _AddProductScreenState extends State<AddProductScreen> {
   bool _loadingBrands = true;
   bool _loadingCategories = true;
 
+  // Advanced section toggle
+  bool _showAdvanced = false;
+
   final List<String> _statusOptions = ['AVAILABLE', 'OUT_OF_STOCK', 'LOW_STOCK'];
   String _selectedStatus = 'AVAILABLE';
   File? _pickedImage;
@@ -61,12 +63,51 @@ class _AddProductScreenState extends State<AddProductScreen> {
   String? _selectedCategoryId;
   String? _selectedCategoryName;
 
-  late final List<DropdownMenuItem<String>> statusMenuItems = _statusOptions
-      .map((String value) => DropdownMenuItem<String>(
-    value: value,
-    child: Text(value),
-  ))
-      .toList();
+  String _getUnitLabel(String unit, BuildContext context) {
+    final isBn = Localizations.localeOf(context).languageCode == 'bn';
+    switch (unit) {
+      case 'PIECE':
+        return isBn ? 'পিস (Piece)' : 'Piece';
+      case 'KG':
+        return isBn ? 'কেজি (Kg)' : 'Kg';
+      case 'GRAM':
+        return isBn ? 'গ্রাম (Gram)' : 'Gram';
+      case 'LITER':
+        return isBn ? 'লিটার (Liter)' : 'Liter';
+      case 'ML':
+        return isBn ? 'মিলি (ml)' : 'ml';
+      case 'BOX':
+        return isBn ? 'বক্স (Box)' : 'Box';
+      case 'PACK':
+        return isBn ? 'প্যাক (Pack)' : 'Pack';
+      case 'DOZEN':
+        return isBn ? 'ডজন (Dozen)' : 'Dozen';
+      case 'METER':
+        return isBn ? 'মিটার (Meter)' : 'Meter';
+      default:
+        return unit;
+    }
+  }
+
+  String _getStatusLabel(String status, BuildContext context) {
+    switch (status) {
+      case 'AVAILABLE':
+        return AppLocalizations.of(context).inStock;
+      case 'OUT_OF_STOCK':
+        return AppLocalizations.of(context).outOfStock;
+      case 'LOW_STOCK':
+        return AppLocalizations.of(context).lowStock;
+      default:
+        return status;
+    }
+  }
+
+  /// Auto-generate a unique product code from the name
+  String _generateCode(String name) {
+    final base = name.trim().toUpperCase().replaceAll(RegExp(r'[^A-Z0-9]+'), '_');
+    final ts = DateTime.now().millisecondsSinceEpoch % 100000;
+    return '${base}_$ts';
+  }
 
   @override
   void initState() {
@@ -82,6 +123,106 @@ class _AddProductScreenState extends State<AddProductScreen> {
     );
     if (picked != null) {
       setState(() => _pickedImage = File(picked.path));
+    }
+  }
+
+  /// Show a quick-create dialog for a brand and return the created BrandModel
+  Future<void> _quickCreateBrand() async {
+    final createdName = await showDialog<String>(
+      context: context,
+      builder: (dialogContext) {
+        final nameCtrl = TextEditingController();
+        return AlertDialog(
+          title: Text(AppLocalizations.of(dialogContext).addNewBrand),
+          content: TextField(
+            controller: nameCtrl,
+            autofocus: true,
+            decoration: InputDecoration(
+              labelText: AppLocalizations.of(dialogContext).brandName,
+              border: const OutlineInputBorder(),
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(dialogContext),
+              child: Text(AppLocalizations.of(dialogContext).cancel),
+            ),
+            ElevatedButton(
+              onPressed: () {
+                final text = nameCtrl.text.trim();
+                if (text.isEmpty) return;
+                Navigator.pop(dialogContext, text);
+              },
+              child: Text(AppLocalizations.of(dialogContext).create),
+            ),
+          ],
+        );
+      },
+    );
+
+    if (createdName != null && createdName.isNotEmpty) {
+      final now = DateTime.now();
+      final base = createdName.toUpperCase().replaceAll(RegExp(r'[^A-Z0-9]+'), '_');
+      final code = '${base}_${now.millisecondsSinceEpoch % 100000}';
+      final data = {
+        "name": createdName,
+        "code": code,
+        "created_date": "${now.year}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}",
+        "created_time": "${now.hour.toString().padLeft(2, '0')}:${now.minute.toString().padLeft(2, '0')}:${now.second.toString().padLeft(2, '0')}",
+        "updated_date": "${now.year}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}",
+        "updated_time": "${now.hour.toString().padLeft(2, '0')}:${now.minute.toString().padLeft(2, '0')}:${now.second.toString().padLeft(2, '0')}",
+      };
+      if (mounted) context.read<BrandBloc>().add(CreateBrand(data));
+    }
+  }
+
+  /// Show a quick-create dialog for a category
+  Future<void> _quickCreateCategory() async {
+    final createdName = await showDialog<String>(
+      context: context,
+      builder: (dialogContext) {
+        final nameCtrl = TextEditingController();
+        return AlertDialog(
+          title: Text(AppLocalizations.of(dialogContext).addProductCategory),
+          content: TextField(
+            controller: nameCtrl,
+            autofocus: true,
+            decoration: InputDecoration(
+              labelText: AppLocalizations.of(dialogContext).categoryName,
+              border: const OutlineInputBorder(),
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(dialogContext),
+              child: Text(AppLocalizations.of(dialogContext).cancel),
+            ),
+            ElevatedButton(
+              onPressed: () {
+                final text = nameCtrl.text.trim();
+                if (text.isEmpty) return;
+                Navigator.pop(dialogContext, text);
+              },
+              child: Text(AppLocalizations.of(dialogContext).create),
+            ),
+          ],
+        );
+      },
+    );
+
+    if (createdName != null && createdName.isNotEmpty) {
+      final now = DateTime.now();
+      final base = createdName.toUpperCase().replaceAll(RegExp(r'[^A-Z0-9]+'), '_');
+      final code = '${base}_${now.millisecondsSinceEpoch % 100000}';
+      final data = {
+        "name": createdName,
+        "code": code,
+        "created_date": "${now.year}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}",
+        "created_time": "${now.hour.toString().padLeft(2, '0')}:${now.minute.toString().padLeft(2, '0')}:${now.second.toString().padLeft(2, '0')}",
+        "updated_date": "${now.year}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}",
+        "updated_time": "${now.hour.toString().padLeft(2, '0')}:${now.minute.toString().padLeft(2, '0')}:${now.second.toString().padLeft(2, '0')}",
+      };
+      if (mounted) context.read<ProductCategoryBloc>().add(CreateProductCategory(data));
     }
   }
 
@@ -131,6 +272,11 @@ class _AddProductScreenState extends State<AddProductScreen> {
                       _loadingBrands = false;
                     });
                   }
+                  if (brandState is BrandCreated) {
+                    // Reload brands and auto-select the newest one
+                    context.read<BrandBloc>().add(LoadBrand());
+                    SuccessSnackBar.show(context, message: AppLocalizations.of(context).brandCreatedSuccessfully);
+                  }
                   if (brandState is BrandError) {
                     setState(() {
                       _loadingBrands = false;
@@ -146,6 +292,10 @@ class _AddProductScreenState extends State<AddProductScreen> {
                       _categories = categoryState.productCategories;
                       _loadingCategories = false;
                     });
+                  }
+                  if (categoryState is ProductCategoryCreated) {
+                    context.read<ProductCategoryBloc>().add(LoadProductCategory());
+                    SuccessSnackBar.show(context, message: AppLocalizations.of(context).categoryCreatedSuccessfully);
                   }
                   if (categoryState is ProductCategoryError) {
                     setState(() {
@@ -166,23 +316,15 @@ class _AddProductScreenState extends State<AddProductScreen> {
                   ),
                   const SizedBox(height: 16),
 
+                  // --- Basic Fields ---
                   TextInputField(
                     controller: _nameController,
                     label: AppLocalizations.of(context).productName,
                   ),
-                  const SizedBox(height: 16),
-
-                  TextInputField(
-                    controller: _codeController,
-                    label: AppLocalizations.of(context).productCode,
-                  ),
                   const SizedBox(height: 8),
-                  Text(AppLocalizations.of(context).noteProductCodeMustBeUnique,
-                    style: TextStyle(
-                      fontSize: 12,
-                      color: Colors.grey[600],
-                      fontStyle: FontStyle.italic,
-                    ),
+                  Text(
+                    AppLocalizations.of(context).uniqueProductCodeAutoGenerated,
+                    style: TextStyle(fontSize: 12, color: Colors.grey[600], fontStyle: FontStyle.italic),
                   ),
                   const SizedBox(height: 16),
 
@@ -192,11 +334,12 @@ class _AddProductScreenState extends State<AddProductScreen> {
                     keyboardType: TextInputType.number,
                   ),
                   const SizedBox(height: 16),
+
                   DropDownInputField<String>(
                     value: _selectedUnit,
                     label: AppLocalizations.of(context).unit,
                     items: _unitOptions
-                        .map((u) => DropdownMenuItem(value: u, child: Text(u)))
+                        .map((u) => DropdownMenuItem(value: u, child: Text(_getUnitLabel(u, context))))
                         .toList(),
                     onChanged: (value) {
                       if (value != null) setState(() => _selectedUnit = value);
@@ -204,96 +347,139 @@ class _AddProductScreenState extends State<AddProductScreen> {
                   ),
                   const SizedBox(height: 16),
 
-                  TextInputField(
-                    controller: _barcodeController,
-                    label: AppLocalizations.of(context).barcode,
-                    hintText: AppLocalizations.of(context).optionalProductBarcode,
-                    suffixIcon: const Icon(Icons.qr_code_scanner, color: Colors.blue),
-                    onSuffixPressed: () async {
-                      final scanned = await BarcodeScannerDialog.scan(context);
-                      if (scanned != null && scanned.isNotEmpty) {
-                        setState(() {
-                          _barcodeController.text = scanned;
-                        });
-                      }
-                    },
-                  ),
-                  const SizedBox(height: 16),
-
-                  DropDownInputField<String>(
-                    value: _selectedStatus,
-                    label: AppLocalizations.of(context).status2,
-                    items: statusMenuItems,
-                    onChanged: (String? newValue) {
-                      setState(() {
-                        _selectedStatus = newValue!;
-                      });
-                    },
-                    validator: (value) {
-                      if (value == null || value.isEmpty) {
-                        return 'Please select status';
-                      }
-                      return null;
-                    },
-                  ),
-                  const SizedBox(height: 16),
-
-                  _buildBrandDropdown(),
-                  const SizedBox(height: 16),
-
+                  // --- Category (required but with quick-create) ---
                   _buildCategoryDropdown(),
                   const SizedBox(height: 16),
 
-                  TextInputField(
-                    controller: _descriptionController,
-                    label: AppLocalizations.of(context).description,
-                    maxLines: 3,
-                  ),
-                  const SizedBox(height: 16),
-
-                  Text(AppLocalizations.of(context).productImage, style: AppText.BodyText()),
-                  const SizedBox(height: 8),
-                  Row(
-                    children: [
-                      Container(
-                        width: 100,
-                        height: 100,
-                        decoration: BoxDecoration(
-                          color: Colors.grey[200],
-                          borderRadius: BorderRadius.circular(8),
-                          border: Border.all(color: Colors.grey[300]!),
-                        ),
-                        child: _pickedImage != null
-                            ? ClipRRect(
-                                borderRadius: BorderRadius.circular(8),
-                                child: Image.file(_pickedImage!, fit: BoxFit.cover),
-                              )
-                            : Icon(Icons.image_outlined, size: 40, color: Colors.grey[400]),
+                  // --- Advanced (Optional) Toggle ---
+                  InkWell(
+                    onTap: () => setState(() => _showAdvanced = !_showAdvanced),
+                    borderRadius: BorderRadius.circular(8),
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                      decoration: BoxDecoration(
+                        color: Colors.grey.shade100,
+                        borderRadius: BorderRadius.circular(8),
+                        border: Border.all(color: Colors.grey.shade300),
                       ),
-                      const SizedBox(width: 16),
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
+                      child: Row(
                         children: [
-                          ElevatedButton.icon(
-                            onPressed: _pickImage,
-                            icon: const Icon(Icons.photo_library),
-                            label: Text(AppLocalizations.of(context).pickImage),
-                            style: ElevatedButton.styleFrom(
-                              backgroundColor: Colors.white,
-                              foregroundColor: Theme.of(context).primaryColor,
+                          Icon(
+                            _showAdvanced ? Icons.expand_less : Icons.expand_more,
+                            color: Colors.grey.shade600,
+                          ),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: Text(
+                              _showAdvanced
+                                  ? AppLocalizations.of(context).hideAdvancedOptions
+                                  : AppLocalizations.of(context).showAdvancedOptions,
+                              style: TextStyle(color: Colors.grey.shade700, fontSize: 13),
                             ),
                           ),
-                          if (_pickedImage != null)
-                            TextButton.icon(
-                              onPressed: () => setState(() => _pickedImage = null),
-                              icon: const Icon(Icons.delete_outline, size: 18),
-                              label: Text(AppLocalizations.of(context).remove),
-                              style: TextButton.styleFrom(foregroundColor: Colors.red),
-                            ),
                         ],
                       ),
-                    ],
+                    ),
                   ),
+
+                  if (_showAdvanced) ...[
+                    const SizedBox(height: 16),
+
+                    TextInputField(
+                      controller: _barcodeController,
+                      label: AppLocalizations.of(context).barcode,
+                      hintText: AppLocalizations.of(context).optionalProductBarcode,
+                      suffixIcon: const Icon(Icons.qr_code_scanner, color: Colors.blue),
+                      onSuffixPressed: () async {
+                        final scanned = await BarcodeScannerDialog.scan(context);
+                        if (scanned != null && scanned.isNotEmpty) {
+                          setState(() {
+                            _barcodeController.text = scanned;
+                          });
+                        }
+                      },
+                    ),
+                    const SizedBox(height: 16),
+
+                    DropDownInputField<String>(
+                      value: _selectedStatus,
+                      label: AppLocalizations.of(context).status2,
+                      items: _statusOptions
+                          .map((String value) => DropdownMenuItem<String>(
+                                value: value,
+                                child: Text(_getStatusLabel(value, context)),
+                              ))
+                          .toList(),
+                      onChanged: (String? newValue) {
+                        setState(() {
+                          _selectedStatus = newValue!;
+                        });
+                      },
+                      validator: (value) {
+                        if (value == null || value.isEmpty) {
+                          return AppLocalizations.of(context).pleaseSelectStatus;
+                        }
+                        return null;
+                      },
+                    ),
+                    const SizedBox(height: 16),
+
+                    _buildBrandDropdown(),
+                    const SizedBox(height: 16),
+
+                    TextInputField(
+                      controller: _descriptionController,
+                      label: AppLocalizations.of(context).description,
+                      maxLines: 3,
+                    ),
+                    const SizedBox(height: 16),
+
+                    Text(AppLocalizations.of(context).productImage, style: AppText.BodyText()),
+                    const SizedBox(height: 8),
+                    Row(
+                      children: [
+                        Container(
+                          width: 100,
+                          height: 100,
+                          decoration: BoxDecoration(
+                            color: Colors.grey[200],
+                            borderRadius: BorderRadius.circular(8),
+                            border: Border.all(color: Colors.grey[300]!),
+                          ),
+                          child: _pickedImage != null
+                              ? ClipRRect(
+                                  borderRadius: BorderRadius.circular(8),
+                                  child: Image.file(_pickedImage!, fit: BoxFit.cover),
+                                )
+                              : Icon(Icons.image_outlined, size: 40, color: Colors.grey[400]),
+                        ),
+                        const SizedBox(width: 16),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              ElevatedButton.icon(
+                                onPressed: _pickImage,
+                                icon: const Icon(Icons.photo_library),
+                                label: Text(AppLocalizations.of(context).pickImage),
+                                style: ElevatedButton.styleFrom(
+                                  backgroundColor: Colors.white,
+                                  foregroundColor: Theme.of(context).primaryColor,
+                                ),
+                              ),
+                              if (_pickedImage != null)
+                                TextButton.icon(
+                                  onPressed: () => setState(() => _pickedImage = null),
+                                  icon: const Icon(Icons.delete_outline, size: 18),
+                                  label: Text(AppLocalizations.of(context).remove),
+                                  style: TextButton.styleFrom(foregroundColor: Colors.red),
+                                ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
 
                   const SizedBox(height: 40),
 
@@ -325,8 +511,23 @@ class _AddProductScreenState extends State<AddProductScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(AppLocalizations.of(context).brand,
-          style: AppText.BodyText(),
+        Row(
+          children: [
+            Expanded(
+              child: Text(
+                '${AppLocalizations.of(context).brand} (${AppLocalizations.of(context).optional})',
+                style: AppText.BodyText(),
+              ),
+            ),
+            TextButton.icon(
+              onPressed: _quickCreateBrand,
+              icon: const Icon(Icons.add, size: 16),
+              label: Text(AppLocalizations.of(context).addNewBrandBtn, style: const TextStyle(fontSize: 12)),
+              style: TextButton.styleFrom(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+              ),
+            ),
+          ],
         ),
         const SizedBox(height: 8),
         DropdownButtonFormField<String>(
@@ -349,7 +550,7 @@ class _AddProductScreenState extends State<AddProductScreen> {
                 value: brand.id,
                 child: Text(brand.name),
               );
-            }).toList(),
+            }),
           ],
           onChanged: (String? newValue) {
             setState(() {
@@ -373,32 +574,42 @@ class _AddProductScreenState extends State<AddProductScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(AppLocalizations.of(context).category,
-          style: AppText.BodyText(),
+        Row(
+          children: [
+            Expanded(
+              child: Text(
+                AppLocalizations.of(context).category2,
+                style: AppText.BodyText(),
+              ),
+            ),
+            TextButton.icon(
+              onPressed: _quickCreateCategory,
+              icon: const Icon(Icons.add, size: 16),
+              label: Text(AppLocalizations.of(context).addNewCategory, style: const TextStyle(fontSize: 12)),
+              style: TextButton.styleFrom(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+              ),
+            ),
+          ],
         ),
         const SizedBox(height: 8),
         DropdownButtonFormField<String>(
           value: _selectedCategoryId,
           decoration: InputDecoration(
-            labelText: AppLocalizations.of(context).selectCategoryOptional,
+            labelText: AppLocalizations.of(context).selectCategory,
+            hintText: _categories.isEmpty ? AppLocalizations.of(context).noCategoriesAvailable : null,
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(8),
             ),
             filled: true,
             fillColor: Colors.white,
           ),
-          items: [
-            DropdownMenuItem<String>(
-              value: null,
-              child: Text(AppLocalizations.of(context).noCategory),
-            ),
-            ..._categories.map((category) {
-              return DropdownMenuItem<String>(
-                value: category.id,
-                child: Text(category.name),
-              );
-            }).toList(),
-          ],
+          items: _categories.map((category) {
+            return DropdownMenuItem<String>(
+              value: category.id,
+              child: Text(category.name),
+            );
+          }).toList(),
           onChanged: (String? newValue) {
             setState(() {
               _selectedCategoryId = newValue;
@@ -415,12 +626,7 @@ class _AddProductScreenState extends State<AddProductScreen> {
 
   Future<void> _createProduct() async {
     if (_nameController.text.trim().isEmpty) {
-      WarningSnackBar.show(context, message: 'Product name is required.');
-      return;
-    }
-
-    if (_codeController.text.trim().isEmpty) {
-      WarningSnackBar.show(context, message: AppLocalizations.of(context).productCodeCannotBeEmpty);
+      WarningSnackBar.show(context, message: AppLocalizations.of(context).productNameCannotBeEmpty);
       return;
     }
 
@@ -430,10 +636,8 @@ class _AddProductScreenState extends State<AddProductScreen> {
       return;
     }
 
-    final stock = 0.0;
-
     if (_selectedCategoryId == null) {
-      WarningSnackBar.show(context, message: 'Category is required. Please select a category.');
+      WarningSnackBar.show(context, message: AppLocalizations.of(context).pleaseSelectACategory);
       return;
     }
 
@@ -442,13 +646,13 @@ class _AddProductScreenState extends State<AddProductScreen> {
     final now = DateTime.now();
     final productData = {
       "name": _nameController.text.trim(),
-      "code": _codeController.text.trim(),
+      "code": _generateCode(_nameController.text.trim()),
       if (_barcodeController.text.trim().isNotEmpty)
         "barcode": _barcodeController.text.trim(),
       "price": price,
       "costPrice": price, // Defaults to selling price until updated by purchases via AVCO
       "unitOfMeasure": _selectedUnit,
-      "stock": stock,
+      "stock": 0.0,
       "description": _descriptionController.text.trim(),
       "status": _selectedStatus,
       "brandId": _selectedBrandId,
@@ -470,7 +674,6 @@ class _AddProductScreenState extends State<AddProductScreen> {
   @override
   void dispose() {
     _nameController.dispose();
-    _codeController.dispose();
     _barcodeController.dispose();
     _priceController.dispose();
     _costPriceController.dispose();
