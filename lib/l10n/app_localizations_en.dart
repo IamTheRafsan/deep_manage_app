@@ -3594,4 +3594,104 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get selectOutletFirst => 'Select Outlet First';
+
+  @override
+  String get yesterday => 'Yesterday';
+
+  @override
+  String get thisWeek => 'This Week';
+
+  @override
+  String get lastWeek => 'Last Week';
+
+  @override
+  String get lastMonth => 'Last Month';
+
+  @override
+  String get thisYear => 'This Year';
+
+  @override
+  String get customDateRange => 'Custom';
+
+  @override
+  String get moreFilters => 'More Filters';
+
+  @override
+  String get hideFilters => 'Hide Filters';
+
+  @override
+  String get units => 'Units';
+
+  @override
+  String get viewItems => 'View Items';
+
+  @override
+  String get hideItems => 'Hide Items';
+
+  @override
+  String get details => 'Details';
+
+  @override
+  String get customerId => 'Customer ID';
+
+  @override
+  String get statusPaid => 'Paid';
+
+  @override
+  String get statusUnpaid => 'Unpaid';
+
+  @override
+  String get statusDue => 'Due';
+
+  @override
+  String get costOfGoodsSold => 'Cost of Goods Sold';
+
+  @override
+  String get operatingExpenses => 'Operating Expenses';
+
+  @override
+  String get margin => 'Margin';
+
+  @override
+  String get transactions => 'Transactions';
+
+  @override
+  String get depositsOtherIncome => 'Deposits (Other Income)';
+
+  @override
+  String get depositsNote =>
+      'Note: Deposits (capital injections, loans) are shown separately. They are financing items and are NOT included in Net Profit.';
+
+  @override
+  String get lessSaleReturns => 'Less: Sale Returns';
+
+  @override
+  String get viewMovements => 'View Movements';
+
+  @override
+  String get hideMovements => 'Hide Movements';
+
+  @override
+  String get minStockLevel => 'Min Stock';
+
+  @override
+  String get totalStockUnits => 'Total Stock Units';
+
+  @override
+  String get unsoldStock => 'Unsold Stock';
+
+  @override
+  String get totalIn => 'Total In';
+
+  @override
+  String get totalOut => 'Total Out';
+
+  @override
+  String get netMovement => 'Net Movement';
+
+  @override
+  String get tableView => 'Table View';
+
+  @override
+  String get cardView => 'Card View';
 }

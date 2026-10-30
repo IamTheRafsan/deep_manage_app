@@ -6949,6 +6949,204 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Select Outlet First'**
   String get selectOutletFirst;
+
+  /// No description provided for @yesterday.
+  ///
+  /// In en, this message translates to:
+  /// **'Yesterday'**
+  String get yesterday;
+
+  /// No description provided for @thisWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'This Week'**
+  String get thisWeek;
+
+  /// No description provided for @lastWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Last Week'**
+  String get lastWeek;
+
+  /// No description provided for @lastMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Last Month'**
+  String get lastMonth;
+
+  /// No description provided for @thisYear.
+  ///
+  /// In en, this message translates to:
+  /// **'This Year'**
+  String get thisYear;
+
+  /// No description provided for @customDateRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom'**
+  String get customDateRange;
+
+  /// No description provided for @moreFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'More Filters'**
+  String get moreFilters;
+
+  /// No description provided for @hideFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide Filters'**
+  String get hideFilters;
+
+  /// No description provided for @units.
+  ///
+  /// In en, this message translates to:
+  /// **'Units'**
+  String get units;
+
+  /// No description provided for @viewItems.
+  ///
+  /// In en, this message translates to:
+  /// **'View Items'**
+  String get viewItems;
+
+  /// No description provided for @hideItems.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide Items'**
+  String get hideItems;
+
+  /// No description provided for @details.
+  ///
+  /// In en, this message translates to:
+  /// **'Details'**
+  String get details;
+
+  /// No description provided for @customerId.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer ID'**
+  String get customerId;
+
+  /// No description provided for @statusPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid'**
+  String get statusPaid;
+
+  /// No description provided for @statusUnpaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Unpaid'**
+  String get statusUnpaid;
+
+  /// No description provided for @statusDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Due'**
+  String get statusDue;
+
+  /// No description provided for @costOfGoodsSold.
+  ///
+  /// In en, this message translates to:
+  /// **'Cost of Goods Sold'**
+  String get costOfGoodsSold;
+
+  /// No description provided for @operatingExpenses.
+  ///
+  /// In en, this message translates to:
+  /// **'Operating Expenses'**
+  String get operatingExpenses;
+
+  /// No description provided for @margin.
+  ///
+  /// In en, this message translates to:
+  /// **'Margin'**
+  String get margin;
+
+  /// No description provided for @transactions.
+  ///
+  /// In en, this message translates to:
+  /// **'Transactions'**
+  String get transactions;
+
+  /// No description provided for @depositsOtherIncome.
+  ///
+  /// In en, this message translates to:
+  /// **'Deposits (Other Income)'**
+  String get depositsOtherIncome;
+
+  /// No description provided for @depositsNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Note: Deposits (capital injections, loans) are shown separately. They are financing items and are NOT included in Net Profit.'**
+  String get depositsNote;
+
+  /// No description provided for @lessSaleReturns.
+  ///
+  /// In en, this message translates to:
+  /// **'Less: Sale Returns'**
+  String get lessSaleReturns;
+
+  /// No description provided for @viewMovements.
+  ///
+  /// In en, this message translates to:
+  /// **'View Movements'**
+  String get viewMovements;
+
+  /// No description provided for @hideMovements.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide Movements'**
+  String get hideMovements;
+
+  /// No description provided for @minStockLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Min Stock'**
+  String get minStockLevel;
+
+  /// No description provided for @totalStockUnits.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Stock Units'**
+  String get totalStockUnits;
+
+  /// No description provided for @unsoldStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Unsold Stock'**
+  String get unsoldStock;
+
+  /// No description provided for @totalIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Total In'**
+  String get totalIn;
+
+  /// No description provided for @totalOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Out'**
+  String get totalOut;
+
+  /// No description provided for @netMovement.
+  ///
+  /// In en, this message translates to:
+  /// **'Net Movement'**
+  String get netMovement;
+
+  /// No description provided for @tableView.
+  ///
+  /// In en, this message translates to:
+  /// **'Table View'**
+  String get tableView;
+
+  /// No description provided for @cardView.
+  ///
+  /// In en, this message translates to:
+  /// **'Card View'**
+  String get cardView;
 }
 
 class _AppLocalizationsDelegate

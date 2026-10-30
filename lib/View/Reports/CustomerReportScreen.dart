@@ -15,9 +15,7 @@ import 'package:deep_manage_app/Component/CircularIndicator/CustomCircularIndica
 import 'package:deep_manage_app/Component/GlobalScaffold/GlobalScaffold.dart';
 import 'package:deep_manage_app/Component/Inputs/DropDownInputField.dart';
 import 'package:deep_manage_app/Component/Inputs/TextInputField.dart';
-import 'package:deep_manage_app/Component/Report/ReportDetailRow.dart';
 import 'package:deep_manage_app/Component/Report/ReportHeaderCard.dart';
-import 'package:deep_manage_app/Component/Report/ReportItemCard.dart';
 import 'package:deep_manage_app/Component/Report/ReportSectionTitle.dart';
 
 import 'package:deep_manage_app/Model/CustomerReport/CustomerReportModel.dart';
@@ -39,15 +37,17 @@ class CustomerReportScreen extends StatefulWidget {
 
 class _CustomerReportScreenState extends State<CustomerReportScreen> {
   final TextEditingController startDateController = TextEditingController();
-
   final TextEditingController endDateController = TextEditingController();
 
   String selectedReportType = "Summary";
-
   String? selectedCustomerId;
   PresetType selectedPreset = PresetType.custom;
 
+  bool _showAdvancedFilters = false;
+
   final List<String> reportTypes = const ["Summary", "Details"];
+
+  int get _activeFiltersCount => selectedCustomerId != null ? 1 : 0;
 
   @override
   void initState() {
@@ -71,7 +71,6 @@ class _CustomerReportScreenState extends State<CustomerReportScreen> {
 
   String? _textOrNull(TextEditingController controller) {
     final value = controller.text.trim();
-
     return value.isEmpty ? null : value;
   }
 
@@ -124,44 +123,40 @@ class _CustomerReportScreenState extends State<CustomerReportScreen> {
 
   double _detailsTotalAmount(List<CustomerReportModel> details) {
     double total = 0.0;
-
     for (final item in details) {
       total += item.totalAmount;
     }
-
     return total;
   }
 
   double _summaryTotalAmount(List<CustomerSummaryModel> summary) {
     double total = 0.0;
-
     for (final item in summary) {
       total += item.totalAmount;
     }
-
     return total;
   }
 
   int _summaryTotalSales(List<CustomerSummaryModel> summary) {
     int total = 0;
-
     for (final item in summary) {
       total += item.totalSales;
     }
-
     return total;
   }
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final isBn = Localizations.localeOf(context).languageCode == 'bn';
+
     return BlocProvider<PartyOptionBloc>(
       create: (context) => PartyOptionBloc(
         partyOptionRepository: context.read<PartyOptionRepository>(),
       )..add(LoadCustomerParties()),
       child: GlobalScaffold(
-        title: AppLocalizations.of(context).customerReports,
+        title: l10n.customerReports,
         onBackPressed: () => Navigator.of(context).pop(),
-
         body: BlocBuilder<CustomerReportBloc, CustomerReportState>(
           builder: (context, state) {
             if (state is CustomerReportLoading) {
@@ -182,15 +177,16 @@ class _CustomerReportScreenState extends State<CustomerReportScreen> {
             }
 
             if (state is CustomerReportSummaryLoaded) {
-              return _summaryBody(state.summary);
+              return _summaryBody(state.summary, l10n, isBn);
             }
 
             if (state is CustomerReportDetailsLoaded) {
-              return _detailsBody(state.details);
+              return _detailsBody(state.details, l10n, isBn);
             }
 
             return Center(
-              child: Text(AppLocalizations.of(context).noCustomerReportAvailable,
+              child: Text(
+                l10n.noCustomerReportAvailable,
                 style: AppText.BodyText(),
               ),
             );
@@ -200,75 +196,109 @@ class _CustomerReportScreenState extends State<CustomerReportScreen> {
     );
   }
 
-  Widget _summaryBody(List<CustomerSummaryModel> summary) {
+  Widget _summaryBody(
+    List<CustomerSummaryModel> summary,
+    AppLocalizations l10n,
+    bool isBn,
+  ) {
     final totalAmount = _summaryTotalAmount(summary);
-
     final totalSales = _summaryTotalSales(summary);
+    final subtitleText = isBn ? "${summary.length}জন গ্রাহক" : "${summary.length} customers";
 
     return SingleChildScrollView(
-      padding: const EdgeInsets.all(20),
-
+      padding: const EdgeInsets.all(16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           ReportHeaderCard(
             icon: Icons.people_outline,
-            title: AppLocalizations.of(context).customerSummary,
+            title: l10n.customerSummary,
             value: _money(totalAmount),
-            subtitle: "${summary.length} customers",
+            subtitle: subtitleText,
           ),
 
-          const SizedBox(height: 28),
+          const SizedBox(height: 20),
 
-          ReportSectionTitle(title: AppLocalizations.of(context).filterReports),
+          ReportSectionTitle(title: l10n.filterReports),
+          const SizedBox(height: 10),
+          _filterSection(l10n),
 
+          const SizedBox(height: 24),
+
+          ReportSectionTitle(title: l10n.summary),
           const SizedBox(height: 12),
 
-          _filterCard(),
-
-          const SizedBox(height: 28),
-
-          ReportSectionTitle(title: AppLocalizations.of(context).summary),
-
-          const SizedBox(height: 16),
-
-          InfoCard(
-            icon: Icons.groups_outlined,
-            title: AppLocalizations.of(context).totalCustomers,
-            value: summary.length.toString(),
+          // 2-card KPI Grid
+          Row(
+            children: [
+              Expanded(
+                child: _metricCard(
+                  icon: Icons.groups_outlined,
+                  iconColor: const Color(0xFF2563EB),
+                  title: l10n.totalCustomers,
+                  value: isBn ? "${summary.length}জন" : summary.length.toString(),
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: _metricCard(
+                  icon: Icons.receipt_long_outlined,
+                  iconColor: const Color(0xFFF97316),
+                  title: l10n.totalSales,
+                  value: isBn ? "$totalSalesটি" : totalSales.toString(),
+                ),
+              ),
+            ],
           ),
-
           const SizedBox(height: 12),
 
-          InfoCard(
-            icon: Icons.receipt_long_outlined,
-            title: AppLocalizations.of(context).totalSales,
-            value: totalSales.toString(),
+          // Total Amount highlight bar
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+            decoration: BoxDecoration(
+              color: color.cardBackgroundColor,
+              borderRadius: BorderRadius.circular(10),
+              border: Border.all(color: color.primaryColor.withValues(alpha: 0.2)),
+            ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Row(
+                  children: [
+                    Icon(Icons.attach_money_outlined, size: 20, color: color.primaryColor),
+                    const SizedBox(width: 8),
+                    Text(
+                      l10n.totalAmount,
+                      style: AppText.BodyText().copyWith(fontWeight: FontWeight.w600),
+                    ),
+                  ],
+                ),
+                Text(
+                  _money(totalAmount),
+                  style: AppText.BodyText().copyWith(
+                    fontWeight: FontWeight.bold,
+                    color: color.primaryColor,
+                  ),
+                ),
+              ],
+            ),
           ),
 
-          const SizedBox(height: 12),
+          const SizedBox(height: 24),
 
-          InfoCard(
-            icon: Icons.attach_money_outlined,
-            title: AppLocalizations.of(context).totalAmount,
-            value: _money(totalAmount),
-          ),
-
-          const SizedBox(height: 28),
-
-          ReportSectionTitle(title: AppLocalizations.of(context).customerSummary),
-
+          ReportSectionTitle(title: l10n.customerSummary),
           const SizedBox(height: 12),
 
           if (summary.isEmpty)
             InfoCard(
               icon: Icons.info_outline,
-              title: AppLocalizations.of(context).customerSummary,
-              value: "No data found",
+              title: l10n.customerSummary,
+              value: l10n.noItemsFound,
             )
           else
             Column(
-              children: summary.map((item) => _summaryCard(item)).toList(),
+              children: summary.map((item) => _summaryCard(item, l10n, isBn)).toList(),
             ),
 
           const SizedBox(height: 20),
@@ -277,65 +307,74 @@ class _CustomerReportScreenState extends State<CustomerReportScreen> {
     );
   }
 
-  Widget _detailsBody(List<CustomerReportModel> details) {
+  Widget _detailsBody(
+    List<CustomerReportModel> details,
+    AppLocalizations l10n,
+    bool isBn,
+  ) {
     final totalAmount = _detailsTotalAmount(details);
+    final subtitleText = isBn ? "${details.length}টি বিক্রয়" : "${details.length} sales";
 
     return SingleChildScrollView(
-      padding: const EdgeInsets.all(20),
-
+      padding: const EdgeInsets.all(16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           ReportHeaderCard(
             icon: Icons.receipt_long_outlined,
-            title: AppLocalizations.of(context).customerDetails,
+            title: l10n.customerDetails,
             value: _money(totalAmount),
-            subtitle: "${details.length} sales",
+            subtitle: subtitleText,
           ),
 
-          const SizedBox(height: 28),
+          const SizedBox(height: 20),
 
-          ReportSectionTitle(title: AppLocalizations.of(context).filterReports),
+          ReportSectionTitle(title: l10n.filterReports),
+          const SizedBox(height: 10),
+          _filterSection(l10n),
 
+          const SizedBox(height: 24),
+
+          ReportSectionTitle(title: l10n.detailsSummary),
           const SizedBox(height: 12),
 
-          _filterCard(),
-
-          const SizedBox(height: 28),
-
-          ReportSectionTitle(title: AppLocalizations.of(context).detailsSummary),
-
-          const SizedBox(height: 16),
-
-          InfoCard(
-            icon: Icons.receipt_long_outlined,
-            title: AppLocalizations.of(context).totalSales,
-            value: details.length.toString(),
+          // 2-card KPI Grid
+          Row(
+            children: [
+              Expanded(
+                child: _metricCard(
+                  icon: Icons.receipt_long_outlined,
+                  iconColor: const Color(0xFF2563EB),
+                  title: l10n.totalSales,
+                  value: isBn ? "${details.length}টি" : details.length.toString(),
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: _metricCard(
+                  icon: Icons.attach_money_outlined,
+                  iconColor: const Color(0xFF0D9488),
+                  title: l10n.totalAmount,
+                  value: _money(totalAmount),
+                ),
+              ),
+            ],
           ),
 
-          const SizedBox(height: 12),
+          const SizedBox(height: 24),
 
-          InfoCard(
-            icon: Icons.attach_money_outlined,
-            title: AppLocalizations.of(context).totalAmount,
-            value: _money(totalAmount),
-          ),
-
-          const SizedBox(height: 28),
-
-          ReportSectionTitle(title: AppLocalizations.of(context).salesDetails),
-
+          ReportSectionTitle(title: l10n.salesDetails),
           const SizedBox(height: 12),
 
           if (details.isEmpty)
             InfoCard(
               icon: Icons.info_outline,
-              title: AppLocalizations.of(context).salesDetails,
-              value: "No data found",
+              title: l10n.salesDetails,
+              value: l10n.noItemsFound,
             )
           else
             Column(
-              children: details.map((item) => _detailsCard(item)).toList(),
+              children: details.map((item) => _detailsCard(item, l10n)).toList(),
             ),
 
           const SizedBox(height: 20),
@@ -344,46 +383,26 @@ class _CustomerReportScreenState extends State<CustomerReportScreen> {
     );
   }
 
-  Widget _filterCard() {
+  Widget _filterSection(AppLocalizations l10n) {
     return Container(
       width: double.infinity,
-
       padding: const EdgeInsets.all(16),
-
       decoration: BoxDecoration(
         color: color.cardBackgroundColor,
-        borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: color.primaryColor.withOpacity(0.3)),
-      ),
-
-      child: Column(
-        children: [
-          DropDownInputField<String>(
-            value: selectedReportType,
-            label: AppLocalizations.of(context).reportType,
-            hintText: AppLocalizations.of(context).selectReportType,
-
-            items: reportTypes.map((type) {
-              return DropdownMenuItem<String>(value: type, child: Text(type));
-            }).toList(),
-
-            onChanged: (value) {
-              if (value == null) return;
-
-              setState(() {
-                selectedReportType = value;
-              });
-
-              _loadReport();
-            },
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: color.primaryColor.withValues(alpha: 0.2)),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.03),
+            blurRadius: 8,
+            offset: const Offset(0, 2),
           ),
-
-          const SizedBox(height: 12),
-
-          _customerDropdown(),
-
-          const SizedBox(height: 12),
-
+        ],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          // Period Presets
           ReportPeriodPresets(
             selectedPreset: selectedPreset,
             onPresetSelected: (preset, range) {
@@ -399,30 +418,112 @@ class _CustomerReportScreenState extends State<CustomerReportScreen> {
               }
             },
           ),
+          const SizedBox(height: 14),
 
-          const SizedBox(height: 16),
-
-          TextInputField(
-            controller: startDateController,
-            label: AppLocalizations.of(context).startDate,
-            hintText: AppLocalizations.of(context).yyyyMmDd,
-
-            suffixIcon: const Icon(Icons.calendar_today_outlined),
-
-            onSuffixPressed: () => _pickDate(startDateController),
+          // Date inputs side-by-side
+          Row(
+            children: [
+              Expanded(
+                child: TextInputField(
+                  controller: startDateController,
+                  label: l10n.startDate,
+                  hintText: l10n.yyyyMmDd,
+                  suffixIcon: const Icon(Icons.calendar_today_outlined, size: 18),
+                  onSuffixPressed: () => _pickDate(startDateController),
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: TextInputField(
+                  controller: endDateController,
+                  label: l10n.endDate,
+                  hintText: l10n.yyyyMmDd,
+                  suffixIcon: const Icon(Icons.calendar_today_outlined, size: 18),
+                  onSuffixPressed: () => _pickDate(endDateController),
+                ),
+              ),
+            ],
           ),
-
           const SizedBox(height: 12),
 
-          TextInputField(
-            controller: endDateController,
-            label: AppLocalizations.of(context).endDate,
-            hintText: AppLocalizations.of(context).yyyyMmDd,
+          // Report Type Selector
+          DropDownInputField<String>(
+            value: selectedReportType,
+            label: l10n.reportType,
+            hintText: l10n.selectReportType,
+            items: reportTypes.map((type) {
+              final label = type == "Summary" ? l10n.summary : l10n.details;
+              return DropdownMenuItem<String>(value: type, child: Text(label));
+            }).toList(),
+            onChanged: (value) {
+              if (value == null) return;
 
-            suffixIcon: const Icon(Icons.calendar_today_outlined),
+              setState(() {
+                selectedReportType = value;
+              });
 
-            onSuffixPressed: () => _pickDate(endDateController),
+              _loadReport();
+            },
           ),
+          const SizedBox(height: 12),
+
+          // Collapsible advanced filter toggle
+          InkWell(
+            onTap: () {
+              setState(() {
+                _showAdvancedFilters = !_showAdvancedFilters;
+              });
+            },
+            borderRadius: BorderRadius.circular(8),
+            child: Container(
+              padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 10),
+              decoration: BoxDecoration(
+                color: color.primaryColor.withValues(alpha: 0.05),
+                borderRadius: BorderRadius.circular(8),
+              ),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(
+                    _showAdvancedFilters ? Icons.expand_less : Icons.tune,
+                    size: 18,
+                    color: color.primaryColor,
+                  ),
+                  const SizedBox(width: 6),
+                  Text(
+                    _showAdvancedFilters ? l10n.hideFilters : l10n.moreFilters,
+                    style: AppText.BodyText().copyWith(
+                      color: color.primaryColor,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  if (!_showAdvancedFilters && _activeFiltersCount > 0) ...[
+                    const SizedBox(width: 8),
+                    Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+                      decoration: BoxDecoration(
+                        color: color.primaryColor,
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      child: Text(
+                        '$_activeFiltersCount',
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 11,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+          ),
+
+          if (_showAdvancedFilters) ...[
+            const SizedBox(height: 14),
+            _customerDropdown(l10n),
+          ],
 
           const SizedBox(height: 16),
 
@@ -430,17 +531,15 @@ class _CustomerReportScreenState extends State<CustomerReportScreen> {
             children: [
               Expanded(
                 child: SecondaryButton(
-                  text: "Clear",
+                  text: l10n.clear,
                   icon: Icons.clear_outlined,
                   onPressed: _clearFilters,
                 ),
               ),
-
               const SizedBox(width: 12),
-
               Expanded(
                 child: PrimaryButton(
-                  text: "Apply",
+                  text: l10n.apply,
                   icon: Icons.filter_alt_outlined,
                   onPressed: _loadReport,
                 ),
@@ -452,7 +551,7 @@ class _CustomerReportScreenState extends State<CustomerReportScreen> {
     );
   }
 
-  Widget _customerDropdown() {
+  Widget _customerDropdown(AppLocalizations l10n) {
     return BlocBuilder<PartyOptionBloc, PartyOptionState>(
       builder: (context, state) {
         if (state is PartyOptionLoading) {
@@ -462,19 +561,14 @@ class _CustomerReportScreenState extends State<CustomerReportScreen> {
         if (state is PartyOptionLoaded) {
           return DropDownInputField<String>(
             value: selectedCustomerId,
-
-            label: AppLocalizations.of(context).customer,
-
-            hintText: AppLocalizations.of(context).selectCustomer,
-
+            label: l10n.customer,
+            hintText: l10n.selectCustomer,
             items: state.parties.map<DropdownMenuItem<String>>((customer) {
               return DropdownMenuItem<String>(
                 value: customer.id,
-
                 child: Text(customer.name),
               );
             }).toList(),
-
             onChanged: (value) {
               setState(() {
                 selectedCustomerId = value;
@@ -485,86 +579,286 @@ class _CustomerReportScreenState extends State<CustomerReportScreen> {
 
         return DropDownInputField<String>(
           value: selectedCustomerId,
-
-          label: AppLocalizations.of(context).customer,
-
-          hintText: AppLocalizations.of(context).noCustomerFound,
-
+          label: l10n.customer,
+          hintText: l10n.noCustomerFound,
           items: const [],
-
           onChanged: (_) {},
-
           enabled: false,
         );
       },
     );
   }
 
-  Widget _summaryCard(CustomerSummaryModel item) {
-    return ReportItemCard(
-      icon: Icons.person_outline,
-
-      title: item.customerName,
-
-      subtitle: "Customer ID: ${item.customerId}",
-
-      detailRows: [
-        ReportDetailRow(
-          icon: Icons.receipt_long_outlined,
-          title: AppLocalizations.of(context).totalSales,
-          value: item.totalSales.toString(),
-        ),
-
-        const SizedBox(height: 8),
-
-        ReportDetailRow(
-          icon: Icons.attach_money_outlined,
-          title: AppLocalizations.of(context).totalAmount,
-          value: _money(item.totalAmount),
-        ),
-      ],
+  Widget _metricCard({
+    required IconData icon,
+    required Color iconColor,
+    required String title,
+    required String value,
+  }) {
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: color.cardBackgroundColor,
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(color: color.primaryColor.withValues(alpha: 0.15)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Container(
+                padding: const EdgeInsets.all(6),
+                decoration: BoxDecoration(
+                  color: iconColor.withValues(alpha: 0.12),
+                  borderRadius: BorderRadius.circular(6),
+                ),
+                child: Icon(icon, size: 18, color: iconColor),
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  title,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: 12,
+                    color: Colors.grey[600],
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: Alignment.centerLeft,
+            child: Text(
+              value,
+              style: AppText.SubHeadingText().copyWith(fontWeight: FontWeight.bold),
+            ),
+          ),
+        ],
+      ),
     );
   }
 
-  Widget _detailsCard(CustomerReportModel item) {
-    return ReportItemCard(
-      icon: Icons.receipt_long_outlined,
+  Widget _summaryCard(CustomerSummaryModel item, AppLocalizations l10n, bool isBn) {
+    return Container(
+      width: double.infinity,
+      margin: const EdgeInsets.only(bottom: 12),
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: color.cardBackgroundColor,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: color.primaryColor.withValues(alpha: 0.2)),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.02),
+            blurRadius: 6,
+            offset: const Offset(0, 2),
+          ),
+        ],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Container(
+                padding: const EdgeInsets.all(8),
+                decoration: BoxDecoration(
+                  color: color.primaryColor.withValues(alpha: 0.1),
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: Icon(Icons.person_outline, color: color.primaryColor, size: 20),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      item.customerName,
+                      style: AppText.SubHeadingText().copyWith(fontWeight: FontWeight.bold),
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      "${l10n.customerId}: ${item.customerId}",
+                      style: TextStyle(fontSize: 12, color: Colors.grey[600]),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 8),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      _money(item.totalAmount),
+                      style: AppText.SubHeadingText().copyWith(
+                        fontWeight: FontWeight.bold,
+                        color: color.primaryColor,
+                      ),
+                    ),
+                  ),
+                  Text(
+                    l10n.totalAmount,
+                    style: TextStyle(fontSize: 11, color: Colors.grey[500]),
+                  ),
+                ],
+              ),
+            ],
+          ),
 
-      title: item.customerName,
+          const Divider(height: 16, thickness: 0.6),
 
-      subtitle: "Ref: ${item.reference}",
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+            decoration: BoxDecoration(
+              color: Colors.grey.withValues(alpha: 0.05),
+              borderRadius: BorderRadius.circular(6),
+            ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  l10n.totalSales,
+                  style: TextStyle(fontSize: 12, color: Colors.grey[700]),
+                ),
+                Text(
+                  isBn ? "${item.totalSales}টি" : item.totalSales.toString(),
+                  style: AppText.BodyText().copyWith(
+                    fontWeight: FontWeight.bold,
+                    color: color.primaryColor,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 
-      detailRows: [
-        ReportDetailRow(
-          icon: Icons.event_outlined,
-          title: AppLocalizations.of(context).saleDate,
-          value: item.saleDate,
-        ),
+  Widget _detailsCard(CustomerReportModel item, AppLocalizations l10n) {
+    return Container(
+      width: double.infinity,
+      margin: const EdgeInsets.only(bottom: 12),
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: color.cardBackgroundColor,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: color.primaryColor.withValues(alpha: 0.2)),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.02),
+            blurRadius: 6,
+            offset: const Offset(0, 2),
+          ),
+        ],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Container(
+                padding: const EdgeInsets.all(8),
+                decoration: BoxDecoration(
+                  color: color.primaryColor.withValues(alpha: 0.1),
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: Icon(Icons.receipt_long_outlined, color: color.primaryColor, size: 20),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      item.reference,
+                      style: AppText.SubHeadingText().copyWith(fontWeight: FontWeight.bold),
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      "${l10n.customer}: ${item.customerName}",
+                      style: TextStyle(fontSize: 12, color: Colors.grey[600]),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 8),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      _money(item.totalAmount),
+                      style: AppText.SubHeadingText().copyWith(
+                        fontWeight: FontWeight.bold,
+                        color: color.primaryColor,
+                      ),
+                    ),
+                  ),
+                  Text(
+                    l10n.totalAmount,
+                    style: TextStyle(fontSize: 11, color: Colors.grey[500]),
+                  ),
+                ],
+              ),
+            ],
+          ),
 
-        const SizedBox(height: 8),
+          const Divider(height: 16, thickness: 0.6),
 
-        ReportDetailRow(
-          icon: Icons.store_outlined,
-          title: AppLocalizations.of(context).outlet,
-          value: item.outletName,
-        ),
+          // Metadata Chips wrap with constraints
+          Wrap(
+            spacing: 12,
+            runSpacing: 6,
+            children: [
+              _infoChip(Icons.event_outlined, item.saleDate),
+              _infoChip(Icons.store_outlined, item.outletName),
+              _infoChip(Icons.credit_card_outlined, item.paymentTypeName),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
 
-        const SizedBox(height: 8),
-
-        ReportDetailRow(
-          icon: Icons.credit_card_outlined,
-          title: AppLocalizations.of(context).paymentType,
-          value: item.paymentTypeName,
-        ),
-
-        const SizedBox(height: 8),
-
-        ReportDetailRow(
-          icon: Icons.attach_money_outlined,
-          title: AppLocalizations.of(context).totalAmount,
-          value: _money(item.totalAmount),
-        ),
-      ],
+  Widget _infoChip(IconData icon, String label) {
+    return Container(
+      constraints: const BoxConstraints(maxWidth: 240),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, size: 14, color: Colors.grey[600]),
+          const SizedBox(width: 4),
+          Flexible(
+            child: Text(
+              label,
+              style: TextStyle(fontSize: 12, color: Colors.grey[700]),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

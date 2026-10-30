@@ -17,6 +17,9 @@ import 'package:share_plus/share_plus.dart';
 import '../../Bloc/Product/ProductBloc.dart';
 import '../../Bloc/Product/ProductEvent.dart';
 import '../../Bloc/Product/ProductState.dart';
+import '../../Bloc/Role/RoleBloc.dart';
+import '../../Bloc/Role/RoleEvent.dart';
+import '../../Bloc/Role/RoleState.dart';
 import '../../Bloc/Sale/SaleBloc.dart';
 import '../../Bloc/Sale/SaleEvent.dart';
 import '../../Bloc/Sale/SaleState.dart';
@@ -113,6 +116,7 @@ class _PosScreenState extends State<PosScreen> {
       context.read<UserBloc>().add(LoadUser());
       context.read<OutletBloc>().add(LoadOutlet());
       context.read<PaymentTypeBloc>().add(LoadPaymentTypes());
+      context.read<RoleBloc>().add(LoadRoles());
     }
   }
 
@@ -260,8 +264,18 @@ class _PosScreenState extends State<PosScreen> {
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
             ),
             onPressed: () async {
-              if (_custFirstNameController.text.trim().isEmpty) {
+              final name = _custFirstNameController.text.trim();
+              if (name.isEmpty) {
                 WarningSnackBar.show(context, message: l.customerNameIsRequired);
+                return;
+              }
+              if (name.length < 2) {
+                WarningSnackBar.show(context, message: '${l.customerNameIsRequired} (min 2 chars)');
+                return;
+              }
+              final email = _custEmailController.text.trim();
+              if (email.isNotEmpty && !email.contains('@')) {
+                WarningSnackBar.show(context, message: l.pleaseEnterAValidEmail);
                 return;
               }
               Navigator.pop(ctx);
@@ -277,45 +291,74 @@ class _PosScreenState extends State<PosScreen> {
   Future<void> _createCustomer() async {
     final l = AppLocalizations.of(context);
     try {
-      // Find customer role id by fetching /role/view
+      // Find customer role id: first from preloaded RoleBloc, or fetch /role/view
       String? customerRoleId;
       try {
-        final roleRes = await _dio.get('/role/view');
-        final data = roleRes.data;
-        List content = [];
-        if (data is Map && data['content'] is List) {
-          content = data['content'];
-        } else if (data is List) {
-          content = data;
-        }
-        for (var r in content) {
-          if ((r['name']?.toString() ?? '').toLowerCase() == 'customer') {
-            customerRoleId = r['role_id']?.toString();
-            break;
+        final roleState = context.read<RoleBloc>().state;
+        if (roleState is RoleLoaded) {
+          for (var r in roleState.roles) {
+            if (r.name.trim().toLowerCase() == 'customer') {
+              customerRoleId = r.role_id;
+              break;
+            }
           }
         }
       } catch (_) {}
 
-      final firstName = _custFirstNameController.text.trim();
+      if (customerRoleId == null) {
+        try {
+          final roleRes = await _dio.get('/role/view');
+          final data = roleRes.data;
+          List content = [];
+          if (data is Map && data['content'] is List) {
+            content = data['content'];
+          } else if (data is List) {
+            content = data;
+          }
+          for (var r in content) {
+            final name = (r['name']?.toString() ?? '').trim().toLowerCase();
+            if (name == 'customer') {
+              customerRoleId = (r['role_id'] ?? r['roleId'] ?? r['id'])?.toString();
+              break;
+            }
+          }
+        } catch (_) {}
+      }
+
+      if (customerRoleId == null || customerRoleId.isEmpty) {
+        throw Exception('Customer role was not found in your account. Please ensure the Customer role exists.');
+      }
+
+      final fullName = _custFirstNameController.text.trim();
+      final nameParts = fullName.split(RegExp(r'\s+'));
+      String firstName = nameParts.first;
+      String lastName = nameParts.length > 1 ? nameParts.sublist(1).join(' ') : 'Customer';
+      if (firstName.length < 2) {
+        firstName = '$firstName Customer';
+      }
+      if (lastName.length < 2) {
+        lastName = 'Customer';
+      }
+
       final phone = _custPhoneController.text.trim();
       final emailInput = _custEmailController.text.trim();
       final email = emailInput.isNotEmpty
           ? emailInput
-          : 'cust_${DateTime.now().millisecondsSinceEpoch}@customer.local';
+          : 'cust_${DateTime.now().millisecondsSinceEpoch}@shopaide.com';
 
       final payload = {
         'firstName': firstName,
-        'lastName': 'Customer',
+        'lastName': lastName,
         'email': email,
-        'mobile': phone,
-        'gender': 'OTHER',
+        if (phone.isNotEmpty) 'mobile': phone,
+        'gender': 'MALE',
         'password': 'Customer@123',
-        'role_id': customerRoleId != null ? [customerRoleId] : [],
+        'role_id': [customerRoleId],
       };
 
       final response = await _dio.post('/user/add', data: payload);
       final newCustId = response.data['user_id']?.toString() ?? response.data['id']?.toString();
-      final newCustName = firstName;
+      final newCustName = fullName;
 
       if (mounted) {
         context.read<UserBloc>().add(LoadUser());
@@ -327,7 +370,16 @@ class _PosScreenState extends State<PosScreen> {
       }
     } catch (e) {
       if (mounted) {
-        WarningSnackBar.show(context, message: '${l.failedToAddCustomer}: $e');
+        String errorMsg = e.toString();
+        if (e is DioException) {
+          final data = e.response?.data;
+          if (data is Map && data['message'] != null) {
+            errorMsg = data['message'].toString();
+          } else if (data is String && data.isNotEmpty) {
+            errorMsg = data;
+          }
+        }
+        WarningSnackBar.show(context, message: '${l.failedToAddCustomer}: $errorMsg');
       }
     }
   }
@@ -1604,7 +1656,13 @@ class _PosScreenState extends State<PosScreen> {
           _pendingCartSnapshot = null;
           _pendingSaleModel = null;
           _clearCart();
-          SuccessSnackBar.show(context, message: l.saleCompletedSuccessfully);
+          SuccessSnackBar.showTop(
+            context,
+            message: l.saleCompletedSuccessfully,
+            subMessage: saleSnap != null && saleSnap.reference.isNotEmpty
+                ? '${l.ref} ${saleSnap.reference}'
+                : null,
+          );
           if (cartSnap != null && saleSnap != null) {
             _showReceiptOptionsSheet(saleSnap, cartSnap);
           }

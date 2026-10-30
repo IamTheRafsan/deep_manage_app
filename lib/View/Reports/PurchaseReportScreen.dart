@@ -25,9 +25,7 @@ import 'package:deep_manage_app/Component/Cards/InfoCard.dart';
 import 'package:deep_manage_app/Component/GlobalScaffold/GlobalScaffold.dart';
 import 'package:deep_manage_app/Component/Inputs/DropDownInputField.dart';
 import 'package:deep_manage_app/Component/Inputs/TextInputField.dart';
-import 'package:deep_manage_app/Component/Report/ReportDetailRow.dart';
 import 'package:deep_manage_app/Component/Report/ReportHeaderCard.dart';
-import 'package:deep_manage_app/Component/Report/ReportItemCard.dart';
 import 'package:deep_manage_app/Component/Report/ReportSectionTitle.dart';
 import 'package:deep_manage_app/Model/PurchaseReport/PurchaseReportModel.dart';
 import 'package:deep_manage_app/Styles/AppText.dart';
@@ -57,14 +55,25 @@ class _PurchaseReportState extends State<PurchaseReport> {
   int? selectedPaymentTypeId;
   PresetType selectedPreset = PresetType.custom;
 
+  bool _showAdvancedFilters = false;
+  final Set<int> _expandedPurchaseIds = {};
+
+  int get _activeFiltersCount {
+    int count = 0;
+    if (selectedWarehouseId != null) count++;
+    if (selectedSupplierId != null) count++;
+    if (selectedPurchasedById != null) count++;
+    if (selectedProductId != null) count++;
+    if (selectedPaymentTypeId != null) count++;
+    return count;
+  }
+
   @override
   void initState() {
     super.initState();
 
     context.read<PurchaseReportBloc>().add(LoadPurchaseReport());
-
     context.read<WarehouseBloc>().add(LoadWarehouse());
-    context.read<UserBloc>().add(LoadUser());
     context.read<UserBloc>().add(LoadUser());
     context.read<ProductBloc>().add(LoadProduct());
     context.read<PaymentTypeBloc>().add(LoadPaymentTypes());
@@ -139,8 +148,11 @@ class _PurchaseReportState extends State<PurchaseReport> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final isBn = Localizations.localeOf(context).languageCode == 'bn';
+
     return GlobalScaffold(
-      title: AppLocalizations.of(context).purchaseReports,
+      title: l10n.purchaseReports,
       onBackPressed: () => Navigator.of(context).pop(),
       body: BlocBuilder<PurchaseReportBloc, PurchaseReportState>(
         builder: (context, state) {
@@ -156,47 +168,49 @@ class _PurchaseReportState extends State<PurchaseReport> {
 
           if (state is PurchaseReportLoaded) {
             final report = state.report;
+            final subtitleText = isBn
+                ? "${report.totalPurchases}টি ক্রয় • ${report.totalReturns}টি ফেরত"
+                : "${report.totalPurchases} purchases • ${report.totalReturns} returns";
 
             return SingleChildScrollView(
-              padding: const EdgeInsets.all(20),
+              padding: const EdgeInsets.all(16),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   ReportHeaderCard(
                     icon: Icons.inventory_2_outlined,
-                    title: AppLocalizations.of(context).netPurchaseCost,
+                    title: l10n.netPurchaseCost,
                     value: _money(report.netCost),
-                    subtitle:
-                        "${report.totalPurchases} purchases • ${report.totalReturns} returns",
+                    subtitle: subtitleText,
                   ),
 
-                  const SizedBox(height: 28),
+                  const SizedBox(height: 20),
 
-                  ReportSectionTitle(title: AppLocalizations.of(context).filterReports),
+                  ReportSectionTitle(title: l10n.filterReports),
+                  const SizedBox(height: 10),
+                  _filterSection(l10n),
+
+                  const SizedBox(height: 24),
+
+                  ReportSectionTitle(title: l10n.purchaseSummary),
                   const SizedBox(height: 12),
-                  _filterCard(),
+                  _summaryCards(report, l10n, isBn),
 
-                  const SizedBox(height: 28),
+                  const SizedBox(height: 24),
 
-                  ReportSectionTitle(title: AppLocalizations.of(context).purchaseSummary),
-                  const SizedBox(height: 16),
-                  _summaryCards(report),
-
-                  const SizedBox(height: 28),
-
-                  ReportSectionTitle(title: AppLocalizations.of(context).purchases),
+                  ReportSectionTitle(title: l10n.purchases),
                   const SizedBox(height: 12),
 
                   if (report.purchases.isEmpty)
                     InfoCard(
                       icon: Icons.inventory_2_outlined,
-                      title: AppLocalizations.of(context).purchases,
-                      value: "No purchases found",
+                      title: l10n.purchases,
+                      value: l10n.noPurchasesFound,
                     )
                   else
                     Column(
                       children: report.purchases
-                          .map((purchase) => _purchaseCard(purchase))
+                          .map((purchase) => _purchaseCard(purchase, l10n))
                           .toList(),
                     ),
 
@@ -207,7 +221,8 @@ class _PurchaseReportState extends State<PurchaseReport> {
           }
 
           return Center(
-            child: Text(AppLocalizations.of(context).noPurchaseReportAvailable,
+            child: Text(
+              l10n.noPurchaseReportAvailable,
               style: AppText.BodyText(),
             ),
           );
@@ -216,16 +231,24 @@ class _PurchaseReportState extends State<PurchaseReport> {
     );
   }
 
-  Widget _filterCard() {
+  Widget _filterSection(AppLocalizations l10n) {
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: color.cardBackgroundColor,
-        borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: color.primaryColor.withValues(alpha: 0.3)),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: color.primaryColor.withValues(alpha: 0.2)),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.03),
+            blurRadius: 8,
+            offset: const Offset(0, 2),
+          ),
+        ],
       ),
       child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           ReportPeriodPresets(
             selectedPreset: selectedPreset,
@@ -242,45 +265,107 @@ class _PurchaseReportState extends State<PurchaseReport> {
               }
             },
           ),
-          const SizedBox(height: 16),
-          TextInputField(
-            controller: startDateController,
-            label: AppLocalizations.of(context).startDate,
-            hintText: AppLocalizations.of(context).yyyyMmDd,
-            suffixIcon: const Icon(Icons.calendar_today_outlined),
-            onSuffixPressed: () => _pickDate(startDateController),
+          const SizedBox(height: 14),
+
+          // Date inputs side-by-side
+          Row(
+            children: [
+              Expanded(
+                child: TextInputField(
+                  controller: startDateController,
+                  label: l10n.startDate,
+                  hintText: l10n.yyyyMmDd,
+                  suffixIcon: const Icon(Icons.calendar_today_outlined, size: 18),
+                  onSuffixPressed: () => _pickDate(startDateController),
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: TextInputField(
+                  controller: endDateController,
+                  label: l10n.endDate,
+                  hintText: l10n.yyyyMmDd,
+                  suffixIcon: const Icon(Icons.calendar_today_outlined, size: 18),
+                  onSuffixPressed: () => _pickDate(endDateController),
+                ),
+              ),
+            ],
           ),
           const SizedBox(height: 12),
 
-          TextInputField(
-            controller: endDateController,
-            label: AppLocalizations.of(context).endDate,
-            hintText: AppLocalizations.of(context).yyyyMmDd,
-            suffixIcon: const Icon(Icons.calendar_today_outlined),
-            onSuffixPressed: () => _pickDate(endDateController),
+          // Advanced filters collapsible toggle
+          InkWell(
+            onTap: () {
+              setState(() {
+                _showAdvancedFilters = !_showAdvancedFilters;
+              });
+            },
+            borderRadius: BorderRadius.circular(8),
+            child: Container(
+              padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 10),
+              decoration: BoxDecoration(
+                color: color.primaryColor.withValues(alpha: 0.05),
+                borderRadius: BorderRadius.circular(8),
+              ),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(
+                    _showAdvancedFilters ? Icons.expand_less : Icons.tune,
+                    size: 18,
+                    color: color.primaryColor,
+                  ),
+                  const SizedBox(width: 6),
+                  Text(
+                    _showAdvancedFilters ? l10n.hideFilters : l10n.moreFilters,
+                    style: AppText.BodyText().copyWith(
+                      color: color.primaryColor,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  if (!_showAdvancedFilters && _activeFiltersCount > 0) ...[
+                    const SizedBox(width: 8),
+                    Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+                      decoration: BoxDecoration(
+                        color: color.primaryColor,
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      child: Text(
+                        '$_activeFiltersCount',
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 11,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+            ),
           ),
-          const SizedBox(height: 12),
 
-          _warehouseDropdown(),
-          const SizedBox(height: 12),
+          if (_showAdvancedFilters) ...[
+            const SizedBox(height: 14),
+            _warehouseDropdown(l10n),
+            const SizedBox(height: 12),
+            _supplierDropdown(l10n),
+            const SizedBox(height: 12),
+            _purchasedByDropdown(l10n),
+            const SizedBox(height: 12),
+            _productDropdown(l10n),
+            const SizedBox(height: 12),
+            _paymentTypeDropdown(l10n),
+          ],
 
-          _supplierDropdown(),
-          const SizedBox(height: 12),
-
-          _purchasedByDropdown(),
-          const SizedBox(height: 12),
-
-          _productDropdown(),
-          const SizedBox(height: 12),
-
-          _paymentTypeDropdown(),
           const SizedBox(height: 16),
 
           Row(
             children: [
               Expanded(
                 child: SecondaryButton(
-                  text: "Clear",
+                  text: l10n.clear,
                   icon: Icons.clear_outlined,
                   onPressed: _clearFilters,
                 ),
@@ -288,7 +373,7 @@ class _PurchaseReportState extends State<PurchaseReport> {
               const SizedBox(width: 12),
               Expanded(
                 child: PrimaryButton(
-                  text: "Apply",
+                  text: l10n.apply,
                   icon: Icons.filter_alt_outlined,
                   onPressed: _loadReport,
                 ),
@@ -300,7 +385,7 @@ class _PurchaseReportState extends State<PurchaseReport> {
     );
   }
 
-  Widget _warehouseDropdown() {
+  Widget _warehouseDropdown(AppLocalizations l10n) {
     return BlocBuilder<WarehouseBloc, WarehouseState>(
       builder: (context, state) {
         if (state is WarehouseLoading) {
@@ -310,8 +395,8 @@ class _PurchaseReportState extends State<PurchaseReport> {
         if (state is WarehouseLoaded) {
           return DropDownInputField<int>(
             value: selectedWarehouseId,
-            label: AppLocalizations.of(context).warehouse,
-            hintText: AppLocalizations.of(context).selectWarehouse2,
+            label: l10n.warehouse,
+            hintText: l10n.selectWarehouse2,
             items: state.warehouses.map<DropdownMenuItem<int>>((warehouse) {
               return DropdownMenuItem<int>(
                 value: int.parse(warehouse.id),
@@ -328,8 +413,8 @@ class _PurchaseReportState extends State<PurchaseReport> {
 
         return DropDownInputField<int>(
           value: selectedWarehouseId,
-          label: AppLocalizations.of(context).warehouse,
-          hintText: AppLocalizations.of(context).noWarehouseFound,
+          label: l10n.warehouse,
+          hintText: l10n.noWarehouseFound,
           items: const [],
           onChanged: (_) {},
           enabled: false,
@@ -338,7 +423,7 @@ class _PurchaseReportState extends State<PurchaseReport> {
     );
   }
 
-  Widget _supplierDropdown() {
+  Widget _supplierDropdown(AppLocalizations l10n) {
     return BlocBuilder<UserBloc, UserState>(
       builder: (context, state) {
         if (state is UserLoading) {
@@ -348,8 +433,8 @@ class _PurchaseReportState extends State<PurchaseReport> {
         if (state is UserLoaded) {
           return DropDownInputField<String>(
             value: selectedSupplierId,
-            label: AppLocalizations.of(context).supplier,
-            hintText: AppLocalizations.of(context).selectSupplier,
+            label: l10n.supplier,
+            hintText: l10n.selectSupplier,
             items: state.users.map<DropdownMenuItem<String>>((supplier) {
               return DropdownMenuItem<String>(
                 value: supplier.userId,
@@ -366,8 +451,8 @@ class _PurchaseReportState extends State<PurchaseReport> {
 
         return DropDownInputField<String>(
           value: selectedSupplierId,
-          label: AppLocalizations.of(context).supplier,
-          hintText: AppLocalizations.of(context).noSupplierFound,
+          label: l10n.supplier,
+          hintText: l10n.noSupplierFound,
           items: const [],
           onChanged: (_) {},
           enabled: false,
@@ -376,7 +461,7 @@ class _PurchaseReportState extends State<PurchaseReport> {
     );
   }
 
-  Widget _purchasedByDropdown() {
+  Widget _purchasedByDropdown(AppLocalizations l10n) {
     return BlocBuilder<UserBloc, UserState>(
       builder: (context, state) {
         if (state is UserLoading) {
@@ -386,8 +471,8 @@ class _PurchaseReportState extends State<PurchaseReport> {
         if (state is UserLoaded) {
           return DropDownInputField<String>(
             value: selectedPurchasedById,
-            label: AppLocalizations.of(context).purchasedBy,
-            hintText: AppLocalizations.of(context).selectUser,
+            label: l10n.purchasedBy,
+            hintText: l10n.selectUser,
             items: state.users.map<DropdownMenuItem<String>>((user) {
               return DropdownMenuItem<String>(
                 value: user.userId,
@@ -404,8 +489,8 @@ class _PurchaseReportState extends State<PurchaseReport> {
 
         return DropDownInputField<String>(
           value: selectedPurchasedById,
-          label: AppLocalizations.of(context).purchasedBy,
-          hintText: AppLocalizations.of(context).noUserFound,
+          label: l10n.purchasedBy,
+          hintText: l10n.noUserFound,
           items: const [],
           onChanged: (_) {},
           enabled: false,
@@ -414,7 +499,7 @@ class _PurchaseReportState extends State<PurchaseReport> {
     );
   }
 
-  Widget _productDropdown() {
+  Widget _productDropdown(AppLocalizations l10n) {
     return BlocBuilder<ProductBloc, ProductState>(
       builder: (context, state) {
         if (state is ProductLoading) {
@@ -424,8 +509,8 @@ class _PurchaseReportState extends State<PurchaseReport> {
         if (state is ProductLoaded) {
           return DropDownInputField<int>(
             value: selectedProductId,
-            label: AppLocalizations.of(context).product,
-            hintText: AppLocalizations.of(context).selectProduct2,
+            label: l10n.product,
+            hintText: l10n.selectProduct2,
             items: state.products.map<DropdownMenuItem<int>>((product) {
               return DropdownMenuItem<int>(
                 value: int.parse(product.id),
@@ -442,8 +527,8 @@ class _PurchaseReportState extends State<PurchaseReport> {
 
         return DropDownInputField<int>(
           value: selectedProductId,
-          label: AppLocalizations.of(context).product,
-          hintText: AppLocalizations.of(context).noProductFound,
+          label: l10n.product,
+          hintText: l10n.noProductFound,
           items: const [],
           onChanged: (_) {},
           enabled: false,
@@ -452,7 +537,7 @@ class _PurchaseReportState extends State<PurchaseReport> {
     );
   }
 
-  Widget _paymentTypeDropdown() {
+  Widget _paymentTypeDropdown(AppLocalizations l10n) {
     return BlocBuilder<PaymentTypeBloc, PaymentTypeState>(
       builder: (context, state) {
         if (state is PaymentTypeLoading) {
@@ -462,8 +547,8 @@ class _PurchaseReportState extends State<PurchaseReport> {
         if (state is PaymentTypeLoaded) {
           return DropDownInputField<int>(
             value: selectedPaymentTypeId,
-            label: AppLocalizations.of(context).paymentType,
-            hintText: AppLocalizations.of(context).selectPaymentType,
+            label: l10n.paymentType,
+            hintText: l10n.selectPaymentType,
             items: state.paymentTypes.map<DropdownMenuItem<int>>((paymentType) {
               return DropdownMenuItem<int>(
                 value: int.parse(paymentType.id),
@@ -480,8 +565,8 @@ class _PurchaseReportState extends State<PurchaseReport> {
 
         return DropDownInputField<int>(
           value: selectedPaymentTypeId,
-          label: AppLocalizations.of(context).paymentType,
-          hintText: AppLocalizations.of(context).noPaymentTypeFound,
+          label: l10n.paymentType,
+          hintText: l10n.noPaymentTypeFound,
           items: const [],
           onChanged: (_) {},
           enabled: false,
@@ -490,146 +575,449 @@ class _PurchaseReportState extends State<PurchaseReport> {
     );
   }
 
-  Widget _summaryCards(PurchaseReportModel report) {
+  Widget _summaryCards(PurchaseReportModel report, AppLocalizations l10n, bool isBn) {
     return Column(
       children: [
-        InfoCard(
-          icon: Icons.receipt_long_outlined,
-          title: AppLocalizations.of(context).totalPurchases,
-          value: report.totalPurchases.toString(),
+        // 2x2 Metric Grid
+        Row(
+          children: [
+            Expanded(
+              child: _metricCard(
+                icon: Icons.receipt_long_outlined,
+                iconColor: const Color(0xFF2563EB),
+                title: l10n.totalPurchases,
+                value: isBn ? "${report.totalPurchases}টি" : report.totalPurchases.toString(),
+              ),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: _metricCard(
+                icon: Icons.assignment_return_outlined,
+                iconColor: const Color(0xFFF97316),
+                title: l10n.totalReturns,
+                value: isBn ? "${report.totalReturns}টি" : report.totalReturns.toString(),
+              ),
+            ),
+          ],
         ),
         const SizedBox(height: 12),
-        InfoCard(
-          icon: Icons.assignment_return_outlined,
-          title: AppLocalizations.of(context).totalReturns,
-          value: report.totalReturns.toString(),
+        Row(
+          children: [
+            Expanded(
+              child: _metricCard(
+                icon: Icons.attach_money_outlined,
+                iconColor: const Color(0xFF0D9488),
+                title: l10n.grossPurchaseCost,
+                value: _money(report.grossCost),
+              ),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: _metricCard(
+                icon: Icons.assignment_returned_outlined,
+                iconColor: const Color(0xFFDC2626),
+                title: l10n.purchaseReturns,
+                value: _money(report.returnCost),
+              ),
+            ),
+          ],
         ),
         const SizedBox(height: 12),
-        InfoCard(
-          icon: Icons.scale_outlined,
-          title: AppLocalizations.of(context).netQuantity,
-          value: "${report.netQuantity.toStringAsFixed(2)} units",
-        ),
-        const SizedBox(height: 12),
-        InfoCard(
-          icon: Icons.attach_money_outlined,
-          title: AppLocalizations.of(context).grossPurchaseCost,
-          value: _money(report.grossCost),
-        ),
-        const SizedBox(height: 12),
-        InfoCard(
-          icon: Icons.assignment_returned_outlined,
-          title: AppLocalizations.of(context).purchaseReturns,
-          value: _money(report.returnCost),
-        ),
-        const SizedBox(height: 12),
-        InfoCard(
-          icon: Icons.account_balance_wallet_outlined,
-          title: AppLocalizations.of(context).netPurchaseCost,
-          value: _money(report.netCost),
+
+        // Net Quantity summary row
+        Container(
+          width: double.infinity,
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+          decoration: BoxDecoration(
+            color: color.cardBackgroundColor,
+            borderRadius: BorderRadius.circular(10),
+            border: Border.all(color: color.primaryColor.withValues(alpha: 0.2)),
+          ),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Row(
+                children: [
+                  Icon(Icons.scale_outlined, size: 20, color: color.primaryColor),
+                  const SizedBox(width: 8),
+                  Text(
+                    l10n.netQuantity,
+                    style: AppText.BodyText().copyWith(fontWeight: FontWeight.w600),
+                  ),
+                ],
+              ),
+              Text(
+                "${report.netQuantity.toStringAsFixed(2)} ${l10n.units}",
+                style: AppText.BodyText().copyWith(
+                  fontWeight: FontWeight.bold,
+                  color: color.primaryColor,
+                ),
+              ),
+            ],
+          ),
         ),
       ],
     );
   }
 
-  Widget _purchaseCard(PurchaseReportPurchase purchase) {
-    return ReportItemCard(
-      icon: Icons.inventory_2_outlined,
-      title: purchase.reference ?? "Purchase #${purchase.id}",
-      subtitle: "Supplier: ${purchase.supplierName ?? 'N/A'}",
-      detailRows: [
-        ReportDetailRow(
-          icon: Icons.event_outlined,
-          title: AppLocalizations.of(context).purchaseDate,
-          value: purchase.purchaseDate ?? "-",
-        ),
-        const SizedBox(height: 8),
-        ReportDetailRow(
-          icon: Icons.warehouse_outlined,
-          title: AppLocalizations.of(context).warehouse,
-          value: purchase.warehouseName ?? "N/A",
-        ),
-        const SizedBox(height: 8),
-        ReportDetailRow(
-          icon: Icons.person_outline,
-          title: AppLocalizations.of(context).purchasedBy,
-          value: purchase.purchasedByName ?? "N/A",
-        ),
-        const SizedBox(height: 8),
-        ReportDetailRow(
-          icon: Icons.payment_outlined,
-          title: AppLocalizations.of(context).paymentType,
-          value: purchase.paymentTypeName ?? "N/A",
-        ),
-        const SizedBox(height: 8),
-        ReportDetailRow(
-          icon: Icons.shopping_cart_outlined,
-          title: AppLocalizations.of(context).grossQuantity,
-          value: purchase.grossQuantity.toStringAsFixed(2),
-        ),
-        const SizedBox(height: 8),
-        ReportDetailRow(
-          icon: Icons.assignment_returned_outlined,
-          title: AppLocalizations.of(context).returnedQuantity,
-          value: purchase.returnedQuantity.toStringAsFixed(2),
-        ),
-        const SizedBox(height: 8),
-        ReportDetailRow(
-          icon: Icons.production_quantity_limits_outlined,
-          title: AppLocalizations.of(context).netQuantity,
-          value: purchase.netQuantity.toStringAsFixed(2),
-        ),
-        const SizedBox(height: 8),
-        ReportDetailRow(
-          icon: Icons.attach_money_outlined,
-          title: AppLocalizations.of(context).grossPurchaseCost,
-          value: _money(purchase.grossCost),
-        ),
-        const SizedBox(height: 8),
-        ReportDetailRow(
-          icon: Icons.assignment_returned_outlined,
-          title: AppLocalizations.of(context).purchaseReturns,
-          value: _money(purchase.returnCost),
-        ),
-        const SizedBox(height: 8),
-        ReportDetailRow(
-          icon: Icons.account_balance_wallet_outlined,
-          title: AppLocalizations.of(context).netPurchaseCost,
-          value: _money(purchase.netCost),
-        ),
-        const SizedBox(height: 8),
-        if (purchase.items.isNotEmpty) ...[
-          ReportDetailRow(
-            icon: Icons.production_quantity_limits_outlined,
-            title: AppLocalizations.of(context).items,
-            value: "",
-          ),
-          const SizedBox(height: 8),
-          ...purchase.items.map(
-            (item) => Padding(
-              padding: const EdgeInsets.only(left: 24, bottom: 8),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    "${item.productName} (${item.productCode})",
-                    style: AppText.BodyText(),
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    "Qty: ${item.netQuantity} x ${_money(item.price)} = ${_money(item.netTotal)}",
-                    style: AppText.BodyText(),
-                  ),
-                  if (item.returnedQuantity > 0)
-                    Text(
-                      "Returned: ${item.returnedQuantity} units (${_money(item.returnTotal)})",
-                      style: AppText.BodyText(),
-                    ),
-                ],
+  Widget _metricCard({
+    required IconData icon,
+    required Color iconColor,
+    required String title,
+    required String value,
+  }) {
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: color.cardBackgroundColor,
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(color: color.primaryColor.withValues(alpha: 0.15)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Container(
+                padding: const EdgeInsets.all(6),
+                decoration: BoxDecoration(
+                  color: iconColor.withValues(alpha: 0.12),
+                  borderRadius: BorderRadius.circular(6),
+                ),
+                child: Icon(icon, size: 18, color: iconColor),
               ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  title,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: 12,
+                    color: Colors.grey[600],
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: Alignment.centerLeft,
+            child: Text(
+              value,
+              style: AppText.SubHeadingText().copyWith(fontWeight: FontWeight.bold),
             ),
           ),
         ],
+      ),
+    );
+  }
+
+  Widget _purchaseCard(PurchaseReportPurchase purchase, AppLocalizations l10n) {
+    final isExpanded = _expandedPurchaseIds.contains(purchase.id);
+
+    return Container(
+      width: double.infinity,
+      margin: const EdgeInsets.only(bottom: 14),
+      decoration: BoxDecoration(
+        color: color.cardBackgroundColor,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: color.primaryColor.withValues(alpha: 0.2)),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.02),
+            blurRadius: 6,
+            offset: const Offset(0, 2),
+          ),
+        ],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          // Header: Reference / Title & Net Amount
+          Padding(
+            padding: const EdgeInsets.all(14),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Container(
+                  padding: const EdgeInsets.all(8),
+                  decoration: BoxDecoration(
+                    color: color.primaryColor.withValues(alpha: 0.1),
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  child: Icon(Icons.inventory_2_outlined, color: color.primaryColor, size: 20),
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        purchase.reference ?? "${l10n.purchase} #${purchase.id}",
+                        style: AppText.SubHeadingText().copyWith(fontWeight: FontWeight.bold),
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        "${l10n.supplier}: ${purchase.supplierName ?? '-'}",
+                        style: TextStyle(
+                          fontSize: 12,
+                          color: Colors.grey[600],
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(
+                        _money(purchase.netCost),
+                        style: AppText.SubHeadingText().copyWith(
+                          fontWeight: FontWeight.bold,
+                          color: color.primaryColor,
+                        ),
+                      ),
+                    ),
+                    Text(
+                      l10n.netPurchaseCost,
+                      style: TextStyle(fontSize: 11, color: Colors.grey[500]),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+
+          const Divider(height: 1, thickness: 0.6),
+
+          // Metadata Chips / Details
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+            child: Wrap(
+              spacing: 12,
+              runSpacing: 8,
+              children: [
+                _infoChip(Icons.event_outlined, purchase.purchaseDate ?? '-'),
+                _infoChip(Icons.warehouse_outlined, purchase.warehouseName ?? '-'),
+                _infoChip(Icons.person_outline, purchase.purchasedByName ?? '-'),
+                _infoChip(Icons.payment_outlined, purchase.paymentTypeName ?? '-'),
+              ],
+            ),
+          ),
+
+          // Breakdown metrics bar
+          Container(
+            margin: const EdgeInsets.symmetric(horizontal: 14),
+            padding: const EdgeInsets.all(10),
+            decoration: BoxDecoration(
+              color: Colors.grey.withValues(alpha: 0.05),
+              borderRadius: BorderRadius.circular(8),
+            ),
+            child: Row(
+              children: [
+                Expanded(
+                  child: _columnMetric(
+                    label: l10n.grossPurchaseCost,
+                    value: _money(purchase.grossCost),
+                  ),
+                ),
+                Container(width: 1, height: 24, color: Colors.grey.withValues(alpha: 0.2)),
+                Expanded(
+                  child: _columnMetric(
+                    label: l10n.purchaseReturns,
+                    value: _money(purchase.returnCost),
+                    color: purchase.returnCost > 0 ? const Color(0xFFDC2626) : null,
+                  ),
+                ),
+                Container(width: 1, height: 24, color: Colors.grey.withValues(alpha: 0.2)),
+                Expanded(
+                  child: _columnMetric(
+                    label: l10n.netQuantity,
+                    value: "${purchase.netQuantity.toStringAsFixed(1)} ${l10n.units}",
+                  ),
+                ),
+              ],
+            ),
+          ),
+
+          const SizedBox(height: 10),
+
+          // Collapsible Items Section
+          if (purchase.items.isNotEmpty) ...[
+            InkWell(
+              onTap: () {
+                setState(() {
+                  if (isExpanded) {
+                    _expandedPurchaseIds.remove(purchase.id);
+                  } else {
+                    _expandedPurchaseIds.add(purchase.id);
+                  }
+                });
+              },
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(
+                      isExpanded
+                          ? l10n.hideItems
+                          : "${l10n.viewItems} (${purchase.items.length})",
+                      style: TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w600,
+                        color: color.primaryColor,
+                      ),
+                    ),
+                    const SizedBox(width: 4),
+                    Icon(
+                      isExpanded ? Icons.expand_less : Icons.expand_more,
+                      size: 18,
+                      color: color.primaryColor,
+                    ),
+                  ],
+                ),
+              ),
+            ),
+
+            if (isExpanded)
+              Padding(
+                padding: const EdgeInsets.only(left: 14, right: 14, bottom: 12),
+                child: Column(
+                  children: purchase.items.map((item) {
+                    return Container(
+                      width: double.infinity,
+                      margin: const EdgeInsets.only(top: 8),
+                      padding: const EdgeInsets.all(10),
+                      decoration: BoxDecoration(
+                        color: color.cardBackgroundColor,
+                        borderRadius: BorderRadius.circular(8),
+                        border: Border.all(color: Colors.grey.withValues(alpha: 0.2)),
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Expanded(
+                                child: Text(
+                                  item.productName ?? '-',
+                                  style: AppText.BodyText().copyWith(
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                              ),
+                              if (item.productCode != null)
+                                Text(
+                                  "(${item.productCode})",
+                                  style: TextStyle(
+                                    fontSize: 12,
+                                    color: Colors.grey[600],
+                                  ),
+                                ),
+                            ],
+                          ),
+                          const SizedBox(height: 6),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Text(
+                                "${l10n.quantity}: ${item.netQuantity} × ${_money(item.price)}",
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  color: Colors.grey[700],
+                                ),
+                              ),
+                              Text(
+                                _money(item.netTotal),
+                                style: AppText.BodyText().copyWith(
+                                  fontWeight: FontWeight.bold,
+                                  color: color.primaryColor,
+                                ),
+                              ),
+                            ],
+                          ),
+                          if (item.returnedQuantity > 0) ...[
+                            const SizedBox(height: 4),
+                            Text(
+                              "${l10n.returned}: ${item.returnedQuantity} ${l10n.units} (${_money(item.returnTotal)})",
+                              style: const TextStyle(
+                                fontSize: 11,
+                                color: Color(0xFFDC2626),
+                                fontWeight: FontWeight.w500,
+                              ),
+                            ),
+                          ],
+                        ],
+                      ),
+                    );
+                  }).toList(),
+                ),
+              ),
+          ] else ...[
+            const SizedBox(height: 4),
+          ],
+        ],
+      ),
+    );
+  }
+
+  Widget _infoChip(IconData icon, String label) {
+    return Container(
+      constraints: const BoxConstraints(maxWidth: 240),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, size: 14, color: Colors.grey[600]),
+          const SizedBox(width: 4),
+          Flexible(
+            child: Text(
+              label,
+              style: TextStyle(fontSize: 12, color: Colors.grey[700]),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _columnMetric({
+    required String label,
+    required String value,
+    Color? color,
+  }) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(
+          label,
+          textAlign: TextAlign.center,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: TextStyle(fontSize: 11, color: Colors.grey[600]),
+        ),
+        const SizedBox(height: 2),
+        FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Text(
+            value,
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              fontSize: 12,
+              fontWeight: FontWeight.bold,
+              color: color,
+            ),
+          ),
+        ),
       ],
     );
   }

@@ -29,9 +29,7 @@ import 'package:deep_manage_app/Component/Cards/InfoCard.dart';
 import 'package:deep_manage_app/Component/GlobalScaffold/GlobalScaffold.dart';
 import 'package:deep_manage_app/Component/Inputs/DropDownInputField.dart';
 import 'package:deep_manage_app/Component/Inputs/TextInputField.dart';
-import 'package:deep_manage_app/Component/Report/ReportDetailRow.dart';
 import 'package:deep_manage_app/Component/Report/ReportHeaderCard.dart';
-import 'package:deep_manage_app/Component/Report/ReportItemCard.dart';
 import 'package:deep_manage_app/Component/Report/ReportSectionTitle.dart';
 import 'package:deep_manage_app/Model/ExpenseReport/ExpenseReportModel.dart';
 import 'package:deep_manage_app/Styles/AppText.dart';
@@ -63,14 +61,26 @@ class _ExpenseReportState extends State<ExpenseReport> {
   String? selectedUserId;
   PresetType selectedPreset = PresetType.custom;
 
+  bool _showAdvancedFilters = false;
+
   final List<String> _statusOptions = ['PAID', 'UNPAID', 'DUE'];
+
+  int get _activeFiltersCount {
+    int count = 0;
+    if (selectedOutletId != null) count++;
+    if (selectedWarehouseId != null) count++;
+    if (selectedCategoryId != null) count++;
+    if (selectedPaymentTypeId != null) count++;
+    if (selectedStatus != null) count++;
+    if (selectedUserId != null) count++;
+    return count;
+  }
 
   @override
   void initState() {
     super.initState();
 
     context.read<ExpenseReportBloc>().add(const LoadExpenseReport());
-
     context.read<OutletBloc>().add(LoadOutlet());
     context.read<WarehouseBloc>().add(LoadWarehouse());
     context.read<ExpenseCategoryBloc>().add(LoadExpenseCategory());
@@ -223,10 +233,39 @@ class _ExpenseReportState extends State<ExpenseReport> {
     });
   }
 
+  String _getStatusLabel(String status, AppLocalizations l10n) {
+    switch (status) {
+      case 'PAID':
+        return l10n.statusPaid;
+      case 'UNPAID':
+        return l10n.statusUnpaid;
+      case 'DUE':
+        return l10n.statusDue;
+      default:
+        return status;
+    }
+  }
+
+  Color _getStatusColor(String status) {
+    switch (status) {
+      case 'PAID':
+        return const Color(0xFF16A34A);
+      case 'UNPAID':
+        return const Color(0xFFEA580C);
+      case 'DUE':
+        return const Color(0xFFDC2626);
+      default:
+        return Colors.grey;
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final isBn = Localizations.localeOf(context).languageCode == 'bn';
+
     return GlobalScaffold(
-      title: AppLocalizations.of(context).expenseReports,
+      title: l10n.expenseReports,
       onBackPressed: () => Navigator.of(context).pop(),
       body: BlocBuilder<ExpenseReportBloc, ExpenseReportState>(
         builder: (context, state) {
@@ -242,46 +281,49 @@ class _ExpenseReportState extends State<ExpenseReport> {
 
           if (state is ExpenseReportLoaded) {
             final report = state.report;
+            final subtitleText = isBn
+                ? "${report.totalExpenses}টি খরচ"
+                : "${report.totalExpenses} expenses";
 
             return SingleChildScrollView(
-              padding: const EdgeInsets.all(20),
+              padding: const EdgeInsets.all(16),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   ReportHeaderCard(
                     icon: Icons.money_off_outlined,
-                    title: AppLocalizations.of(context).totalExpenseAmount,
+                    title: l10n.totalExpenseAmount,
                     value: _money(report.totalAmount),
-                    subtitle: "${report.totalExpenses} expenses",
+                    subtitle: subtitleText,
                   ),
 
-                  const SizedBox(height: 28),
+                  const SizedBox(height: 20),
 
-                  ReportSectionTitle(title: AppLocalizations.of(context).filterReports),
+                  ReportSectionTitle(title: l10n.filterReports),
+                  const SizedBox(height: 10),
+                  _filterSection(l10n),
+
+                  const SizedBox(height: 24),
+
+                  ReportSectionTitle(title: l10n.expenseSummary),
                   const SizedBox(height: 12),
-                  _filterCard(),
+                  _summaryCards(report, l10n, isBn),
 
-                  const SizedBox(height: 28),
+                  const SizedBox(height: 24),
 
-                  ReportSectionTitle(title: AppLocalizations.of(context).expenseSummary),
-                  const SizedBox(height: 16),
-                  _summaryCards(report),
-
-                  const SizedBox(height: 28),
-
-                  ReportSectionTitle(title: AppLocalizations.of(context).expenses),
+                  ReportSectionTitle(title: l10n.expenses),
                   const SizedBox(height: 12),
 
                   if (report.expenses.isEmpty)
                     InfoCard(
                       icon: Icons.money_off_outlined,
-                      title: AppLocalizations.of(context).expenses,
-                      value: "No expenses found",
+                      title: l10n.expenses,
+                      value: l10n.noExpensesFound,
                     )
                   else
                     Column(
                       children: report.expenses
-                          .map((expense) => _expenseCard(expense))
+                          .map((expense) => _expenseCard(expense, l10n))
                           .toList(),
                     ),
 
@@ -292,7 +334,8 @@ class _ExpenseReportState extends State<ExpenseReport> {
           }
 
           return Center(
-            child: Text(AppLocalizations.of(context).noExpenseReportAvailable,
+            child: Text(
+              l10n.noExpenseReportAvailable,
               style: AppText.BodyText(),
             ),
           );
@@ -301,16 +344,24 @@ class _ExpenseReportState extends State<ExpenseReport> {
     );
   }
 
-  Widget _filterCard() {
+  Widget _filterSection(AppLocalizations l10n) {
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: color.cardBackgroundColor,
-        borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: color.primaryColor.withOpacity(0.3)),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: color.primaryColor.withValues(alpha: 0.2)),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.03),
+            blurRadius: 8,
+            offset: const Offset(0, 2),
+          ),
+        ],
       ),
       child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           ReportPeriodPresets(
             selectedPreset: selectedPreset,
@@ -327,48 +378,109 @@ class _ExpenseReportState extends State<ExpenseReport> {
               }
             },
           ),
-          const SizedBox(height: 16),
-          TextInputField(
-            controller: startDateController,
-            label: AppLocalizations.of(context).startDate,
-            hintText: AppLocalizations.of(context).yyyyMmDd,
-            suffixIcon: const Icon(Icons.calendar_today_outlined),
-            onSuffixPressed: () => _pickDate(startDateController),
+          const SizedBox(height: 14),
+
+          // Date inputs side-by-side
+          Row(
+            children: [
+              Expanded(
+                child: TextInputField(
+                  controller: startDateController,
+                  label: l10n.startDate,
+                  hintText: l10n.yyyyMmDd,
+                  suffixIcon: const Icon(Icons.calendar_today_outlined, size: 18),
+                  onSuffixPressed: () => _pickDate(startDateController),
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: TextInputField(
+                  controller: endDateController,
+                  label: l10n.endDate,
+                  hintText: l10n.yyyyMmDd,
+                  suffixIcon: const Icon(Icons.calendar_today_outlined, size: 18),
+                  onSuffixPressed: () => _pickDate(endDateController),
+                ),
+              ),
+            ],
           ),
           const SizedBox(height: 12),
 
-          TextInputField(
-            controller: endDateController,
-            label: AppLocalizations.of(context).endDate,
-            hintText: AppLocalizations.of(context).yyyyMmDd,
-            suffixIcon: const Icon(Icons.calendar_today_outlined),
-            onSuffixPressed: () => _pickDate(endDateController),
+          // Advanced filters collapsible toggle
+          InkWell(
+            onTap: () {
+              setState(() {
+                _showAdvancedFilters = !_showAdvancedFilters;
+              });
+            },
+            borderRadius: BorderRadius.circular(8),
+            child: Container(
+              padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 10),
+              decoration: BoxDecoration(
+                color: color.primaryColor.withValues(alpha: 0.05),
+                borderRadius: BorderRadius.circular(8),
+              ),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(
+                    _showAdvancedFilters ? Icons.expand_less : Icons.tune,
+                    size: 18,
+                    color: color.primaryColor,
+                  ),
+                  const SizedBox(width: 6),
+                  Text(
+                    _showAdvancedFilters ? l10n.hideFilters : l10n.moreFilters,
+                    style: AppText.BodyText().copyWith(
+                      color: color.primaryColor,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  if (!_showAdvancedFilters && _activeFiltersCount > 0) ...[
+                    const SizedBox(width: 8),
+                    Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+                      decoration: BoxDecoration(
+                        color: color.primaryColor,
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      child: Text(
+                        '$_activeFiltersCount',
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 11,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+            ),
           ),
-          const SizedBox(height: 12),
 
-          _outletDropdown(),
-          const SizedBox(height: 12),
+          if (_showAdvancedFilters) ...[
+            const SizedBox(height: 14),
+            _outletDropdown(l10n),
+            const SizedBox(height: 12),
+            _warehouseDropdown(l10n),
+            const SizedBox(height: 12),
+            _categoryDropdown(l10n),
+            const SizedBox(height: 12),
+            _paymentTypeDropdown(l10n),
+            const SizedBox(height: 12),
+            _statusDropdown(l10n),
+            const SizedBox(height: 12),
+            _userDropdown(l10n),
+          ],
 
-          _warehouseDropdown(),
-          const SizedBox(height: 12),
-
-          _categoryDropdown(),
-          const SizedBox(height: 12),
-
-          _paymentTypeDropdown(),
-          const SizedBox(height: 12),
-
-          _statusDropdown(),
-          const SizedBox(height: 12),
-
-          _userDropdown(),
           const SizedBox(height: 16),
 
           Row(
             children: [
               Expanded(
                 child: SecondaryButton(
-                  text: "Clear",
+                  text: l10n.clear,
                   icon: Icons.clear_outlined,
                   onPressed: _clearFilters,
                 ),
@@ -376,7 +488,7 @@ class _ExpenseReportState extends State<ExpenseReport> {
               const SizedBox(width: 12),
               Expanded(
                 child: PrimaryButton(
-                  text: "Apply",
+                  text: l10n.apply,
                   icon: Icons.filter_alt_outlined,
                   onPressed: _loadReport,
                 ),
@@ -388,7 +500,7 @@ class _ExpenseReportState extends State<ExpenseReport> {
     );
   }
 
-  Widget _outletDropdown() {
+  Widget _outletDropdown(AppLocalizations l10n) {
     return BlocBuilder<OutletBloc, OutletState>(
       builder: (context, state) {
         if (state is OutletLoading) {
@@ -398,8 +510,8 @@ class _ExpenseReportState extends State<ExpenseReport> {
         if (state is OutletLoaded) {
           return DropDownInputField<int>(
             value: selectedOutletId,
-            label: AppLocalizations.of(context).outlet,
-            hintText: AppLocalizations.of(context).selectOutlet,
+            label: l10n.outlet,
+            hintText: l10n.selectOutlet,
             items: state.outlets.map<DropdownMenuItem<int>>((outlet) {
               return DropdownMenuItem<int>(
                 value: int.parse(outlet.id.toString()),
@@ -416,8 +528,8 @@ class _ExpenseReportState extends State<ExpenseReport> {
 
         return DropDownInputField<int>(
           value: selectedOutletId,
-          label: AppLocalizations.of(context).outlet,
-          hintText: AppLocalizations.of(context).noOutletFound,
+          label: l10n.outlet,
+          hintText: l10n.noOutletFound,
           items: const [],
           onChanged: (_) {},
           enabled: false,
@@ -426,7 +538,7 @@ class _ExpenseReportState extends State<ExpenseReport> {
     );
   }
 
-  Widget _warehouseDropdown() {
+  Widget _warehouseDropdown(AppLocalizations l10n) {
     return BlocBuilder<WarehouseBloc, WarehouseState>(
       builder: (context, state) {
         if (state is WarehouseLoading) {
@@ -436,8 +548,8 @@ class _ExpenseReportState extends State<ExpenseReport> {
         if (state is WarehouseLoaded) {
           return DropDownInputField<int>(
             value: selectedWarehouseId,
-            label: AppLocalizations.of(context).warehouse,
-            hintText: AppLocalizations.of(context).selectWarehouse2,
+            label: l10n.warehouse,
+            hintText: l10n.selectWarehouse2,
             items: state.warehouses.map<DropdownMenuItem<int>>((warehouse) {
               return DropdownMenuItem<int>(
                 value: int.parse(warehouse.id),
@@ -454,8 +566,8 @@ class _ExpenseReportState extends State<ExpenseReport> {
 
         return DropDownInputField<int>(
           value: selectedWarehouseId,
-          label: AppLocalizations.of(context).warehouse,
-          hintText: AppLocalizations.of(context).noWarehouseFound,
+          label: l10n.warehouse,
+          hintText: l10n.noWarehouseFound,
           items: const [],
           onChanged: (_) {},
           enabled: false,
@@ -464,7 +576,7 @@ class _ExpenseReportState extends State<ExpenseReport> {
     );
   }
 
-  Widget _categoryDropdown() {
+  Widget _categoryDropdown(AppLocalizations l10n) {
     return BlocBuilder<ExpenseCategoryBloc, ExpenseCategoryState>(
       builder: (context, state) {
         if (state is ExpenseCategoryLoading) {
@@ -474,11 +586,9 @@ class _ExpenseReportState extends State<ExpenseReport> {
         if (state is ExpenseCategoryLoaded) {
           return DropDownInputField<int>(
             value: selectedCategoryId,
-            label: AppLocalizations.of(context).category,
-            hintText: AppLocalizations.of(context).selectCategory2,
-            items: state.expenseCategories.map<DropdownMenuItem<int>>((
-              category,
-            ) {
+            label: l10n.category,
+            hintText: l10n.selectCategory2,
+            items: state.expenseCategories.map<DropdownMenuItem<int>>((category) {
               return DropdownMenuItem<int>(
                 value: int.parse(category.id),
                 child: Text(category.name),
@@ -494,8 +604,8 @@ class _ExpenseReportState extends State<ExpenseReport> {
 
         return DropDownInputField<int>(
           value: selectedCategoryId,
-          label: AppLocalizations.of(context).category,
-          hintText: AppLocalizations.of(context).noCategoryFound,
+          label: l10n.category,
+          hintText: l10n.noCategoryFound,
           items: const [],
           onChanged: (_) {},
           enabled: false,
@@ -504,7 +614,7 @@ class _ExpenseReportState extends State<ExpenseReport> {
     );
   }
 
-  Widget _paymentTypeDropdown() {
+  Widget _paymentTypeDropdown(AppLocalizations l10n) {
     return BlocBuilder<PaymentTypeBloc, PaymentTypeState>(
       builder: (context, state) {
         if (state is PaymentTypeLoading) {
@@ -514,8 +624,8 @@ class _ExpenseReportState extends State<ExpenseReport> {
         if (state is PaymentTypeLoaded) {
           return DropDownInputField<int>(
             value: selectedPaymentTypeId,
-            label: AppLocalizations.of(context).paymentType,
-            hintText: AppLocalizations.of(context).selectPaymentType,
+            label: l10n.paymentType,
+            hintText: l10n.selectPaymentType,
             items: state.paymentTypes.map<DropdownMenuItem<int>>((paymentType) {
               return DropdownMenuItem<int>(
                 value: int.parse(paymentType.id),
@@ -532,8 +642,8 @@ class _ExpenseReportState extends State<ExpenseReport> {
 
         return DropDownInputField<int>(
           value: selectedPaymentTypeId,
-          label: AppLocalizations.of(context).paymentType,
-          hintText: AppLocalizations.of(context).noPaymentTypeFound,
+          label: l10n.paymentType,
+          hintText: l10n.noPaymentTypeFound,
           items: const [],
           onChanged: (_) {},
           enabled: false,
@@ -542,13 +652,16 @@ class _ExpenseReportState extends State<ExpenseReport> {
     );
   }
 
-  Widget _statusDropdown() {
+  Widget _statusDropdown(AppLocalizations l10n) {
     return DropDownInputField<String>(
       value: selectedStatus,
-      label: AppLocalizations.of(context).status,
-      hintText: AppLocalizations.of(context).selectStatus,
+      label: l10n.status,
+      hintText: l10n.selectStatus,
       items: _statusOptions.map<DropdownMenuItem<String>>((status) {
-        return DropdownMenuItem<String>(value: status, child: Text(status));
+        return DropdownMenuItem<String>(
+          value: status,
+          child: Text(_getStatusLabel(status, l10n)),
+        );
       }).toList(),
       onChanged: (value) {
         setState(() {
@@ -558,7 +671,7 @@ class _ExpenseReportState extends State<ExpenseReport> {
     );
   }
 
-  Widget _userDropdown() {
+  Widget _userDropdown(AppLocalizations l10n) {
     return BlocBuilder<UserBloc, UserState>(
       builder: (context, state) {
         if (state is UserLoading) {
@@ -568,8 +681,8 @@ class _ExpenseReportState extends State<ExpenseReport> {
         if (state is UserLoaded) {
           return DropDownInputField<String>(
             value: selectedUserId,
-            label: AppLocalizations.of(context).assignedUser,
-            hintText: AppLocalizations.of(context).selectUser,
+            label: l10n.assignedUser,
+            hintText: l10n.selectUser,
             items: state.users.map<DropdownMenuItem<String>>((user) {
               return DropdownMenuItem<String>(
                 value: user.userId,
@@ -586,8 +699,8 @@ class _ExpenseReportState extends State<ExpenseReport> {
 
         return DropDownInputField<String>(
           value: selectedUserId,
-          label: AppLocalizations.of(context).createdBy,
-          hintText: AppLocalizations.of(context).noUserFound,
+          label: l10n.createdBy,
+          hintText: l10n.noUserFound,
           items: const [],
           onChanged: (_) {},
           enabled: false,
@@ -596,145 +709,363 @@ class _ExpenseReportState extends State<ExpenseReport> {
     );
   }
 
-  Widget _summaryCards(ExpenseReportModel report) {
+  Widget _summaryCards(ExpenseReportModel report, AppLocalizations l10n, bool isBn) {
     return Column(
       children: [
-        // Basic stats
-        InfoCard(
-          icon: Icons.receipt_long_outlined,
-          title: AppLocalizations.of(context).totalExpenses,
-          value: report.totalExpenses.toString(),
+        // 2x2 Core Metric Grid
+        Row(
+          children: [
+            Expanded(
+              child: _metricCard(
+                icon: Icons.receipt_long_outlined,
+                iconColor: const Color(0xFF2563EB),
+                title: l10n.totalExpenses,
+                value: isBn ? "${report.totalExpenses}টি" : report.totalExpenses.toString(),
+              ),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: _metricCard(
+                icon: Icons.attach_money_outlined,
+                iconColor: const Color(0xFF0D9488),
+                title: l10n.totalAmount,
+                value: _money(report.totalAmount),
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 12),
+        Row(
+          children: [
+            Expanded(
+              child: _metricCard(
+                icon: Icons.arrow_upward_outlined,
+                iconColor: const Color(0xFF9333EA),
+                title: l10n.highestExpense,
+                value: _money(report.highestExpense),
+              ),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: _metricCard(
+                icon: Icons.arrow_downward_outlined,
+                iconColor: const Color(0xFF6366F1),
+                title: l10n.lowestExpense,
+                value: _money(report.lowestExpense),
+              ),
+            ),
+          ],
         ),
         const SizedBox(height: 12),
 
-        InfoCard(
-          icon: Icons.attach_money_outlined,
-          title: AppLocalizations.of(context).totalAmount,
-          value: _money(report.totalAmount),
+        // Average Expense Highlight Bar
+        Container(
+          width: double.infinity,
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+          decoration: BoxDecoration(
+            color: color.cardBackgroundColor,
+            borderRadius: BorderRadius.circular(10),
+            border: Border.all(color: color.primaryColor.withValues(alpha: 0.2)),
+          ),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Row(
+                children: [
+                  Icon(Icons.trending_up_outlined, size: 20, color: color.primaryColor),
+                  const SizedBox(width: 8),
+                  Text(
+                    l10n.averageExpense,
+                    style: AppText.BodyText().copyWith(fontWeight: FontWeight.w600),
+                  ),
+                ],
+              ),
+              Text(
+                _money(report.averageExpense),
+                style: AppText.BodyText().copyWith(
+                  fontWeight: FontWeight.bold,
+                  color: color.primaryColor,
+                ),
+              ),
+            ],
+          ),
         ),
         const SizedBox(height: 12),
 
-        // Statistical info
-        InfoCard(
-          icon: Icons.trending_up_outlined,
-          title: AppLocalizations.of(context).averageExpense,
-          value: _money(report.averageExpense),
-        ),
-        const SizedBox(height: 12),
-
-        InfoCard(
-          icon: Icons.arrow_upward_outlined,
-          title: AppLocalizations.of(context).highestExpense,
-          value: _money(report.highestExpense),
-        ),
-        const SizedBox(height: 12),
-
-        InfoCard(
-          icon: Icons.arrow_downward_outlined,
-          title: AppLocalizations.of(context).lowestExpense,
-          value: _money(report.lowestExpense),
-        ),
-        const SizedBox(height: 12),
-
-        // Status breakdown with colors
-        InfoCard(
-          icon: Icons.check_circle_outlined,
-          title: AppLocalizations.of(context).paidAmount,
-          value: _money(report.paidAmount),
-        ),
-        const SizedBox(height: 12),
-
-        InfoCard(
-          icon: Icons.pending_outlined,
-          title: AppLocalizations.of(context).unpaidAmount,
-          value: _money(report.unpaidAmount),
-        ),
-        const SizedBox(height: 12),
-
-        InfoCard(
-          icon: Icons.warning_amber_outlined,
-          title: AppLocalizations.of(context).dueAmount,
-          value: _money(report.dueAmount),
+        // 3-Column Status Breakdown Pill
+        Container(
+          width: double.infinity,
+          padding: const EdgeInsets.all(12),
+          decoration: BoxDecoration(
+            color: Colors.grey.withValues(alpha: 0.05),
+            borderRadius: BorderRadius.circular(10),
+            border: Border.all(color: Colors.grey.withValues(alpha: 0.15)),
+          ),
+          child: Row(
+            children: [
+              Expanded(
+                child: _columnMetric(
+                  label: l10n.paidAmount,
+                  value: _money(report.paidAmount),
+                  color: const Color(0xFF16A34A),
+                ),
+              ),
+              Container(width: 1, height: 26, color: Colors.grey.withValues(alpha: 0.2)),
+              Expanded(
+                child: _columnMetric(
+                  label: l10n.unpaidAmount,
+                  value: _money(report.unpaidAmount),
+                  color: const Color(0xFFEA580C),
+                ),
+              ),
+              Container(width: 1, height: 26, color: Colors.grey.withValues(alpha: 0.2)),
+              Expanded(
+                child: _columnMetric(
+                  label: l10n.dueAmount,
+                  value: _money(report.dueAmount),
+                  color: const Color(0xFFDC2626),
+                ),
+              ),
+            ],
+          ),
         ),
       ],
     );
   }
 
-  Widget _expenseCard(ExpenseReportItem item) {
-    Color statusColor;
-    switch (item.status) {
-      case 'PAID':
-        statusColor = Colors.green;
-        break;
-      case 'UNPAID':
-        statusColor = Colors.orange;
-        break;
-      case 'DUE':
-        statusColor = Colors.red;
-        break;
-      default:
-        statusColor = Colors.grey;
-    }
-
-    return ReportItemCard(
-      icon: Icons.money_off_outlined,
-      title: item.name,
-      subtitle: "Category: ${item.categoryName}",
-      detailRows: [
-        ReportDetailRow(
-          icon: Icons.event_outlined,
-          title: AppLocalizations.of(context).expenseDate,
-          value: item.createdDate,
-        ),
-        const SizedBox(height: 8),
-        ReportDetailRow(
-          icon: Icons.category_outlined,
-          title: AppLocalizations.of(context).category,
-          value: item.categoryName,
-        ),
-        const SizedBox(height: 8),
-        ReportDetailRow(
-          icon: Icons.payment_outlined,
-          title: AppLocalizations.of(context).paymentType,
-          value: item.paymentTypeName,
-        ),
-        const SizedBox(height: 8),
-        ReportDetailRow(
-          icon: Icons.info_outline,
-          title: AppLocalizations.of(context).status,
-          value: item.status,
-        ),
-        const SizedBox(height: 8),
-        ReportDetailRow(
-          icon: Icons.warehouse_outlined,
-          title: AppLocalizations.of(context).warehouse,
-          value: item.warehouseName,
-        ),
-        const SizedBox(height: 8),
-        ReportDetailRow(
-          icon: Icons.store_outlined,
-          title: AppLocalizations.of(context).outlet,
-          value: item.outletName,
-        ),
-        const SizedBox(height: 8),
-        ReportDetailRow(
-          icon: Icons.person_outline,
-          title: AppLocalizations.of(context).createdBy,
-          value: item.userName,
-        ),
-        if (item.description.isNotEmpty) ...[
-          const SizedBox(height: 8),
-          ReportDetailRow(
-            icon: Icons.description_outlined,
-            title: AppLocalizations.of(context).description,
-            value: item.description,
+  Widget _metricCard({
+    required IconData icon,
+    required Color iconColor,
+    required String title,
+    required String value,
+  }) {
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: color.cardBackgroundColor,
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(color: color.primaryColor.withValues(alpha: 0.15)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Container(
+                padding: const EdgeInsets.all(6),
+                decoration: BoxDecoration(
+                  color: iconColor.withValues(alpha: 0.12),
+                  borderRadius: BorderRadius.circular(6),
+                ),
+                child: Icon(icon, size: 18, color: iconColor),
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  title,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: 12,
+                    color: Colors.grey[600],
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: Alignment.centerLeft,
+            child: Text(
+              value,
+              style: AppText.SubHeadingText().copyWith(fontWeight: FontWeight.bold),
+            ),
           ),
         ],
-        const SizedBox(height: 8),
-        ReportDetailRow(
-          icon: Icons.account_balance_wallet_outlined,
-          title: AppLocalizations.of(context).amount,
-          value: _money(item.amount),
+      ),
+    );
+  }
+
+  Widget _expenseCard(ExpenseReportItem item, AppLocalizations l10n) {
+    final statusColor = _getStatusColor(item.status);
+    final statusLabel = _getStatusLabel(item.status, l10n);
+
+    return Container(
+      width: double.infinity,
+      margin: const EdgeInsets.only(bottom: 12),
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: color.cardBackgroundColor,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: color.primaryColor.withValues(alpha: 0.2)),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.02),
+            blurRadius: 6,
+            offset: const Offset(0, 2),
+          ),
+        ],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          // Header: Name & Amount + Status badge
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Container(
+                padding: const EdgeInsets.all(8),
+                decoration: BoxDecoration(
+                  color: color.primaryColor.withValues(alpha: 0.1),
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: Icon(Icons.money_off_outlined, color: color.primaryColor, size: 20),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      item.name,
+                      style: AppText.SubHeadingText().copyWith(fontWeight: FontWeight.bold),
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      "${l10n.category}: ${item.categoryName}",
+                      style: TextStyle(fontSize: 12, color: Colors.grey[600]),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 8),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      _money(item.amount),
+                      style: AppText.SubHeadingText().copyWith(
+                        fontWeight: FontWeight.bold,
+                        color: color.primaryColor,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 3),
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                    decoration: BoxDecoration(
+                      color: statusColor.withValues(alpha: 0.12),
+                      borderRadius: BorderRadius.circular(4),
+                    ),
+                    child: Text(
+                      statusLabel,
+                      style: TextStyle(
+                        fontSize: 11,
+                        color: statusColor,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+
+          const Divider(height: 16, thickness: 0.6),
+
+          // Metadata Chips Wrap (constrained and ellipsis-safe)
+          Wrap(
+            spacing: 12,
+            runSpacing: 6,
+            children: [
+              _infoChip(Icons.event_outlined, item.createdDate),
+              if (item.outletName != 'N/A')
+                _infoChip(Icons.store_outlined, item.outletName),
+              if (item.warehouseName != 'N/A')
+                _infoChip(Icons.warehouse_outlined, item.warehouseName),
+              if (item.paymentTypeName != 'N/A')
+                _infoChip(Icons.payment_outlined, item.paymentTypeName),
+              if (item.userName != 'Unassigned')
+                _infoChip(Icons.person_outline, item.userName),
+            ],
+          ),
+
+          if (item.description.isNotEmpty) ...[
+            const SizedBox(height: 8),
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+              decoration: BoxDecoration(
+                color: Colors.grey.withValues(alpha: 0.05),
+                borderRadius: BorderRadius.circular(6),
+              ),
+              child: Text(
+                item.description,
+                style: TextStyle(fontSize: 12, color: Colors.grey[700]),
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+
+  Widget _infoChip(IconData icon, String label) {
+    return Container(
+      constraints: const BoxConstraints(maxWidth: 240),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, size: 14, color: Colors.grey[600]),
+          const SizedBox(width: 4),
+          Flexible(
+            child: Text(
+              label,
+              style: TextStyle(fontSize: 12, color: Colors.grey[700]),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _columnMetric({
+    required String label,
+    required String value,
+    Color? color,
+  }) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(
+          label,
+          textAlign: TextAlign.center,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: TextStyle(fontSize: 11, color: Colors.grey[600]),
+        ),
+        const SizedBox(height: 2),
+        FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Text(
+            value,
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              fontSize: 12,
+              fontWeight: FontWeight.bold,
+              color: color,
+            ),
+          ),
         ),
       ],
     );

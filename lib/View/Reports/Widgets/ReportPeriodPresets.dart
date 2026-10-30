@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:deep_manage_app/l10n/app_localizations.dart';
 import '../../../Utility/DateRangePresets.dart';
 import '../../../Styles/Color.dart';
 
@@ -12,6 +13,28 @@ class ReportPeriodPresets extends StatelessWidget {
     required this.onPresetSelected,
   });
 
+  String _getPresetLabel(PresetType preset, BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    switch (preset) {
+      case PresetType.today:
+        return l10n.today;
+      case PresetType.yesterday:
+        return l10n.yesterday;
+      case PresetType.thisWeek:
+        return l10n.thisWeek;
+      case PresetType.lastWeek:
+        return l10n.lastWeek;
+      case PresetType.thisMonth:
+        return l10n.thisMonth;
+      case PresetType.lastMonth:
+        return l10n.lastMonth;
+      case PresetType.thisYear:
+        return l10n.thisYear;
+      case PresetType.custom:
+        return l10n.customDateRange;
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
@@ -22,7 +45,7 @@ class ReportPeriodPresets extends StatelessWidget {
           return Padding(
             padding: const EdgeInsets.only(right: 8.0),
             child: ChoiceChip(
-              label: Text(preset.label),
+              label: Text(_getPresetLabel(preset, context)),
               selected: isSelected,
               onSelected: (selected) {
                 if (selected) {
@@ -30,7 +53,7 @@ class ReportPeriodPresets extends StatelessWidget {
                   onPresetSelected(preset, range);
                 }
               },
-              selectedColor: color.primaryColor.withOpacity(0.2),
+              selectedColor: color.primaryColor.withValues(alpha: 0.2),
               labelStyle: TextStyle(
                 color: isSelected ? color.primaryColor : Colors.black87,
                 fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,

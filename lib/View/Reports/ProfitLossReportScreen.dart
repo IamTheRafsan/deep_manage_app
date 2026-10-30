@@ -39,6 +39,15 @@ class _ProfitLossReportScreenState extends State<ProfitLossReportScreen> {
   int? selectedWarehouseId;
   PresetType selectedPreset = PresetType.custom;
 
+  bool _showAdvancedFilters = false;
+
+  int get _activeFiltersCount {
+    int count = 0;
+    if (selectedOutletId != null) count++;
+    if (selectedWarehouseId != null) count++;
+    return count;
+  }
+
   @override
   void initState() {
     super.initState();
@@ -104,8 +113,11 @@ class _ProfitLossReportScreenState extends State<ProfitLossReportScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final isBn = Localizations.localeOf(context).languageCode == 'bn';
+
     return GlobalScaffold(
-      title: AppLocalizations.of(context).profitLossReport,
+      title: l10n.profitLossReport,
       onBackPressed: () => Navigator.of(context).pop(),
       body: BlocBuilder<ProfitLossReportBloc, ProfitLossReportState>(
         builder: (context, state) {
@@ -120,115 +132,129 @@ class _ProfitLossReportScreenState extends State<ProfitLossReportScreen> {
           if (state is ProfitLossReportLoaded) {
             final report = state.report;
             return SingleChildScrollView(
-              padding: const EdgeInsets.all(20),
+              padding: const EdgeInsets.all(16),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   // Header – Net Profit highlight
                   ReportHeaderCard(
                     icon: Icons.show_chart_outlined,
-                    title: AppLocalizations.of(context).netProfit2,
+                    title: l10n.netProfit2,
                     value: _money(report.netProfit),
-                    subtitle: "${_percentage(report.netProfitMargin)} margin",
+                    subtitle: "${_percentage(report.netProfitMargin)} ${l10n.margin}",
                   ),
-                  const SizedBox(height: 28),
+                  const SizedBox(height: 20),
 
                   // Filters
-                  ReportSectionTitle(title: AppLocalizations.of(context).filterReports),
-                  const SizedBox(height: 12),
-                  _filterCard(),
-                  const SizedBox(height: 28),
+                  ReportSectionTitle(title: l10n.filterReports),
+                  const SizedBox(height: 10),
+                  _filterSection(l10n),
+                  const SizedBox(height: 24),
 
                   // P&L Statement
-                  ReportSectionTitle(title: AppLocalizations.of(context).financialSummary),
-                  const SizedBox(height: 16),
-                  _plStatement(report),
-                  const SizedBox(height: 28),
+                  ReportSectionTitle(title: l10n.financialSummary),
+                  const SizedBox(height: 12),
+                  _plStatement(report, l10n, isBn),
+                  const SizedBox(height: 24),
 
                   // Other Income (Deposits – informational)
                   if (report.totalDeposits > 0) ...[
-                    ReportSectionTitle(title: AppLocalizations.of(context).otherIncome),
+                    ReportSectionTitle(title: l10n.otherIncome),
                     const SizedBox(height: 12),
-                    _otherIncomeCard(report),
-                    const SizedBox(height: 28),
+                    _otherIncomeCard(report, l10n),
+                    const SizedBox(height: 24),
                   ],
 
                   // Expense Breakdown
                   if (report.expenseBreakdown.isNotEmpty) ...[
-                    ReportSectionTitle(title: AppLocalizations.of(context).expenseBreakdown),
+                    ReportSectionTitle(title: l10n.expenseBreakdown),
                     const SizedBox(height: 12),
-                    _breakdownCard(report.expenseBreakdown, isExpense: true),
-                    const SizedBox(height: 28),
+                    _breakdownCard(report.expenseBreakdown, isExpense: true, l10n: l10n, isBn: isBn),
+                    const SizedBox(height: 24),
                   ],
 
                   // Deposit Breakdown
                   if (report.depositBreakdown.isNotEmpty) ...[
-                    ReportSectionTitle(title: AppLocalizations.of(context).depositBreakdown),
+                    ReportSectionTitle(title: l10n.depositBreakdown),
                     const SizedBox(height: 12),
-                    _breakdownCard(report.depositBreakdown, isExpense: false),
-                    const SizedBox(height: 28),
+                    _breakdownCard(report.depositBreakdown, isExpense: false, l10n: l10n, isBn: isBn),
+                    const SizedBox(height: 24),
                   ],
                 ],
               ),
             );
           }
 
-          return Center(child: Text(AppLocalizations.of(context).noProfitLossReportAvailable));
+          return Center(child: Text(l10n.noProfitLossReportAvailable, style: AppText.BodyText()));
         },
       ),
     );
   }
 
   // ── P&L Statement ─────────────────────────────────────────────────────────
-  Widget _plStatement(ProfitLossReportModel report) {
+  Widget _plStatement(ProfitLossReportModel report, AppLocalizations l10n, bool isBn) {
     return _statementCard(
       children: [
         // Revenue
-        _sectionHeader('Revenue', Icons.attach_money_outlined, Colors.green.shade700),
-        _statRow('Gross Revenue', _money(report.grossRevenue),
-            sub: '${report.totalSalesCount} sales'),
+        _sectionHeader(l10n.revenue, Icons.attach_money_outlined, Colors.green.shade700),
+        _statRow(
+          l10n.grossRevenue,
+          _money(report.grossRevenue),
+          sub: isBn ? "${report.totalSalesCount}টি বিক্রয়" : "${report.totalSalesCount} sales",
+        ),
         if (report.totalSaleReturns > 0)
-          _statRow('Less: Sale Returns', '- ${_money(report.totalSaleReturns)}',
-              sub: '${report.totalSaleReturnsCount} returns', valueColor: Colors.red),
-        _statRow('Net Revenue', _money(report.totalRevenue),
-            bold: true, topBorder: true),
+          _statRow(
+            l10n.lessSaleReturns,
+            "- ${_money(report.totalSaleReturns)}",
+            sub: isBn ? "${report.totalSaleReturnsCount}টি ফেরত" : "${report.totalSaleReturnsCount} returns",
+            valueColor: Colors.red,
+          ),
+        _statRow(
+          l10n.netRevenue,
+          _money(report.totalRevenue),
+          bold: true,
+          topBorder: true,
+        ),
         const SizedBox(height: 16),
 
         // COGS (cost of goods actually sold)
-        _sectionHeader('Cost of Goods Sold', Icons.shopping_cart_outlined, Colors.orange.shade700),
-        _statRow('Cost of Goods Sold', _money(report.totalCogs),
-            bold: true),
+        _sectionHeader(l10n.costOfGoodsSold, Icons.shopping_cart_outlined, Colors.orange.shade700),
+        _statRow(l10n.costOfGoodsSold, _money(report.totalCogs), bold: true),
         const SizedBox(height: 16),
 
         // Gross Profit
         _profitRow(
-          label: 'Gross Profit',
+          label: l10n.grossProfit,
           value: _money(report.grossProfit),
-          margin: _percentage(report.grossProfitMargin),
+          margin: "${_percentage(report.grossProfitMargin)} ${l10n.margin}",
           isPositive: report.grossProfit >= 0,
         ),
         const SizedBox(height: 16),
 
         // Operating Expenses
-        _sectionHeader('Operating Expenses', Icons.money_off_outlined, Colors.red.shade700),
-        _statRow('Total Expenses', _money(report.totalExpenses),
-            sub: '${report.totalExpensesCount} transactions', valueColor: Colors.red),
+        _sectionHeader(l10n.operatingExpenses, Icons.money_off_outlined, Colors.red.shade700),
+        _statRow(
+          l10n.totalExpenses,
+          _money(report.totalExpenses),
+          sub: isBn ? "${report.totalExpensesCount}টি লেনদেন" : "${report.totalExpensesCount} transactions",
+          valueColor: Colors.red,
+        ),
         const SizedBox(height: 16),
 
         // Operating Profit
         _profitRow(
-          label: 'Operating Profit',
+          label: l10n.operatingProfit,
           value: _money(report.operatingProfit),
-          margin: _percentage(report.operatingProfitMargin),
+          margin: "${_percentage(report.operatingProfitMargin)} ${l10n.margin}",
           isPositive: report.operatingProfit >= 0,
         ),
         const SizedBox(height: 16),
 
         // Net Profit (highlighted)
         _profitRow(
-          label: 'Net Profit',
+          label: l10n.netProfit2,
           value: _money(report.netProfit),
-          margin: _percentage(report.netProfitMargin),
+          margin: "${_percentage(report.netProfitMargin)} ${l10n.margin}",
           isPositive: report.netProfit >= 0,
           isHighlighted: true,
         ),
@@ -237,7 +263,7 @@ class _ProfitLossReportScreenState extends State<ProfitLossReportScreen> {
   }
 
   // ── Other Income card (Deposits) ───────────────────────────────────────────
-  Widget _otherIncomeCard(ProfitLossReportModel report) {
+  Widget _otherIncomeCard(ProfitLossReportModel report, AppLocalizations l10n) {
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(16),
@@ -252,16 +278,18 @@ class _ProfitLossReportScreenState extends State<ProfitLossReportScreen> {
           Row(children: [
             Icon(Icons.account_balance_wallet_outlined, color: Colors.blue.shade700, size: 18),
             const SizedBox(width: 8),
-            Text('Deposits (Other Income)',
+            Text(l10n.depositsOtherIncome,
               style: TextStyle(fontWeight: FontWeight.w600, color: Colors.blue.shade700, fontSize: 13)),
             const Spacer(),
-            Text(_money(report.totalDeposits),
-              style: TextStyle(fontWeight: FontWeight.bold, color: Colors.blue.shade700, fontSize: 14)),
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(_money(report.totalDeposits),
+                style: TextStyle(fontWeight: FontWeight.bold, color: Colors.blue.shade700, fontSize: 14)),
+            ),
           ]),
-          const SizedBox(height: 4),
+          const SizedBox(height: 6),
           Text(
-            'Note: Deposits (capital injections, loans) are shown separately. '
-            'They are financing items and are NOT included in Net Profit.',
+            l10n.depositsNote,
             style: TextStyle(fontSize: 11, color: Colors.blue.shade600, fontStyle: FontStyle.italic),
           ),
         ],
@@ -277,8 +305,15 @@ class _ProfitLossReportScreenState extends State<ProfitLossReportScreen> {
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: color.cardBackgroundColor,
-        borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: color.borderColor),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: color.primaryColor.withValues(alpha: 0.15)),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.02),
+            blurRadius: 6,
+            offset: const Offset(0, 2),
+          ),
+        ],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -308,7 +343,7 @@ class _ProfitLossReportScreenState extends State<ProfitLossReportScreen> {
     return Container(
       padding: const EdgeInsets.symmetric(vertical: 6),
       decoration: topBorder
-          ? BoxDecoration(border: Border(top: BorderSide(color: color.borderColor)))
+          ? BoxDecoration(border: Border(top: BorderSide(color: color.primaryColor.withValues(alpha: 0.15))))
           : null,
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -323,15 +358,19 @@ class _ProfitLossReportScreenState extends State<ProfitLossReportScreen> {
                   color: textMain,
                 )),
                 if (sub != null)
-                  Text(sub, style: TextStyle(fontSize: 11, color: color.textSecondaryColor)),
+                  Text(sub, style: TextStyle(fontSize: 11, color: Colors.grey[600])),
               ],
             ),
           ),
-          Text(value, style: TextStyle(
-            fontSize: 13,
-            fontWeight: bold ? FontWeight.w700 : FontWeight.normal,
-            color: valueColor ?? textMain,
-          )),
+          const SizedBox(width: 8),
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(value, style: TextStyle(
+              fontSize: 13,
+              fontWeight: bold ? FontWeight.w700 : FontWeight.normal,
+              color: valueColor ?? textMain,
+            )),
+          ),
         ],
       ),
     );
@@ -350,12 +389,12 @@ class _ProfitLossReportScreenState extends State<ProfitLossReportScreen> {
       decoration: BoxDecoration(
         color: isHighlighted
             ? (isPositive ? Colors.green.shade50 : Colors.red.shade50)
-            : color.backgroundColor,
+            : color.cardBackgroundColor,
         borderRadius: BorderRadius.circular(8),
         border: Border.all(
           color: isHighlighted
               ? (isPositive ? Colors.green.shade300 : Colors.red.shade300)
-              : color.borderColor,
+              : color.primaryColor.withValues(alpha: 0.15),
           width: isHighlighted ? 1.5 : 1.0,
         ),
       ),
@@ -373,14 +412,18 @@ class _ProfitLossReportScreenState extends State<ProfitLossReportScreen> {
               color: Theme.of(context).textTheme.bodyMedium?.color ?? Colors.black87,
             )),
           ),
+          const SizedBox(width: 8),
           Column(
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
-              Text(value, style: TextStyle(
-                fontWeight: FontWeight.bold,
-                fontSize: isHighlighted ? 15 : 13,
-                color: profitColor,
-              )),
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(value, style: TextStyle(
+                  fontWeight: FontWeight.bold,
+                  fontSize: isHighlighted ? 15 : 13,
+                  color: profitColor,
+                )),
+              ),
               Text(margin, style: TextStyle(fontSize: 11, color: profitColor)),
             ],
           ),
@@ -389,16 +432,24 @@ class _ProfitLossReportScreenState extends State<ProfitLossReportScreen> {
     );
   }
 
-  Widget _filterCard() {
+  Widget _filterSection(AppLocalizations l10n) {
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: color.cardBackgroundColor,
-        borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: color.primaryColor.withValues(alpha: 0.3)),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: color.primaryColor.withValues(alpha: 0.2)),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.03),
+            blurRadius: 8,
+            offset: const Offset(0, 2),
+          ),
+        ],
       ),
       child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           ReportPeriodPresets(
             selectedPreset: selectedPreset,
@@ -413,32 +464,113 @@ class _ProfitLossReportScreenState extends State<ProfitLossReportScreen> {
               }
             },
           ),
-          const SizedBox(height: 16),
-          TextInputField(
-            controller: startDateController,
-            label: AppLocalizations.of(context).startDate,
-            hintText: AppLocalizations.of(context).yyyyMmDd,
-            suffixIcon: const Icon(Icons.calendar_today_outlined),
-            onSuffixPressed: () => _pickDate(startDateController),
-          ),
-          const SizedBox(height: 12),
-          TextInputField(
-            controller: endDateController,
-            label: AppLocalizations.of(context).endDate,
-            hintText: AppLocalizations.of(context).yyyyMmDd,
-            suffixIcon: const Icon(Icons.calendar_today_outlined),
-            onSuffixPressed: () => _pickDate(endDateController),
-          ),
-          const SizedBox(height: 12),
-          _outletDropdown(),
-          const SizedBox(height: 12),
-          _warehouseDropdown(),
-          const SizedBox(height: 16),
+          const SizedBox(height: 14),
+
+          // Date inputs side-by-side
           Row(
             children: [
-              Expanded(child: SecondaryButton(text: "Clear", icon: Icons.clear_outlined, onPressed: _clearFilters)),
+              Expanded(
+                child: TextInputField(
+                  controller: startDateController,
+                  label: l10n.startDate,
+                  hintText: l10n.yyyyMmDd,
+                  suffixIcon: const Icon(Icons.calendar_today_outlined, size: 18),
+                  onSuffixPressed: () => _pickDate(startDateController),
+                ),
+              ),
               const SizedBox(width: 12),
-              Expanded(child: PrimaryButton(text: "Apply", icon: Icons.filter_alt_outlined, onPressed: _loadReport)),
+              Expanded(
+                child: TextInputField(
+                  controller: endDateController,
+                  label: l10n.endDate,
+                  hintText: l10n.yyyyMmDd,
+                  suffixIcon: const Icon(Icons.calendar_today_outlined, size: 18),
+                  onSuffixPressed: () => _pickDate(endDateController),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+
+          // Advanced filters collapsible toggle
+          InkWell(
+            onTap: () {
+              setState(() {
+                _showAdvancedFilters = !_showAdvancedFilters;
+              });
+            },
+            borderRadius: BorderRadius.circular(8),
+            child: Container(
+              padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 10),
+              decoration: BoxDecoration(
+                color: color.primaryColor.withValues(alpha: 0.05),
+                borderRadius: BorderRadius.circular(8),
+              ),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(
+                    _showAdvancedFilters ? Icons.expand_less : Icons.tune,
+                    size: 18,
+                    color: color.primaryColor,
+                  ),
+                  const SizedBox(width: 6),
+                  Text(
+                    _showAdvancedFilters ? l10n.hideFilters : l10n.moreFilters,
+                    style: AppText.BodyText().copyWith(
+                      color: color.primaryColor,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  if (!_showAdvancedFilters && _activeFiltersCount > 0) ...[
+                    const SizedBox(width: 8),
+                    Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+                      decoration: BoxDecoration(
+                        color: color.primaryColor,
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      child: Text(
+                        '$_activeFiltersCount',
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 11,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+          ),
+
+          if (_showAdvancedFilters) ...[
+            const SizedBox(height: 14),
+            _outletDropdown(l10n),
+            const SizedBox(height: 12),
+            _warehouseDropdown(l10n),
+          ],
+
+          const SizedBox(height: 16),
+
+          Row(
+            children: [
+              Expanded(
+                child: SecondaryButton(
+                  text: l10n.clear,
+                  icon: Icons.clear_outlined,
+                  onPressed: _clearFilters,
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: PrimaryButton(
+                  text: l10n.apply,
+                  icon: Icons.filter_alt_outlined,
+                  onPressed: _loadReport,
+                ),
+              ),
             ],
           ),
         ],
@@ -446,64 +578,78 @@ class _ProfitLossReportScreenState extends State<ProfitLossReportScreen> {
     );
   }
 
-  Widget _outletDropdown() {
+  Widget _outletDropdown(AppLocalizations l10n) {
     return BlocBuilder<OutletBloc, OutletState>(
       builder: (context, state) {
         if (state is OutletLoading) return const CustomCircularIndicator(size: 24);
         if (state is OutletLoaded) {
           return DropDownInputField<int>(
             value: selectedOutletId,
-            label: AppLocalizations.of(context).outlet,
-            hintText: AppLocalizations.of(context).selectOutlet,
+            label: l10n.outlet,
+            hintText: l10n.selectOutlet,
             items: state.outlets.map((o) => DropdownMenuItem<int>(
               value: int.parse(o.id.toString()), child: Text(o.name))).toList(),
             onChanged: (v) => setState(() => selectedOutletId = v),
           );
         }
-        return DropDownInputField<int>(value: selectedOutletId,
-          label: AppLocalizations.of(context).outlet,
-          hintText: AppLocalizations.of(context).noOutletFound,
-          items: const [], onChanged: (_) {}, enabled: false);
+        return DropDownInputField<int>(
+          value: selectedOutletId,
+          label: l10n.outlet,
+          hintText: l10n.noOutletFound,
+          items: const [],
+          onChanged: (_) {},
+          enabled: false,
+        );
       },
     );
   }
 
-  Widget _warehouseDropdown() {
+  Widget _warehouseDropdown(AppLocalizations l10n) {
     return BlocBuilder<WarehouseBloc, WarehouseState>(
       builder: (context, state) {
         if (state is WarehouseLoading) return const CustomCircularIndicator(size: 24);
         if (state is WarehouseLoaded) {
           return DropDownInputField<int>(
             value: selectedWarehouseId,
-            label: AppLocalizations.of(context).warehouse,
-            hintText: AppLocalizations.of(context).selectWarehouse2,
+            label: l10n.warehouse,
+            hintText: l10n.selectWarehouse2,
             items: state.warehouses.map((w) => DropdownMenuItem<int>(
               value: int.parse(w.id), child: Text(w.name))).toList(),
             onChanged: (v) => setState(() => selectedWarehouseId = v),
           );
         }
-        return DropDownInputField<int>(value: selectedWarehouseId,
-          label: AppLocalizations.of(context).warehouse,
-          hintText: AppLocalizations.of(context).noWarehouseFound,
-          items: const [], onChanged: (_) {}, enabled: false);
+        return DropDownInputField<int>(
+          value: selectedWarehouseId,
+          label: l10n.warehouse,
+          hintText: l10n.noWarehouseFound,
+          items: const [],
+          onChanged: (_) {},
+          enabled: false,
+        );
       },
     );
   }
 
-
-  Widget _breakdownCard(dynamic breakdown, {required bool isExpense}) {
+  Widget _breakdownCard(dynamic breakdown, {required bool isExpense, required AppLocalizations l10n, required bool isBn}) {
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: color.cardBackgroundColor,
-        borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: color.primaryColor.withValues(alpha: 0.2)),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: color.primaryColor.withValues(alpha: 0.15)),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.02),
+            blurRadius: 6,
+            offset: const Offset(0, 2),
+          ),
+        ],
       ),
       child: Column(
         children: [
           for (int i = 0; i < breakdown.length; i++) ...[
-            _breakdownRow(breakdown[i], isExpense: isExpense),
+            _breakdownRow(breakdown[i], isExpense: isExpense, l10n: l10n, isBn: isBn),
             if (i < breakdown.length - 1) const Divider(height: 16),
           ],
         ],
@@ -511,7 +657,7 @@ class _ProfitLossReportScreenState extends State<ProfitLossReportScreen> {
     );
   }
 
-  Widget _breakdownRow(dynamic item, {required bool isExpense}) {
+  Widget _breakdownRow(dynamic item, {required bool isExpense, required AppLocalizations l10n, required bool isBn}) {
     return Row(
       children: [
         Icon(
@@ -524,13 +670,27 @@ class _ProfitLossReportScreenState extends State<ProfitLossReportScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(item.categoryName, style: AppText.BodyText()),
-              Text("${item.count} transaction${item.count != 1 ? 's' : ''}",
-                style: AppText.BodyText()),
+              Text(
+                item.categoryName,
+                style: AppText.BodyText().copyWith(fontWeight: FontWeight.w600),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
+              Text(
+                isBn ? "${item.count}টি লেনদেন" : "${item.count} transaction${item.count != 1 ? 's' : ''}",
+                style: TextStyle(fontSize: 12, color: Colors.grey[600]),
+              ),
             ],
           ),
         ),
-        Text(_money(item.totalAmount.toDouble()), style: AppText.BodyText()),
+        const SizedBox(width: 8),
+        FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Text(
+            _money(item.totalAmount.toDouble()),
+            style: AppText.BodyText().copyWith(fontWeight: FontWeight.bold),
+          ),
+        ),
       ],
     );
   }

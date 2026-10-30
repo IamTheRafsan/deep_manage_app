@@ -3574,4 +3574,104 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get selectOutletFirst => 'প্রথমে আউটলেট নির্বাচন করুন';
+
+  @override
+  String get yesterday => 'গতকাল';
+
+  @override
+  String get thisWeek => 'এই সপ্তাহ';
+
+  @override
+  String get lastWeek => 'গত সপ্তাহ';
+
+  @override
+  String get lastMonth => 'গত মাস';
+
+  @override
+  String get thisYear => 'চলতি বছর';
+
+  @override
+  String get customDateRange => 'কাস্টম';
+
+  @override
+  String get moreFilters => 'আরও ফিল্টার';
+
+  @override
+  String get hideFilters => 'ফিল্টার লুকান';
+
+  @override
+  String get units => 'একক';
+
+  @override
+  String get viewItems => 'পণ্য দেখুন';
+
+  @override
+  String get hideItems => 'পণ্য লুকান';
+
+  @override
+  String get details => 'বিবরণ';
+
+  @override
+  String get customerId => 'গ্রাহক আইডি';
+
+  @override
+  String get statusPaid => 'পরিশোধিত';
+
+  @override
+  String get statusUnpaid => 'অপরিশোধিত';
+
+  @override
+  String get statusDue => 'বকেয়া';
+
+  @override
+  String get costOfGoodsSold => 'বিক্রিত পণ্যের ব্যয় (COGS)';
+
+  @override
+  String get operatingExpenses => 'পরিচালন ব্যয়';
+
+  @override
+  String get margin => 'মার্জিন';
+
+  @override
+  String get transactions => 'লেনদেন';
+
+  @override
+  String get depositsOtherIncome => 'জমা (অন্যান্য আয়)';
+
+  @override
+  String get depositsNote =>
+      'দ্রষ্টব্য: জমা (মূলধন, ঋণ ইত্যাদি) আলাদাভাবে দেখানো হয়েছে। এগুলো অর্থায়ন আইটেম এবং নিট মুনাফায় অন্তর্ভুক্ত নয়।';
+
+  @override
+  String get lessSaleReturns => 'বাদ: বিক্রয় ফেরত';
+
+  @override
+  String get viewMovements => 'স্টক পরিবর্তন দেখুন';
+
+  @override
+  String get hideMovements => 'স্টক পরিবর্তন লুকান';
+
+  @override
+  String get minStockLevel => 'সর্বনিম্ন মজুদ';
+
+  @override
+  String get totalStockUnits => 'মোট মজুদের পরিমাণ';
+
+  @override
+  String get unsoldStock => 'অবিক্রিত স্টক';
+
+  @override
+  String get totalIn => 'মোট প্রবেশ';
+
+  @override
+  String get totalOut => 'মোট বহির্গমন';
+
+  @override
+  String get netMovement => 'নিট পরিবর্তন';
+
+  @override
+  String get tableView => 'টেবিল ভিউ';
+
+  @override
+  String get cardView => 'কার্ড ভিউ';
 }
