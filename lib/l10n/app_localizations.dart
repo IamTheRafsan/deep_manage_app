@@ -101,7 +101,7 @@ abstract class AppLocalizations {
   /// No description provided for @activityLog.
   ///
   /// In en, this message translates to:
-  /// **'Activity Log'**
+  /// **'Activity History'**
   String get activityLog;
 
   /// No description provided for @addBrand.
@@ -173,13 +173,13 @@ abstract class AppLocalizations {
   /// No description provided for @addNewOutlet.
   ///
   /// In en, this message translates to:
-  /// **'Add New Outlet'**
+  /// **'Add New Branch'**
   String get addNewOutlet;
 
   /// No description provided for @addNewPaymentType.
   ///
   /// In en, this message translates to:
-  /// **'Add New Payment Type'**
+  /// **'Add New Payment Method'**
   String get addNewPaymentType;
 
   /// No description provided for @addNewProduct.
@@ -203,7 +203,7 @@ abstract class AppLocalizations {
   /// No description provided for @addOutlet.
   ///
   /// In en, this message translates to:
-  /// **'Add Outlet'**
+  /// **'Add Branch'**
   String get addOutlet;
 
   /// No description provided for @addPaymentCollection.
@@ -215,7 +215,7 @@ abstract class AppLocalizations {
   /// No description provided for @addPaymentType.
   ///
   /// In en, this message translates to:
-  /// **'Add Payment Type'**
+  /// **'Add Payment Method'**
   String get addPaymentType;
 
   /// No description provided for @addProduct.
@@ -257,19 +257,19 @@ abstract class AppLocalizations {
   /// No description provided for @addSaleReturn.
   ///
   /// In en, this message translates to:
-  /// **'Add Sale Return'**
+  /// **'Add Sales Return'**
   String get addSaleReturn;
 
   /// No description provided for @addStockAdjustment.
   ///
   /// In en, this message translates to:
-  /// **'Add Stock Adjustment'**
+  /// **'Add Stock Correction'**
   String get addStockAdjustment;
 
   /// No description provided for @addStockTransfer.
   ///
   /// In en, this message translates to:
-  /// **'Add Stock Transfer'**
+  /// **'Add Stock Move'**
   String get addStockTransfer;
 
   /// No description provided for @addTaxRate.
@@ -323,25 +323,25 @@ abstract class AppLocalizations {
   /// No description provided for @adjustedBy.
   ///
   /// In en, this message translates to:
-  /// **'Adjusted By'**
+  /// **'Changed By'**
   String get adjustedBy;
 
   /// No description provided for @adjustmentItems.
   ///
   /// In en, this message translates to:
-  /// **'Adjustment Items'**
+  /// **'Items to Correct'**
   String get adjustmentItems;
 
   /// No description provided for @adjustmentType.
   ///
   /// In en, this message translates to:
-  /// **'Adjustment Type'**
+  /// **'Correction Type'**
   String get adjustmentType;
 
   /// No description provided for @adjustmentType2.
   ///
   /// In en, this message translates to:
-  /// **'Adjustment Type *'**
+  /// **'Correction Type *'**
   String get adjustmentType2;
 
   /// No description provided for @allCategories.
@@ -353,13 +353,13 @@ abstract class AppLocalizations {
   /// No description provided for @allOutlets.
   ///
   /// In en, this message translates to:
-  /// **'All Outlets'**
+  /// **'All Branches'**
   String get allOutlets;
 
   /// No description provided for @allPermissionsCombined.
   ///
   /// In en, this message translates to:
-  /// **'All Permissions (Combined)'**
+  /// **'All Permissions'**
   String get allPermissionsCombined;
 
   /// No description provided for @allStatus.
@@ -449,13 +449,13 @@ abstract class AppLocalizations {
   /// No description provided for @auditInformation.
   ///
   /// In en, this message translates to:
-  /// **'Audit Information'**
+  /// **'Record Details'**
   String get auditInformation;
 
   /// No description provided for @averageExpense.
   ///
   /// In en, this message translates to:
-  /// **'Average Expense'**
+  /// **'Average Spending'**
   String get averageExpense;
 
   /// No description provided for @back.
@@ -551,13 +551,13 @@ abstract class AppLocalizations {
   /// No description provided for @businessDashboard.
   ///
   /// In en, this message translates to:
-  /// **'Business Dashboard'**
+  /// **'Shop Dashboard'**
   String get businessDashboard;
 
   /// No description provided for @cogs.
   ///
   /// In en, this message translates to:
-  /// **'COGS'**
+  /// **'Cost of Sold Products'**
   String get cogs;
 
   /// No description provided for @cancel.
@@ -659,19 +659,19 @@ abstract class AppLocalizations {
   /// No description provided for @stockOverview.
   ///
   /// In en, this message translates to:
-  /// **'Stock Overview'**
+  /// **'Stock Summary'**
   String get stockOverview;
 
   /// No description provided for @retailValue.
   ///
   /// In en, this message translates to:
-  /// **'Retail Value'**
+  /// **'Stock Selling Value'**
   String get retailValue;
 
   /// No description provided for @costValue.
   ///
   /// In en, this message translates to:
-  /// **'Cost Value'**
+  /// **'Stock Purchase Value'**
   String get costValue;
 
   /// No description provided for @purchased.
@@ -695,25 +695,25 @@ abstract class AppLocalizations {
   /// No description provided for @transferredIn.
   ///
   /// In en, this message translates to:
-  /// **'Transferred In'**
+  /// **'Stock Received'**
   String get transferredIn;
 
   /// No description provided for @transferredOut.
   ///
   /// In en, this message translates to:
-  /// **'Transferred Out'**
+  /// **'Stock Sent'**
   String get transferredOut;
 
   /// No description provided for @positiveAdjustment.
   ///
   /// In en, this message translates to:
-  /// **'Positive Adjustment'**
+  /// **'Stock Increased'**
   String get positiveAdjustment;
 
   /// No description provided for @negativeAdjustment.
   ///
   /// In en, this message translates to:
-  /// **'Negative Adjustment'**
+  /// **'Stock Decreased'**
   String get negativeAdjustment;
 
   /// No description provided for @inStock.
@@ -731,7 +731,7 @@ abstract class AppLocalizations {
   /// No description provided for @lowStockAlerts.
   ///
   /// In en, this message translates to:
-  /// **'Low Stock Alert'**
+  /// **'Low Stock Alerts'**
   String get lowStockAlerts;
 
   /// No description provided for @outOfStock.
@@ -743,13 +743,13 @@ abstract class AppLocalizations {
   /// No description provided for @collectionDate.
   ///
   /// In en, this message translates to:
-  /// **'Collection Date'**
+  /// **'Payment Date'**
   String get collectionDate;
 
   /// No description provided for @collectionInformation.
   ///
   /// In en, this message translates to:
-  /// **'Collection Information'**
+  /// **'Payment Details'**
   String get collectionInformation;
 
   /// No description provided for @confirmNewPassword.
@@ -785,13 +785,13 @@ abstract class AppLocalizations {
   /// No description provided for @costPrice.
   ///
   /// In en, this message translates to:
-  /// **'Cost Price'**
+  /// **'Purchase Price'**
   String get costPrice;
 
   /// No description provided for @couldnTLoadActivityLog.
   ///
   /// In en, this message translates to:
-  /// **'Couldn\'t load activity log'**
+  /// **'Couldn\'t load activity history'**
   String get couldnTLoadActivityLog;
 
   /// No description provided for @couldnTLoadNotifications.
@@ -959,19 +959,19 @@ abstract class AppLocalizations {
   /// No description provided for @daysThresholdNoSales.
   ///
   /// In en, this message translates to:
-  /// **'Days Threshold (No Sales)'**
+  /// **'Days Without a Sale'**
   String get daysThresholdNoSales;
 
   /// No description provided for @deadStockReport.
   ///
   /// In en, this message translates to:
-  /// **'Dead Stock Report'**
+  /// **'Unsold Products Report'**
   String get deadStockReport;
 
   /// No description provided for @deadStockReports.
   ///
   /// In en, this message translates to:
-  /// **'Dead Stock Reports'**
+  /// **'Unsold Products Reports'**
   String get deadStockReports;
 
   /// No description provided for @decrease.
@@ -1025,7 +1025,7 @@ abstract class AppLocalizations {
   /// No description provided for @depositBreakdown.
   ///
   /// In en, this message translates to:
-  /// **'Deposit Breakdown'**
+  /// **'Deposit Details'**
   String get depositBreakdown;
 
   /// No description provided for @depositCategories.
@@ -1133,7 +1133,7 @@ abstract class AppLocalizations {
   /// No description provided for @detailsSummary.
   ///
   /// In en, this message translates to:
-  /// **'Details Summary'**
+  /// **'Summary of Details'**
   String get detailsSummary;
 
   /// No description provided for @differentFromCurrentPassword.
@@ -1169,7 +1169,7 @@ abstract class AppLocalizations {
   /// No description provided for @dueAmount.
   ///
   /// In en, this message translates to:
-  /// **'Due Amount'**
+  /// **'Amount Due'**
   String get dueAmount;
 
   /// No description provided for @email.
@@ -1199,7 +1199,7 @@ abstract class AppLocalizations {
   /// No description provided for @enterFiltersToViewLedger.
   ///
   /// In en, this message translates to:
-  /// **'Enter filters to view ledger'**
+  /// **'Choose filters to view stock history'**
   String get enterFiltersToViewLedger;
 
   /// No description provided for @enterPurchaseReference.
@@ -1319,13 +1319,13 @@ abstract class AppLocalizations {
   /// No description provided for @errorLoadingOutlet.
   ///
   /// In en, this message translates to:
-  /// **'Error Loading Outlet'**
+  /// **'Error Loading Branch'**
   String get errorLoadingOutlet;
 
   /// No description provided for @errorLoadingOutlets.
   ///
   /// In en, this message translates to:
-  /// **'Error Loading Outlets'**
+  /// **'Error Loading Branches'**
   String get errorLoadingOutlets;
 
   /// No description provided for @errorLoadingPaymentCollections.
@@ -1337,13 +1337,13 @@ abstract class AppLocalizations {
   /// No description provided for @errorLoadingPaymentType.
   ///
   /// In en, this message translates to:
-  /// **'Error Loading Payment Type'**
+  /// **'Error Loading Payment Method'**
   String get errorLoadingPaymentType;
 
   /// No description provided for @errorLoadingPaymentTypes.
   ///
   /// In en, this message translates to:
-  /// **'Error Loading Payment Types'**
+  /// **'Error Loading Payment Methods'**
   String get errorLoadingPaymentTypes;
 
   /// No description provided for @errorLoadingProduct.
@@ -1391,13 +1391,13 @@ abstract class AppLocalizations {
   /// No description provided for @errorLoadingStockAdjustments.
   ///
   /// In en, this message translates to:
-  /// **'Error Loading Stock Adjustments'**
+  /// **'Couldn\'t load stock corrections. Please try again.'**
   String get errorLoadingStockAdjustments;
 
   /// No description provided for @errorLoadingStockTransfers.
   ///
   /// In en, this message translates to:
-  /// **'Error Loading Stock Transfers'**
+  /// **'Couldn\'t load stock transfers. Please try again.'**
   String get errorLoadingStockTransfers;
 
   /// No description provided for @errorLoadingTaxRates.
@@ -1463,13 +1463,13 @@ abstract class AppLocalizations {
   /// No description provided for @errorLoadingOutlets2.
   ///
   /// In en, this message translates to:
-  /// **'Error loading outlets'**
+  /// **'Error loading branches'**
   String get errorLoadingOutlets2;
 
   /// No description provided for @errorLoadingPaymentTypes2.
   ///
   /// In en, this message translates to:
-  /// **'Error loading payment types'**
+  /// **'Error loading payment methods'**
   String get errorLoadingPaymentTypes2;
 
   /// No description provided for @errorLoadingProducts2.
@@ -1505,7 +1505,7 @@ abstract class AppLocalizations {
   /// No description provided for @expenseBreakdown.
   ///
   /// In en, this message translates to:
-  /// **'Expense Breakdown'**
+  /// **'Spending Details'**
   String get expenseBreakdown;
 
   /// No description provided for @expenseCategories.
@@ -1601,7 +1601,7 @@ abstract class AppLocalizations {
   /// No description provided for @expenseSummary.
   ///
   /// In en, this message translates to:
-  /// **'Expense Summary'**
+  /// **'Spending Summary'**
   String get expenseSummary;
 
   /// No description provided for @expenseUpdatedSuccessfully.
@@ -1673,7 +1673,7 @@ abstract class AppLocalizations {
   /// No description provided for @financialSummary.
   ///
   /// In en, this message translates to:
-  /// **'Financial Summary'**
+  /// **'Income and Expense Summary'**
   String get financialSummary;
 
   /// No description provided for @firstName.
@@ -1697,7 +1697,7 @@ abstract class AppLocalizations {
   /// No description provided for @fromWarehouse.
   ///
   /// In en, this message translates to:
-  /// **'From Warehouse'**
+  /// **'Source Warehouse'**
   String get fromWarehouse;
 
   /// No description provided for @gender.
@@ -1739,31 +1739,31 @@ abstract class AppLocalizations {
   /// No description provided for @grossProfit.
   ///
   /// In en, this message translates to:
-  /// **'Gross Profit'**
+  /// **'Profit Before Expenses'**
   String get grossProfit;
 
   /// No description provided for @grossQuantity.
   ///
   /// In en, this message translates to:
-  /// **'Gross Quantity'**
+  /// **'Total Quantity'**
   String get grossQuantity;
 
   /// No description provided for @grossPurchaseCost.
   ///
   /// In en, this message translates to:
-  /// **'Gross Purchase Cost'**
+  /// **'Total Purchase Cost'**
   String get grossPurchaseCost;
 
   /// No description provided for @grossRevenue.
   ///
   /// In en, this message translates to:
-  /// **'Gross Revenue'**
+  /// **'Total Sales'**
   String get grossRevenue;
 
   /// No description provided for @highestExpense.
   ///
   /// In en, this message translates to:
-  /// **'Highest Expense'**
+  /// **'Highest Spending'**
   String get highestExpense;
 
   /// No description provided for @home.
@@ -1793,25 +1793,25 @@ abstract class AppLocalizations {
   /// No description provided for @inventoryManagement.
   ///
   /// In en, this message translates to:
-  /// **'Inventory Management'**
+  /// **'Stock Management'**
   String get inventoryManagement;
 
   /// No description provided for @inventoryManagementApp.
   ///
   /// In en, this message translates to:
-  /// **'Inventory Management App'**
+  /// **'Shop Management App'**
   String get inventoryManagementApp;
 
   /// No description provided for @inventoryStatus.
   ///
   /// In en, this message translates to:
-  /// **'Inventory Status'**
+  /// **'Stock Status'**
   String get inventoryStatus;
 
   /// No description provided for @itemReasonOptional.
   ///
   /// In en, this message translates to:
-  /// **'Item Reason (Optional)'**
+  /// **'Reason (Optional)'**
   String get itemReasonOptional;
 
   /// No description provided for @itemTotal.
@@ -1841,7 +1841,7 @@ abstract class AppLocalizations {
   /// No description provided for @lastUpdatedBy.
   ///
   /// In en, this message translates to:
-  /// **'Last Updated By'**
+  /// **'Last Changed By'**
   String get lastUpdatedBy;
 
   /// No description provided for @loadingBrandData.
@@ -1889,7 +1889,7 @@ abstract class AppLocalizations {
   /// No description provided for @loadingPaymentTypeData.
   ///
   /// In en, this message translates to:
-  /// **'Loading payment type data...'**
+  /// **'Loading payment method data...'**
   String get loadingPaymentTypeData;
 
   /// No description provided for @loadingProductData.
@@ -1925,7 +1925,7 @@ abstract class AppLocalizations {
   /// No description provided for @loadingYourPermissions.
   ///
   /// In en, this message translates to:
-  /// **'Loading your permissions...'**
+  /// **'Loading your access settings...'**
   String get loadingYourPermissions;
 
   /// No description provided for @location.
@@ -1961,7 +1961,7 @@ abstract class AppLocalizations {
   /// No description provided for @lowestExpense.
   ///
   /// In en, this message translates to:
-  /// **'Lowest Expense'**
+  /// **'Lowest Spending'**
   String get lowestExpense;
 
   /// No description provided for @maxUses.
@@ -1979,7 +1979,7 @@ abstract class AppLocalizations {
   /// No description provided for @minimumLevel.
   ///
   /// In en, this message translates to:
-  /// **'Minimum Level'**
+  /// **'Minimum Stock Level'**
   String get minimumLevel;
 
   /// No description provided for @mobile.
@@ -2021,7 +2021,7 @@ abstract class AppLocalizations {
   /// No description provided for @netProfit.
   ///
   /// In en, this message translates to:
-  /// **'NET PROFIT'**
+  /// **'PROFIT AFTER EXPENSES'**
   String get netProfit;
 
   /// No description provided for @name.
@@ -2033,19 +2033,19 @@ abstract class AppLocalizations {
   /// No description provided for @netProfit2.
   ///
   /// In en, this message translates to:
-  /// **'Net Profit'**
+  /// **'Profit After Expenses'**
   String get netProfit2;
 
   /// No description provided for @netQuantity.
   ///
   /// In en, this message translates to:
-  /// **'Net Quantity'**
+  /// **'Quantity After Returns'**
   String get netQuantity;
 
   /// No description provided for @netQuantitySold.
   ///
   /// In en, this message translates to:
-  /// **'Net Quantity Sold'**
+  /// **'Quantity Sold After Returns'**
   String get netQuantitySold;
 
   /// No description provided for @netPurchaseCost.
@@ -2057,7 +2057,7 @@ abstract class AppLocalizations {
   /// No description provided for @netRevenue.
   ///
   /// In en, this message translates to:
-  /// **'Net Revenue'**
+  /// **'Sales After Returns'**
   String get netRevenue;
 
   /// No description provided for @newPassword.
@@ -2135,7 +2135,7 @@ abstract class AppLocalizations {
   /// No description provided for @noLowStock.
   ///
   /// In en, this message translates to:
-  /// **'All products are sufficiently stocked'**
+  /// **'All products have enough stock'**
   String get noLowStock;
 
   /// No description provided for @noNotifications.
@@ -2189,13 +2189,13 @@ abstract class AppLocalizations {
   /// No description provided for @noStockAdjustments.
   ///
   /// In en, this message translates to:
-  /// **'No Stock Adjustments'**
+  /// **'No Stock Corrections'**
   String get noStockAdjustments;
 
   /// No description provided for @noStockTransfers.
   ///
   /// In en, this message translates to:
-  /// **'No Stock Transfers'**
+  /// **'No Stock Moves'**
   String get noStockTransfers;
 
   /// No description provided for @noTaxRatesFound.
@@ -2387,25 +2387,25 @@ abstract class AppLocalizations {
   /// No description provided for @noOutletFound.
   ///
   /// In en, this message translates to:
-  /// **'No outlet found'**
+  /// **'No branch found'**
   String get noOutletFound;
 
   /// No description provided for @noOutletInformationAvailable.
   ///
   /// In en, this message translates to:
-  /// **'No outlet information available'**
+  /// **'No branch information available'**
   String get noOutletInformationAvailable;
 
   /// No description provided for @noOutletsAvailable.
   ///
   /// In en, this message translates to:
-  /// **'No outlets available'**
+  /// **'No branches available'**
   String get noOutletsAvailable;
 
   /// No description provided for @noOutletsFound.
   ///
   /// In en, this message translates to:
-  /// **'No outlets found'**
+  /// **'No branches found'**
   String get noOutletsFound;
 
   /// No description provided for @noPaymentCollectionsAvailable.
@@ -2417,19 +2417,19 @@ abstract class AppLocalizations {
   /// No description provided for @noPaymentTypeFound.
   ///
   /// In en, this message translates to:
-  /// **'No payment type found'**
+  /// **'No payment method found'**
   String get noPaymentTypeFound;
 
   /// No description provided for @noPaymentTypeInformationAvailable.
   ///
   /// In en, this message translates to:
-  /// **'No payment type information available'**
+  /// **'No payment method information available'**
   String get noPaymentTypeInformationAvailable;
 
   /// No description provided for @noPaymentTypesAvailable.
   ///
   /// In en, this message translates to:
-  /// **'No payment types available'**
+  /// **'No payment methods available'**
   String get noPaymentTypesAvailable;
 
   /// No description provided for @noPermissionsFound.
@@ -2567,7 +2567,7 @@ abstract class AppLocalizations {
   /// No description provided for @noStockAdjustmentsAvailable.
   ///
   /// In en, this message translates to:
-  /// **'No stock adjustments available'**
+  /// **'No stock corrections available'**
   String get noStockAdjustmentsAvailable;
 
   /// No description provided for @noStockDataAvailable.
@@ -2579,13 +2579,13 @@ abstract class AppLocalizations {
   /// No description provided for @noStockLedgerEntriesFound.
   ///
   /// In en, this message translates to:
-  /// **'No stock ledger entries found.'**
+  /// **'No stock history entries found.'**
   String get noStockLedgerEntriesFound;
 
   /// No description provided for @noStockTransfersAvailable.
   ///
   /// In en, this message translates to:
-  /// **'No stock transfers available'**
+  /// **'No stock moves available'**
   String get noStockTransfersAvailable;
 
   /// No description provided for @noSupplierFound.
@@ -2735,7 +2735,7 @@ abstract class AppLocalizations {
   /// No description provided for @operatingProfit.
   ///
   /// In en, this message translates to:
-  /// **'Operating Profit'**
+  /// **'Profit from Daily Business'**
   String get operatingProfit;
 
   /// No description provided for @optionalProductBarcode.
@@ -2765,67 +2765,67 @@ abstract class AppLocalizations {
   /// No description provided for @outlet.
   ///
   /// In en, this message translates to:
-  /// **'Outlet'**
+  /// **'Branch'**
   String get outlet;
 
   /// No description provided for @outlet2.
   ///
   /// In en, this message translates to:
-  /// **'Outlet *'**
+  /// **'Branch *'**
   String get outlet2;
 
   /// No description provided for @outletCreatedSuccessfully.
   ///
   /// In en, this message translates to:
-  /// **'Outlet Created Successfully!'**
+  /// **'Branch Created Successfully!'**
   String get outletCreatedSuccessfully;
 
   /// No description provided for @outletDeletedSuccessfully.
   ///
   /// In en, this message translates to:
-  /// **'Outlet Deleted Successfully!'**
+  /// **'Branch Deleted Successfully!'**
   String get outletDeletedSuccessfully;
 
   /// No description provided for @outletDetails.
   ///
   /// In en, this message translates to:
-  /// **'Outlet Details'**
+  /// **'Branch Details'**
   String get outletDetails;
 
   /// No description provided for @outletInformation.
   ///
   /// In en, this message translates to:
-  /// **'Outlet Information'**
+  /// **'Branch Information'**
   String get outletInformation;
 
   /// No description provided for @outletName.
   ///
   /// In en, this message translates to:
-  /// **'Outlet Name'**
+  /// **'Branch Name'**
   String get outletName;
 
   /// No description provided for @outletUpdatedSuccessfully.
   ///
   /// In en, this message translates to:
-  /// **'Outlet Updated Successfully'**
+  /// **'Branch Updated Successfully'**
   String get outletUpdatedSuccessfully;
 
   /// No description provided for @outletUpdatedSuccessfully2.
   ///
   /// In en, this message translates to:
-  /// **'Outlet Updated Successfully!'**
+  /// **'Branch Updated Successfully!'**
   String get outletUpdatedSuccessfully2;
 
   /// No description provided for @outlets.
   ///
   /// In en, this message translates to:
-  /// **'Outlets'**
+  /// **'Branches'**
   String get outlets;
 
   /// No description provided for @outstanding.
   ///
   /// In en, this message translates to:
-  /// **'Outstanding'**
+  /// **'Amount Due'**
   String get outstanding;
 
   /// No description provided for @overview.
@@ -2891,85 +2891,85 @@ abstract class AppLocalizations {
   /// No description provided for @paymentCollection.
   ///
   /// In en, this message translates to:
-  /// **'Payment Collection'**
+  /// **'Payment Received'**
   String get paymentCollection;
 
   /// No description provided for @paymentCollectionRecordedSuccessfully.
   ///
   /// In en, this message translates to:
-  /// **'Payment Collection Recorded Successfully!'**
+  /// **'Payment recorded successfully!'**
   String get paymentCollectionRecordedSuccessfully;
 
   /// No description provided for @paymentCollections.
   ///
   /// In en, this message translates to:
-  /// **'Payment Collections'**
+  /// **'Payments Received'**
   String get paymentCollections;
 
   /// No description provided for @paymentType.
   ///
   /// In en, this message translates to:
-  /// **'Payment Type'**
+  /// **'Payment Method'**
   String get paymentType;
 
   /// No description provided for @paymentTypeCreatedSuccessfully.
   ///
   /// In en, this message translates to:
-  /// **'Payment Type Created Successfully!'**
+  /// **'Payment method added successfully!'**
   String get paymentTypeCreatedSuccessfully;
 
   /// No description provided for @paymentTypeDeletedSuccessfully.
   ///
   /// In en, this message translates to:
-  /// **'Payment Type Deleted Successfully!'**
+  /// **'Payment method deleted successfully!'**
   String get paymentTypeDeletedSuccessfully;
 
   /// No description provided for @paymentTypeDetails.
   ///
   /// In en, this message translates to:
-  /// **'Payment Type Details'**
+  /// **'Payment Method Details'**
   String get paymentTypeDetails;
 
   /// No description provided for @paymentTypeInformation.
   ///
   /// In en, this message translates to:
-  /// **'Payment Type Information'**
+  /// **'Payment Method Details'**
   String get paymentTypeInformation;
 
   /// No description provided for @paymentTypeName.
   ///
   /// In en, this message translates to:
-  /// **'Payment Type Name *'**
+  /// **'Payment Method Name *'**
   String get paymentTypeName;
 
   /// No description provided for @paymentTypeRestoredSuccessfully.
   ///
   /// In en, this message translates to:
-  /// **'Payment Type Restored Successfully!'**
+  /// **'Payment method restored successfully!'**
   String get paymentTypeRestoredSuccessfully;
 
   /// No description provided for @paymentTypeUpdatedSuccessfully.
   ///
   /// In en, this message translates to:
-  /// **'Payment Type Updated Successfully'**
+  /// **'Payment method updated successfully'**
   String get paymentTypeUpdatedSuccessfully;
 
   /// No description provided for @paymentTypeUpdatedSuccessfully2.
   ///
   /// In en, this message translates to:
-  /// **'Payment Type Updated Successfully!'**
+  /// **'Payment method updated successfully!'**
   String get paymentTypeUpdatedSuccessfully2;
 
   /// No description provided for @paymentTypeIsDeleted.
   ///
   /// In en, this message translates to:
-  /// **'Payment Type is Deleted'**
+  /// **'Payment method has been deleted'**
   String get paymentTypeIsDeleted;
 
   /// No description provided for @paymentTypes.
   ///
   /// In en, this message translates to:
-  /// **'Payment Types'**
+  /// **'Payment Methods'**
   String get paymentTypes;
 
   /// No description provided for @percentage.
@@ -2993,13 +2993,13 @@ abstract class AppLocalizations {
   /// No description provided for @permissions.
   ///
   /// In en, this message translates to:
-  /// **'Permissions'**
+  /// **'Access Permissions'**
   String get permissions;
 
   /// No description provided for @permissions2.
   ///
   /// In en, this message translates to:
-  /// **'Permissions *'**
+  /// **'Access Permissions *'**
   String get permissions2;
 
   /// No description provided for @personalDetails.
@@ -3023,7 +3023,7 @@ abstract class AppLocalizations {
   /// No description provided for @pleaseAddAtLeastOneAdjustmentItem.
   ///
   /// In en, this message translates to:
-  /// **'Please add at least one adjustment item'**
+  /// **'Please add at least one item to correct.'**
   String get pleaseAddAtLeastOneAdjustmentItem;
 
   /// No description provided for @pleaseAddAtLeastOneItem.
@@ -3149,7 +3149,7 @@ abstract class AppLocalizations {
   /// No description provided for @pleaseEnterPaymentTypeName.
   ///
   /// In en, this message translates to:
-  /// **'Please enter payment type name'**
+  /// **'Please enter payment method name'**
   String get pleaseEnterPaymentTypeName;
 
   /// No description provided for @pleaseEnterReference.
@@ -3185,7 +3185,7 @@ abstract class AppLocalizations {
   /// No description provided for @pleaseSelectADestinationOutlet.
   ///
   /// In en, this message translates to:
-  /// **'Please select a destination outlet'**
+  /// **'Please select the destination branch'**
   String get pleaseSelectADestinationOutlet;
 
   /// No description provided for @pleaseSelectAProduct.
@@ -3215,19 +3215,19 @@ abstract class AppLocalizations {
   /// No description provided for @pleaseSelectAWarehouseOrOutlet.
   ///
   /// In en, this message translates to:
-  /// **'Please select a warehouse or outlet'**
+  /// **'Please select a warehouse or branch'**
   String get pleaseSelectAWarehouseOrOutlet;
 
   /// No description provided for @pleaseSelectAnOutlet.
   ///
   /// In en, this message translates to:
-  /// **'Please select an outlet'**
+  /// **'Please select a branch'**
   String get pleaseSelectAnOutlet;
 
   /// No description provided for @pleaseSelectAtLeastOneRole.
   ///
   /// In en, this message translates to:
-  /// **'Please select at least one role'**
+  /// **'Please choose at least one staff role'**
   String get pleaseSelectAtLeastOneRole;
 
   /// No description provided for @pleaseSelectSale.
@@ -3395,7 +3395,7 @@ abstract class AppLocalizations {
   /// No description provided for @productCreatedButImageUploadFailedRetryFromProductDetails.
   ///
   /// In en, this message translates to:
-  /// **'Product created but image upload failed — retry from product details'**
+  /// **'Product added, but the image could not be uploaded. Try again from the product details.'**
   String get productCreatedButImageUploadFailedRetryFromProductDetails;
 
   /// No description provided for @products.
@@ -3419,13 +3419,13 @@ abstract class AppLocalizations {
   /// No description provided for @profitLossReport.
   ///
   /// In en, this message translates to:
-  /// **'Profit & Loss Report'**
+  /// **'Profit and Loss Report'**
   String get profitLossReport;
 
   /// No description provided for @profitLossReports.
   ///
   /// In en, this message translates to:
-  /// **'Profit Loss Reports'**
+  /// **'Profit and Loss Reports'**
   String get profitLossReports;
 
   /// No description provided for @purchase.
@@ -3473,7 +3473,7 @@ abstract class AppLocalizations {
   /// No description provided for @purchaseDue.
   ///
   /// In en, this message translates to:
-  /// **'Purchase Due'**
+  /// **'Amount Due for Purchase'**
   String get purchaseDue;
 
   /// No description provided for @purchaseInformation.
@@ -3491,13 +3491,13 @@ abstract class AppLocalizations {
   /// No description provided for @purchaseMade.
   ///
   /// In en, this message translates to:
-  /// **'Purchase Made'**
+  /// **'Purchase Date'**
   String get purchaseMade;
 
   /// No description provided for @purchaseReference.
   ///
   /// In en, this message translates to:
-  /// **'Purchase Reference'**
+  /// **'Purchase Reference Number'**
   String get purchaseReference;
 
   /// No description provided for @purchaseReports.
@@ -3515,13 +3515,13 @@ abstract class AppLocalizations {
   /// No description provided for @purchaseReturnDetail.
   ///
   /// In en, this message translates to:
-  /// **'Purchase Return Detail'**
+  /// **'Purchase Return Details'**
   String get purchaseReturnDetail;
 
   /// No description provided for @purchaseReturnList.
   ///
   /// In en, this message translates to:
-  /// **'Purchase Return List'**
+  /// **'Purchase Returns'**
   String get purchaseReturnList;
 
   /// No description provided for @purchaseReturns.
@@ -3581,19 +3581,19 @@ abstract class AppLocalizations {
   /// No description provided for @qty.
   ///
   /// In en, this message translates to:
-  /// **'Qty'**
+  /// **'Quantity'**
   String get qty;
 
   /// No description provided for @qtyIn.
   ///
   /// In en, this message translates to:
-  /// **'Qty In'**
+  /// **'Quantity In'**
   String get qtyIn;
 
   /// No description provided for @qtyOut.
   ///
   /// In en, this message translates to:
-  /// **'Qty Out'**
+  /// **'Quantity Out'**
   String get qtyOut;
 
   /// No description provided for @quantity.
@@ -3641,13 +3641,13 @@ abstract class AppLocalizations {
   /// No description provided for @reasonForThisSpecificItemSWeightLoss.
   ///
   /// In en, this message translates to:
-  /// **'Reason for this specific item\'s weight loss'**
+  /// **'Why was this item lighter than expected?'**
   String get reasonForThisSpecificItemSWeightLoss;
 
   /// No description provided for @reasonForThisSpecificItemSWeightWastage.
   ///
   /// In en, this message translates to:
-  /// **'Reason for this specific item\'s weight wastage'**
+  /// **'Why was some of this item wasted?'**
   String get reasonForThisSpecificItemSWeightWastage;
 
   /// No description provided for @receiptReady.
@@ -3665,7 +3665,7 @@ abstract class AppLocalizations {
   /// No description provided for @recordYourFirstPaymentCollectionToGetStarted.
   ///
   /// In en, this message translates to:
-  /// **'Record your first payment collection to get started'**
+  /// **'Record your first payment to get started'**
   String get recordYourFirstPaymentCollectionToGetStarted;
 
   /// No description provided for @recordedBy.
@@ -3695,7 +3695,7 @@ abstract class AppLocalizations {
   /// No description provided for @referenceNoOptional.
   ///
   /// In en, this message translates to:
-  /// **'Reference No (Optional)'**
+  /// **'Reference Number (Optional)'**
   String get referenceNoOptional;
 
   /// No description provided for @referenceNumber.
@@ -3719,7 +3719,7 @@ abstract class AppLocalizations {
   /// No description provided for @remaining.
   ///
   /// In en, this message translates to:
-  /// **'Remaining'**
+  /// **'Remaining Amount'**
   String get remaining;
 
   /// No description provided for @remove.
@@ -3761,7 +3761,7 @@ abstract class AppLocalizations {
   /// No description provided for @retryLoadingCategories.
   ///
   /// In en, this message translates to:
-  /// **'Retry Loading Categories'**
+  /// **'Try Loading Categories Again'**
   String get retryLoadingCategories;
 
   /// No description provided for @returnDate.
@@ -3785,7 +3785,7 @@ abstract class AppLocalizations {
   /// No description provided for @returnRevenue.
   ///
   /// In en, this message translates to:
-  /// **'Return Revenue'**
+  /// **'Money Returned'**
   String get returnRevenue;
 
   /// No description provided for @returnSummary.
@@ -3815,19 +3815,19 @@ abstract class AppLocalizations {
   /// No description provided for @returnsValue.
   ///
   /// In en, this message translates to:
-  /// **'Returns Value'**
+  /// **'Value of Returned Items'**
   String get returnsValue;
 
   /// No description provided for @revenue.
   ///
   /// In en, this message translates to:
-  /// **'Revenue'**
+  /// **'Sales Income'**
   String get revenue;
 
   /// No description provided for @revenueVsExpenses.
   ///
   /// In en, this message translates to:
-  /// **'Revenue vs Expenses'**
+  /// **'Sales Income vs Spending'**
   String get revenueVsExpenses;
 
   /// No description provided for @role.
@@ -3839,7 +3839,7 @@ abstract class AppLocalizations {
   /// No description provided for @roleAssignment.
   ///
   /// In en, this message translates to:
-  /// **'Role Assignment'**
+  /// **'Assign Staff Role'**
   String get roleAssignment;
 
   /// No description provided for @roleCreatedSuccessfully.
@@ -3863,7 +3863,7 @@ abstract class AppLocalizations {
   /// No description provided for @roleName.
   ///
   /// In en, this message translates to:
-  /// **'Role Name *'**
+  /// **'Staff Role Name *'**
   String get roleName;
 
   /// No description provided for @roleUpdatedSuccessfully.
@@ -3881,19 +3881,19 @@ abstract class AppLocalizations {
   /// No description provided for @roleNameCannotBeEmpty.
   ///
   /// In en, this message translates to:
-  /// **'Role name cannot be empty'**
+  /// **'Please enter a staff role name'**
   String get roleNameCannotBeEmpty;
 
   /// No description provided for @roleNameIsRequired.
   ///
   /// In en, this message translates to:
-  /// **'Role name is required'**
+  /// **'Please enter a staff role name'**
   String get roleNameIsRequired;
 
   /// No description provided for @roles.
   ///
   /// In en, this message translates to:
-  /// **'Roles'**
+  /// **'Staff Roles'**
   String get roles;
 
   /// No description provided for @sale.
@@ -3977,43 +3977,43 @@ abstract class AppLocalizations {
   /// No description provided for @saleReturn.
   ///
   /// In en, this message translates to:
-  /// **'Sale Return'**
+  /// **'Sales Return'**
   String get saleReturn;
 
   /// No description provided for @saleReturnCreatedSuccessfully.
   ///
   /// In en, this message translates to:
-  /// **'Sale Return Created Successfully!'**
+  /// **'Sales return recorded successfully!'**
   String get saleReturnCreatedSuccessfully;
 
   /// No description provided for @saleReturnDeletedSuccessfully.
   ///
   /// In en, this message translates to:
-  /// **'Sale Return Deleted Successfully!'**
+  /// **'Sales return deleted successfully!'**
   String get saleReturnDeletedSuccessfully;
 
   /// No description provided for @saleReturnDetails.
   ///
   /// In en, this message translates to:
-  /// **'Sale Return Details'**
+  /// **'Sales Return Details'**
   String get saleReturnDetails;
 
   /// No description provided for @saleReturnInformation.
   ///
   /// In en, this message translates to:
-  /// **'Sale Return Information'**
+  /// **'Sales Return Details'**
   String get saleReturnInformation;
 
   /// No description provided for @saleReturnUpdatedSuccessfully.
   ///
   /// In en, this message translates to:
-  /// **'Sale Return Updated Successfully!'**
+  /// **'Sales return updated successfully!'**
   String get saleReturnUpdatedSuccessfully;
 
   /// No description provided for @saleReturns.
   ///
   /// In en, this message translates to:
-  /// **'Sale Returns'**
+  /// **'Sales Returns'**
   String get saleReturns;
 
   /// No description provided for @saleSummary.
@@ -4073,19 +4073,19 @@ abstract class AppLocalizations {
   /// No description provided for @salesDue.
   ///
   /// In en, this message translates to:
-  /// **'Sales Due'**
+  /// **'Sales Amount Due'**
   String get salesDue;
 
   /// No description provided for @salesOrders.
   ///
   /// In en, this message translates to:
-  /// **'Sales Orders'**
+  /// **'Sales'**
   String get salesOrders;
 
   /// No description provided for @salesTrendLast7Days.
   ///
   /// In en, this message translates to:
-  /// **'Sales Trend (Last 7 Days)'**
+  /// **'Sales in the Last 7 Days'**
   String get salesTrendLast7Days;
 
   /// No description provided for @salesExported.
@@ -4109,7 +4109,7 @@ abstract class AppLocalizations {
   /// No description provided for @saveStockTransfer.
   ///
   /// In en, this message translates to:
-  /// **'Save Stock Transfer'**
+  /// **'Save Stock Move'**
   String get saveStockTransfer;
 
   /// No description provided for @searchByNameOrCode.
@@ -4193,7 +4193,7 @@ abstract class AppLocalizations {
   /// No description provided for @selectAtLeastOnePermission.
   ///
   /// In en, this message translates to:
-  /// **'Select at least one permission'**
+  /// **'Please choose at least one permission'**
   String get selectAtLeastOnePermission;
 
   /// No description provided for @selectCategory2.
@@ -4223,19 +4223,19 @@ abstract class AppLocalizations {
   /// No description provided for @selectOutlet.
   ///
   /// In en, this message translates to:
-  /// **'Select outlet'**
+  /// **'Select branch'**
   String get selectOutlet;
 
   /// No description provided for @selectPaymentType.
   ///
   /// In en, this message translates to:
-  /// **'Select payment type'**
+  /// **'Select payment method'**
   String get selectPaymentType;
 
   /// No description provided for @selectPermissionsForThisRole.
   ///
   /// In en, this message translates to:
-  /// **'Select permissions for this role'**
+  /// **'Choose what staff with this role can do'**
   String get selectPermissionsForThisRole;
 
   /// No description provided for @selectProduct2.
@@ -4289,7 +4289,7 @@ abstract class AppLocalizations {
   /// No description provided for @shopInformation.
   ///
   /// In en, this message translates to:
-  /// **'Shop Information'**
+  /// **'Shop Details'**
   String get shopInformation;
 
   /// No description provided for @shopName.
@@ -4331,13 +4331,13 @@ abstract class AppLocalizations {
   /// No description provided for @showingDeletedOutlets.
   ///
   /// In en, this message translates to:
-  /// **'Showing deleted outlets'**
+  /// **'Showing deleted branches'**
   String get showingDeletedOutlets;
 
   /// No description provided for @showingDeletedPaymentTypes.
   ///
   /// In en, this message translates to:
-  /// **'Showing deleted payment types'**
+  /// **'Showing deleted payment methods'**
   String get showingDeletedPaymentTypes;
 
   /// No description provided for @showingDeletedProducts.
@@ -4415,43 +4415,43 @@ abstract class AppLocalizations {
   /// No description provided for @stockAdjustment.
   ///
   /// In en, this message translates to:
-  /// **'Stock Adjustment'**
+  /// **'Stock Correction'**
   String get stockAdjustment;
 
   /// No description provided for @stockAdjustmentDetails.
   ///
   /// In en, this message translates to:
-  /// **'Stock Adjustment Details'**
+  /// **'Stock Correction Details'**
   String get stockAdjustmentDetails;
 
   /// No description provided for @stockAdjustmentRecordedSuccessfully.
   ///
   /// In en, this message translates to:
-  /// **'Stock Adjustment recorded successfully'**
+  /// **'Stock correction saved successfully'**
   String get stockAdjustmentRecordedSuccessfully;
 
   /// No description provided for @stockAdjustments.
   ///
   /// In en, this message translates to:
-  /// **'Stock Adjustments'**
+  /// **'Stock Corrections'**
   String get stockAdjustments;
 
   /// No description provided for @stockLedger.
   ///
   /// In en, this message translates to:
-  /// **'Stock Ledger'**
+  /// **'Stock History'**
   String get stockLedger;
 
   /// No description provided for @stockLedgerReport.
   ///
   /// In en, this message translates to:
-  /// **'Stock Ledger Report'**
+  /// **'Stock History Report'**
   String get stockLedgerReport;
 
   /// No description provided for @stockMovementSummary.
   ///
   /// In en, this message translates to:
-  /// **'Stock Movement Summary'**
+  /// **'Stock Change Summary'**
   String get stockMovementSummary;
 
   /// No description provided for @stockReport.
@@ -4475,13 +4475,13 @@ abstract class AppLocalizations {
   /// No description provided for @stockTransfer.
   ///
   /// In en, this message translates to:
-  /// **'Stock Transfer'**
+  /// **'Move Stock'**
   String get stockTransfer;
 
   /// No description provided for @stockTransferDetail.
   ///
   /// In en, this message translates to:
-  /// **'Stock Transfer Detail'**
+  /// **'Stock Transfer Details'**
   String get stockTransferDetail;
 
   /// No description provided for @stockTransfers.
@@ -4499,19 +4499,19 @@ abstract class AppLocalizations {
   /// No description provided for @stockAdjustmentsWillAppearHere.
   ///
   /// In en, this message translates to:
-  /// **'Stock adjustments will appear here'**
+  /// **'Your stock corrections will appear here'**
   String get stockAdjustmentsWillAppearHere;
 
   /// No description provided for @stockTransfersWillAppearHere.
   ///
   /// In en, this message translates to:
-  /// **'Stock transfers will appear here'**
+  /// **'Your stock transfers will appear here.'**
   String get stockTransfersWillAppearHere;
 
   /// No description provided for @subTotal.
   ///
   /// In en, this message translates to:
-  /// **'Sub Total:'**
+  /// **'Subtotal:'**
   String get subTotal;
 
   /// No description provided for @subtotal.
@@ -4547,7 +4547,7 @@ abstract class AppLocalizations {
   /// No description provided for @supplierProductSummary.
   ///
   /// In en, this message translates to:
-  /// **'Supplier Product Summary'**
+  /// **'Products from This Supplier'**
   String get supplierProductSummary;
 
   /// No description provided for @supplierReports.
@@ -4565,7 +4565,7 @@ abstract class AppLocalizations {
   /// No description provided for @taxManual.
   ///
   /// In en, this message translates to:
-  /// **'Tax % (manual)'**
+  /// **'Tax (%) - Enter Manually'**
   String get taxManual;
 
   /// No description provided for @taxAmount.
@@ -4607,7 +4607,7 @@ abstract class AppLocalizations {
   /// No description provided for @thisPaymentTypeHasBeenDeletedAndCannotBeUpdated.
   ///
   /// In en, this message translates to:
-  /// **'This payment type has been deleted and cannot be updated.'**
+  /// **'This payment method has been deleted and cannot be updated.'**
   String get thisPaymentTypeHasBeenDeletedAndCannotBeUpdated;
 
   /// No description provided for @thisPurchaseHasBeenDeletedAndCannotBeUpdated.
@@ -4661,13 +4661,13 @@ abstract class AppLocalizations {
   /// No description provided for @toOutlet.
   ///
   /// In en, this message translates to:
-  /// **'To Outlet'**
+  /// **'Destination Branch'**
   String get toOutlet;
 
   /// No description provided for @toPay.
   ///
   /// In en, this message translates to:
-  /// **'To Pay'**
+  /// **'Amount to Pay'**
   String get toPay;
 
   /// No description provided for @today.
@@ -4679,7 +4679,7 @@ abstract class AppLocalizations {
   /// No description provided for @todaySExpenses.
   ///
   /// In en, this message translates to:
-  /// **'Today\'s Expenses'**
+  /// **'Today\'s Spending'**
   String get todaySExpenses;
 
   /// No description provided for @todaySProfit.
@@ -4727,13 +4727,13 @@ abstract class AppLocalizations {
   /// No description provided for @totalExpenseAmount.
   ///
   /// In en, this message translates to:
-  /// **'Total Expense Amount'**
+  /// **'Total Spending'**
   String get totalExpenseAmount;
 
   /// No description provided for @totalExpenses.
   ///
   /// In en, this message translates to:
-  /// **'Total Expenses'**
+  /// **'Total Spending'**
   String get totalExpenses;
 
   /// No description provided for @totalItems.
@@ -4775,13 +4775,13 @@ abstract class AppLocalizations {
   /// No description provided for @totalReturnAmount.
   ///
   /// In en, this message translates to:
-  /// **'Total Return Amount'**
+  /// **'Total Refund Amount'**
   String get totalReturnAmount;
 
   /// No description provided for @totalReturnAmount2.
   ///
   /// In en, this message translates to:
-  /// **'Total Return Amount:'**
+  /// **'Total Refund Amount:'**
   String get totalReturnAmount2;
 
   /// No description provided for @totalReturnQuantity.
@@ -4799,7 +4799,7 @@ abstract class AppLocalizations {
   /// No description provided for @totalRows.
   ///
   /// In en, this message translates to:
-  /// **'Total Rows'**
+  /// **'Total Entries'**
   String get totalRows;
 
   /// No description provided for @totalSales.
@@ -4937,13 +4937,13 @@ abstract class AppLocalizations {
   /// No description provided for @updateOutlet.
   ///
   /// In en, this message translates to:
-  /// **'Update Outlet'**
+  /// **'Update Branch'**
   String get updateOutlet;
 
   /// No description provided for @updatePaymentType.
   ///
   /// In en, this message translates to:
-  /// **'Update Payment Type'**
+  /// **'Update Payment Method'**
   String get updatePaymentType;
 
   /// No description provided for @updateProduct.
@@ -5129,13 +5129,13 @@ abstract class AppLocalizations {
   /// No description provided for @viewOutlet.
   ///
   /// In en, this message translates to:
-  /// **'View Outlet'**
+  /// **'View Branch'**
   String get viewOutlet;
 
   /// No description provided for @viewPaymentType.
   ///
   /// In en, this message translates to:
-  /// **'View Payment Type'**
+  /// **'View Payment Method'**
   String get viewPaymentType;
 
   /// No description provided for @viewProduct.
@@ -5177,13 +5177,13 @@ abstract class AppLocalizations {
   /// No description provided for @viewStockAdjustments.
   ///
   /// In en, this message translates to:
-  /// **'View Stock Adjustments'**
+  /// **'View Stock Corrections'**
   String get viewStockAdjustments;
 
   /// No description provided for @viewStockTransfers.
   ///
   /// In en, this message translates to:
-  /// **'View Stock Transfers'**
+  /// **'View Stock Moves'**
   String get viewStockTransfers;
 
   /// No description provided for @viewTaxRates.
@@ -5375,13 +5375,13 @@ abstract class AppLocalizations {
   /// No description provided for @weightWastage.
   ///
   /// In en, this message translates to:
-  /// **'Weight Wastage'**
+  /// **'Wasted Weight'**
   String get weightWastage;
 
   /// No description provided for @weightWastage2.
   ///
   /// In en, this message translates to:
-  /// **'Weight Wastage *'**
+  /// **'Wasted Weight *'**
   String get weightWastage2;
 
   /// No description provided for @weightWastageDeletedSuccessfully.
@@ -5393,31 +5393,31 @@ abstract class AppLocalizations {
   /// No description provided for @weightWastageDetails.
   ///
   /// In en, this message translates to:
-  /// **'Weight Wastage Details'**
+  /// **'Wasted Weight Details'**
   String get weightWastageDetails;
 
   /// No description provided for @weightWastageInformation.
   ///
   /// In en, this message translates to:
-  /// **'Weight Wastage Information'**
+  /// **'Wasted Weight Details'**
   String get weightWastageInformation;
 
   /// No description provided for @weightWastageItems.
   ///
   /// In en, this message translates to:
-  /// **'Weight Wastage Items'**
+  /// **'Wasted Items'**
   String get weightWastageItems;
 
   /// No description provided for @weightWastageRecord.
   ///
   /// In en, this message translates to:
-  /// **'Weight Wastage Record'**
+  /// **'Wasted Weight Record'**
   String get weightWastageRecord;
 
   /// No description provided for @weightWastageRecords.
   ///
   /// In en, this message translates to:
-  /// **'Weight Wastage Records'**
+  /// **'Wasted Weight Records'**
   String get weightWastageRecords;
 
   /// No description provided for @weightWastageRestoredSuccessfully.
@@ -5561,7 +5561,7 @@ abstract class AppLocalizations {
   /// No description provided for @quickPosCounter.
   ///
   /// In en, this message translates to:
-  /// **'Quick POS Counter'**
+  /// **'Quick Checkout'**
   String get quickPosCounter;
 
   /// No description provided for @optional.
@@ -5573,7 +5573,7 @@ abstract class AppLocalizations {
   /// No description provided for @quickRegisterCustomer.
   ///
   /// In en, this message translates to:
-  /// **'Quick Register Customer'**
+  /// **'Quick Add Customer'**
   String get quickRegisterCustomer;
 
   /// No description provided for @quickAddCustomer.
@@ -5633,7 +5633,7 @@ abstract class AppLocalizations {
   /// No description provided for @fastPosCheckout.
   ///
   /// In en, this message translates to:
-  /// **'Fast POS Checkout'**
+  /// **'Quick Checkout'**
   String get fastPosCheckout;
 
   /// No description provided for @totalAmountDue.
@@ -5663,7 +5663,7 @@ abstract class AppLocalizations {
   /// No description provided for @pleaseSelectOutletBeforeSale.
   ///
   /// In en, this message translates to:
-  /// **'Please select an Outlet before completing the sale.'**
+  /// **'Please select a branch before completing the sale.'**
   String get pleaseSelectOutletBeforeSale;
 
   /// No description provided for @saleCompletedSuccessfully.
@@ -5801,19 +5801,19 @@ abstract class AppLocalizations {
   /// No description provided for @noProductsAvailableAtOutlet.
   ///
   /// In en, this message translates to:
-  /// **'No products available at this outlet'**
+  /// **'No products available at this branch'**
   String get noProductsAvailableAtOutlet;
 
   /// No description provided for @noMobile.
   ///
   /// In en, this message translates to:
-  /// **'No Mobile'**
+  /// **'No Mobile Number'**
   String get noMobile;
 
   /// No description provided for @pos.
   ///
   /// In en, this message translates to:
-  /// **'POS'**
+  /// **'Sales Counter'**
   String get pos;
 
   /// No description provided for @forgotPassword.
@@ -6005,7 +6005,7 @@ abstract class AppLocalizations {
   /// No description provided for @configurations.
   ///
   /// In en, this message translates to:
-  /// **'Configurations'**
+  /// **'Settings'**
   String get configurations;
 
   /// No description provided for @notificationSettings.
@@ -6017,31 +6017,31 @@ abstract class AppLocalizations {
   /// No description provided for @notificationSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Configure on-device alerts & push notifications'**
+  /// **'Choose which alerts you want on this phone.'**
   String get notificationSubtitle;
 
   /// No description provided for @notificationIntro.
   ///
   /// In en, this message translates to:
-  /// **'Manage which alerts you want to receive on this device. Toggling ON will show a preview notification immediately.'**
+  /// **'Choose the alerts you want to receive on this phone. Turn an alert on to see a preview.'**
   String get notificationIntro;
 
   /// No description provided for @localNotificationNote.
   ///
   /// In en, this message translates to:
-  /// **'These are local notifications that appear on your phone even when the app is running. They do not require an internet connection.'**
+  /// **'These alerts appear on your phone, even without an internet connection.'**
   String get localNotificationNote;
 
   /// No description provided for @lowStockDesc.
   ///
   /// In en, this message translates to:
-  /// **'Get notified when a product\'s stock level falls critically low.'**
+  /// **'Get an alert when a product is running low.'**
   String get lowStockDesc;
 
   /// No description provided for @lowStockThresholdLabel.
   ///
   /// In en, this message translates to:
-  /// **'Alert threshold (units)'**
+  /// **'Alert when stock falls below (units)'**
   String get lowStockThresholdLabel;
 
   /// No description provided for @dailySummary.
@@ -6053,7 +6053,7 @@ abstract class AppLocalizations {
   /// No description provided for @dailySummaryDesc.
   ///
   /// In en, this message translates to:
-  /// **'Receive a daily closing summary of total sales and orders.'**
+  /// **'Get a daily summary of sales and orders at closing time.'**
   String get dailySummaryDesc;
 
   /// No description provided for @paymentDueAlerts.
@@ -6065,7 +6065,7 @@ abstract class AppLocalizations {
   /// No description provided for @paymentDueDesc.
   ///
   /// In en, this message translates to:
-  /// **'Get reminded when a customer has an overdue balance.'**
+  /// **'Get a reminder when a customer has an unpaid amount.'**
   String get paymentDueDesc;
 
   /// No description provided for @newSaleAlerts.
@@ -6077,7 +6077,7 @@ abstract class AppLocalizations {
   /// No description provided for @newSaleDesc.
   ///
   /// In en, this message translates to:
-  /// **'Get notified whenever a new sale is completed via POS.'**
+  /// **'Get an alert whenever a sale is completed at checkout.'**
   String get newSaleDesc;
 
   /// No description provided for @updateAvailable.
@@ -6215,13 +6215,13 @@ abstract class AppLocalizations {
   /// No description provided for @deleteOutlet.
   ///
   /// In en, this message translates to:
-  /// **'Delete Outlet'**
+  /// **'Delete Branch'**
   String get deleteOutlet;
 
   /// No description provided for @deletePaymentType.
   ///
   /// In en, this message translates to:
-  /// **'Delete Payment Type'**
+  /// **'Delete Payment Method'**
   String get deletePaymentType;
 
   /// No description provided for @deleteRole.
@@ -6245,7 +6245,7 @@ abstract class AppLocalizations {
   /// No description provided for @restorePaymentType.
   ///
   /// In en, this message translates to:
-  /// **'Restore Payment Type'**
+  /// **'Restore Payment Method'**
   String get restorePaymentType;
 
   /// No description provided for @updateCategory.
@@ -6257,43 +6257,43 @@ abstract class AppLocalizations {
   /// No description provided for @posFeedbackSettings.
   ///
   /// In en, this message translates to:
-  /// **'POS Haptic & Sound Settings'**
+  /// **'Checkout Vibration and Sound'**
   String get posFeedbackSettings;
 
   /// No description provided for @posHapticTitle.
   ///
   /// In en, this message translates to:
-  /// **'Haptic Feedback (Vibration)'**
+  /// **'Vibration'**
   String get posHapticTitle;
 
   /// No description provided for @posHapticDesc.
   ///
   /// In en, this message translates to:
-  /// **'Vibrate when scanning or adding items to the POS cart.'**
+  /// **'Vibrate when you scan or add a product to the cart.'**
   String get posHapticDesc;
 
   /// No description provided for @posSoundTitle.
   ///
   /// In en, this message translates to:
-  /// **'Sound & Beep'**
+  /// **'Sound'**
   String get posSoundTitle;
 
   /// No description provided for @posSoundDesc.
   ///
   /// In en, this message translates to:
-  /// **'Play a beep sound when scanning or adding items to the POS cart.'**
+  /// **'Play a beep when you scan or add a product to the cart.'**
   String get posSoundDesc;
 
   /// No description provided for @posFeedbackIntro.
   ///
   /// In en, this message translates to:
-  /// **'Customize tactile vibration and audio beep feedback for POS scanning and cart operations.'**
+  /// **'Choose whether the app vibrates or makes a sound when you scan or add products to the cart.'**
   String get posFeedbackIntro;
 
   /// No description provided for @alreadyUsingShopAideQuestion.
   ///
   /// In en, this message translates to:
-  /// **'Are you already using ShopAide?'**
+  /// **'Do you already use ShopAide?'**
   String get alreadyUsingShopAideQuestion;
 
   /// No description provided for @welcomeLoginButtonTitle.
@@ -6311,19 +6311,19 @@ abstract class AppLocalizations {
   /// No description provided for @welcomeRegisterButtonTitle.
   ///
   /// In en, this message translates to:
-  /// **'Create New Account'**
+  /// **'Create an Account'**
   String get welcomeRegisterButtonTitle;
 
   /// No description provided for @welcomeRegisterButtonSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'I\'m getting started for the first time'**
+  /// **'I\'m new to ShopAide'**
   String get welcomeRegisterButtonSubtitle;
 
   /// No description provided for @quickActionsSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Most important daily actions'**
+  /// **'Your most-used daily actions'**
   String get quickActionsSubtitle;
 
   /// No description provided for @actionAddProduct.
@@ -6389,7 +6389,7 @@ abstract class AppLocalizations {
   /// No description provided for @showAllActions.
   ///
   /// In en, this message translates to:
-  /// **'Show All Actions'**
+  /// **'Show All'**
   String get showAllActions;
 
   /// No description provided for @showLess.
@@ -6401,7 +6401,7 @@ abstract class AppLocalizations {
   /// No description provided for @top5Actions.
   ///
   /// In en, this message translates to:
-  /// **'Top 5'**
+  /// **'Top 5 Actions'**
   String get top5Actions;
 
   /// No description provided for @tenActions.
@@ -6413,73 +6413,73 @@ abstract class AppLocalizations {
   /// No description provided for @setupGuideTitle.
   ///
   /// In en, this message translates to:
-  /// **'5 Easy Steps to Launch Store'**
+  /// **'Set Up Your Shop in 5 Easy Steps'**
   String get setupGuideTitle;
 
   /// No description provided for @setupGuideProgress.
   ///
   /// In en, this message translates to:
-  /// **'{completed} / 5 Steps Completed'**
+  /// **'{completed} of 5 steps completed'**
   String setupGuideProgress(Object completed);
 
   /// No description provided for @setupStep1Title.
   ///
   /// In en, this message translates to:
-  /// **'1. Create Category'**
+  /// **'1. Add a Category'**
   String get setupStep1Title;
 
   /// No description provided for @setupStep1Subtitle.
   ///
   /// In en, this message translates to:
-  /// **'Create categories first to organize products'**
+  /// **'Create categories to group your products'**
   String get setupStep1Subtitle;
 
   /// No description provided for @setupStep2Title.
   ///
   /// In en, this message translates to:
-  /// **'2. Add Brand'**
+  /// **'2. Add a Brand'**
   String get setupStep2Title;
 
   /// No description provided for @setupStep2Subtitle.
   ///
   /// In en, this message translates to:
-  /// **'Add company or brand name for products'**
+  /// **'Add the company or brand name for your products'**
   String get setupStep2Subtitle;
 
   /// No description provided for @setupStep3Title.
   ///
   /// In en, this message translates to:
-  /// **'3. Add New Product'**
+  /// **'3. Add a Product'**
   String get setupStep3Title;
 
   /// No description provided for @setupStep3Subtitle.
   ///
   /// In en, this message translates to:
-  /// **'Set product name, purchase & selling price'**
+  /// **'Enter the product name, purchase price and selling price'**
   String get setupStep3Subtitle;
 
   /// No description provided for @setupStep4Title.
   ///
   /// In en, this message translates to:
-  /// **'4. Buy Stock (Purchase)'**
+  /// **'4. Buy Stock'**
   String get setupStep4Title;
 
   /// No description provided for @setupStep4Subtitle.
   ///
   /// In en, this message translates to:
-  /// **'Stock in products to sell in your store'**
+  /// **'Add the products you have bought for your shop'**
   String get setupStep4Subtitle;
 
   /// No description provided for @setupStep5Title.
   ///
   /// In en, this message translates to:
-  /// **'5. Make First Sale in POS'**
+  /// **'5. Make Your First Sale'**
   String get setupStep5Title;
 
   /// No description provided for @setupStep5Subtitle.
   ///
   /// In en, this message translates to:
-  /// **'Quickly sell & issue receipt at cash counter'**
+  /// **'Sell a product and give the customer a receipt'**
   String get setupStep5Subtitle;
 
   /// No description provided for @stepCompleted.
@@ -6491,7 +6491,7 @@ abstract class AppLocalizations {
   /// No description provided for @completePreviousStepFirst.
   ///
   /// In en, this message translates to:
-  /// **'Complete previous step first'**
+  /// **'Please complete the previous step first'**
   String get completePreviousStepFirst;
 
   /// No description provided for @startAction.
@@ -6509,13 +6509,13 @@ abstract class AppLocalizations {
   /// No description provided for @dismissSetupGuideTitle.
   ///
   /// In en, this message translates to:
-  /// **'Dismiss Setup Guide?'**
+  /// **'Close the Setup Guide?'**
   String get dismissSetupGuideTitle;
 
   /// No description provided for @dismissSetupGuideMessage.
   ///
   /// In en, this message translates to:
-  /// **'Are you sure you want to dismiss the setup guide for this session?'**
+  /// **'Are you sure you want to close the setup guide for now?'**
   String get dismissSetupGuideMessage;
 
   /// No description provided for @yesDismiss.
@@ -6533,13 +6533,13 @@ abstract class AppLocalizations {
   /// No description provided for @subscriptionProfessional.
   ///
   /// In en, this message translates to:
-  /// **'Subscription — Professional'**
+  /// **'Professional Plan'**
   String get subscriptionProfessional;
 
   /// No description provided for @subscriptionFree.
   ///
   /// In en, this message translates to:
-  /// **'Subscription — Starter (Free)'**
+  /// **'Free Starter Plan'**
   String get subscriptionFree;
 
   /// No description provided for @poweredBy.
@@ -6563,7 +6563,7 @@ abstract class AppLocalizations {
   /// No description provided for @noInternetHelpTip.
   ///
   /// In en, this message translates to:
-  /// **'Please check your Wi-Fi or mobile data connection and try again.'**
+  /// **'Check your Wi-Fi or mobile data and try again.'**
   String get noInternetHelpTip;
 
   /// No description provided for @checkingConnection.
@@ -6641,7 +6641,7 @@ abstract class AppLocalizations {
   /// No description provided for @createYourFirstProductCategoryToGetStarted.
   ///
   /// In en, this message translates to:
-  /// **'Create your first product category to get started'**
+  /// **'Add your first product category to get started'**
   String get createYourFirstProductCategoryToGetStarted;
 
   /// No description provided for @noDeletedProductsFound.
@@ -6653,13 +6653,13 @@ abstract class AppLocalizations {
   /// No description provided for @noDeletedProductsMatchSearch.
   ///
   /// In en, this message translates to:
-  /// **'No deleted products match your search'**
+  /// **'No deleted products match your search.'**
   String get noDeletedProductsMatchSearch;
 
   /// No description provided for @noProductsMatchSearch.
   ///
   /// In en, this message translates to:
-  /// **'No products match your search'**
+  /// **'No products match your search.'**
   String get noProductsMatchSearch;
 
   /// No description provided for @noDeletedProductsToShow.
@@ -6671,13 +6671,13 @@ abstract class AppLocalizations {
   /// No description provided for @tryDifferentSearchTerm.
   ///
   /// In en, this message translates to:
-  /// **'Try a different search term'**
+  /// **'Try another search.'**
   String get tryDifferentSearchTerm;
 
   /// No description provided for @createYourFirstProductToGetStarted.
   ///
   /// In en, this message translates to:
-  /// **'Create your first product to get started'**
+  /// **'Add your first product to get started'**
   String get createYourFirstProductToGetStarted;
 
   /// No description provided for @clearSearch.
@@ -6707,7 +6707,7 @@ abstract class AppLocalizations {
   /// No description provided for @createYourFirstPurchaseToGetStarted.
   ///
   /// In en, this message translates to:
-  /// **'Create your first purchase to get started'**
+  /// **'Add your first purchase to get started'**
   String get createYourFirstPurchaseToGetStarted;
 
   /// No description provided for @noSalesFound.
@@ -6731,7 +6731,7 @@ abstract class AppLocalizations {
   /// No description provided for @createYourFirstSaleToGetStarted.
   ///
   /// In en, this message translates to:
-  /// **'Create your first sale to get started'**
+  /// **'Record your first sale to get started'**
   String get createYourFirstSaleToGetStarted;
 
   /// No description provided for @noDeletedBrandsFound.
@@ -6755,19 +6755,19 @@ abstract class AppLocalizations {
   /// No description provided for @paymentStatusPaid.
   ///
   /// In en, this message translates to:
-  /// **'PAID (Full Payment)'**
+  /// **'PAID IN FULL'**
   String get paymentStatusPaid;
 
   /// No description provided for @paymentStatusPartial.
   ///
   /// In en, this message translates to:
-  /// **'PARTIAL (Partial Payment)'**
+  /// **'PARTLY PAID'**
   String get paymentStatusPartial;
 
   /// No description provided for @paymentStatusUnpaid.
   ///
   /// In en, this message translates to:
-  /// **'UNPAID (Due Sale)'**
+  /// **'UNPAID'**
   String get paymentStatusUnpaid;
 
   /// No description provided for @paidAmountWithCurrency.
@@ -6809,13 +6809,13 @@ abstract class AppLocalizations {
   /// No description provided for @optionalLeaveBlankToSkip.
   ///
   /// In en, this message translates to:
-  /// **'Optional - leave blank to skip'**
+  /// **'Optional - leave this blank to skip'**
   String get optionalLeaveBlankToSkip;
 
   /// No description provided for @quickReasons.
   ///
   /// In en, this message translates to:
-  /// **'Quick Reasons'**
+  /// **'Common Reasons'**
   String get quickReasons;
 
   /// No description provided for @reasonDamaged.
@@ -6833,13 +6833,13 @@ abstract class AppLocalizations {
   /// No description provided for @reasonFoundStock.
   ///
   /// In en, this message translates to:
-  /// **'Found Stock'**
+  /// **'Extra Stock Found'**
   String get reasonFoundStock;
 
   /// No description provided for @reasonStockCount.
   ///
   /// In en, this message translates to:
-  /// **'Stock Count'**
+  /// **'Stock Count Difference'**
   String get reasonStockCount;
 
   /// No description provided for @showPassword.
@@ -6863,49 +6863,49 @@ abstract class AppLocalizations {
   /// No description provided for @walkInCustomer.
   ///
   /// In en, this message translates to:
-  /// **'Walk-in Customer'**
+  /// **'General Customer'**
   String get walkInCustomer;
 
   /// No description provided for @walkInCustomerDefault.
   ///
   /// In en, this message translates to:
-  /// **'Walk-in Customer (Default)'**
+  /// **'General Customer (Default)'**
   String get walkInCustomerDefault;
 
   /// No description provided for @toWarehouse.
   ///
   /// In en, this message translates to:
-  /// **'To Warehouse'**
+  /// **'Destination Warehouse'**
   String get toWarehouse;
 
   /// No description provided for @pleaseSelectADestinationWarehouse.
   ///
   /// In en, this message translates to:
-  /// **'Please select a destination warehouse'**
+  /// **'Please select where to move the stock.'**
   String get pleaseSelectADestinationWarehouse;
 
   /// No description provided for @sourceAndDestinationCannotBeSame.
   ///
   /// In en, this message translates to:
-  /// **'Source and destination warehouses cannot be the same'**
+  /// **'Choose two different warehouses.'**
   String get sourceAndDestinationCannotBeSame;
 
   /// No description provided for @uniqueProductCodeAutoGenerated.
   ///
   /// In en, this message translates to:
-  /// **'A unique product code will be generated automatically.'**
+  /// **'A unique product code will be created automatically.'**
   String get uniqueProductCodeAutoGenerated;
 
   /// No description provided for @showAdvancedOptions.
   ///
   /// In en, this message translates to:
-  /// **'Show Advanced Options (Brand, Barcode, Status, Description...)'**
+  /// **'Show More Options (Brand, Barcode, Status, Description...)'**
   String get showAdvancedOptions;
 
   /// No description provided for @hideAdvancedOptions.
   ///
   /// In en, this message translates to:
-  /// **'Hide Advanced Options'**
+  /// **'Hide Extra Options'**
   String get hideAdvancedOptions;
 
   /// No description provided for @addNewCategory.
@@ -6953,7 +6953,7 @@ abstract class AppLocalizations {
   /// No description provided for @selectOutletFirst.
   ///
   /// In en, this message translates to:
-  /// **'Select Outlet First'**
+  /// **'Select a Branch First'**
   String get selectOutletFirst;
 
   /// No description provided for @yesterday.
@@ -6989,7 +6989,7 @@ abstract class AppLocalizations {
   /// No description provided for @customDateRange.
   ///
   /// In en, this message translates to:
-  /// **'Custom'**
+  /// **'Choose Dates'**
   String get customDateRange;
 
   /// No description provided for @moreFilters.
@@ -7055,13 +7055,13 @@ abstract class AppLocalizations {
   /// No description provided for @costOfGoodsSold.
   ///
   /// In en, this message translates to:
-  /// **'Cost of Goods Sold'**
+  /// **'Cost of Sold Products'**
   String get costOfGoodsSold;
 
   /// No description provided for @operatingExpenses.
   ///
   /// In en, this message translates to:
-  /// **'Operating Expenses'**
+  /// **'Business Expenses'**
   String get operatingExpenses;
 
   /// No description provided for @margin.
@@ -7085,7 +7085,7 @@ abstract class AppLocalizations {
   /// No description provided for @depositsNote.
   ///
   /// In en, this message translates to:
-  /// **'Note: Deposits (capital injections, loans) are shown separately. They are financing items and are NOT included in Net Profit.'**
+  /// **'Deposits such as owner contributions and loans are shown separately. They are not included in profit.'**
   String get depositsNote;
 
   /// No description provided for @lessSaleReturns.
@@ -7097,25 +7097,25 @@ abstract class AppLocalizations {
   /// No description provided for @viewMovements.
   ///
   /// In en, this message translates to:
-  /// **'View Movements'**
+  /// **'View Stock Changes'**
   String get viewMovements;
 
   /// No description provided for @hideMovements.
   ///
   /// In en, this message translates to:
-  /// **'Hide Movements'**
+  /// **'Hide Stock Changes'**
   String get hideMovements;
 
   /// No description provided for @minStockLevel.
   ///
   /// In en, this message translates to:
-  /// **'Min Stock'**
+  /// **'Minimum Stock'**
   String get minStockLevel;
 
   /// No description provided for @totalStockUnits.
   ///
   /// In en, this message translates to:
-  /// **'Total Stock Units'**
+  /// **'Total Stock Quantity'**
   String get totalStockUnits;
 
   /// No description provided for @unsoldStock.
@@ -7139,7 +7139,7 @@ abstract class AppLocalizations {
   /// No description provided for @netMovement.
   ///
   /// In en, this message translates to:
-  /// **'Net Movement'**
+  /// **'Net Stock Change'**
   String get netMovement;
 
   /// No description provided for @tableView.
@@ -7157,25 +7157,25 @@ abstract class AppLocalizations {
   /// No description provided for @couldNotOpenPrivacyPolicy.
   ///
   /// In en, this message translates to:
-  /// **'Could not open Privacy Policy link'**
+  /// **'Could not open the Privacy Policy.'**
   String get couldNotOpenPrivacyPolicy;
 
   /// No description provided for @requestAccountDeletion.
   ///
   /// In en, this message translates to:
-  /// **'Request Account Deletion'**
+  /// **'Request to Delete Account'**
   String get requestAccountDeletion;
 
   /// No description provided for @userRestoredSuccessfully.
   ///
   /// In en, this message translates to:
-  /// **'User restored successfully'**
+  /// **'User restored successfully.'**
   String get userRestoredSuccessfully;
 
   /// No description provided for @passwordResetGiveNew.
   ///
   /// In en, this message translates to:
-  /// **'Password reset. Give the new one to the user.'**
+  /// **'Password reset. Share the new password with the user.'**
   String get passwordResetGiveNew;
 
   /// No description provided for @searchByPurchaseReference.
@@ -7211,7 +7211,7 @@ abstract class AppLocalizations {
   /// No description provided for @searchByReferenceWarehouseOrOutlet.
   ///
   /// In en, this message translates to:
-  /// **'Search by reference, warehouse or outlet'**
+  /// **'Search by reference, warehouse or branch'**
   String get searchByReferenceWarehouseOrOutlet;
 
   /// No description provided for @searchByExpenseNameOrCategory.
@@ -7223,13 +7223,13 @@ abstract class AppLocalizations {
   /// No description provided for @searchByPaymentTypeName.
   ///
   /// In en, this message translates to:
-  /// **'Search by payment type name'**
+  /// **'Search by payment method name'**
   String get searchByPaymentTypeName;
 
   /// No description provided for @searchByOutletNameCityOrEmail.
   ///
   /// In en, this message translates to:
-  /// **'Search by outlet name, city or email'**
+  /// **'Search by branch name, city or email'**
   String get searchByOutletNameCityOrEmail;
 
   /// No description provided for @searchByWarehouseNameCityOrEmail.
@@ -7277,19 +7277,19 @@ abstract class AppLocalizations {
   /// No description provided for @pleaseSelectWarehouseForStockAdjustment.
   ///
   /// In en, this message translates to:
-  /// **'Please select a warehouse for stock adjustment.'**
+  /// **'Please select a warehouse before correcting stock.'**
   String get pleaseSelectWarehouseForStockAdjustment;
 
   /// No description provided for @enterQuantity.
   ///
   /// In en, this message translates to:
-  /// **'Enter quantity'**
+  /// **'Enter a quantity'**
   String get enterQuantity;
 
   /// No description provided for @noCategoryCreatedCreateFirst.
   ///
   /// In en, this message translates to:
-  /// **'No category created. Create first.'**
+  /// **'No categories yet. Add a category first.'**
   String get noCategoryCreatedCreateFirst;
 
   /// No description provided for @applyCoupon.
@@ -7301,19 +7301,19 @@ abstract class AppLocalizations {
   /// No description provided for @noCoupon.
   ///
   /// In en, this message translates to:
-  /// **'No Coupon (None)'**
+  /// **'No Coupon'**
   String get noCoupon;
 
   /// No description provided for @selectSaleUnpaidPartial.
   ///
   /// In en, this message translates to:
-  /// **'Select Sale (Unpaid / Partial)'**
+  /// **'Select a Sale (Unpaid or Partly Paid)'**
   String get selectSaleUnpaidPartial;
 
   /// No description provided for @pleaseSelectSaleToRecordPayment.
   ///
   /// In en, this message translates to:
-  /// **'Please select a sale order to record payment for.'**
+  /// **'Please select a sale to record the payment.'**
   String get pleaseSelectSaleToRecordPayment;
 
   /// No description provided for @editProduct.
@@ -7343,55 +7343,55 @@ abstract class AppLocalizations {
   /// No description provided for @categoryIsRequiredPleaseSelect.
   ///
   /// In en, this message translates to:
-  /// **'Category is required. Please select a category.'**
+  /// **'Please select a category.'**
   String get categoryIsRequiredPleaseSelect;
 
   /// No description provided for @costPriceIsRequiredValid.
   ///
   /// In en, this message translates to:
-  /// **'Cost price is required. Please enter a valid cost price.'**
+  /// **'Please enter a valid purchase price.'**
   String get costPriceIsRequiredValid;
 
   /// No description provided for @warehouseStock.
   ///
   /// In en, this message translates to:
-  /// **'Warehouse Stock'**
+  /// **'Stock in Warehouse'**
   String get warehouseStock;
 
   /// No description provided for @addAdjustmentItem.
   ///
   /// In en, this message translates to:
-  /// **'Add Adjustment Item'**
+  /// **'Add Item to Correct'**
   String get addAdjustmentItem;
 
   /// No description provided for @editAdjustmentItem.
   ///
   /// In en, this message translates to:
-  /// **'Edit Adjustment Item'**
+  /// **'Edit Stock Correction'**
   String get editAdjustmentItem;
 
   /// No description provided for @addWeightWastageItem.
   ///
   /// In en, this message translates to:
-  /// **'Add Weight Wastage Item'**
+  /// **'Add Wasted Item'**
   String get addWeightWastageItem;
 
   /// No description provided for @editWeightWastageItem.
   ///
   /// In en, this message translates to:
-  /// **'Edit Weight Wastage Item'**
+  /// **'Edit Wasted Item'**
   String get editWeightWastageItem;
 
   /// No description provided for @addWeightLossItem.
   ///
   /// In en, this message translates to:
-  /// **'Add Weight Loss Item'**
+  /// **'Add Item with Weight Loss'**
   String get addWeightLossItem;
 
   /// No description provided for @editWeightLossItem.
   ///
   /// In en, this message translates to:
-  /// **'Edit Weight Loss Item'**
+  /// **'Edit Weight Loss'**
   String get editWeightLossItem;
 
   /// No description provided for @addReturnItem.
@@ -7415,31 +7415,31 @@ abstract class AppLocalizations {
   /// No description provided for @searchPurchasePlaceholder.
   ///
   /// In en, this message translates to:
-  /// **'Search by reference, supplier, date, warehouse...'**
+  /// **'Search by reference, supplier, date or warehouse...'**
   String get searchPurchasePlaceholder;
 
   /// No description provided for @searchProductPlaceholder.
   ///
   /// In en, this message translates to:
-  /// **'Search by name, code or barcode...'**
+  /// **'Search by product name, code or barcode...'**
   String get searchProductPlaceholder;
 
   /// No description provided for @searchSalePlaceholder.
   ///
   /// In en, this message translates to:
-  /// **'Search by reference, customer, outlet, date...'**
+  /// **'Search by reference, customer, branch or date...'**
   String get searchSalePlaceholder;
 
   /// No description provided for @caughtUpActivities.
   ///
   /// In en, this message translates to:
-  /// **'You\'re all caught up!\nNew activities will appear here'**
+  /// **'You\'re all caught up!\nNew activity will appear here.'**
   String get caughtUpActivities;
 
   /// No description provided for @caughtUpNotifications.
   ///
   /// In en, this message translates to:
-  /// **'You\'re all caught up!\nNew notifications will appear here'**
+  /// **'You\'re all caught up!\nNew notifications will appear here.'**
   String get caughtUpNotifications;
 
   /// No description provided for @recordWeightLoss.
@@ -7451,25 +7451,25 @@ abstract class AppLocalizations {
   /// No description provided for @recordWeightWastage.
   ///
   /// In en, this message translates to:
-  /// **'Record Weight Wastage'**
+  /// **'Record Wasted Stock'**
   String get recordWeightWastage;
 
   /// No description provided for @recordAdjustment.
   ///
   /// In en, this message translates to:
-  /// **'Record Adjustment'**
+  /// **'Correct Stock'**
   String get recordAdjustment;
 
   /// No description provided for @recordCollection.
   ///
   /// In en, this message translates to:
-  /// **'Record Collection'**
+  /// **'Record Payment'**
   String get recordCollection;
 
   /// No description provided for @createSaleReturn.
   ///
   /// In en, this message translates to:
-  /// **'Create Sale Return'**
+  /// **'Record Sales Return'**
   String get createSaleReturn;
 
   /// No description provided for @saveSettings.
@@ -7505,13 +7505,13 @@ abstract class AppLocalizations {
   /// No description provided for @createPaymentType.
   ///
   /// In en, this message translates to:
-  /// **'Create Payment Type'**
+  /// **'Create Payment Method'**
   String get createPaymentType;
 
   /// No description provided for @createOutlet.
   ///
   /// In en, this message translates to:
-  /// **'Create Outlet'**
+  /// **'Create Branch'**
   String get createOutlet;
 
   /// No description provided for @createCoupon.
@@ -7541,19 +7541,19 @@ abstract class AppLocalizations {
   /// No description provided for @tapToSearchAndSelectPurchase.
   ///
   /// In en, this message translates to:
-  /// **'Tap to search and select purchase...'**
+  /// **'Search for and select a purchase...'**
   String get tapToSearchAndSelectPurchase;
 
   /// No description provided for @tapToSearchAndSelectSale.
   ///
   /// In en, this message translates to:
-  /// **'Tap to search and select sale...'**
+  /// **'Search for and select a sale...'**
   String get tapToSearchAndSelectSale;
 
   /// No description provided for @tapToSearchAndSelectProduct.
   ///
   /// In en, this message translates to:
-  /// **'Tap to search and select product...'**
+  /// **'Search for and select a product...'**
   String get tapToSearchAndSelectProduct;
 }
 

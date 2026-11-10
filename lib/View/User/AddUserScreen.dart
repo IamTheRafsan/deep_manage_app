@@ -16,6 +16,14 @@ import '../../Component/Inputs/TextInputField.dart';
 import '../../Component/SnackBar/SuccessSnackBar.dart';
 import '../../Component/SnackBar/WarningSnackBar.dart';
 import '../../Model/RoleModel/RoleModel.dart';
+import '../../Model/Warehouse/WarehouseModel.dart';
+import '../../Model/Outlet/OutletModel.dart';
+import '../../Bloc/Warehouse/WarehouseBloc.dart';
+import '../../Bloc/Warehouse/WarehouseEvent.dart';
+import '../../Bloc/Warehouse/WarehouseState.dart';
+import '../../Bloc/Outlet/OutletBloc.dart';
+import '../../Bloc/Outlet/OutletEvent.dart';
+import '../../Bloc/Outlet/OutletState.dart';
 import '../../Styles/AppText.dart';
 import '../../Styles/Color.dart';
 import 'ViewUserScreen.dart';
@@ -47,6 +55,16 @@ class _AddUserScreenState extends State<AddUserScreen> {
   bool _loadingRoles = true;
   Map<String, String> _roleNameToIdMap = {};
 
+  final List<String> _selectedWarehouseIds = [];
+  final List<String> _selectedWarehouseNames = [];
+  List<WarehouseModel> _availableWarehouses = [];
+  bool _loadingWarehouses = true;
+
+  final List<String> _selectedOutletIds = [];
+  final List<String> _selectedOutletNames = [];
+  List<OutletModel> _availableOutlets = [];
+  bool _loadingOutlets = true;
+
   final List<String> _genderOptions = ['MALE', 'FEMALE'];
   String _selectedGender = 'MALE';
   late final List<DropdownMenuItem<String>> genderMenuItems = _genderOptions
@@ -72,6 +90,8 @@ class _AddUserScreenState extends State<AddUserScreen> {
   void initState() {
     super.initState();
     context.read<RoleBloc>().add(LoadRoles());
+    context.read<WarehouseBloc>().add(LoadWarehouse());
+    context.read<OutletBloc>().add(LoadOutlet());
   }
 
   @override
@@ -99,26 +119,60 @@ class _AddUserScreenState extends State<AddUserScreen> {
           }
         },
         builder: (context, state) {
-          return BlocListener<RoleBloc, RoleState>(
-            listener: (context, roleState) {
-              if (roleState is RoleLoaded) {
-                setState(() {
-                  _availableRoles = roleState.roles;
-                  _loadingRoles = false;
+          return MultiBlocListener(
+            listeners: [
+              BlocListener<RoleBloc, RoleState>(
+                listener: (context, roleState) {
+                  if (roleState is RoleLoaded) {
+                    setState(() {
+                      _availableRoles = roleState.roles;
+                      _loadingRoles = false;
 
-                  _roleNameToIdMap = {};
-                  for (var role in roleState.roles) {
-                    _roleNameToIdMap[role.name] = role.role_id;
+                      _roleNameToIdMap = {};
+                      for (var role in roleState.roles) {
+                        _roleNameToIdMap[role.name] = role.role_id;
+                      }
+                    });
                   }
-                });
-              }
-              if (roleState is RoleError) {
-                setState(() {
-                  _loadingRoles = false;
-                });
-                WarningSnackBar.show(context, message: AppLocalizations.of(context).failedToLoadRoles);
-              }
-            },
+                  if (roleState is RoleError) {
+                    setState(() {
+                      _loadingRoles = false;
+                    });
+                    WarningSnackBar.show(context, message: AppLocalizations.of(context).failedToLoadRoles);
+                  }
+                },
+              ),
+              BlocListener<WarehouseBloc, WarehouseState>(
+                listener: (context, warehouseState) {
+                  if (warehouseState is WarehouseLoaded) {
+                    setState(() {
+                      _availableWarehouses = warehouseState.warehouses;
+                      _loadingWarehouses = false;
+                    });
+                  }
+                  if (warehouseState is WarehouseError) {
+                    setState(() {
+                      _loadingWarehouses = false;
+                    });
+                  }
+                },
+              ),
+              BlocListener<OutletBloc, OutletState>(
+                listener: (context, outletState) {
+                  if (outletState is OutletLoaded) {
+                    setState(() {
+                      _availableOutlets = outletState.outlets;
+                      _loadingOutlets = false;
+                    });
+                  }
+                  if (outletState is OutletError) {
+                    setState(() {
+                      _loadingOutlets = false;
+                    });
+                  }
+                },
+              ),
+            ],
             child: SingleChildScrollView(
               padding: const EdgeInsets.all(20.0),
               child: Column(
@@ -272,6 +326,24 @@ class _AddUserScreenState extends State<AddUserScreen> {
 
                   _buildRoleSelection(),
 
+                  const SizedBox(height: 24),
+
+                  Text('Warehouse Assignment',
+                    style: AppText.SubHeadingText(),
+                  ),
+                  const SizedBox(height: 16),
+
+                  _buildWarehouseSelection(),
+
+                  const SizedBox(height: 24),
+
+                  Text('Outlet Assignment',
+                    style: AppText.SubHeadingText(),
+                  ),
+                  const SizedBox(height: 16),
+
+                  _buildOutletSelection(),
+
                   const SizedBox(height: 40),
 
                   SizedBox(
@@ -384,6 +456,164 @@ class _AddUserScreenState extends State<AddUserScreen> {
     );
   }
 
+  Widget _buildWarehouseSelection() {
+    if (_loadingWarehouses) {
+      return const Center(child: CircularProgressIndicator());
+    }
+
+    if (_availableWarehouses.isEmpty) {
+      return Text('No warehouses available',
+        style: TextStyle(color: Colors.grey),
+      );
+    }
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (_selectedWarehouseNames.isNotEmpty)
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text('Selected Warehouses',
+                style: TextStyle(
+                  fontWeight: FontWeight.bold,
+                  color: Colors.grey[700],
+                ),
+              ),
+              const SizedBox(height: 8),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: _selectedWarehouseNames.map((name) {
+                  return Chip(
+                    label: Text(name, style: AppText.BodyText()),
+                    backgroundColor: color.cardBackgroundColor,
+                    deleteIcon: const Icon(Icons.close, size: 18),
+                    onDeleted: () {
+                      setState(() {
+                        final index = _selectedWarehouseNames.indexOf(name);
+                        _selectedWarehouseNames.removeAt(index);
+                        _selectedWarehouseIds.removeAt(index);
+                      });
+                    },
+                  );
+                }).toList(),
+              ),
+              const SizedBox(height: 16),
+            ],
+          ),
+
+        DropDownInputField<String>(
+          value: null,
+          label: 'Select Warehouse',
+          items: _availableWarehouses.map((warehouse) {
+            return DropdownMenuItem<String>(
+              value: warehouse.id,
+              child: Text(warehouse.name),
+            );
+          }).toList(),
+          onChanged: (String? selectedId) {
+            if (selectedId != null && !_selectedWarehouseIds.contains(selectedId)) {
+              final selected = _availableWarehouses.firstWhere((w) => w.id == selectedId);
+              setState(() {
+                _selectedWarehouseIds.add(selectedId);
+                _selectedWarehouseNames.add(selected.name);
+              });
+            }
+          },
+        ),
+
+        const SizedBox(height: 8),
+        Text('Tip: Select warehouses from the dropdown to assign to user',
+          style: TextStyle(
+            fontSize: 12,
+            color: Colors.grey[600],
+            fontStyle: FontStyle.italic,
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildOutletSelection() {
+    if (_loadingOutlets) {
+      return const Center(child: CircularProgressIndicator());
+    }
+
+    if (_availableOutlets.isEmpty) {
+      return Text('No outlets available',
+        style: TextStyle(color: Colors.grey),
+      );
+    }
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (_selectedOutletNames.isNotEmpty)
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text('Selected Outlets',
+                style: TextStyle(
+                  fontWeight: FontWeight.bold,
+                  color: Colors.grey[700],
+                ),
+              ),
+              const SizedBox(height: 8),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: _selectedOutletNames.map((name) {
+                  return Chip(
+                    label: Text(name, style: AppText.BodyText()),
+                    backgroundColor: color.cardBackgroundColor,
+                    deleteIcon: const Icon(Icons.close, size: 18),
+                    onDeleted: () {
+                      setState(() {
+                        final index = _selectedOutletNames.indexOf(name);
+                        _selectedOutletNames.removeAt(index);
+                        _selectedOutletIds.removeAt(index);
+                      });
+                    },
+                  );
+                }).toList(),
+              ),
+              const SizedBox(height: 16),
+            ],
+          ),
+
+        DropDownInputField<String>(
+          value: null,
+          label: 'Select Outlet',
+          items: _availableOutlets.map((outlet) {
+            return DropdownMenuItem<String>(
+              value: outlet.id,
+              child: Text(outlet.name),
+            );
+          }).toList(),
+          onChanged: (String? selectedId) {
+            if (selectedId != null && !_selectedOutletIds.contains(selectedId)) {
+              final selected = _availableOutlets.firstWhere((o) => o.id == selectedId);
+              setState(() {
+                _selectedOutletIds.add(selectedId);
+                _selectedOutletNames.add(selected.name);
+              });
+            }
+          },
+        ),
+
+        const SizedBox(height: 8),
+        Text('Tip: Select outlets from the dropdown to assign to user',
+          style: TextStyle(
+            fontSize: 12,
+            color: Colors.grey[600],
+            fontStyle: FontStyle.italic,
+          ),
+        ),
+      ],
+    );
+  }
+
   Future<void> _createUser() async {
     if (_firstNameController.text.isEmpty ||
         _lastNameController.text.isEmpty ||
@@ -415,11 +645,6 @@ class _AddUserScreenState extends State<AddUserScreen> {
     setState(() => _isLoading = true);
 
     final mobileNumber = _mobileController.text.trim();
-    if (mobileNumber.isEmpty) {
-      WarningSnackBar.show(context, message: AppLocalizations.of(context).pleaseEnterAValidMobileNumber);
-      setState(() => _isLoading = false);
-      return;
-    }
 
     final now = DateTime.now();
     final userData = {
@@ -437,8 +662,8 @@ class _AddUserScreenState extends State<AddUserScreen> {
       "created_time": "${now.hour.toString().padLeft(2, '0')}:${now.minute.toString().padLeft(2, '0')}:${now.second.toString().padLeft(2, '0')}",
       "updated_date": "${now.year}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}",
       "updated_time": "${now.hour.toString().padLeft(2, '0')}:${now.minute.toString().padLeft(2, '0')}:${now.second.toString().padLeft(2, '0')}",
-      "warehouse": [],
-      "outlet": [],
+      "warehouse": _selectedWarehouseIds.map((id) => int.tryParse(id) ?? 0).toList(),
+      "outlet": _selectedOutletIds.map((id) => int.tryParse(id) ?? 0).toList(),
     };
 
     if (kDebugMode) print('📤 Creating user with data: $userData');

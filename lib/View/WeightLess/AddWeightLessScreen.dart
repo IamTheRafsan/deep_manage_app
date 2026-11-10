@@ -255,13 +255,6 @@ class _AddWeightLessScreenState extends State<AddWeightLessScreen> {
                         style: const TextStyle(fontWeight: FontWeight.bold),
                         overflow: TextOverflow.ellipsis,
                       ),
-                      Text(
-                        'Purchase Item ID: $purchaseItemId',
-                        style: TextStyle(
-                          fontSize: 10,
-                          color: Colors.blue.shade600,
-                        ),
-                      ),
                     ],
                   ),
                 ),

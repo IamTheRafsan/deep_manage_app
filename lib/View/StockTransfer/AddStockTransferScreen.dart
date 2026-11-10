@@ -21,6 +21,7 @@ import '../../Model/Product/ProductModel.dart';
 import '../../Model/Warehouse/WarehouseModel.dart';
 import '../../Model/Outlet/OutletModel.dart';
 import 'package:intl/intl.dart';
+import '../../Component/Inputs/ProductSearchableSelector.dart';
 
 class AddStockTransferScreen extends StatefulWidget {
   const AddStockTransferScreen({super.key});
@@ -364,63 +365,32 @@ class _AddStockTransferScreenState extends State<AddStockTransferScreen> {
   }
 
   void _showProductSelectionModal() {
+    final productState = context.read<ProductBloc>().state;
+    final List<ProductModel> products =
+        productState is ProductLoaded ? productState.products : [];
+
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
-      builder: (context) {
-        return FractionallySizedBox(
-          heightFactor: 0.8,
-          child: Column(
-            children: [
-              AppBar(
-                title: Text(AppLocalizations.of(context).selectProduct),
-                automaticallyImplyLeading: false,
-                actions: [
-                  IconButton(icon: const Icon(Icons.close), onPressed: () => Navigator.pop(context))
-                ],
-              ),
-              Expanded(
-                child: BlocBuilder<ProductBloc, ProductState>(
-                  builder: (context, state) {
-                    if (state is ProductLoading) {
-                      return const Center(child: CircularProgressIndicator());
-                    } else if (state is ProductLoaded) {
-                      final products = state.products;
-                      return ListView.builder(
-                        itemCount: products.length,
-                        itemBuilder: (context, index) {
-                          final product = products[index];
-                          return ListTile(
-                            leading: const Icon(Icons.inventory_2),
-                            title: Text(product.name ?? ''),
-                            subtitle: Text("${AppLocalizations.of(context).productCode}: ${product.code ?? ''}"),
-                            onTap: () {
-                              if (!_transferItems.any((e) => e.productId == product.id)) {
-                                setState(() {
-                                  _transferItems.add(
-                                    StockTransferItemModel(
-                                      productId: int.tryParse(product.id),
-                                      productName: product.name,
-                                      productCode: product.code,
-                                      quantity: 1.0,
-                                    ),
-                                  );
-                                });
-                              }
-                              Navigator.pop(context);
-                            },
-                          );
-                        },
-                      );
-                    }
-                    return Center(child: Text(AppLocalizations.of(context).errorLoadingProducts2));
-                  },
+      useRootNavigator: true,
+      backgroundColor: Colors.transparent,
+      builder: (ctx) => _ProductTransferSelectionSheet(
+        products: products,
+        onProductSelected: (product) {
+          if (!_transferItems.any((e) => e.productId == int.tryParse(product.id))) {
+            setState(() {
+              _transferItems.add(
+                StockTransferItemModel(
+                  productId: int.tryParse(product.id),
+                  productName: product.name,
+                  productCode: product.code,
+                  quantity: 1.0,
                 ),
-              ),
-            ],
-          ),
-        );
-      },
+              );
+            });
+          }
+        },
+      ),
     );
   }
 
@@ -433,6 +403,225 @@ class _AddStockTransferScreenState extends State<AddStockTransferScreen> {
           onTap: _submitForm,
         );
       },
+    );
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Searchable product selection sheet for Stock Transfer
+// ---------------------------------------------------------------------------
+class _ProductTransferSelectionSheet extends StatefulWidget {
+  final List<ProductModel> products;
+  final ValueChanged<ProductModel> onProductSelected;
+
+  const _ProductTransferSelectionSheet({
+    required this.products,
+    required this.onProductSelected,
+  });
+
+  @override
+  State<_ProductTransferSelectionSheet> createState() =>
+      _ProductTransferSelectionSheetState();
+}
+
+class _ProductTransferSelectionSheetState
+    extends State<_ProductTransferSelectionSheet> {
+  final TextEditingController _searchController = TextEditingController();
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final query = _searchController.text.trim().toLowerCase();
+
+    final filtered = query.isEmpty
+        ? widget.products
+        : widget.products.where((p) {
+            final name = (p.name ?? '').toLowerCase();
+            final code = (p.code ?? '').toLowerCase();
+            final barcode = (p.barcode ?? '').toLowerCase();
+            final brand = (p.brandName ?? '').toLowerCase();
+            final category = (p.categoryName ?? '').toLowerCase();
+            return name.contains(query) ||
+                code.contains(query) ||
+                barcode.contains(query) ||
+                brand.contains(query) ||
+                category.contains(query);
+          }).toList();
+
+    final keyboardHeight = MediaQuery.of(context).viewInsets.bottom;
+    final screenHeight = MediaQuery.of(context).size.height;
+    final targetHeight =
+        keyboardHeight > 0 ? screenHeight * 0.90 : screenHeight * 0.85;
+
+    return Container(
+      height: targetHeight,
+      decoration: const BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      ),
+      padding: EdgeInsets.only(bottom: keyboardHeight),
+      child: SafeArea(
+        top: false,
+        child: Column(
+          children: [
+            const SizedBox(height: 10),
+            Container(
+              width: 40,
+              height: 4,
+              decoration: BoxDecoration(
+                color: Colors.grey.shade300,
+                borderRadius: BorderRadius.circular(2),
+              ),
+            ),
+            const SizedBox(height: 12),
+            // Header
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: Row(
+                children: [
+                  const Icon(Icons.inventory_2_rounded, size: 22),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      l.selectProduct,
+                      style: const TextStyle(
+                          fontSize: 17, fontWeight: FontWeight.bold),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+                  Container(
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                    decoration: BoxDecoration(
+                      color: Colors.grey.shade200,
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: Text(
+                      '${filtered.length}',
+                      style: const TextStyle(
+                          fontSize: 11, fontWeight: FontWeight.bold),
+                    ),
+                  ),
+                  IconButton(
+                    icon: const Icon(Icons.close),
+                    onPressed: () => Navigator.pop(context),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 8),
+            // Search bar
+            Padding(
+              padding:
+                  const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+              child: TextField(
+                controller: _searchController,
+                autofocus: false,
+                decoration: InputDecoration(
+                  hintText: l.searchProductPlaceholder,
+                  prefixIcon: const Icon(Icons.search, size: 20),
+                  suffixIcon: _searchController.text.isNotEmpty
+                      ? IconButton(
+                          icon: const Icon(Icons.clear, size: 18),
+                          onPressed: () {
+                            _searchController.clear();
+                            setState(() {});
+                          },
+                        )
+                      : null,
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide: BorderSide(color: Colors.grey.shade300),
+                  ),
+                  enabledBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide: BorderSide(color: Colors.grey.shade300),
+                  ),
+                  focusedBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide:
+                        const BorderSide(color: Colors.blue, width: 1.5),
+                  ),
+                  contentPadding: const EdgeInsets.symmetric(
+                      horizontal: 14, vertical: 10),
+                  filled: true,
+                  fillColor: Colors.grey.shade50,
+                ),
+                onChanged: (_) => setState(() {}),
+              ),
+            ),
+            const Divider(height: 16, thickness: 0.8),
+            // Product list
+            Expanded(
+              child: filtered.isEmpty
+                  ? Center(
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(Icons.inventory_2_outlined,
+                              size: 36, color: Colors.grey.shade400),
+                          const SizedBox(height: 6),
+                          Text(
+                            query.isEmpty
+                                ? 'No products available'
+                                : 'No products found matching "$query"',
+                            style: TextStyle(
+                                color: Colors.grey.shade600, fontSize: 13),
+                            textAlign: TextAlign.center,
+                          ),
+                        ],
+                      ),
+                    )
+                  : ListView.separated(
+                      itemCount: filtered.length,
+                      separatorBuilder: (_, __) => Divider(
+                        height: 1,
+                        thickness: 0.5,
+                        indent: 64,
+                        color: Colors.grey.shade200,
+                      ),
+                      itemBuilder: (ctx, idx) {
+                        final p = filtered[idx];
+                        return ListTile(
+                          leading: CircleAvatar(
+                            backgroundColor:
+                                Colors.blue.withValues(alpha: 0.12),
+                            child: const Icon(Icons.inventory_2_outlined,
+                                size: 20, color: Colors.blue),
+                          ),
+                          title: Text(
+                            p.name ?? '',
+                            style: const TextStyle(
+                                fontWeight: FontWeight.w600, fontSize: 14),
+                          ),
+                          subtitle: Text(
+                            (p.code ?? '').isNotEmpty
+                                ? 'Code: ${p.code}'
+                                : '',
+                            style: TextStyle(
+                                fontSize: 12,
+                                color: Colors.grey.shade600),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                          onTap: () {
+                            widget.onProductSelected(p);
+                            Navigator.pop(ctx);
+                          },
+                        );
+                      },
+                    ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

@@ -4,6 +4,7 @@ import 'package:deep_manage_app/Component/GlobalScaffold/GlobalScaffold.dart';
 import 'package:deep_manage_app/Component/Inputs/TextInputField.dart';
 import 'package:deep_manage_app/Component/SnackBar/SuccessSnackBar.dart';
 import 'package:deep_manage_app/Component/SnackBar/WarningSnackBar.dart';
+import 'package:deep_manage_app/Component/SnackBar/ErrorSnackBar.dart';
 import 'package:deep_manage_app/Styles/AppText.dart';
 import 'package:deep_manage_app/Styles/Color.dart';
 import 'package:flutter/material.dart';
@@ -188,30 +189,12 @@ class _UpdateRoleScreenState extends State<UpdateRoleScreen> {
 
   Future<void> _updateRole() async {
     if (_nameController.text.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(AppLocalizations.of(context).roleNameIsRequired),
-          backgroundColor: Colors.red,
-          behavior: SnackBarBehavior.floating,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(8),
-          ),
-        ),
-      );
+      ErrorSnackBar.show(context, message: AppLocalizations.of(context).roleNameIsRequired);
       return;
     }
 
     if (selectedPermissions.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(AppLocalizations.of(context).selectAtLeastOnePermission),
-          backgroundColor: Colors.orange,
-          behavior: SnackBarBehavior.floating,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(8),
-          ),
-        ),
-      );
+      WarningSnackBar.show(context, message: AppLocalizations.of(context).selectAtLeastOnePermission);
       return;
     }
 
@@ -225,16 +208,7 @@ class _UpdateRoleScreenState extends State<UpdateRoleScreen> {
     try {
       context.read<RoleBloc>().add(UpdateRoleById(widget.roleId, updatedData));
     } catch (e) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text("Error: $e"),
-          backgroundColor: Colors.red,
-          behavior: SnackBarBehavior.floating,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(8),
-          ),
-        ),
-      );
+      ErrorSnackBar.show(context, message: "Error: $e");
       setState(() => isLoading = false);
     }
   }

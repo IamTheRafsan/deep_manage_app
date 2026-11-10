@@ -300,7 +300,6 @@ class _AddSaleReturnScreenState extends State<AddSaleReturnScreen> {
               ],
             ),
             const SizedBox(height: 8),
-            Text("Sale Item ID: ${item['saleItemId']}"),
             Text("Quantity: $quantity"),
             Text("Price: ৳ ${price.toStringAsFixed(2)}"),
             Text("Total: ৳ ${total.toStringAsFixed(2)}"),

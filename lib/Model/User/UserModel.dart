@@ -80,14 +80,22 @@ class UserModel {
     }
 
     List<String> warehouseList = [];
-    if (json['warehouse'] != null && json['warehouse'] is List) {
+    if (json['warehouseIds'] != null && json['warehouseIds'] is List) {
+      warehouseList = List<String>.from(
+          (json['warehouseIds'] as List).map((w) => w.toString())
+      );
+    } else if (json['warehouse'] != null && json['warehouse'] is List) {
       warehouseList = List<String>.from(
           (json['warehouse'] as List).map((w) => w is Map ? w['id']?.toString() ?? '' : w.toString())
       );
     }
 
     List<String> outletList = [];
-    if (json['outlet'] != null && json['outlet'] is List) {
+    if (json['outletIds'] != null && json['outletIds'] is List) {
+      outletList = List<String>.from(
+          (json['outletIds'] as List).map((o) => o.toString())
+      );
+    } else if (json['outlet'] != null && json['outlet'] is List) {
       outletList = List<String>.from(
           (json['outlet'] as List).map((o) => o is Map ? o['id']?.toString() ?? '' : o.toString())
       );

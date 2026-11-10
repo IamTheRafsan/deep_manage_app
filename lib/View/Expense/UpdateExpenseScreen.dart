@@ -1,4 +1,3 @@
-import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -73,11 +72,9 @@ class _UpdateExpenseScreenState extends State<UpdateExpenseScreen> {
   @override
   void initState() {
     super.initState();
-    if (kDebugMode) print('UpdateExpenseScreen initState called for expense ID: ${widget.expenseId}');
 
     // Load data after the widget is built
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (kDebugMode) print('Loading expense and categories...');
       context.read<ExpenseBloc>().add(LoadExpenseById(widget.expenseId));
       context.read<ExpenseCategoryBloc>().add(LoadExpenseCategory());
       context.read<UserBloc>().add(LoadUser());
@@ -89,21 +86,14 @@ class _UpdateExpenseScreenState extends State<UpdateExpenseScreen> {
 
   @override
   Widget build(BuildContext context) {
-    if (kDebugMode) print('UpdateExpenseScreen build called');
-    if (kDebugMode) print('_loadingCategories: $_loadingCategories');
-    if (kDebugMode) print('_categories length: ${_categories.length}');
-    if (kDebugMode) print('_categoriesError: $_categoriesError');
-
     return GlobalScaffold(
       title: AppLocalizations.of(context).updateExpense,
       body: MultiBlocListener(
         listeners: [
           BlocListener<ExpenseBloc, ExpenseState>(
             listener: (context, state) {
-              if (kDebugMode) print('ExpenseBloc state: ${state.runtimeType}');
 
               if (state is ExpenseLoadedSingle && !_initialDataLoaded) {
-                if (kDebugMode) print('Expense loaded: ${state.expense.name}');
                 final expense = state.expense;
                 _nameController.text = expense.name;
                 _amountController.text = expense.amount.toString();
@@ -111,9 +101,6 @@ class _UpdateExpenseScreenState extends State<UpdateExpenseScreen> {
                 _selectedStatus = expense.status;
                 _selectedCategoryId = expense.categoryId;
                 _selectedCategoryName = expense.categoryName;
-
-                if (kDebugMode) print('Loaded category ID: $_selectedCategoryId');
-                if (kDebugMode) print('Loaded category name: $_selectedCategoryName');
 
                 _initialDataLoaded = true;
                 setState(() {});
@@ -132,10 +119,8 @@ class _UpdateExpenseScreenState extends State<UpdateExpenseScreen> {
           ),
           BlocListener<ExpenseCategoryBloc, ExpenseCategoryState>(
             listener: (context, categoryState) {
-              if (kDebugMode) print('ExpenseCategoryBloc state: ${categoryState.runtimeType}');
 
               if (categoryState is ExpenseCategoryLoading) {
-                if (kDebugMode) print('Categories loading...');
                 setState(() {
                   _loadingCategories = true;
                   _categoriesError = null;
@@ -143,26 +128,14 @@ class _UpdateExpenseScreenState extends State<UpdateExpenseScreen> {
               }
 
               if (categoryState is ExpenseCategoryLoaded) {
-                if (kDebugMode) print('Categories loaded successfully');
-                if (kDebugMode) print('Number of categories: ${categoryState.expenseCategories.length}');
-
                 setState(() {
                   _categories = categoryState.expenseCategories;
                   _loadingCategories = false;
                   _categoriesError = null;
                 });
-
-                // Log categories
-                if (_categories.isNotEmpty) {
-                  if (kDebugMode) print('Available categories:');
-                  for (var category in _categories) {
-                    if (kDebugMode) print('  ${category.id}: ${category.name}');
-                  }
-                }
               }
 
               if (categoryState is ExpenseCategoryError) {
-                if (kDebugMode) print('Categories error: ${categoryState.message}');
                 setState(() {
                   _loadingCategories = false;
                   _categoriesError = categoryState.message;
@@ -395,7 +368,6 @@ class _UpdateExpenseScreenState extends State<UpdateExpenseScreen> {
                       width: double.infinity,
                       child: ElevatedButton(
                         onPressed: () {
-                          if (kDebugMode) print('Retrying to load categories...');
                           setState(() {
                             _loadingCategories = true;
                             _categoriesError = null;
@@ -415,12 +387,6 @@ class _UpdateExpenseScreenState extends State<UpdateExpenseScreen> {
   }
 
   Widget _buildCategoryDropdown() {
-    if (kDebugMode) print('Building category dropdown');
-    if (kDebugMode) print('_loadingCategories: $_loadingCategories');
-    if (kDebugMode) print('_categoriesError: $_categoriesError');
-    if (kDebugMode) print('_categories length: ${_categories.length}');
-    if (kDebugMode) print('_selectedCategoryId: $_selectedCategoryId');
-
     if (_loadingCategories) {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -510,14 +476,12 @@ class _UpdateExpenseScreenState extends State<UpdateExpenseScreen> {
                 isExpanded: true,
                 hint: Text(AppLocalizations.of(context).selectCategory),
                 items: _categories.map((category) {
-                  if (kDebugMode) print('Dropdown item: ${category.id} - ${category.name}');
                   return DropdownMenuItem<String>(
                     value: category.id,
                     child: Text(category.name),
                   );
                 }).toList(),
                 onChanged: (String? newValue) {
-                  if (kDebugMode) print('Category selected: $newValue');
                   setState(() {
                     _selectedCategoryId = newValue;
                     if (newValue != null) {
@@ -526,9 +490,7 @@ class _UpdateExpenseScreenState extends State<UpdateExpenseScreen> {
                               (category) => category.id == newValue,
                         );
                         _selectedCategoryName = selectedCategory.name;
-                        if (kDebugMode) print('Category name set to: $_selectedCategoryName');
-                      } catch (e) {
-                        if (kDebugMode) print('Error finding category: $e');
+                      } catch (_) {
                       }
                     }
                   });
@@ -554,16 +516,6 @@ class _UpdateExpenseScreenState extends State<UpdateExpenseScreen> {
   }
 
   Future<void> _updateExpense() async {
-    if (kDebugMode) print('=== UPDATE EXPENSE DEBUG ===');
-    if (kDebugMode) print('Name: ${_nameController.text}');
-    if (kDebugMode) print('Amount: ${_amountController.text}');
-    if (kDebugMode) print('Category ID: $_selectedCategoryId');
-    if (kDebugMode) print('Category Name: $_selectedCategoryName');
-    if (kDebugMode) print('Status: $_selectedStatus');
-    if (kDebugMode) print('Description: ${_descriptionController.text}');
-    if (kDebugMode) print('Categories loaded: ${_categories.isNotEmpty}');
-    if (kDebugMode) print('===========================');
-
     // Validation
     if (_nameController.text.isEmpty || _amountController.text.isEmpty) {
       WarningSnackBar.show(context, message: AppLocalizations.of(context).pleaseFillNameAndAmountFields);
@@ -602,12 +554,9 @@ class _UpdateExpenseScreenState extends State<UpdateExpenseScreen> {
       "updated_time": "${now.hour.toString().padLeft(2, '0')}:${now.minute.toString().padLeft(2, '0')}:${now.second.toString().padLeft(2, '0')}",
     };
 
-    if (kDebugMode) print('Sending update data: $updatedData');
-
     try {
       context.read<ExpenseBloc>().add(UpdateExpense(widget.expenseId, updatedData));
     } catch (e) {
-      if (kDebugMode) print('Error updating expense: $e');
       WarningSnackBar.show(context, message: "Error: ${e.toString()}");
       setState(() => _isLoading = false);
     }

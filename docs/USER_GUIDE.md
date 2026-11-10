@@ -307,8 +307,10 @@ The **POS (Point of Sale)** screen is your digital cash register. It's designed 
    - Adjust quantity using the **+** and **−** buttons
    - The price auto-fills from the product's selling price (you can change it)
 
-5. **Select Customer** (Optional) — Pick an existing customer or:
-   - **Quick-register a new customer** right from the POS screen by entering their name, phone, and email
+5. **Select Customer** (Optional) — Tap the customer selector to open the **Searchable Customer Sheet**:
+   - 🔍 **Instant Search**: Effortlessly search across hundreds or thousands of customers by **Name**, **Phone number**, or **Email**.
+   - 🏷️ **Live Results Counter**: View exact matching count instantly.
+   - ➕ **Quick-Register**: Tap the **"+"** icon inside the sheet to register a new customer on the spot without leaving your sale.
 
 6. **Select Payment Type** — Cash, bKash, Nagad, Card, etc.
 
@@ -322,15 +324,15 @@ The **POS (Point of Sale)** screen is your digital cash register. It's designed 
 > - Sale is recorded with all details
 > - Stock is reduced for all sold items
 > - If there's a due amount, it shows in your "Sales Due" on the dashboard
-> - You can instantly generate and share a PDF receipt
+> - You can instantly generate and share a branded PDF receipt
 
 ### After the Sale:
 
 A success screen appears with options to:
-- 🖨️ **Print/Share Receipt** — Generate a professional PDF receipt
-- 🆕 **New Sale** — Start another sale immediately
+- 🖨️ **Print / Share Receipt** — Generate and share an official receipt titled with your shop name (e.g., `<Shop Name> POS receipt`).
+- 🆕 **New Sale** — Start another sale immediately with a clean cart.
 
-> 💡 **Pro Tip:** The POS is outlet-aware — it shows you only the stock available at your selected outlet. This prevents selling items you don't have at that location.
+> 💡 **Pro Tip:** The POS is outlet-aware — it shows you only the stock available at your selected outlet. This prevents selling items you don't have at that location. Furthermore, searching through 1,000+ customers is optimized to be lag-free with smooth keyboard handling.
 
 ---
 
@@ -397,12 +399,16 @@ This gives you a full form where you can:
 | **Paid Amount** | How much you've paid |
 | **Products** | Add products with quantity and cost price |
 
-3. **Adding Products to the Purchase:**
-   - Tap **"Add Product"** to open the product dialog
-   - Select the product, enter quantity and cost price per unit
-   - Add item-level discounts or taxes if applicable
-   - The line total calculates automatically
-   - Add as many products as needed
+3. **Adding Products to the Purchase (High-Inventory Searchable Selector):**
+   - Tap **"Add Product"** to open the product modal.
+   - Tap **"Select Product"** to open the instant searchable product selector.
+   - 🔍 **Fast Filtering**: Real-time search across product **Name**, **Product Code**, **Barcode**, and **Category**.
+   - 📦 **Live Stock & Details**: View available stock count, category, and code badges directly in the list.
+   - Optimized for large inventories (500–1,000+ items) with zero lag or freezing.
+   - Enter purchase quantity and cost price per unit.
+   - Add item-level discounts or taxes if applicable.
+   - The line total calculates automatically.
+   - Add as many products as needed.
 
 4. Tap **"Submit"**
 
@@ -697,11 +703,15 @@ Side Menu → **Payment Collection** → **View Collections**
 ### Creating a Sale Return
 
 1. Side Menu → **Sale Return** → **Add Sale Return**
-2. Select the **original sale** that the return is for
+2. Select the **original sale** via the **Searchable Sale Selector**:
+   - 🔍 Tap to open the searchable bottom sheet.
+   - Instantly search by **Sale Reference Number**, **Customer Name**, or **Date**.
+   - Review sale details at a glance: reference code, customer, date, total amount, and payment status badges (`PAID`, `PARTIAL`, `DUE`).
+   - Selecting a sale automatically pulls all original items into the return table.
 3. Specify which items are being returned and the quantities
 4. Enter the **refund amount**
 5. Add a reason for the return
-6. Tap "Submit"
+6. Tap **"Create Sale Return"** (or **"ফেরত রেকর্ড করুন"** in Bangla)
 
 ### What Happens Automatically:
 - Returned items are added back to your stock
@@ -725,10 +735,14 @@ Side Menu → **Sale Return** → **View Sale Return**
 ### Creating a Purchase Return
 
 1. Side Menu → **Purchase Returns** → **Add Purchase Return**
-2. Select the **original purchase**
+2. Select the **original purchase** via the **Searchable Purchase Selector**:
+   - 🔍 Tap to open the searchable bottom sheet.
+   - Instantly search by **Purchase Reference Number**, **Supplier Name**, **Date**, or **Warehouse**.
+   - Displays clear reference tags, supplier info, transaction totals, and payment status chips.
+   - Selecting the purchase automatically populates purchased items for easy quantity adjustments.
 3. Specify which items and quantities you're returning
 4. Enter the return details
-5. Tap "Submit"
+5. Tap **"Create Purchase Return"** (or **"ক্রয় ফেরত তৈরি করুন"** in Bangla)
 
 ### What Happens Automatically:
 - Returned items are deducted from your stock
@@ -828,9 +842,9 @@ Side Menu → **Coupon** → **View Coupons**
 | **Warehouse/Outlet** | Which location needs adjustment |
 | **Adjustment Type** | INCREASE, DECREASE, or CORRECTION |
 | **Reason** | Why you're adjusting (e.g., "Physical count mismatch", "Damaged goods") |
-| **Products** | Select products and enter the adjustment quantity |
+| **Products** | Tap "Add Product" to open the item modal, then tap "Select Product" to search across your inventory by name, code, barcode, or category with live stock counters. Enter the adjustment quantity. |
 
-3. Tap "Submit"
+3. Tap **"Record Adjustment"** (or **"সমন্বয় রেকর্ড করুন"** in Bangla)
 
 ### Viewing Stock Adjustments
 
@@ -910,11 +924,11 @@ You can filter the ledger by:
 ### Adding a Weight Less Entry
 
 1. Side Menu → **Weight Less** → **Add Weight Less**
-2. Enter:
-   - Product details
-   - Exact weight
-   - Price per unit weight
-   - Total amount is calculated automatically
+2. **Select Purchase**: Tap the **Searchable Purchase Selector** to quickly link this entry to the specific purchase invoice. Search instantly by reference code, supplier name, date, or warehouse.
+3. Enter:
+   - Loss Weight / Less amount
+   - Cause or remarks
+4. Tap **"Record Weight Loss"** (or **"ওজন হ্রাস রেকর্ড করুন"** in Bangla)
 
 ### Viewing Weight Less Records
 
@@ -931,7 +945,9 @@ Side Menu → **Weight Less** → **View Weight Less**
 ### Adding Weight Wastage
 
 1. Side Menu → **Weight Wastage** → **Add Weight Wastage**
-2. Record the product and amount of weight lost
+2. **Select Product**: Tap the **Searchable Product Selector** to instantly search and pick the product by name, code, barcode, or category with live stock levels.
+3. Record the wastage quantity / amount and reason
+4. Tap **"Record Wastage"** (or **"অপচয় রেকর্ড করুন"** in Bangla)
 
 ### Viewing Weight Wastage
 
@@ -1233,7 +1249,13 @@ Side Menu → **Trash** → **Deleted Records**
    - If currently in Bangla, it will show **"Language: English"** (tap to switch to English)
 3. The entire app instantly switches to your chosen language
 
-> 💡 **Why this matters:** Your comfort with the app matters. If you think in Bangla, work in Bangla. If you prefer English, use English. ShopAide adapts to you.
+### Complete Dual-Language Coverage
+ShopAide offers comprehensive dual-language localization across every part of the app:
+- ✅ **All Action & Submit Buttons**: Fully localized (e.g., "Record Weight Loss" / "ওজন হ্রাস রেকর্ড করুন", "Record Adjustment" / "সমন্বয় রেকর্ড করুন", "Create Sale Return" / "ফেরত রেকর্ড করুন", "Record Collection" / "পেমেন্ট রেকর্ড করুন", "Saving..." / "সংরক্ষণ করা হচ্ছে...").
+- ✅ **Search & Selectors**: Search sheets, hint placeholders (e.g., "Search by name, phone or email..." / "নাম, ফোন বা ইমেইল দিয়ে খুঁজুন..."), item dialogs, and validation prompts.
+- ✅ **Reports & Ledger**: Financial metrics, headers, chips, and status badges.
+
+> 💡 **Why this matters:** Your comfort with the app matters. Whether you or your staff think in Bangla or prefer English, ShopAide operates seamlessly without half-translated screens or confusing mixed-language dialogs.
 
 ---
 
@@ -1241,12 +1263,17 @@ Side Menu → **Trash** → **Deleted Records**
 
 > 🎯 **Benefit:** Generate professional PDF receipts and invoices instantly. Share them with customers via WhatsApp, email, or print them — making your shop look modern and professional.
 
+### Shop-Branded Receipts
+Receipts are automatically and dynamically branded with your official business identity:
+- The receipt document is titled `<Shop Name> POS receipt` (synced directly with your registration and Shop Settings).
+- Includes your custom shop logo, business address, phone number, and tax registration info.
+
 ### Generating a PDF Receipt
 
-From any **Sale Detail Screen**:
+From the **POS Success Screen** or any **Sale Detail Screen**:
 1. Tap the **Download/Share PDF** button
 2. ShopAide generates a professional PDF with:
-   - Your shop name and contact details
+   - Your dynamic shop name and contact details
    - Sale reference number
    - Date and time
    - Itemized list with quantities, prices, discounts, and taxes
@@ -1256,12 +1283,12 @@ From any **Sale Detail Screen**:
 ### Sharing Options
 
 Once generated, you can:
-- 📱 **Share via WhatsApp** — Send directly to the customer
-- 📧 **Share via Email** — Email a copy
-- 🖨️ **Print** — Connect to a printer
-- 💾 **Save** — Save to your phone
+- 📱 **Share via WhatsApp** — Send directly to the customer with your customized shop message
+- 📧 **Share via Email** — Email a copy to the customer or accountant
+- 🖨️ **Print** — Connect to standard or thermal receipt printers
+- 💾 **Save** — Save directly to your phone's storage
 
-> 💡 **Pro Tip:** Sharing a professional PDF receipt via WhatsApp costs you nothing but makes your customer trust you more. It also serves as proof of purchase for both parties.
+> 💡 **Pro Tip:** Sharing a professional branded receipt via WhatsApp costs you nothing but makes your customer trust you more. It also serves as proof of purchase for both parties.
 
 ---
 
