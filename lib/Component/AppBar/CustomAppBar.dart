@@ -1,10 +1,12 @@
 import 'package:deep_manage_app/Component/NavigationBar/CustomBottomNavigationBar.dart';
+import 'package:deep_manage_app/Component/SnackBar/ErrorSnackBar.dart';
 import 'package:deep_manage_app/Utility/AppPageRoute.dart';
 import 'package:deep_manage_app/View/Notifications/NotificationsScreen.dart';
 import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:deep_manage_app/Styles/AppText.dart';
 import 'package:flutter/material.dart';
 import 'package:deep_manage_app/Styles/Color.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   final String? title;
@@ -27,6 +29,31 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   @override
   Size get preferredSize => const Size.fromHeight(kToolbarHeight);
 
+  Future<void> _openWhatsApp(BuildContext context) async {
+    const phoneNumber = '8801795584109';
+    final Uri whatsappAppUri = Uri.parse("whatsapp://send?phone=$phoneNumber");
+    final Uri whatsappWebUri = Uri.parse("https://wa.me/$phoneNumber");
+
+    try {
+      if (await canLaunchUrl(whatsappAppUri)) {
+        await launchUrl(whatsappAppUri, mode: LaunchMode.externalApplication);
+      } else if (await canLaunchUrl(whatsappWebUri)) {
+        await launchUrl(whatsappWebUri, mode: LaunchMode.externalApplication);
+      } else {
+        if (context.mounted) {
+          ErrorSnackBar.show(context, message: 'Could not launch WhatsApp. Please check if WhatsApp is installed.');
+        }
+      }
+    } catch (_) {
+      try {
+        await launchUrl(whatsappWebUri, mode: LaunchMode.externalApplication);
+      } catch (_) {
+        if (context.mounted) {
+          ErrorSnackBar.show(context, message: 'Could not open WhatsApp.');
+        }
+      }
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -47,12 +74,23 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
       leading: _buildLeading(context),
       automaticallyImplyLeading: showBackButton,
       actions: [
+        // WhatsApp Business Chat Button (left of notification icon)
+        Builder(
+          builder: (context) => IconButton(
+            icon: const Icon(Icons.chat_outlined, color: Colors.white),
+            iconSize: 22.0,
+            tooltip: 'WhatsApp Support (01795584109)',
+            onPressed: () => _openWhatsApp(context),
+          ),
+        ),
+        // Notification Icon
         Builder(
           builder: (context) => Padding(
-            padding: const EdgeInsets.all(8.0),
+            padding: const EdgeInsets.only(right: 4.0),
             child: IconButton(
               icon: const Icon(Icons.notifications_active, color: Colors.white),
               iconSize: 22.0,
+              tooltip: AppLocalizations.of(context).notifications,
               onPressed: () => Navigator.push(
                 context,
                 MaterialPageRoute(builder: (_) => const NotificationsScreen()),
