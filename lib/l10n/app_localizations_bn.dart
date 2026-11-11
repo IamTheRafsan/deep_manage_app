@@ -3921,4 +3921,11 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get tapToSearchAndSelectProduct =>
       'খুঁজে পণ্য বেছে নিতে এখানে চাপ দিন...';
+
+  @override
+  String get whatsAppSupportTooltip => 'হোয়াটসঅ্যাপ সাপোর্ট (০১৭৯৫৫৮৪১০৯)';
+
+  @override
+  String get whatsAppUnavailable =>
+      'হোয়াটসঅ্যাপ চালু করা সম্ভব হয়নি। অনুগ্রহ করে হোয়াটসঅ্যাপ ইনস্টল করা আছে কি না যাচাই করুন।';
 }

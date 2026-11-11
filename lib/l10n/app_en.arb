@@ -1242,5 +1242,7 @@
   "createWarehouse": "Create Warehouse",
   "tapToSearchAndSelectPurchase": "Search for and select a purchase...",
   "tapToSearchAndSelectSale": "Search for and select a sale...",
-  "tapToSearchAndSelectProduct": "Search for and select a product..."
+  "tapToSearchAndSelectProduct": "Search for and select a product...",
+  "whatsAppSupportTooltip": "WhatsApp Support (01795584109)",
+  "whatsAppUnavailable": "Could not open WhatsApp. Please check if WhatsApp is installed."
 }

@@ -3922,4 +3922,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get tapToSearchAndSelectProduct =>
       'Search for and select a product...';
+
+  @override
+  String get whatsAppSupportTooltip => 'WhatsApp Support (01795584109)';
+
+  @override
+  String get whatsAppUnavailable =>
+      'Could not open WhatsApp. Please check if WhatsApp is installed.';
 }

@@ -41,7 +41,8 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
         await launchUrl(whatsappWebUri, mode: LaunchMode.externalApplication);
       } else {
         if (context.mounted) {
-          ErrorSnackBar.show(context, message: 'Could not launch WhatsApp. Please check if WhatsApp is installed.');
+          ErrorSnackBar.show(context,
+              message: AppLocalizations.of(context).whatsAppUnavailable);
         }
       }
     } catch (_) {
@@ -49,7 +50,8 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
         await launchUrl(whatsappWebUri, mode: LaunchMode.externalApplication);
       } catch (_) {
         if (context.mounted) {
-          ErrorSnackBar.show(context, message: 'Could not open WhatsApp.');
+          ErrorSnackBar.show(context,
+              message: AppLocalizations.of(context).whatsAppUnavailable);
         }
       }
     }
@@ -77,9 +79,9 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
         // WhatsApp Business Chat Button (left of notification icon)
         Builder(
           builder: (context) => IconButton(
-            icon: const Icon(Icons.chat_outlined, color: Colors.white),
+            icon: const Icon(Icons.chat_rounded, color: Colors.white),
             iconSize: 22.0,
-            tooltip: 'WhatsApp Support (01795584109)',
+            tooltip: AppLocalizations.of(context).whatsAppSupportTooltip,
             onPressed: () => _openWhatsApp(context),
           ),
         ),

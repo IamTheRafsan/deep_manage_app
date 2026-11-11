@@ -1242,5 +1242,7 @@
   "createWarehouse": "গুদাম তৈরি করুন",
   "tapToSearchAndSelectPurchase": "খুঁজে কেনার তথ্য বেছে নিতে এখানে চাপ দিন...",
   "tapToSearchAndSelectSale": "খুঁজে বিক্রির তথ্য বেছে নিতে এখানে চাপ দিন...",
-  "tapToSearchAndSelectProduct": "খুঁজে পণ্য বেছে নিতে এখানে চাপ দিন..."
+  "tapToSearchAndSelectProduct": "খুঁজে পণ্য বেছে নিতে এখানে চাপ দিন...",
+  "whatsAppSupportTooltip": "হোয়াটসঅ্যাপ সাপোর্ট (০১৭৯৫৫৮৪১০৯)",
+  "whatsAppUnavailable": "হোয়াটসঅ্যাপ চালু করা সম্ভব হয়নি। অনুগ্রহ করে হোয়াটসঅ্যাপ ইনস্টল করা আছে কি না যাচাই করুন।"
 }

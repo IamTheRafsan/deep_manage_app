@@ -7555,6 +7555,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Search for and select a product...'**
   String get tapToSearchAndSelectProduct;
+
+  /// No description provided for @whatsAppSupportTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'WhatsApp Support (01795584109)'**
+  String get whatsAppSupportTooltip;
+
+  /// No description provided for @whatsAppUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open WhatsApp. Please check if WhatsApp is installed.'**
+  String get whatsAppUnavailable;
 }
 
 class _AppLocalizationsDelegate
