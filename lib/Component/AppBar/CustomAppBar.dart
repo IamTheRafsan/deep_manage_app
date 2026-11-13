@@ -34,26 +34,43 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
     final Uri whatsappAppUri = Uri.parse("whatsapp://send?phone=$phoneNumber");
     final Uri whatsappWebUri = Uri.parse("https://wa.me/$phoneNumber");
 
+    // 1. Attempt native WhatsApp app launch
     try {
-      if (await canLaunchUrl(whatsappAppUri)) {
-        await launchUrl(whatsappAppUri, mode: LaunchMode.externalApplication);
-      } else if (await canLaunchUrl(whatsappWebUri)) {
-        await launchUrl(whatsappWebUri, mode: LaunchMode.externalApplication);
-      } else {
-        if (context.mounted) {
-          ErrorSnackBar.show(context,
-              message: AppLocalizations.of(context).whatsAppUnavailable);
-        }
-      }
+      final launched = await launchUrl(
+        whatsappAppUri,
+        mode: LaunchMode.externalNonBrowserApplication,
+      );
+      if (launched) return;
     } catch (_) {
-      try {
-        await launchUrl(whatsappWebUri, mode: LaunchMode.externalApplication);
-      } catch (_) {
-        if (context.mounted) {
-          ErrorSnackBar.show(context,
-              message: AppLocalizations.of(context).whatsAppUnavailable);
-        }
-      }
+      // Fall through to universal link
+    }
+
+    // 2. Attempt universal link (handles WhatsApp, WhatsApp Business, or browser)
+    try {
+      final launchedWeb = await launchUrl(
+        whatsappWebUri,
+        mode: LaunchMode.externalApplication,
+      );
+      if (launchedWeb) return;
+    } catch (_) {
+      // Fall through
+    }
+
+    // 3. Fallback to api.whatsapp.com
+    try {
+      final Uri fallbackUri = Uri.parse("https://api.whatsapp.com/send?phone=$phoneNumber");
+      final launchedFallback = await launchUrl(
+        fallbackUri,
+        mode: LaunchMode.externalApplication,
+      );
+      if (launchedFallback) return;
+    } catch (_) {
+      // Failed all attempts
+    }
+
+    if (context.mounted) {
+      ErrorSnackBar.show(context,
+          message: AppLocalizations.of(context).whatsAppUnavailable);
     }
   }
 

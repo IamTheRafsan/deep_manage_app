@@ -7610,8 +7610,22 @@ abstract class AppLocalizations {
   /// **'Products imported successfully!'**
   String get bulkImportSuccess;
 
+  /// No description provided for @privacyPolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy Policy'**
   String get privacyPolicy;
+
+  /// No description provided for @deleteAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Account'**
   String get deleteAccount;
+
+  /// No description provided for @deleteAccountInstructions.
+  ///
+  /// In en, this message translates to:
+  /// **'To permanently delete your account and associated personal data, please contact your business administrator or email support at support@aloqbd.com.\n\nAccount deletion requests are processed within 48 hours.'**
   String get deleteAccountInstructions;
 }
 
