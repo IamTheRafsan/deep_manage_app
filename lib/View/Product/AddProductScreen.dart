@@ -21,8 +21,10 @@ import '../../Component/SnackBar/SuccessSnackBar.dart';
 import '../../Component/SnackBar/WarningSnackBar.dart';
 import '../../Component/Scanner/BarcodeScannerDialog.dart';
 import '../../Styles/AppText.dart';
+import '../../Styles/Color.dart';
 import '../../Model/Brand/BrandModel.dart';
 import '../../Model/ProductCategory/ProductCategoryModel.dart';
+import 'BulkProductUploadScreen.dart';
 import 'ViewProductScreen.dart';
 
 class AddProductScreen extends StatefulWidget {
@@ -311,6 +313,41 @@ class _AddProductScreenState extends State<AddProductScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  // Bulk Upload Shortcut Banner
+                  Container(
+                    margin: const EdgeInsets.only(bottom: 20),
+                    padding: const EdgeInsets.all(12),
+                    decoration: BoxDecoration(
+                      color: color.primaryColor.withOpacity(0.08),
+                      borderRadius: BorderRadius.circular(10),
+                      border: Border.all(color: color.primaryColor.withOpacity(0.2)),
+                    ),
+                    child: Row(
+                      children: [
+                        Icon(Icons.table_chart_outlined, color: color.primaryColor, size: 24),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(AppLocalizations.of(context).bulkUploadProducts,
+                                  style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13)),
+                              const SizedBox(height: 2),
+                              const Text('এক্সেল বা CSV ফাইল থেকে একসাথে একাধিক পণ্য আপলোড করুন',
+                                  style: TextStyle(fontSize: 11, color: Colors.grey)),
+                            ],
+                          ),
+                        ),
+                        TextButton(
+                          onPressed: () => Navigator.push(
+                            context,
+                            AppPageRoute(builder: (_) => const BulkProductUploadScreen()),
+                          ),
+                          child: const Text('আপলোড'),
+                        ),
+                      ],
+                    ),
+                  ),
                   Text(AppLocalizations.of(context).productInformation,
                     style: AppText.SubHeadingText(),
                   ),

@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:deep_manage_app/Model/Product/ProductModel.dart';
 import 'package:deep_manage_app/Service/AppSetup.dart';
 import '../ApiService/ProductApi/ProductApi.dart';
@@ -110,5 +111,38 @@ class ProductRepository {
     } catch (_) {
       return {};
     }
+  }
+
+  Future<List<int>> downloadSampleTemplate({String format = 'xlsx'}) async {
+    final dio = AppSetup.createDio();
+    final res = await dio.get<List<int>>(
+      '/product/sample-template',
+      queryParameters: {'format': format},
+      options: Options(responseType: ResponseType.bytes),
+    );
+    return res.data ?? [];
+  }
+
+  Future<Map<String, dynamic>> bulkUploadProducts({
+    required List<int> fileBytes,
+    required String fileName,
+  }) async {
+    final dio = AppSetup.createDio();
+    final formData = FormData.fromMap({
+      'file': MultipartFile.fromBytes(fileBytes, filename: fileName),
+    });
+
+    final res = await dio.post(
+      '/product/bulk-upload',
+      data: formData,
+      options: Options(
+        connectTimeout: const Duration(minutes: 2),
+        receiveTimeout: const Duration(minutes: 2),
+      ),
+    );
+    if (res.data is Map<String, dynamic>) {
+      return res.data as Map<String, dynamic>;
+    }
+    return {'successCount': 0, 'totalRows': 0, 'errors': ['Unknown response format']};
   }
 }

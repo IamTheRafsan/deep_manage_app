@@ -7567,6 +7567,52 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not open WhatsApp. Please check if WhatsApp is installed.'**
   String get whatsAppUnavailable;
+
+  /// No description provided for @bulkUploadProducts.
+  ///
+  /// In en, this message translates to:
+  /// **'Bulk Upload Products'**
+  String get bulkUploadProducts;
+
+  /// No description provided for @downloadSampleExcel.
+  ///
+  /// In en, this message translates to:
+  /// **'Download Sample Excel (.xlsx)'**
+  String get downloadSampleExcel;
+
+  /// No description provided for @downloadSampleCsv.
+  ///
+  /// In en, this message translates to:
+  /// **'Download Sample CSV'**
+  String get downloadSampleCsv;
+
+  /// No description provided for @chooseFilePrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose an Excel (.xlsx/.xls) or CSV file'**
+  String get chooseFilePrompt;
+
+  /// No description provided for @importProducts.
+  ///
+  /// In en, this message translates to:
+  /// **'Import Products'**
+  String get importProducts;
+
+  /// No description provided for @importingProducts.
+  ///
+  /// In en, this message translates to:
+  /// **'Importing products, please wait...'**
+  String get importingProducts;
+
+  /// No description provided for @bulkImportSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Products imported successfully!'**
+  String get bulkImportSuccess;
+
+  String get privacyPolicy;
+  String get deleteAccount;
+  String get deleteAccountInstructions;
 }
 
 class _AppLocalizationsDelegate

@@ -14,6 +14,7 @@ import '../../Component/SnackBar/WarningSnackBar.dart';
 import '../../Model/Product/ProductModel.dart';
 import '../../Component/GlobalScaffold/GlobalScaffold.dart';
 import '../../Component/Responsive/ResponsiveLayout.dart';
+import 'BulkProductUploadScreen.dart';
 import 'ProductDetailScreen.dart';
 
 class ViewProductScreen extends StatefulWidget {
@@ -119,11 +120,14 @@ class _ViewProductScreenState extends State<ViewProductScreen> {
     return GlobalScaffold(
       title: AppLocalizations.of(context).products,
       actions: [
-        // IconButton(
-        //   icon: Icon(_showDeleted ? Icons.inventory_2_outlined : Icons.delete_outline),
-        //   tooltip: _showDeleted ? 'Show Active Products' : 'Show Deleted Products',
-        //   onPressed: _t-oggleDeletedView,
-        // )
+        IconButton(
+          icon: const Icon(Icons.upload_file_rounded),
+          tooltip: AppLocalizations.of(context).bulkUploadProducts,
+          onPressed: () => Navigator.push(
+            context,
+            AppPageRoute(builder: (_) => const BulkProductUploadScreen()),
+          ),
+        ),
       ],
       body: BlocConsumer<ProductBloc, ProductState>(
         listener: (context, state) {

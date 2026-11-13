@@ -1244,5 +1244,15 @@
   "tapToSearchAndSelectSale": "Search for and select a sale...",
   "tapToSearchAndSelectProduct": "Search for and select a product...",
   "whatsAppSupportTooltip": "WhatsApp Support (01795584109)",
-  "whatsAppUnavailable": "Could not open WhatsApp. Please check if WhatsApp is installed."
+  "whatsAppUnavailable": "Could not open WhatsApp. Please check if WhatsApp is installed.",
+  "bulkUploadProducts": "Bulk Upload Products",
+  "downloadSampleExcel": "Download Sample Excel (.xlsx)",
+  "downloadSampleCsv": "Download Sample CSV",
+  "chooseFilePrompt": "Choose an Excel (.xlsx/.xls) or CSV file",
+  "importProducts": "Import Products",
+  "importingProducts": "Importing products, please wait...",
+  "bulkImportSuccess": "Products imported successfully!",
+  "privacyPolicy": "Privacy Policy",
+  "deleteAccount": "Delete Account",
+  "deleteAccountInstructions": "To permanently delete your account and associated personal data, please contact your business administrator or email support at support@aloqbd.com.\n\nAccount deletion requests are processed within 48 hours."
 }

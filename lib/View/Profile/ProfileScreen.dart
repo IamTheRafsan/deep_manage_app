@@ -212,7 +212,9 @@ Widget _buildProfileScreen(BuildContext context, UserModel user){
             SizedBox(height: 16,),
             Text(user.firstName, style: AppText.SubHeadingText(),),
             Text(
-              user.roles.isNotEmpty ? user.roles.join(', ') : AppLocalizations.of(context).noRolesAssigned,
+              user.roles.isNotEmpty
+                  ? user.roles.map((r) => _getLocalizedRoleName(r, context)).join(', ')
+                  : AppLocalizations.of(context).noRolesAssigned,
               style: AppText.BodyText(),
             ),
             SizedBox(height: 16,),
@@ -231,7 +233,7 @@ Widget _buildProfileScreen(BuildContext context, UserModel user){
             BlocBuilder<LanguageCubit, Locale>(
               builder: (context, locale) => ProfileScreenCard(
                 icon: Icons.language,
-                header: locale.languageCode == 'en' ? "ভাষা: বাংলা" : "Language: English",
+                header: locale.languageCode == 'bn' ? "ভাষা: বাংলা (English করুন)" : "Language: English (Switch to বাংলা)",
                 onTap: () => context.read<LanguageCubit>().toggle(),
               ),
             ),
@@ -274,12 +276,12 @@ Widget _buildProfileScreen(BuildContext context, UserModel user){
             },),
             ProfileScreenCard(
               icon: Icons.privacy_tip_outlined, 
-              header: "Privacy Policy", 
+              header: AppLocalizations.of(context).privacyPolicy, 
               onTap: () => _launchPrivacyPolicy(context),
             ),
             ProfileScreenCard(
               icon: Icons.delete_forever_outlined, 
-              header: "Delete Account",
+              header: AppLocalizations.of(context).deleteAccount,
               onTap: () => _showDeleteAccountDialog(context),
             ),
             ProfileScreenCard(icon: Icons.logout, header: AppLocalizations.of(context).logout, iconColor: color.primaryColor, onTap: (){
@@ -330,13 +332,11 @@ void _showDeleteAccountDialog(BuildContext context) {
     context: context,
     builder: (context) => AlertDialog(
       title: Text(AppLocalizations.of(context).requestAccountDeletion),
-      content: const Text(
-        "To permanently delete your account and associated personal data, please contact your business administrator or email support at support@aloqbd.com.\n\nAccount deletion requests are processed within 48 hours."
-      ),
+      content: Text(AppLocalizations.of(context).deleteAccountInstructions),
       actions: [
         TextButton(
           onPressed: () => Navigator.of(context).pop(),
-          child: const Text("OK"),
+          child: Text(AppLocalizations.of(context).ok),
         ),
       ],
     ),
@@ -382,6 +382,59 @@ void _handleLogout(BuildContext context) async {
 }
 
 // ── Subscription Card ──────────────────────────────────────────────────────────
+
+String _getLocalizedRoleName(String role, BuildContext context) {
+  final isBn = Localizations.localeOf(context).languageCode == 'bn';
+  final normalized = role.toUpperCase().replaceAll('ROLE_', '').trim();
+  if (isBn) {
+    switch (normalized) {
+      case 'ADMIN':
+        return 'অ্যাডমিন';
+      case 'SUPER_ADMIN':
+        return 'সুপার অ্যাডমিন';
+      case 'MANAGER':
+        return 'ম্যানেজার';
+      case 'CASHIER':
+        return 'ক্যাশিয়ার';
+      case 'STAFF':
+        return 'স্টাফ';
+      case 'SALESMAN':
+      case 'SALES':
+        return 'বিক্রয়কর্মী';
+      case 'OWNER':
+        return 'মালিক';
+      case 'ACCOUNTANT':
+        return 'হিসাবরক্ষক';
+      case 'VIEWER':
+        return 'দর্শক';
+      default:
+        return role;
+    }
+  }
+  switch (normalized) {
+    case 'ADMIN':
+      return 'Admin';
+    case 'SUPER_ADMIN':
+      return 'Super Admin';
+    case 'MANAGER':
+      return 'Manager';
+    case 'CASHIER':
+      return 'Cashier';
+    case 'STAFF':
+      return 'Staff';
+    case 'SALESMAN':
+    case 'SALES':
+      return 'Salesman';
+    case 'OWNER':
+      return 'Owner';
+    case 'ACCOUNTANT':
+      return 'Accountant';
+    case 'VIEWER':
+      return 'Viewer';
+    default:
+      return role;
+  }
+}
 
 class _SubscriptionCard extends StatelessWidget {
   final SubscriptionStatusModel sub;

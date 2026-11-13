@@ -3929,4 +3929,35 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get whatsAppUnavailable =>
       'Could not open WhatsApp. Please check if WhatsApp is installed.';
+
+  @override
+  String get bulkUploadProducts => 'Bulk Upload Products';
+
+  @override
+  String get downloadSampleExcel => 'Download Sample Excel (.xlsx)';
+
+  @override
+  String get downloadSampleCsv => 'Download Sample CSV';
+
+  @override
+  String get chooseFilePrompt => 'Choose an Excel (.xlsx/.xls) or CSV file';
+
+  @override
+  String get importProducts => 'Import Products';
+
+  @override
+  String get importingProducts => 'Importing products, please wait...';
+
+  @override
+  String get bulkImportSuccess => 'Products imported successfully!';
+
+  @override
+  String get privacyPolicy => 'Privacy Policy';
+
+  @override
+  String get deleteAccount => 'Delete Account';
+
+  @override
+  String get deleteAccountInstructions =>
+      'To permanently delete your account and associated personal data, please contact your business administrator or email support at support@aloqbd.com.\n\nAccount deletion requests are processed within 48 hours.';
 }

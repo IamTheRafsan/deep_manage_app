@@ -59,6 +59,7 @@ dependencies:
   package_info_plus: ^10.2.2
   in_app_update: ^5.0.0
   audioplayers: ^6.8.1
+  file_picker: ^13.3.3
 
 
 

@@ -3928,4 +3928,37 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get whatsAppUnavailable =>
       'হোয়াটসঅ্যাপ চালু করা সম্ভব হয়নি। অনুগ্রহ করে হোয়াটসঅ্যাপ ইনস্টল করা আছে কি না যাচাই করুন।';
+
+  @override
+  String get bulkUploadProducts => 'একসাথে অনেক পণ্য যোগ করুন';
+
+  @override
+  String get downloadSampleExcel => 'নমুনা এক্সেল ফাইল ডাউনলোড (.xlsx)';
+
+  @override
+  String get downloadSampleCsv => 'নমুনা CSV ফাইল ডাউনলোড';
+
+  @override
+  String get chooseFilePrompt =>
+      'এক্সেল (.xlsx/.xls) বা CSV ফাইল নির্বাচন করুন';
+
+  @override
+  String get importProducts => 'পণ্যগুলো যোগ করুন';
+
+  @override
+  String get importingProducts =>
+      'পণ্যগুলো যোগ করা হচ্ছে, অনুগ্রহ করে অপেক্ষা করুন...';
+
+  @override
+  String get bulkImportSuccess => 'পণ্যগুলো সফলভাবে যোগ করা হয়েছে!';
+
+  @override
+  String get privacyPolicy => 'গোপনীয়তা নীতি';
+
+  @override
+  String get deleteAccount => 'অ্যাকাউন্ট মুছে ফেলুন';
+
+  @override
+  String get deleteAccountInstructions =>
+      'আপনার অ্যাকাউন্ট এবং সম্পর্কিত তথ্য স্থায়ীভাবে মুছে ফেলতে, অনুগ্রহ করে আপনার ব্যবসায়িক অ্যাডমিনের সাথে যোগাযোগ করুন অথবা support@aloqbd.com এ ইমেল করুন।\n\nঅ্যাকাউন্ট মুছে ফেলার অনুরোধ ৪৮ ঘণ্টার মধ্যে কার্যকর করা হয়।';
 }
