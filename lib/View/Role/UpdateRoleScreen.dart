@@ -62,6 +62,7 @@ class _UpdateRoleScreenState extends State<UpdateRoleScreen> {
 
           if (state is RoleError) {
             WarningSnackBar.show(context, message: state.message);
+            setState(() => isLoading = false);
           }
         },
         builder: (context, state) {

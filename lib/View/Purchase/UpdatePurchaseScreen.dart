@@ -270,22 +270,30 @@ class _UpdatePurchaseScreenState extends State<UpdatePurchaseScreen> {
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text(AppLocalizations.of(context).totalAmount2,
-                          style: TextStyle(
-                            fontWeight: FontWeight.bold,
-                            color: Colors.blue.shade800,
+                        Expanded(
+                          child: Text(
+                            AppLocalizations.of(context).totalAmount2,
+                            style: TextStyle(
+                              fontWeight: FontWeight.bold,
+                              color: Colors.blue.shade800,
+                            ),
                           ),
                         ),
-                        Text(
-                          '৳${_purchaseItems.fold<double>(
-                            0,
-                                (sum, item) =>
-                            sum + ((item['itemTotal'] ?? 0).toDouble()),
-                          ).toStringAsFixed(2)}',
-                          style: TextStyle(
-                            fontWeight: FontWeight.bold,
-                            fontSize: 18,
-                            color: Colors.blue.shade800,
+                        const SizedBox(width: 8),
+                        FittedBox(
+                          fit: BoxFit.scaleDown,
+                          alignment: Alignment.centerRight,
+                          child: Text(
+                            '৳${_purchaseItems.fold<double>(
+                              0,
+                                  (sum, item) =>
+                              sum + ((item['itemTotal'] ?? 0).toDouble()),
+                            ).toStringAsFixed(2)}',
+                            style: TextStyle(
+                              fontWeight: FontWeight.bold,
+                              fontSize: 18,
+                              color: Colors.blue.shade800,
+                            ),
                           ),
                         ),
                       ],
@@ -646,8 +654,23 @@ class _ProductDialogState extends State<_ProductDialog> {
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Text(AppLocalizations.of(context).itemTotal, style: TextStyle(fontWeight: FontWeight.bold)),
-                          Text("৳${_computeItemTotal().toStringAsFixed(2)}", style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+                          Expanded(
+                            child: Text(
+                              AppLocalizations.of(context).itemTotal,
+                              style: const TextStyle(fontWeight: FontWeight.bold),
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                          Flexible(
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              alignment: Alignment.centerRight,
+                              child: Text(
+                                "৳${_computeItemTotal().toStringAsFixed(2)}",
+                                style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+                              ),
+                            ),
+                          ),
                         ],
                       ),
                     ),

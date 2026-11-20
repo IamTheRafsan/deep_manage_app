@@ -1,4 +1,4 @@
-import 'package:dio/dio.dart';
+import '../../Utility/ErrorHandler.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../Repository/RoleRepository.dart';
 import '../../Service/ConnectivityService.dart';
@@ -54,16 +54,6 @@ class RoleBloc extends Bloc<RoleEvent, RoleState> {
     if (ConnectivityService.isConnectionError(e)) {
       ConnectivityService.setOnline(false);
     }
-    if (e is DioException) {
-      if (e.response?.data is Map && e.response?.data['message'] != null) {
-        return e.response?.data['message'].toString() ?? 'An error occurred';
-      }
-      return 'Failed to connect to server. Please try again.';
-    }
-    String message = e.toString();
-    if (message.startsWith('Exception: ')) {
-      message = message.substring('Exception: '.length).trim();
-    }
-    return message;
+    return ErrorHandler.parseErrorMessage(e);
   }
 }

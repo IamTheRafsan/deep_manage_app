@@ -328,7 +328,7 @@ class _AddUserScreenState extends State<AddUserScreen> {
 
                   const SizedBox(height: 24),
 
-                  Text('Warehouse Assignment',
+                  Text(AppLocalizations.of(context).warehouseAssignment,
                     style: AppText.SubHeadingText(),
                   ),
                   const SizedBox(height: 16),
@@ -337,7 +337,7 @@ class _AddUserScreenState extends State<AddUserScreen> {
 
                   const SizedBox(height: 24),
 
-                  Text('Outlet Assignment',
+                  Text(AppLocalizations.of(context).outletAssignment,
                     style: AppText.SubHeadingText(),
                   ),
                   const SizedBox(height: 16),
@@ -462,7 +462,7 @@ class _AddUserScreenState extends State<AddUserScreen> {
     }
 
     if (_availableWarehouses.isEmpty) {
-      return Text('No warehouses available',
+      return Text(AppLocalizations.of(context).noWarehousesAvailable,
         style: TextStyle(color: Colors.grey),
       );
     }
@@ -474,7 +474,7 @@ class _AddUserScreenState extends State<AddUserScreen> {
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Selected Warehouses',
+              Text(AppLocalizations.of(context).selectedWarehouses,
                 style: TextStyle(
                   fontWeight: FontWeight.bold,
                   color: Colors.grey[700],
@@ -505,7 +505,7 @@ class _AddUserScreenState extends State<AddUserScreen> {
 
         DropDownInputField<String>(
           value: null,
-          label: 'Select Warehouse',
+          label: AppLocalizations.of(context).selectWarehouse,
           items: _availableWarehouses.map((warehouse) {
             return DropdownMenuItem<String>(
               value: warehouse.id,
@@ -524,7 +524,7 @@ class _AddUserScreenState extends State<AddUserScreen> {
         ),
 
         const SizedBox(height: 8),
-        Text('Tip: Select warehouses from the dropdown to assign to user',
+        Text(AppLocalizations.of(context).tipSelectWarehouse,
           style: TextStyle(
             fontSize: 12,
             color: Colors.grey[600],
@@ -541,7 +541,7 @@ class _AddUserScreenState extends State<AddUserScreen> {
     }
 
     if (_availableOutlets.isEmpty) {
-      return Text('No outlets available',
+      return Text(AppLocalizations.of(context).noOutletsAvailable,
         style: TextStyle(color: Colors.grey),
       );
     }
@@ -553,7 +553,7 @@ class _AddUserScreenState extends State<AddUserScreen> {
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Selected Outlets',
+              Text(AppLocalizations.of(context).selectedOutlets,
                 style: TextStyle(
                   fontWeight: FontWeight.bold,
                   color: Colors.grey[700],
@@ -584,7 +584,7 @@ class _AddUserScreenState extends State<AddUserScreen> {
 
         DropDownInputField<String>(
           value: null,
-          label: 'Select Outlet',
+          label: AppLocalizations.of(context).selectOutlet,
           items: _availableOutlets.map((outlet) {
             return DropdownMenuItem<String>(
               value: outlet.id,
@@ -603,7 +603,7 @@ class _AddUserScreenState extends State<AddUserScreen> {
         ),
 
         const SizedBox(height: 8),
-        Text('Tip: Select outlets from the dropdown to assign to user',
+        Text(AppLocalizations.of(context).tipSelectOutlet,
           style: TextStyle(
             fontSize: 12,
             color: Colors.grey[600],

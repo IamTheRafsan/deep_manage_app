@@ -1,4 +1,4 @@
-import 'package:dio/dio.dart';
+import '../../Utility/ErrorHandler.dart';
 import 'package:deep_manage_app/Bloc/User/UserEvent.dart';
 import 'package:deep_manage_app/Bloc/User/UserState.dart';
 import 'package:deep_manage_app/Repository/UserRepository.dart';
@@ -101,19 +101,6 @@ class UserBloc extends Bloc<UserEvent, UserState> {
     if (ConnectivityService.isConnectionError(e)) {
       ConnectivityService.setOnline(false);
     }
-    if (e is DioException) {
-      if (e.response?.statusCode == 403) {
-        return 'You do not have permission to view or manage user details.';
-      }
-      if (e.response?.data is Map && e.response?.data['message'] != null) {
-        return e.response?.data['message'].toString() ?? 'An error occurred';
-      }
-      return 'Failed to connect to server. Please try again.';
-    }
-    String message = e.toString();
-    if (message.startsWith('Exception: ')) {
-      message = message.substring('Exception: '.length).trim();
-    }
-    return message;
+    return ErrorHandler.parseErrorMessage(e);
   }
 }

@@ -5,6 +5,7 @@ import 'package:deep_manage_app/Component/SnackBar/WarningSnackBar.dart';
 import 'package:deep_manage_app/Styles/Color.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../Bloc/Authentication/AuthBloc.dart';
 import '../../Bloc/Authentication/AuthEvent.dart';
@@ -72,6 +73,11 @@ class _RegisterScreenState extends State<RegisterScreen> {
     }
 
     if (mounted) {
+      // Flag that this is a first registration so AuthGate shows the
+      // onboarding popup exactly once after the user lands on the home screen.
+      SharedPreferences.getInstance()
+          .then((prefs) => prefs.setBool('show_onboarding', true));
+
       context.read<AuthBloc>().add(
             RegisterEvent(
               email: _emailController.text.trim(),

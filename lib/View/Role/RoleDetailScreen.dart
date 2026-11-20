@@ -14,6 +14,8 @@ import '../../Bloc/Role/RoleEvent.dart';
 import '../../Bloc/Role/RoleState.dart';
 import '../../Component/Buttons/RedButton.dart';
 import '../../Component/GlobalScaffold/GlobalScaffold.dart';
+import '../../Component/Permission/PermissionGuard.dart';
+import '../../Component/Permission/CategorizedPermissionSelector.dart';
 import 'UpdateRoleScreen.dart';
 import 'package:deep_manage_app/Component/Cards/InfoCard.dart';
 import '../../Model/RoleModel/RoleModel.dart';
@@ -210,24 +212,30 @@ class _RoleDetailScreenState extends State<RoleDetailScreen> {
                         : Row(
                             children: [
                               Expanded(
-                                child: RedButton(
-                                  text: AppLocalizations.of(context)?.deleteRole ?? 'Delete Role',
-                                  onPressed: () => _confirmDeleteRole(context, role.role_id, role.name),
+                                child: PermissionGuard(
+                                  permission: 'DELETE_ROLE',
+                                  child: RedButton(
+                                    text: AppLocalizations.of(context).deleteRole,
+                                    onPressed: () => _confirmDeleteRole(context, role.role_id, role.name),
+                                  ),
                                 ),
                               ),
                               const SizedBox(width: 12),
                               Expanded(
-                                child: PrimaryButton(
-                                  text: AppLocalizations.of(context)?.updateRole ?? 'Update Role',
-                                  onPressed: () {
-                                    Navigator.push(
-                                      context,
-                                      AppPageRoute(
-                                        builder: (context) =>
-                                            UpdateRoleScreen(roleId: role.role_id),
-                                      ),
-                                    );
-                                  },
+                                child: PermissionGuard(
+                                  permission: 'UPDATE_ROLE',
+                                  child: PrimaryButton(
+                                    text: AppLocalizations.of(context).updateRole,
+                                    onPressed: () {
+                                      Navigator.push(
+                                        context,
+                                        AppPageRoute(
+                                          builder: (context) =>
+                                              UpdateRoleScreen(roleId: role.role_id),
+                                        ),
+                                      );
+                                    },
+                                  ),
                                 ),
                               ),
                             ],
@@ -252,21 +260,11 @@ class _RoleDetailScreenState extends State<RoleDetailScreen> {
   }
 
   List<Widget> _buildCategorizedPermissions(BuildContext context, List<String> permissions) {
+    final isBn = Localizations.localeOf(context).languageCode == 'bn';
     final Map<String, List<String>> grouped = {};
 
     for (final perm in permissions) {
-      String category = 'Other';
-
-      if (perm.contains('_REPORT')) {
-        category = 'Reports';
-      } else {
-        String clean = perm.replaceAll(RegExp(r'^(VIEW_|CREATE_|UPDATE_|DELETE_)'), '');
-        category = clean
-            .split('_')
-            .map((w) => w.isEmpty ? '' : '${w[0].toUpperCase()}${w.substring(1).toLowerCase()}')
-            .join(' ');
-      }
-
+      final category = CategorizedPermissionSelector.categoryFor(perm);
       grouped.putIfAbsent(category, () => []).add(perm);
     }
 
@@ -294,7 +292,7 @@ class _RoleDetailScreenState extends State<RoleDetailScreen> {
                 ),
                 const SizedBox(width: 8),
                 Text(
-                  entry.key,
+                  CategorizedPermissionSelector.categoryLabel(entry.key, isBn),
                   style: AppText.SubHeadingText().copyWith(
                     fontSize: 15,
                     fontWeight: FontWeight.bold,
@@ -334,7 +332,7 @@ class _RoleDetailScreenState extends State<RoleDetailScreen> {
                     ),
                   ),
                   child: Text(
-                    perm,
+                    CategorizedPermissionSelector.labelFor(perm, isBn),
                     style: AppText.BodyText().copyWith(
                       fontSize: 12,
                       color: color.textPrimaryColor,

@@ -13,6 +13,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     on<RegisterEvent>(_onRegister);
     on<LogoutEvent>(_onLogout);
     on<CheckLoginStatusEvent>(_onCheckLoginStatus);
+    on<SessionExpiredEvent>(_onSessionExpired);
   }
 
   Future<void> _onLogin(LoginEvent event, Emitter<AuthState> emit) async {
@@ -100,5 +101,10 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
       await authRepository.logout();
       emit(AuthUnauthenticated());
     }
+  }
+
+  Future<void> _onSessionExpired(SessionExpiredEvent event, Emitter<AuthState> emit) async {
+    try { await authRepository.logout(); } catch (_) {}
+    emit(AuthSessionExpired());
   }
 }

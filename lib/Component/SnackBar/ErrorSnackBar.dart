@@ -1,3 +1,4 @@
+import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import '../../Styles/Color.dart';
 
@@ -8,6 +9,12 @@ class ErrorSnackBar {
     Color backgroundColor = color.warningColor,
     Duration duration = const Duration(seconds: 4),
   }) {
+    String displayMessage = message;
+    final lower = message.toLowerCase();
+    if (lower.contains('permission') || lower.contains('forbidden') || lower.contains('403') || lower.contains('not authorized')) {
+      displayMessage = AppLocalizations.of(context).noPermissionForAction;
+    }
+
     ScaffoldMessenger.of(context).clearSnackBars();
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
@@ -17,7 +24,7 @@ class ErrorSnackBar {
             const SizedBox(width: 12),
             Expanded(
               child: Text(
-                message,
+                displayMessage,
                 style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w500),
               ),
             ),

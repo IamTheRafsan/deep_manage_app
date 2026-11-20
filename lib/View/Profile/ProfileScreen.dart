@@ -29,6 +29,7 @@ import '../../Bloc/Authentication/AuthBloc.dart';
 import '../../Bloc/Authentication/AuthEvent.dart';
 import '../../Service/ConnectivityService.dart';
 import '../NoInternet/NoInternetScreen.dart';
+import 'package:deep_manage_app/View/Onboarding/OnboardingDialog.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class ProfileScreen extends StatefulWidget {
@@ -224,12 +225,12 @@ Widget _buildProfileScreen(BuildContext context, UserModel user){
                   AppPageRoute(builder: (context) => UpdateUserScreen(userId: user.userId))
               );
             },),
-            ProfileScreenCard(icon: Icons.lock_clock_rounded, header: AppLocalizations.of(context).permissions, onTap: (){
-              Navigator.push(
-                  context,
-                  AppPageRoute(builder: (context) => RolePermissionsScreen())
-              );
-            },),
+            // ProfileScreenCard(icon: Icons.lock_clock_rounded, header: AppLocalizations.of(context).permissions, onTap: (){
+            //   Navigator.push(
+            //       context,
+            //       AppPageRoute(builder: (context) => RolePermissionsScreen())
+            //   );
+            // },),
             BlocBuilder<LanguageCubit, Locale>(
               builder: (context, locale) => ProfileScreenCard(
                 icon: Icons.language,
@@ -243,12 +244,12 @@ Widget _buildProfileScreen(BuildContext context, UserModel user){
                   AppPageRoute(builder: (context) => ChangePasswordScreen())
               );
             },),
-            ProfileScreenCard(icon: Icons.settings, header: AppLocalizations.of(context).settings, onTap: (){
-              Navigator.push(
-                  context,
-                  AppPageRoute(builder: (context) => SettingScreen())
-              );
-            },),
+            // ProfileScreenCard(icon: Icons.settings, header: AppLocalizations.of(context).settings, onTap: (){
+            //   Navigator.push(
+            //       context,
+            //       AppPageRoute(builder: (context) => SettingScreen())
+            //   );
+            // },),
             ProfileScreenCard(icon: Icons.tune_rounded, header: AppLocalizations.of(context).configurations, onTap: (){
               Navigator.push(
                   context,
@@ -274,6 +275,15 @@ Widget _buildProfileScreen(BuildContext context, UserModel user){
                   AppPageRoute(builder: (context) => const AuditLogScreen())
               );
             },),
+            ProfileScreenCard(
+              icon: Icons.play_lesson_rounded,
+              header: AppLocalizations.of(context).trainingCenter,
+              onTap: () => showDialog(
+                context: context,
+                barrierDismissible: true,
+                builder: (_) => const OnboardingDialog(),
+              ),
+            ),
             ProfileScreenCard(
               icon: Icons.privacy_tip_outlined, 
               header: AppLocalizations.of(context).privacyPolicy, 

@@ -2399,7 +2399,7 @@ abstract class AppLocalizations {
   /// No description provided for @noOutletsAvailable.
   ///
   /// In en, this message translates to:
-  /// **'No branches available'**
+  /// **'No outlets available'**
   String get noOutletsAvailable;
 
   /// No description provided for @noOutletsFound.
@@ -4187,7 +4187,7 @@ abstract class AppLocalizations {
   /// No description provided for @selectWarehouse.
   ///
   /// In en, this message translates to:
-  /// **'Select Warehouse *'**
+  /// **'Select Warehouse'**
   String get selectWarehouse;
 
   /// No description provided for @selectAtLeastOnePermission.
@@ -4223,7 +4223,7 @@ abstract class AppLocalizations {
   /// No description provided for @selectOutlet.
   ///
   /// In en, this message translates to:
-  /// **'Select branch'**
+  /// **'Select Outlet'**
   String get selectOutlet;
 
   /// No description provided for @selectPaymentType.
@@ -7627,6 +7627,162 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'To permanently delete your account and associated personal data, please contact your business administrator or email support at support@aloqbd.com.\n\nAccount deletion requests are processed within 48 hours.'**
   String get deleteAccountInstructions;
+
+  /// No description provided for @onboardingWelcomeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'ShopAide Training'**
+  String get onboardingWelcomeTitle;
+
+  /// No description provided for @onboardingSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose one to get started'**
+  String get onboardingSubtitle;
+
+  /// No description provided for @onboardingWatchVideo.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch Training Video'**
+  String get onboardingWatchVideo;
+
+  /// No description provided for @onboardingWatchVideoSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn step by step'**
+  String get onboardingWatchVideoSub;
+
+  /// No description provided for @onboardingReadGuide.
+  ///
+  /// In en, this message translates to:
+  /// **'Read User Guide'**
+  String get onboardingReadGuide;
+
+  /// No description provided for @onboardingReadGuideSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Simple one-page guide'**
+  String get onboardingReadGuideSub;
+
+  /// No description provided for @onboardingSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now, remind me later'**
+  String get onboardingSkip;
+
+  /// No description provided for @onboardingVideoTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Training Video'**
+  String get onboardingVideoTitle;
+
+  /// No description provided for @onboardingGuideTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'User Guide'**
+  String get onboardingGuideTitle;
+
+  /// No description provided for @trainingCenter.
+  ///
+  /// In en, this message translates to:
+  /// **'Training & Guide'**
+  String get trainingCenter;
+
+  /// No description provided for @trainingCenterSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch video or read the user guide'**
+  String get trainingCenterSub;
+
+  /// No description provided for @selectedWarehouses.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected Warehouses'**
+  String get selectedWarehouses;
+
+  /// No description provided for @tipSelectWarehouse.
+  ///
+  /// In en, this message translates to:
+  /// **'Tip: Select warehouses from the dropdown to assign to user'**
+  String get tipSelectWarehouse;
+
+  /// No description provided for @outletAssignment.
+  ///
+  /// In en, this message translates to:
+  /// **'Outlet Assignment'**
+  String get outletAssignment;
+
+  /// No description provided for @selectedOutlets.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected Outlets'**
+  String get selectedOutlets;
+
+  /// No description provided for @tipSelectOutlet.
+  ///
+  /// In en, this message translates to:
+  /// **'Tip: Select outlets from the dropdown to assign to user'**
+  String get tipSelectOutlet;
+
+  /// No description provided for @showingDeletedUsers.
+  ///
+  /// In en, this message translates to:
+  /// **'Showing deleted users'**
+  String get showingDeletedUsers;
+
+  /// No description provided for @noUsersMatchSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'No users match your search'**
+  String get noUsersMatchSearch;
+
+  /// No description provided for @tryDifferentSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Try a different name, email or phone'**
+  String get tryDifferentSearch;
+
+  /// No description provided for @noDeletedUsersFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No Deleted Users Found'**
+  String get noDeletedUsersFound;
+
+  /// No description provided for @noDeletedUsersToShow.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no deleted users to show'**
+  String get noDeletedUsersToShow;
+
+  /// No description provided for @noPermissionForAction.
+  ///
+  /// In en, this message translates to:
+  /// **'You do not have permission to perform this action. Contact your administrator.'**
+  String get noPermissionForAction;
+
+  /// No description provided for @sessionExpiredMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Your session has expired. Please log in again.'**
+  String get sessionExpiredMessage;
+
+  /// No description provided for @openInYouTube.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch in YouTube App'**
+  String get openInYouTube;
+
+  /// No description provided for @zoomToFill.
+  ///
+  /// In en, this message translates to:
+  /// **'Zoom to Fill'**
+  String get zoomToFill;
+
+  /// No description provided for @zoomToFit.
+  ///
+  /// In en, this message translates to:
+  /// **'Fit Screen'**
+  String get zoomToFit;
 }
 
 class _AppLocalizationsDelegate

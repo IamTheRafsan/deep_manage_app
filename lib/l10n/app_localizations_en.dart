@@ -1195,7 +1195,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noOutletInformationAvailable => 'No branch information available';
 
   @override
-  String get noOutletsAvailable => 'No branches available';
+  String get noOutletsAvailable => 'No outlets available';
 
   @override
   String get noOutletsFound => 'No branches found';
@@ -2140,7 +2140,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get selectRole => 'Select Role';
 
   @override
-  String get selectWarehouse => 'Select Warehouse *';
+  String get selectWarehouse => 'Select Warehouse';
 
   @override
   String get selectAtLeastOnePermission =>
@@ -2159,7 +2159,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get selectExpenseCategory => 'Select expense category';
 
   @override
-  String get selectOutlet => 'Select branch';
+  String get selectOutlet => 'Select Outlet';
 
   @override
   String get selectPaymentType => 'Select payment method';
@@ -3960,4 +3960,86 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get deleteAccountInstructions =>
       'To permanently delete your account and associated personal data, please contact your business administrator or email support at support@aloqbd.com.\n\nAccount deletion requests are processed within 48 hours.';
+
+  @override
+  String get onboardingWelcomeTitle => 'ShopAide Training';
+
+  @override
+  String get onboardingSubtitle => 'Choose one to get started';
+
+  @override
+  String get onboardingWatchVideo => 'Watch Training Video';
+
+  @override
+  String get onboardingWatchVideoSub => 'Learn step by step';
+
+  @override
+  String get onboardingReadGuide => 'Read User Guide';
+
+  @override
+  String get onboardingReadGuideSub => 'Simple one-page guide';
+
+  @override
+  String get onboardingSkip => 'Not now, remind me later';
+
+  @override
+  String get onboardingVideoTitle => 'Training Video';
+
+  @override
+  String get onboardingGuideTitle => 'User Guide';
+
+  @override
+  String get trainingCenter => 'Training & Guide';
+
+  @override
+  String get trainingCenterSub => 'Watch video or read the user guide';
+
+  @override
+  String get selectedWarehouses => 'Selected Warehouses';
+
+  @override
+  String get tipSelectWarehouse =>
+      'Tip: Select warehouses from the dropdown to assign to user';
+
+  @override
+  String get outletAssignment => 'Outlet Assignment';
+
+  @override
+  String get selectedOutlets => 'Selected Outlets';
+
+  @override
+  String get tipSelectOutlet =>
+      'Tip: Select outlets from the dropdown to assign to user';
+
+  @override
+  String get showingDeletedUsers => 'Showing deleted users';
+
+  @override
+  String get noUsersMatchSearch => 'No users match your search';
+
+  @override
+  String get tryDifferentSearch => 'Try a different name, email or phone';
+
+  @override
+  String get noDeletedUsersFound => 'No Deleted Users Found';
+
+  @override
+  String get noDeletedUsersToShow => 'There are no deleted users to show';
+
+  @override
+  String get noPermissionForAction =>
+      'You do not have permission to perform this action. Contact your administrator.';
+
+  @override
+  String get sessionExpiredMessage =>
+      'Your session has expired. Please log in again.';
+
+  @override
+  String get openInYouTube => 'Watch in YouTube App';
+
+  @override
+  String get zoomToFill => 'Zoom to Fill';
+
+  @override
+  String get zoomToFit => 'Fit Screen';
 }

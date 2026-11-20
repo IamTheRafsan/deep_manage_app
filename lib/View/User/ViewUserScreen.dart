@@ -159,7 +159,7 @@ class _ViewUserScreenState extends State<ViewUserScreen> {
                       const SizedBox(width: 8),
                       Expanded(
                         child: Text(
-                          'Showing deleted users',
+                          AppLocalizations.of(context).showingDeletedUsers,
                           style: TextStyle(color: Colors.orange.shade800, fontSize: 12),
                         ),
                       ),
@@ -341,9 +341,9 @@ class _ViewUserScreenState extends State<ViewUserScreen> {
           const SizedBox(height: 24),
           Text(
             hasSearch
-                ? 'No users match your search'
+                ? AppLocalizations.of(context).noUsersMatchSearch
                 : _showDeleted
-                    ? 'No Deleted Users Found'
+                    ? AppLocalizations.of(context).noDeletedUsersFound
                     : AppLocalizations.of(context).noUsersFound,
             style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w600),
             textAlign: TextAlign.center,
@@ -351,9 +351,9 @@ class _ViewUserScreenState extends State<ViewUserScreen> {
           const SizedBox(height: 12),
           Text(
             hasSearch
-                ? 'Try a different name, email or phone'
+                ? AppLocalizations.of(context).tryDifferentSearch
                 : _showDeleted
-                    ? 'There are no deleted users to show'
+                    ? AppLocalizations.of(context).noDeletedUsersToShow
                     : AppLocalizations.of(context).createYourFirstUserToGetStarted,
             style: TextStyle(color: Colors.grey[600], fontSize: 16),
             textAlign: TextAlign.center,

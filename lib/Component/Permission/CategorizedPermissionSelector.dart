@@ -14,6 +14,151 @@ class CategorizedPermissionSelector extends StatefulWidget {
     required this.onChanged,
   });
 
+  // ── Public Label maps & Helpers ──────────────────────────────────────────
+
+  static const Map<String, String> resourceLabelEn = {
+    'USER': 'User',
+    'ROLE': 'Role',
+    'PRODUCT': 'Product',
+    'BRAND': 'Brand',
+    'CATEGORY': 'Product Category',
+    'PURCHASE': 'Purchase',
+    'SALE': 'Sale',
+    'STOCK': 'Stock',
+    'WEIGHT_LESS': 'Weight Loss',
+    'WEIGHT_WASTAGE': 'Weight Wastage',
+    'WAREHOUSE': 'Warehouse',
+    'OUTLET': 'Branch',
+    'EXPENSE': 'Expense',
+    'EXPENSE_CATEGORY': 'Expense Category',
+    'DEPOSIT': 'Deposit',
+    'DEPOSIT_CATEGORY': 'Deposit Category',
+    'PAYMENT_TYPE': 'Payment Method',
+    'PURCHASE_REPORT': 'Purchase Report',
+    'SALE_REPORT': 'Sale Report',
+    'CUSTOMER_SALE_REPORT': 'Customer Sale Report',
+    'EXPENSE_REPORT': 'Expense Report',
+    'SUPPLIER_REPORT': 'Supplier Report',
+    'STOCK_REPORT': 'Stock Report',
+    'PROFIT_LOSS_REPORT': 'Profit & Loss Report',
+    'DASHBOARD': 'Dashboard',
+    'AUDIT_LOG': 'Audit Log',
+  };
+
+  static const Map<String, String> resourceLabelBn = {
+    'USER': 'ব্যবহারকারী',
+    'ROLE': 'ভূমিকা',
+    'PRODUCT': 'পণ্য',
+    'BRAND': 'ব্র্যান্ড',
+    'CATEGORY': 'পণ্যের ক্যাটাগরি',
+    'PURCHASE': 'কেনাকাটা',
+    'SALE': 'বিক্রয়',
+    'STOCK': 'স্টক',
+    'WEIGHT_LESS': 'ওজন ঘাটতি',
+    'WEIGHT_WASTAGE': 'ওজনের অপচয়',
+    'WAREHOUSE': 'গুদাম',
+    'OUTLET': 'শাখা',
+    'EXPENSE': 'খরচ',
+    'EXPENSE_CATEGORY': 'খরচের ক্যাটাগরি',
+    'DEPOSIT': 'জমা',
+    'DEPOSIT_CATEGORY': 'জমার ক্যাটাগরি',
+    'PAYMENT_TYPE': 'পেমেন্ট পদ্ধতি',
+    'PURCHASE_REPORT': 'ক্রয় রিপোর্ট',
+    'SALE_REPORT': 'বিক্রয় রিপোর্ট',
+    'CUSTOMER_SALE_REPORT': 'গ্রাহক বিক্রয় রিপোর্ট',
+    'EXPENSE_REPORT': 'খরচের রিপোর্ট',
+    'SUPPLIER_REPORT': 'সরবরাহকারী রিপোর্ট',
+    'STOCK_REPORT': 'স্টক রিপোর্ট',
+    'PROFIT_LOSS_REPORT': 'লাভ-লোকসান রিপোর্ট',
+    'DASHBOARD': 'ড্যাশবোর্ড',
+    'AUDIT_LOG': 'অডিট লগ',
+  };
+
+  static const Map<String, String> actionLabelEn = {
+    'VIEW': 'View',
+    'CREATE': 'Create',
+    'UPDATE': 'Update',
+    'DELETE': 'Delete',
+  };
+
+  static const Map<String, String> actionLabelBn = {
+    'VIEW': 'দেখুন',
+    'CREATE': 'তৈরি করুন',
+    'UPDATE': 'আপডেট করুন',
+    'DELETE': 'মুছুন',
+  };
+
+  static const Map<String, String> categoryLabelBn = {
+    'Reports': 'রিপোর্ট',
+    'User': 'ব্যবহারকারী',
+    'Role': 'ভূমিকা',
+    'Product': 'পণ্য',
+    'Brand': 'ব্র্যান্ড',
+    'Product Category': 'পণ্যের ক্যাটাগরি',
+    'Purchase': 'কেনাকাটা',
+    'Sale': 'বিক্রয়',
+    'Stock': 'স্টক',
+    'Weight Loss': 'ওজন ঘাটতি',
+    'Weight Wastage': 'ওজনের অপচয়',
+    'Warehouse': 'গুদাম',
+    'Branch': 'শাখা',
+    'Expense': 'খরচ',
+    'Expense Category': 'খরচের ক্যাটাগরি',
+    'Deposit': 'জমা',
+    'Deposit Category': 'জমার ক্যাটাগরি',
+    'Payment Method': 'পেমেন্ট পদ্ধতি',
+    'Dashboard': 'ড্যাশবোর্ড',
+    'Audit Log': 'অডিট লগ',
+    'Other': 'অন্যান্য',
+  };
+
+  /// Returns a clean human-readable label for any permission enum.
+  static String labelFor(String perm, bool isBn) {
+    final actionMap = isBn ? actionLabelBn : actionLabelEn;
+    final resourceMap = isBn ? resourceLabelBn : resourceLabelEn;
+    String? action;
+    String resource = perm;
+    for (final a in ['VIEW', 'CREATE', 'UPDATE', 'DELETE']) {
+      if (perm.startsWith('${a}_')) {
+        action = actionMap[a];
+        resource = perm.substring(a.length + 1);
+        break;
+      }
+    }
+    final resourceLabel = resourceMap[resource] ??
+        resource
+            .split('_')
+            .map((w) =>
+                w.isEmpty ? '' : '${w[0].toUpperCase()}${w.substring(1).toLowerCase()}')
+            .join(' ');
+    if (action == null) return resourceLabel;
+    return isBn ? '$resourceLabel $action' : '$action $resourceLabel';
+  }
+
+  /// Groups permissions logically into consistent category names.
+  static String categoryFor(String perm) {
+    if (perm.contains('_REPORT')) return 'Reports';
+    if (perm == 'VIEW_DASHBOARD') return 'Dashboard';
+    if (perm == 'VIEW_AUDIT_LOG') return 'Audit Log';
+    for (final a in ['VIEW_', 'CREATE_', 'UPDATE_', 'DELETE_']) {
+      if (perm.startsWith(a)) {
+        final resource = perm.substring(a.length);
+        return resourceLabelEn[resource] ??
+            resource
+                .split('_')
+                .map((w) => w.isEmpty
+                    ? ''
+                    : '${w[0].toUpperCase()}${w.substring(1).toLowerCase()}')
+                .join(' ');
+      }
+    }
+    return 'Other';
+  }
+
+  /// Translates category name to Bengali if requested.
+  static String categoryLabel(String key, bool isBn) =>
+      isBn ? (categoryLabelBn[key] ?? key) : key;
+
   @override
   State<CategorizedPermissionSelector> createState() =>
       _CategorizedPermissionSelectorState();
@@ -42,27 +187,15 @@ class _CategorizedPermissionSelectorState
   void _groupPermissions() {
     _groupedPermissions = {};
     for (final perm in widget.allPermissions) {
-      String category = 'Other';
-
-      if (perm.contains('_REPORT')) {
-        category = 'Reports';
-      } else {
-        String clean =
-            perm.replaceAll(RegExp(r'^(VIEW_|CREATE_|UPDATE_|DELETE_)'), '');
-        category = clean
-            .split('_')
-            .map((w) => w.isEmpty
-                ? ''
-                : '${w[0].toUpperCase()}${w.substring(1).toLowerCase()}')
-            .join(' ');
-      }
-
+      final category = CategorizedPermissionSelector.categoryFor(perm);
       _groupedPermissions.putIfAbsent(category, () => []).add(perm);
     }
   }
 
   @override
   Widget build(BuildContext context) {
+    final isBn = Localizations.localeOf(context).languageCode == 'bn';
+
     return ListView.builder(
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
@@ -136,7 +269,7 @@ class _CategorizedPermissionSelectorState
                       const SizedBox(width: 8),
                       Expanded(
                         child: Text(
-                          category,
+                          CategorizedPermissionSelector.categoryLabel(category, isBn),
                           style: AppText.SubHeadingText().copyWith(
                             fontSize: 15,
                             fontWeight: FontWeight.bold,
@@ -201,7 +334,7 @@ class _CategorizedPermissionSelectorState
                         child: CheckboxListTile(
                           dense: true,
                           title: Text(
-                            perm,
+                            CategorizedPermissionSelector.labelFor(perm, isBn),
                             style: AppText.BodyText().copyWith(
                               fontSize: 13,
                               color: color.textPrimaryColor,

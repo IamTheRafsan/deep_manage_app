@@ -1,9 +1,9 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../Repository/StockReportRepository.dart';
+import '../../Utility/ErrorHandler.dart';
 import 'ProductOverviewEvent.dart';
 import 'ProductOverviewState.dart';
-
 
 class ProductOverviewBloc extends Bloc<ProductOverviewEvent, ProductOverviewState> {
   final StockReportRepository stockReportRepository;
@@ -32,7 +32,7 @@ class ProductOverviewBloc extends Bloc<ProductOverviewEvent, ProductOverviewStat
         totalProducts: report.totalElements,
       ));
     } catch (e) {
-      emit(OverviewError(e.toString()));
+      emit(OverviewError(ErrorHandler.parseErrorMessage(e)));
     }
   }
 }

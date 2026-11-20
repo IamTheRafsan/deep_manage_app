@@ -54,5 +54,9 @@ class AuthRegistrationFailure extends AuthState {
 
 class AuthLoggedOut extends AuthState {}
 
+/// Emitted when the session expires due to an invalid/expired token (401).
+/// Distinct from [AuthLoggedOut] (user-initiated). AuthGate shows a message.
+class AuthSessionExpired extends AuthLoggedOut {}
+
 /// Emitted on startup when no valid saved session is found.
 class AuthUnauthenticated extends AuthState {}

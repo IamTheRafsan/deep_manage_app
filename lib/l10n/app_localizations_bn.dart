@@ -1195,7 +1195,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get noOutletInformationAvailable => 'শাখার কোনো তথ্য নেই';
 
   @override
-  String get noOutletsAvailable => 'এখনো কোনো শাখা যোগ করা হয়নি';
+  String get noOutletsAvailable => 'কোনো শাখা পাওয়া যায়নি';
 
   @override
   String get noOutletsFound => 'কোনো শাখা পাওয়া যায়নি';
@@ -1322,7 +1322,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get noWarehouseInformationAvailable => 'গুদামের কোনো তথ্য নেই';
 
   @override
-  String get noWarehousesAvailable => 'কোনো গুদাম নেই';
+  String get noWarehousesAvailable => 'কোনো গুদাম পাওয়া যায়নি';
 
   @override
   String get noWarehousesAvailable2 => 'কোনো গুদাম নেই';
@@ -2134,7 +2134,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get selectRole => 'দায়িত্ব বেছে নিন';
 
   @override
-  String get selectWarehouse => 'গুদাম বেছে নিন *';
+  String get selectWarehouse => 'গুদাম নির্বাচন করুন';
 
   @override
   String get selectAtLeastOnePermission => 'অন্তত একটি অনুমতি বেছে নিন';
@@ -2152,7 +2152,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get selectExpenseCategory => 'খরচের ক্যাটাগরি বেছে নিন';
 
   @override
-  String get selectOutlet => 'শাখা বেছে নিন';
+  String get selectOutlet => 'শাখা নির্বাচন করুন';
 
   @override
   String get selectPaymentType => 'পেমেন্ট পদ্ধতি বেছে নিন';
@@ -2671,7 +2671,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get warehouse2 => 'গুদাম *';
 
   @override
-  String get warehouseAssignment => 'গুদাম নির্ধারণ';
+  String get warehouseAssignment => 'গুদাম নির্বাচন';
 
   @override
   String get warehouseCreatedSuccessfully => 'গুদাম সফলভাবে তৈরি হয়েছে!';
@@ -3961,4 +3961,87 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get deleteAccountInstructions =>
       'আপনার অ্যাকাউন্ট এবং সম্পর্কিত তথ্য স্থায়ীভাবে মুছে ফেলতে, অনুগ্রহ করে আপনার ব্যবসায়িক অ্যাডমিনের সাথে যোগাযোগ করুন অথবা support@aloqbd.com এ ইমেল করুন।\n\nঅ্যাকাউন্ট মুছে ফেলার অনুরোধ ৪৮ ঘণ্টার মধ্যে কার্যকর করা হয়।';
+
+  @override
+  String get onboardingWelcomeTitle => 'ShopAide প্রশিক্ষণ ও গাইড';
+
+  @override
+  String get onboardingSubtitle => 'শুরু করতে নিচের যেকোনো একটি বেছে নিন';
+
+  @override
+  String get onboardingWatchVideo => 'প্রশিক্ষণ ভিডিও দেখুন';
+
+  @override
+  String get onboardingWatchVideoSub => 'ধাপে ধাপে ব্যবহার শিখুন';
+
+  @override
+  String get onboardingReadGuide => 'ব্যবহারকারী গাইড পড়ুন';
+
+  @override
+  String get onboardingReadGuideSub => 'এক পাতার সহজ গাইড';
+
+  @override
+  String get onboardingSkip => 'এখন নয়, পরে দেখব';
+
+  @override
+  String get onboardingVideoTitle => 'প্রশিক্ষণ ভিডিও';
+
+  @override
+  String get onboardingGuideTitle => 'ব্যবহারকারী গাইড';
+
+  @override
+  String get trainingCenter => 'প্রশিক্ষণ ও গাইড';
+
+  @override
+  String get trainingCenterSub => 'ভিডিও দেখুন বা গাইড পড়ুন';
+
+  @override
+  String get selectedWarehouses => 'নির্বাচিত গুদামসমূহ';
+
+  @override
+  String get tipSelectWarehouse =>
+      'টিপ: ব্যবহারকারীকে দায়িত্ব দিতে ড্রপডাউন থেকে গুদাম নির্বাচন করুন';
+
+  @override
+  String get outletAssignment => 'শাখা নির্বাচন';
+
+  @override
+  String get selectedOutlets => 'নির্বাচিত শাখাসমূহ';
+
+  @override
+  String get tipSelectOutlet =>
+      'টিপ: ব্যবহারকারীকে দায়িত্ব দিতে ড্রপডাউন থেকে শাখা নির্বাচন করুন';
+
+  @override
+  String get showingDeletedUsers => 'মুছে ফেলা ব্যবহারকারীরা দেখানো হচ্ছে';
+
+  @override
+  String get noUsersMatchSearch => 'আপনার খোঁজে কোনো ব্যবহারকারী মিলছে না';
+
+  @override
+  String get tryDifferentSearch => 'ভিন্ন নাম, ইমেইল বা ফোন দিয়ে চেষ্টা করুন';
+
+  @override
+  String get noDeletedUsersFound => 'কোনো মুছে ফেলা ব্যবহারকারী নেই';
+
+  @override
+  String get noDeletedUsersToShow =>
+      'দেখানোর মতো কোনো মুছে ফেলা ব্যবহারকারী নেই';
+
+  @override
+  String get noPermissionForAction =>
+      'এই কাজটি করার অনুমতি আপনার নেই। আপনার অ্যাডমিনের সাথে যোগাযোগ করুন।';
+
+  @override
+  String get sessionExpiredMessage =>
+      'আপনার সেশনের মেয়াদ শেষ হয়েছে। অনুগ্রহ করে আবার লগ ইন করুন।';
+
+  @override
+  String get openInYouTube => 'YouTube অ্যাপে দেখুন';
+
+  @override
+  String get zoomToFill => 'বড় করে দেখুন';
+
+  @override
+  String get zoomToFit => 'আসল আকার';
 }

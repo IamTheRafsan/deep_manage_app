@@ -39,4 +39,7 @@ class RegisterEvent extends AuthEvent {
 
 class LogoutEvent extends AuthEvent {}
 
+/// Fired by the Dio interceptor when a 401 cannot be recovered.
+class SessionExpiredEvent extends AuthEvent {}
+
 class CheckLoginStatusEvent extends AuthEvent {}

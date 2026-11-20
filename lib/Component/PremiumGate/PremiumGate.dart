@@ -137,81 +137,88 @@ class _PaywallSheet extends StatelessWidget {
           ),
         ],
       ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          // Drag handle
-          Container(
-            margin: const EdgeInsets.only(top: 10, bottom: 4),
-            width: 40,
-            height: 4,
-            decoration: BoxDecoration(
-              color: Colors.grey.shade300,
-              borderRadius: BorderRadius.circular(4),
-            ),
-          ),
+      child: ConstrainedBox(
+        constraints: BoxConstraints(
+          maxHeight: MediaQuery.of(context).size.height * 0.90,
+        ),
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              // Drag handle
+              Container(
+                margin: const EdgeInsets.only(top: 10, bottom: 4),
+                width: 40,
+                height: 4,
+                decoration: BoxDecoration(
+                  color: Colors.grey.shade300,
+                  borderRadius: BorderRadius.circular(4),
+                ),
+              ),
 
-          Padding(
-            padding: const EdgeInsets.fromLTRB(24, 16, 24, 28),
-            child: Column(
-              children: [
-                // Icon
-                Container(
-                  width: 72,
-                  height: 72,
-                  decoration: BoxDecoration(
-                    color: color.primaryColor,
-                    borderRadius: BorderRadius.circular(20),
-                    boxShadow: [
-                      BoxShadow(
-                        color: color.primaryColor.withOpacity(0.30),
-                        blurRadius: 16,
-                        offset: const Offset(0, 6),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
+                child: Column(
+                  children: [
+                    // Icon
+                    Container(
+                      width: 72,
+                      height: 72,
+                      decoration: BoxDecoration(
+                        color: color.primaryColor,
+                        borderRadius: BorderRadius.circular(20),
+                        boxShadow: [
+                          BoxShadow(
+                            color: color.primaryColor.withOpacity(0.30),
+                            blurRadius: 16,
+                            offset: const Offset(0, 6),
+                          ),
+                        ],
                       ),
-                    ],
-                  ),
-                  child: const Icon(Icons.workspace_premium_rounded,
-                      color: Colors.white, size: 36),
+                      child: const Icon(Icons.workspace_premium_rounded,
+                          color: Colors.white, size: 36),
+                    ),
+
+                    const SizedBox(height: 16),
+
+                    Text(
+                      'প্রফেশনাল সংস্করণ প্রয়োজন',
+                      style: theme.textTheme.titleLarge?.copyWith(
+                        fontWeight: FontWeight.w800,
+                        color: color.textPrimaryColor,
+                      ),
+                      textAlign: TextAlign.center,
+                    ),
+
+                    const SizedBox(height: 8),
+
+                    _buildStatusMessage(sub),
+
+                    const SizedBox(height: 20),
+
+                    // Plan card
+                    _buildPlanCard(sub),
+
+                    const SizedBox(height: 20),
+
+                    // CTA Button
+                    _buildCtaButton(context, sub),
+
+                    const SizedBox(height: 8),
+
+                    TextButton(
+                      onPressed: () => Navigator.pop(context),
+                      child: Text(
+                        'এখন নয়',
+                        style: TextStyle(color: color.neutralColor),
+                      ),
+                    ),
+                  ],
                 ),
-
-                const SizedBox(height: 16),
-
-                Text(
-                  'প্রফেশনাল সংস্করণ প্রয়োজন',
-                  style: theme.textTheme.titleLarge?.copyWith(
-                    fontWeight: FontWeight.w800,
-                    color: color.textPrimaryColor,
-                  ),
-                  textAlign: TextAlign.center,
-                ),
-
-                const SizedBox(height: 8),
-
-                _buildStatusMessage(sub),
-
-                const SizedBox(height: 20),
-
-                // Plan card
-                _buildPlanCard(sub),
-
-                const SizedBox(height: 20),
-
-                // CTA Button
-                _buildCtaButton(context, sub),
-
-                const SizedBox(height: 8),
-
-                TextButton(
-                  onPressed: () => Navigator.pop(context),
-                  child: Text(
-                    'এখন নয়',
-                    style: TextStyle(color: color.neutralColor),
-                  ),
-                ),
-              ],
-            ),
+              ),
+            ],
           ),
-        ],
+        ),
       ),
     );
   }
@@ -260,37 +267,51 @@ class _PaywallSheet extends StatelessWidget {
       child: Column(
         children: [
           Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text(
-                'প্রফেশনাল / Professional',
-                style: TextStyle(
-                  fontWeight: FontWeight.w800,
-                  fontSize: 15,
-                  color: color.primaryColor,
+              Expanded(
+                child: Text(
+                  'প্রফেশনাল / Professional',
+                  style: const TextStyle(
+                    fontWeight: FontWeight.w800,
+                    fontSize: 15,
+                    color: color.primaryColor,
+                  ),
                 ),
               ),
-              Text(
-                '৳${sub.pricePerMonth}/মাস',
-                style: const TextStyle(
-                  fontWeight: FontWeight.w900,
-                  fontSize: 16,
-                  color: color.primaryColor,
+              const SizedBox(width: 8),
+              Flexible(
+                child: Text(
+                  '৳${sub.pricePerMonth}/মাস',
+                  style: const TextStyle(
+                    fontWeight: FontWeight.w900,
+                    fontSize: 16,
+                    color: color.primaryColor,
+                  ),
+                  textAlign: TextAlign.end,
                 ),
               ),
             ],
           ),
           const SizedBox(height: 12),
           ..._premiumFeatures().map((f) => Padding(
-                padding: const EdgeInsets.only(bottom: 5),
+                padding: const EdgeInsets.only(bottom: 6),
                 child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Icon(Icons.check_circle_rounded,
-                        color: color.successColor, size: 16),
+                    const Padding(
+                      padding: EdgeInsets.only(top: 2),
+                      child: Icon(Icons.check_circle_rounded,
+                          color: color.successColor, size: 16),
+                    ),
                     const SizedBox(width: 8),
-                    Text(f,
+                    Expanded(
+                      child: Text(
+                        f,
                         style: const TextStyle(
-                            fontSize: 13, color: color.textPrimaryColor)),
+                            fontSize: 13, color: color.textPrimaryColor),
+                      ),
+                    ),
                   ],
                 ),
               )),

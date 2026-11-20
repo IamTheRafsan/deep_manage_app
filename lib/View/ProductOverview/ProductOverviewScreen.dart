@@ -8,6 +8,7 @@ import '../../Bloc/ProductOverview/ProductOverviewState.dart';
 
 import '../../Component/CircularIndicator/CustomCircularIndicator.dart';
 import '../../Component/GlobalScaffold/GlobalScaffold.dart';
+import '../../Component/SnackBar/WarningSnackBar.dart';
 
 import '../../Model/StockReport/ProductStockModel.dart';
 
@@ -155,17 +156,7 @@ class _ProductOverviewScreenState extends State<ProductOverviewScreen> {
 
               if (state is OverviewError) {
                 setState(() => _isLoadingMore = false);
-
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(
-                    content: Text(state.message),
-                    backgroundColor: color.warningColor,
-                    behavior: SnackBarBehavior.floating,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                  ),
-                );
+                WarningSnackBar.show(context, message: state.message);
               }
             },
             builder: (context, state) {
@@ -270,7 +261,7 @@ class _ProductOverviewScreenState extends State<ProductOverviewScreen> {
                   const SizedBox(height: 8),
                   Text(
                     message.contains('403') || message.contains('permission')
-                        ? 'You do not have permission to view product stock reports. Please contact your administrator.'
+                        ? AppLocalizations.of(context).noPermissionForAction
                         : message,
                     textAlign: TextAlign.center,
                     style: AppText.BodyText().copyWith(

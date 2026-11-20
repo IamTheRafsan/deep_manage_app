@@ -60,6 +60,8 @@ dependencies:
   in_app_update: ^5.0.0
   audioplayers: ^6.8.1
   file_picker: ^13.3.3
+  youtube_player_flutter: ^9.1.1
+  flutter_pdfview: ^1.4.0
 
 
 
@@ -101,6 +103,7 @@ flutter:
   assets:
     - assets/images/
     - assets/lotties/
+    - assets/guide/
 
 
   # An image asset can refer to one or more resolution-specific "variants", see

@@ -10,6 +10,7 @@ import '../../Component/Buttons/PrimaryButton.dart';
 import '../../Component/Buttons/RedButton.dart';
 import '../../Component/Buttons/SecondaryButton.dart';
 import '../../Component/GlobalScaffold/GlobalScaffold.dart';
+import '../../Component/Permission/PermissionGuard.dart';
 import '../../Component/SnackBar/SuccessSnackBar.dart';
 import '../../Component/SnackBar/WarningSnackBar.dart';
 import '../../Styles/AppText.dart';
@@ -348,49 +349,61 @@ class _UserDetailScreenState extends State<UserDetailScreen> {
                         // forgotten their password — there is no self-service
                         // reset, because sending a link needs an email channel
                         // this deployment does not have yet.
-                        SecondaryButton(
-                          text: AppLocalizations.of(context)?.resetPassword ?? 'Reset Password',
-                          icon: Icons.lock_reset,
-                          onPressed: () => _resetPassword(user.userId,
-                              '${user.firstName} ${user.lastName}'.trim()),
+                        PermissionGuard(
+                          permission: 'UPDATE_USER',
+                          child: SecondaryButton(
+                            text: AppLocalizations.of(context).resetPassword,
+                            icon: Icons.lock_reset,
+                            onPressed: () => _resetPassword(user.userId,
+                                '${user.firstName} ${user.lastName}'.trim()),
+                          ),
                         ),
                         const SizedBox(height: 12),
                         if (user.deleted)
-                          PrimaryButton(
-                            text: AppLocalizations.of(context)?.restoreUser ?? 'Restore User',
-                            onPressed: () async {
-                              final confirmed = await ConfirmDialog.showRestore(context);
-                              if (confirmed && context.mounted) {
-                                context.read<UserBloc>().add(RestoreUser(user.userId));
-                              }
-                            },
+                          PermissionGuard(
+                            permission: 'UPDATE_USER',
+                            child: PrimaryButton(
+                              text: AppLocalizations.of(context).restoreUser,
+                              onPressed: () async {
+                                final confirmed = await ConfirmDialog.showRestore(context);
+                                if (confirmed && context.mounted) {
+                                  context.read<UserBloc>().add(RestoreUser(user.userId));
+                                }
+                              },
+                            ),
                           )
                         else
                           Row(
                             children: [
                               Expanded(
-                                child: RedButton(
-                                  text: AppLocalizations.of(context)?.deleteUser ?? 'Delete User',
-                                  onPressed: () async {
-                                    final confirmed = await ConfirmDialog.show(context);
-                                    if (confirmed && context.mounted) {
-                                      context.read<UserBloc>().add(DeleteUser(user.userId));
-                                    }
-                                  },
+                                child: PermissionGuard(
+                                  permission: 'DELETE_USER',
+                                  child: RedButton(
+                                    text: AppLocalizations.of(context).deleteUser,
+                                    onPressed: () async {
+                                      final confirmed = await ConfirmDialog.show(context);
+                                      if (confirmed && context.mounted) {
+                                        context.read<UserBloc>().add(DeleteUser(user.userId));
+                                      }
+                                    },
+                                  ),
                                 ),
                               ),
                               const SizedBox(width: 12),
                               Expanded(
-                                child: PrimaryButton(
-                                  text: AppLocalizations.of(context)?.updateUser ?? 'Update User',
-                                  onPressed: () {
-                                    Navigator.push(
-                                      context,
-                                      AppPageRoute(
-                                        builder: (context) => UpdateUserScreen(userId: user.userId),
-                                      ),
-                                    );
-                                  },
+                                child: PermissionGuard(
+                                  permission: 'UPDATE_USER',
+                                  child: PrimaryButton(
+                                    text: AppLocalizations.of(context).updateUser,
+                                    onPressed: () {
+                                      Navigator.push(
+                                        context,
+                                        AppPageRoute(
+                                          builder: (context) => UpdateUserScreen(userId: user.userId),
+                                        ),
+                                      );
+                                    },
+                                  ),
                                 ),
                               ),
                             ],

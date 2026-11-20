@@ -72,7 +72,7 @@ class AppSetup{
           // or missing valid authorization claims. Attempt to refresh the session first. If refresh
           // fails, log out and redirect to LoginScreen.
           final statusCode = error.response?.statusCode;
-          if ((statusCode == 401 || statusCode == 403) &&
+          if (statusCode == 401 &&
               !_isAuthRoute(error.requestOptions.path)) {
 
             if (await SessionRefresher.refresh()) {
@@ -80,7 +80,7 @@ class AppSetup{
                 return handler.resolve(await _retry(dio, error.requestOptions));
               } on DioException catch (retryError) {
                 final retryStatus = retryError.response?.statusCode;
-                if (retryStatus == 401 || retryStatus == 403) {
+                if (retryStatus == 401) {
                   if (kDebugMode) print("⚠️ Session refused after refresh ($retryStatus). Signing out.");
                   await _endSession();
                   return; // Don't propagate error to screen UI on logout
@@ -136,6 +136,6 @@ class AppSetup{
     await prefs.remove('token');
     await prefs.remove('refreshToken');
 
-    GlobalBloc.authBloc?.add(LogoutEvent());
+    GlobalBloc.authBloc?.add(SessionExpiredEvent());
   }
 }

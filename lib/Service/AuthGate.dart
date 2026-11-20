@@ -1,7 +1,9 @@
 import 'package:deep_manage_app/l10n/app_localizations.dart';
+import 'package:deep_manage_app/View/Onboarding/OnboardingDialog.dart';
 import 'package:deep_manage_app/View/SplashScreen/SplashScreen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import '../Bloc/Authentication/AuthBloc.dart';
 import '../Bloc/Authentication/AuthState.dart';
 import '../Bloc/Navigation/NavigationBloc.dart';
@@ -57,6 +59,12 @@ class _AuthGateState extends State<AuthGate> {
           // Also covers logouts triggered by the 401 interceptor from any screen.
           Navigator.of(context).popUntil((route) => route.isFirst);
           context.read<SubscriptionCubit>().reset();
+          if (state is AuthSessionExpired) {
+            WarningSnackBar.show(
+              context,
+              message: AppLocalizations.of(context).sessionExpiredMessage,
+            );
+          }
           setState(() {
             _hasLoggedOut = true;
           });
@@ -74,6 +82,23 @@ class _AuthGateState extends State<AuthGate> {
           });
           // Load subscription status so feature gates are correct immediately.
           context.read<SubscriptionCubit>().loadStatus();
+
+          // Show the one-time onboarding popup after first registration.
+          // RegisterScreen sets 'show_onboarding = true' before dispatching
+          // RegisterEvent; we consume the flag here so it fires exactly once.
+          WidgetsBinding.instance.addPostFrameCallback((_) async {
+            final prefs = await SharedPreferences.getInstance();
+            if (prefs.getBool('show_onboarding') == true) {
+              await prefs.setBool('show_onboarding', false);
+              if (context.mounted) {
+                await showDialog(
+                  context: context,
+                  barrierDismissible: false,
+                  builder: (_) => const OnboardingDialog(),
+                );
+              }
+            }
+          });
         }
       },
       child: BlocBuilder<AuthBloc, AuthState>(
