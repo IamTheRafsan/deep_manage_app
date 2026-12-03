@@ -138,13 +138,13 @@ class _UpdateSaleScreenState extends State<UpdateSaleScreen> {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  const Icon(Icons.block, size: 64, color: Colors.red),
+                  const Icon(Icons.block, size: 64, color: color.danger),
                   const SizedBox(height: 16),
                   Text(AppLocalizations.of(context).saleIsDeleted,
                       style: Theme.of(context)
                           .textTheme
                           .titleLarge
-                          ?.copyWith(color: Colors.red, fontWeight: FontWeight.w600)),
+                          ?.copyWith(color: color.danger, fontWeight: FontWeight.w600)),
                   const SizedBox(height: 8),
                   Text(AppLocalizations.of(context).thisSaleHasBeenDeletedAndCannotBeUpdated,
                       textAlign: TextAlign.center, style: TextStyle(color: color.textMuted)),
@@ -296,7 +296,7 @@ class _UpdateSaleScreenState extends State<UpdateSaleScreen> {
                 const SizedBox(height: 16),
 
                 Card(
-                  color: Colors.blue.shade50,
+                  color: color.infoTint,
                   child: Padding(
                     padding: const EdgeInsets.all(16),
                     child: Row(
@@ -307,7 +307,7 @@ class _UpdateSaleScreenState extends State<UpdateSaleScreen> {
                             AppLocalizations.of(context).totalAmount2,
                             style: TextStyle(
                               fontWeight: FontWeight.bold,
-                              color: Colors.blue.shade800,
+                              color: color.info,
                             ),
                           ),
                         ),
@@ -324,7 +324,7 @@ class _UpdateSaleScreenState extends State<UpdateSaleScreen> {
                             style: TextStyle(
                               fontWeight: FontWeight.bold,
                               fontSize: 18,
-                              color: Colors.blue.shade800,
+                              color: color.info,
                             ),
                           ),
                         ),
@@ -371,8 +371,8 @@ class _UpdateSaleScreenState extends State<UpdateSaleScreen> {
                 Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    IconButton(icon: const Icon(Icons.edit, color: Colors.blue, size: 20), onPressed: () => _editSaleItem(index)),
-                    IconButton(icon: const Icon(Icons.delete, color: Colors.red, size: 20), onPressed: () => _removeSaleItem(index)),
+                    IconButton(icon: const Icon(Icons.edit, color: color.info, size: 20), onPressed: () => _editSaleItem(index)),
+                    IconButton(icon: const Icon(Icons.delete, color: color.danger, size: 20), onPressed: () => _removeSaleItem(index)),
                   ],
                 ),
               ],
@@ -660,18 +660,18 @@ class _ProductDialogState extends State<_ProductDialog> {
                       margin: const EdgeInsets.only(bottom: 12),
                       padding: const EdgeInsets.all(10),
                       decoration: BoxDecoration(
-                        color: Colors.red.shade100,
+                        color: color.dangerTint,
                         borderRadius: BorderRadius.circular(8),
-                        border: Border.all(color: Colors.red),
+                        border: Border.all(color: color.danger),
                       ),
                       child: Row(
                         children: [
-                          const Icon(Icons.error_outline, color: Colors.red, size: 20),
+                          const Icon(Icons.error_outline, color: color.danger, size: 20),
                           const SizedBox(width: 8),
                           Expanded(
                             child: Text(
                               errorMessage!,
-                              style: TextStyle(color: Colors.red.shade900, fontSize: 13, fontWeight: FontWeight.bold),
+                              style: TextStyle(color: color.dangerText, fontSize: 13, fontWeight: FontWeight.bold),
                             ),
                           ),
                         ],
@@ -721,7 +721,7 @@ class _ProductDialogState extends State<_ProductDialog> {
                   ),
                   const SizedBox(height: 16),
                   Card(
-                    color: Colors.blue.shade50,
+                    color: color.infoTint,
                     child: Padding(
                       padding: const EdgeInsets.all(12),
                       child: Row(

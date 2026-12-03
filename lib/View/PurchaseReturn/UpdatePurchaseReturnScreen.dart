@@ -13,6 +13,7 @@ import '../../Component/GlobalScaffold/GlobalScaffold.dart';
 import '../../Model/PurchaseReturn/PurchaseReturnModel.dart';
 import 'package:deep_manage_app/Component/Cards/FormCard.dart';
 import 'package:deep_manage_app/Styles/AppTokens.dart';
+import 'package:deep_manage_app/Styles/Color.dart';
 
 class UpdatePurchaseReturnScreen extends StatefulWidget {
   final PurchaseReturnModel model;
@@ -218,7 +219,7 @@ class _UpdatePurchaseReturnScreenState extends State<UpdatePurchaseReturnScreen>
                         ),
                       ),
                       IconButton(
-                        icon: const Icon(Icons.delete, color: Colors.red),
+                        icon: const Icon(Icons.delete, color: color.danger),
                         onPressed: () => setState(() => _returnItems.removeAt(index)),
                       )
                     ],

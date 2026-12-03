@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:deep_manage_app/Styles/Color.dart';
+import 'package:deep_manage_app/Styles/AppTokens.dart';
 
 class ReportFilterCard extends StatelessWidget {
   final String selectedValue;
@@ -26,11 +27,7 @@ class ReportFilterCard extends StatelessWidget {
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: color.cardBackgroundColor,
-        borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: color.primaryColor.withOpacity(0.3)),
-      ),
+      decoration: AppDecorations.card(),
       child: Column(
         children: [
           DropdownButtonFormField<String>(

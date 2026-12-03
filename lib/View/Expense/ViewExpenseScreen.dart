@@ -157,7 +157,7 @@ class _ViewExpenseScreenState extends State<ViewExpenseScreen> {
                   Icon(
                     Icons.error_outline,
                     size: 64,
-                    color: Colors.red.shade300,
+                    color: color.danger,
                   ),
                   const SizedBox(height: 16),
                   Text(AppLocalizations.of(context).errorLoadingExpenses,

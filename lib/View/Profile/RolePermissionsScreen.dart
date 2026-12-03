@@ -11,6 +11,7 @@ import '../../Component/GlobalScaffold/GlobalScaffold.dart';
 import '../../Model/RoleModel/RoleModel.dart';
 import '../../Styles/AppText.dart';
 import '../../Styles/Color.dart';
+import 'package:deep_manage_app/Styles/AppTokens.dart';
 
 class RolePermissionsScreen extends StatefulWidget {
   const RolePermissionsScreen({super.key});
@@ -114,11 +115,7 @@ class _RolePermissionsScreenState extends State<RolePermissionsScreen> {
                   Container(
                     width: double.infinity,
                     padding: const EdgeInsets.all(20),
-                    decoration: BoxDecoration(
-                      color: color.cardBackgroundColor,
-                      borderRadius: BorderRadius.circular(8),
-                      border: Border.all(color: color.primaryColor),
-                    ),
+                    decoration: AppDecorations.card(),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -205,7 +202,7 @@ class _RolePermissionsScreenState extends State<RolePermissionsScreen> {
                               padding: const EdgeInsets.only(bottom: 8),
                               child: Chip(
                                 label: Text(perm),
-                                backgroundColor: color.cardBackgroundColor,
+                                backgroundColor: color.surface,
                                 labelStyle: AppText.BodyText(),
                                 shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(8),
@@ -247,12 +244,12 @@ class _RolePermissionsScreenState extends State<RolePermissionsScreen> {
                           children: _getAllUniquePermissions().map(
                                 (perm) => Chip(
                               label: Text(perm),
-                              backgroundColor: Colors.green[50],
+                              backgroundColor: color.successTint,
                               labelStyle: AppText.BodyText(),
                               avatar: const Icon(
                                 Icons.check_circle,
                                 size: 16,
-                                color: Colors.green,
+                                color: color.success,
                               ),
                             ),
                           ).toList(),

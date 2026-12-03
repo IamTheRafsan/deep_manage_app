@@ -1,5 +1,6 @@
 import 'package:url_launcher/url_launcher.dart';
 import 'dart:io';
+import 'package:deep_manage_app/Styles/Color.dart';
 
 import 'package:deep_manage_app/Service/AppConfigService.dart';
 import 'package:deep_manage_app/Service/AppSetup.dart';
@@ -140,13 +141,13 @@ class _OnboardingDialogState extends State<OnboardingDialog> {
               Text(
                 l10n.onboardingSubtitle,
                 style: theme.textTheme.bodySmall
-                    ?.copyWith(color: Colors.grey.shade600),
+                    ?.copyWith(color: color.textMuted),
                 textAlign: TextAlign.center,
               ),
               SizedBox(height: isLandscape ? 10 : 20),
               _OptionTile(
                 icon: Icons.play_circle_fill_rounded,
-                color: Colors.red.shade600,
+                color: color.danger,
                 title: l10n.onboardingWatchVideo,
                 subtitle: l10n.onboardingWatchVideoSub,
                 loading: _loadingVideo,
@@ -169,7 +170,7 @@ class _OnboardingDialogState extends State<OnboardingDialog> {
                 child: Text(
                   l10n.onboardingSkip,
                   style: TextStyle(
-                      color: Colors.grey.shade500,
+                      color: color.textMuted,
                       fontSize: isLandscape ? 12 : 13),
                 ),
               ),
@@ -346,10 +347,10 @@ class _VideoPageState extends State<_VideoPage> {
                 child: YoutubePlayer(
                   controller: _controller,
                   showVideoProgressIndicator: true,
-                  progressIndicatorColor: Colors.red,
+                  progressIndicatorColor: color.danger,
                   progressColors: const ProgressBarColors(
-                    playedColor: Colors.red,
-                    handleColor: Colors.redAccent,
+                    playedColor: color.danger,
+                    handleColor: color.danger,
                   ),
                   bottomActions: [
                     const SizedBox(width: 14.0),
@@ -358,8 +359,8 @@ class _VideoPageState extends State<_VideoPage> {
                     ProgressBar(
                       isExpanded: true,
                       colors: const ProgressBarColors(
-                        playedColor: Colors.red,
-                        handleColor: Colors.redAccent,
+                        playedColor: color.danger,
+                        handleColor: color.danger,
                       ),
                     ),
                     const RemainingDuration(),
@@ -472,7 +473,7 @@ class _PdfDialogState extends State<_PdfDialog> {
                       ? 'পাতা $_currentPage / $_totalPages'
                       : 'Page $_currentPage / $_totalPages',
                   style: TextStyle(
-                      color: Colors.grey.shade600, fontSize: 12),
+                      color: color.textMuted, fontSize: 12),
                 ),
               ),
           ],

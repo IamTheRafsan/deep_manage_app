@@ -253,7 +253,7 @@ class _UpdateOutletScreenState extends State<UpdateOutletScreen> {
 
     if (_warehouses.isEmpty) {
       return Text(AppLocalizations.of(context).noWarehousesAvailable2,
-        style: TextStyle(color: Colors.red),
+        style: TextStyle(color: color.danger),
       );
     }
 

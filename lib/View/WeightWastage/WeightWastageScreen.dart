@@ -192,7 +192,7 @@ class _AddWeightWastageScreenState extends State<AddWeightWastageScreen> {
                 if (_weightWastageItems.isNotEmpty) ...[
                   const SizedBox(height: 16),
                   Card(
-                    color: Colors.blue.shade50,
+                    color: color.infoTint,
                     child: Padding(
                       padding: const EdgeInsets.all(16),
                       child: Row(
@@ -201,7 +201,7 @@ class _AddWeightWastageScreenState extends State<AddWeightWastageScreen> {
                           Text(AppLocalizations.of(context).totalItems2,
                             style: TextStyle(
                               fontWeight: FontWeight.bold,
-                              color: Colors.blue.shade800,
+                              color: color.info,
                             ),
                           ),
                           Text(
@@ -209,7 +209,7 @@ class _AddWeightWastageScreenState extends State<AddWeightWastageScreen> {
                             style: TextStyle(
                               fontWeight: FontWeight.bold,
                               fontSize: 18,
-                              color: Colors.blue.shade800,
+                              color: color.info,
                             ),
                           ),
                         ],
@@ -217,7 +217,7 @@ class _AddWeightWastageScreenState extends State<AddWeightWastageScreen> {
                     ),
                   ),
                   Card(
-                    color: Colors.orange.shade50,
+                    color: color.warningTint,
                     child: Padding(
                       padding: const EdgeInsets.all(16),
                       child: Row(
@@ -226,7 +226,7 @@ class _AddWeightWastageScreenState extends State<AddWeightWastageScreen> {
                           Text(AppLocalizations.of(context).totalWeightWastage2,
                             style: TextStyle(
                               fontWeight: FontWeight.bold,
-                              color: Colors.orange.shade800,
+                              color: color.warningText,
                             ),
                           ),
                           Text(
@@ -234,7 +234,7 @@ class _AddWeightWastageScreenState extends State<AddWeightWastageScreen> {
                             style: TextStyle(
                               fontWeight: FontWeight.bold,
                               fontSize: 18,
-                              color: Colors.orange.shade800,
+                              color: color.warningText,
                             ),
                           ),
                         ],
@@ -285,7 +285,7 @@ class _AddWeightWastageScreenState extends State<AddWeightWastageScreen> {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     IconButton(
-                      icon: const Icon(Icons.delete, color: Colors.red, size: 20),
+                      icon: const Icon(Icons.delete, color: color.danger, size: 20),
                       onPressed: () => _deleteItem(index),
                     ),
                   ],
@@ -295,13 +295,13 @@ class _AddWeightWastageScreenState extends State<AddWeightWastageScreen> {
             const SizedBox(height: 8),
             Text(
               'Wastage Amount: ${quantity.toStringAsFixed(2)} units',
-              style: const TextStyle(color: Colors.orange, fontWeight: FontWeight.bold),
+              style: const TextStyle(color: color.warning, fontWeight: FontWeight.bold),
             ),
             if (reason.isNotEmpty) ...[
               const SizedBox(height: 4),
               Text(
                 'Reason: $reason',
-                style: TextStyle(color: Colors.orange.shade800, fontSize: 12),
+                style: TextStyle(color: color.warningText, fontSize: 12),
               ),
             ],
           ],

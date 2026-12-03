@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:deep_manage_app/Styles/AppText.dart';
 import 'package:deep_manage_app/Styles/Color.dart';
+import 'package:deep_manage_app/Styles/AppTokens.dart';
 
 class ReportItemCard extends StatelessWidget {
   final IconData icon;
@@ -30,13 +31,7 @@ class ReportItemCard extends StatelessWidget {
       width: double.infinity,
       margin: margin,
       padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: color.cardBackgroundColor,
-        borderRadius: BorderRadius.circular(8),
-        border: Border.all(
-          color: (borderColor ?? color.primaryColor).withOpacity(0.3),
-        ),
-      ),
+      decoration: AppDecorations.card(),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

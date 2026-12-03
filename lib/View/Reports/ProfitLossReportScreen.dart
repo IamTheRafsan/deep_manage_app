@@ -23,6 +23,7 @@ import '../../Component/CircularIndicator/CustomCircularIndicator.dart';
 import '../../Model/ProfitLossReport/ProfitLossReportModel.dart';
 import '../../../Utility/DateRangePresets.dart';
 import 'Widgets/ReportPeriodPresets.dart';
+import 'package:deep_manage_app/Styles/AppTokens.dart';
 
 class ProfitLossReportScreen extends StatefulWidget {
   const ProfitLossReportScreen({super.key});
@@ -196,7 +197,7 @@ class _ProfitLossReportScreenState extends State<ProfitLossReportScreen> {
     return _statementCard(
       children: [
         // Revenue
-        _sectionHeader(l10n.revenue, Icons.attach_money_outlined, Colors.green.shade700),
+        _sectionHeader(l10n.revenue, Icons.attach_money_outlined, color.successText),
         _statRow(
           l10n.grossRevenue,
           _money(report.grossRevenue),
@@ -207,7 +208,7 @@ class _ProfitLossReportScreenState extends State<ProfitLossReportScreen> {
             l10n.lessSaleReturns,
             "- ${_money(report.totalSaleReturns)}",
             sub: isBn ? "${report.totalSaleReturnsCount}টি ফেরত" : "${report.totalSaleReturnsCount} returns",
-            valueColor: Colors.red,
+            valueColor: color.danger,
           ),
         _statRow(
           l10n.netRevenue,
@@ -218,7 +219,7 @@ class _ProfitLossReportScreenState extends State<ProfitLossReportScreen> {
         const SizedBox(height: 16),
 
         // COGS (cost of goods actually sold)
-        _sectionHeader(l10n.costOfGoodsSold, Icons.shopping_cart_outlined, Colors.orange.shade700),
+        _sectionHeader(l10n.costOfGoodsSold, Icons.shopping_cart_outlined, color.warningText),
         _statRow(l10n.costOfGoodsSold, _money(report.totalCogs), bold: true),
         const SizedBox(height: 16),
 
@@ -232,12 +233,12 @@ class _ProfitLossReportScreenState extends State<ProfitLossReportScreen> {
         const SizedBox(height: 16),
 
         // Operating Expenses
-        _sectionHeader(l10n.operatingExpenses, Icons.money_off_outlined, Colors.red.shade700),
+        _sectionHeader(l10n.operatingExpenses, Icons.money_off_outlined, color.dangerText),
         _statRow(
           l10n.totalExpenses,
           _money(report.totalExpenses),
           sub: isBn ? "${report.totalExpensesCount}টি লেনদেন" : "${report.totalExpensesCount} transactions",
-          valueColor: Colors.red,
+          valueColor: color.danger,
         ),
         const SizedBox(height: 16),
 
@@ -268,29 +269,29 @@ class _ProfitLossReportScreenState extends State<ProfitLossReportScreen> {
       width: double.infinity,
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: Colors.blue.shade50,
+        color: color.infoTint,
         borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: Colors.blue.shade200),
+        border: Border.all(color: color.infoTint),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(children: [
-            Icon(Icons.account_balance_wallet_outlined, color: Colors.blue.shade700, size: 18),
+            Icon(Icons.account_balance_wallet_outlined, color: color.info, size: 18),
             const SizedBox(width: 8),
             Text(l10n.depositsOtherIncome,
-              style: TextStyle(fontWeight: FontWeight.w600, color: Colors.blue.shade700, fontSize: 13)),
+              style: TextStyle(fontWeight: FontWeight.w600, color: color.info, fontSize: 13)),
             const Spacer(),
             FittedBox(
               fit: BoxFit.scaleDown,
               child: Text(_money(report.totalDeposits),
-                style: TextStyle(fontWeight: FontWeight.bold, color: Colors.blue.shade700, fontSize: 14)),
+                style: TextStyle(fontWeight: FontWeight.bold, color: color.info, fontSize: 14)),
             ),
           ]),
           const SizedBox(height: 6),
           Text(
             l10n.depositsNote,
-            style: TextStyle(fontSize: 11, color: Colors.blue.shade600, fontStyle: FontStyle.italic),
+            style: TextStyle(fontSize: 11, color: color.info, fontStyle: FontStyle.italic),
           ),
         ],
       ),
@@ -303,18 +304,7 @@ class _ProfitLossReportScreenState extends State<ProfitLossReportScreen> {
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: color.cardBackgroundColor,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: color.primaryColor.withValues(alpha: 0.15)),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.02),
-            blurRadius: 6,
-            offset: const Offset(0, 2),
-          ),
-        ],
-      ),
+      decoration: AppDecorations.card(),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: children,
@@ -383,17 +373,17 @@ class _ProfitLossReportScreenState extends State<ProfitLossReportScreen> {
     required bool isPositive,
     bool isHighlighted = false,
   }) {
-    final profitColor = isPositive ? Colors.green.shade700 : Colors.red.shade700;
+    final profitColor = isPositive ? color.successText : color.dangerText;
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
         color: isHighlighted
-            ? (isPositive ? Colors.green.shade50 : Colors.red.shade50)
-            : color.cardBackgroundColor,
+            ? (isPositive ? color.successTint : color.dangerTint)
+            : color.surface,
         borderRadius: BorderRadius.circular(8),
         border: Border.all(
           color: isHighlighted
-              ? (isPositive ? Colors.green.shade300 : Colors.red.shade300)
+              ? (isPositive ? color.success : color.danger)
               : color.primaryColor.withValues(alpha: 0.15),
           width: isHighlighted ? 1.5 : 1.0,
         ),
@@ -436,18 +426,7 @@ class _ProfitLossReportScreenState extends State<ProfitLossReportScreen> {
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: color.cardBackgroundColor,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: color.primaryColor.withValues(alpha: 0.2)),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.03),
-            blurRadius: 8,
-            offset: const Offset(0, 2),
-          ),
-        ],
-      ),
+      decoration: AppDecorations.card(),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -634,18 +613,7 @@ class _ProfitLossReportScreenState extends State<ProfitLossReportScreen> {
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: color.cardBackgroundColor,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: color.primaryColor.withValues(alpha: 0.15)),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.02),
-            blurRadius: 6,
-            offset: const Offset(0, 2),
-          ),
-        ],
-      ),
+      decoration: AppDecorations.card(),
       child: Column(
         children: [
           for (int i = 0; i < breakdown.length; i++) ...[
@@ -663,7 +631,7 @@ class _ProfitLossReportScreenState extends State<ProfitLossReportScreen> {
         Icon(
           isExpense ? Icons.category_outlined : Icons.attach_money_outlined,
           size: 20,
-          color: isExpense ? Colors.orange : Colors.blue,
+          color: isExpense ? color.warning : color.info,
         ),
         const SizedBox(width: 12),
         Expanded(

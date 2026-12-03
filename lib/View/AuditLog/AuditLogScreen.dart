@@ -10,6 +10,7 @@ import '../../Component/Responsive/ResponsiveLayout.dart';
 import '../../Model/AuditLog/AuditLogModel.dart';
 import '../../Styles/AppText.dart';
 import '../../Styles/Color.dart';
+import 'package:deep_manage_app/Styles/AppTokens.dart';
 
 class AuditLogScreen extends StatefulWidget {
   const AuditLogScreen({super.key});
@@ -115,39 +116,39 @@ class _AuditLogScreenState extends State<AuditLogScreen> {
   Widget _buildAuditLogCard(AuditLogModel log) {
     IconData iconData = Icons.history_rounded;
     Color iconColor = color.textMuted;
-    Color bgColor = Colors.grey.withOpacity(0.12);
+    Color bgColor = color.textMuted.withOpacity(0.12);
 
     if (log.entityType == 'PRODUCT_STOCK') {
       if (log.action == 'SALE') {
         iconData = Icons.point_of_sale_rounded;
-        iconColor = Colors.green;
-        bgColor = Colors.green.withOpacity(0.12);
+        iconColor = color.success;
+        bgColor = color.success.withOpacity(0.12);
       } else if (log.action == 'PURCHASE') {
         iconData = Icons.shopping_bag_rounded;
-        iconColor = Colors.blue;
-        bgColor = Colors.blue.withOpacity(0.12);
+        iconColor = color.info;
+        bgColor = color.info.withOpacity(0.12);
       } else if (log.action == 'POSITIVE_ADJUSTMENT' || log.action == 'NEGATIVE_ADJUSTMENT') {
         iconData = Icons.inventory_rounded;
-        iconColor = Colors.orange;
-        bgColor = Colors.orange.withOpacity(0.12);
+        iconColor = color.warning;
+        bgColor = color.warning.withOpacity(0.12);
       } else if (log.action == 'DELETE') {
         iconData = Icons.delete_outline_rounded;
-        iconColor = Colors.red;
-        bgColor = Colors.red.withOpacity(0.12);
+        iconColor = color.danger;
+        bgColor = color.danger.withOpacity(0.12);
       }
     } else {
       if (log.action == 'CREATE') {
         iconData = Icons.add_circle_outline_rounded;
-        iconColor = Colors.blue;
-        bgColor = Colors.blue.withOpacity(0.12);
+        iconColor = color.info;
+        bgColor = color.info.withOpacity(0.12);
       } else if (log.action == 'UPDATE') {
         iconData = Icons.edit_rounded;
-        iconColor = Colors.orange;
-        bgColor = Colors.orange.withOpacity(0.12);
+        iconColor = color.warning;
+        bgColor = color.warning.withOpacity(0.12);
       } else if (log.action == 'DELETE') {
         iconData = Icons.delete_outline_rounded;
-        iconColor = Colors.red;
-        bgColor = Colors.red.withOpacity(0.12);
+        iconColor = color.danger;
+        bgColor = color.danger.withOpacity(0.12);
       }
     }
 
@@ -159,11 +160,7 @@ class _AuditLogScreenState extends State<AuditLogScreen> {
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: color.cardBackgroundColor,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: color.borderColor),
-      ),
+      decoration: AppDecorations.card(),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

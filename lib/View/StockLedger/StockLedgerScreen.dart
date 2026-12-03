@@ -25,6 +25,7 @@ import '../../Bloc/StockLedger/StockLedgerState.dart';
 import '../../Model/StockLedger/StockLedgerModel.dart';
 import '../../Utility/DateRangePresets.dart';
 import '../Reports/Widgets/ReportPeriodPresets.dart';
+import 'package:deep_manage_app/Styles/AppTokens.dart';
 
 class StockLedgerScreen extends StatefulWidget {
   const StockLedgerScreen({super.key});
@@ -164,7 +165,7 @@ class _StockLedgerScreenState extends State<StockLedgerScreen> {
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
                 content: Text(state.message),
-                backgroundColor: Colors.red,
+                backgroundColor: color.danger,
               ),
             );
           }
@@ -336,18 +337,7 @@ class _StockLedgerScreenState extends State<StockLedgerScreen> {
   }) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 12),
-      decoration: BoxDecoration(
-        color: color.cardBackgroundColor,
-        borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: color.primaryColor.withValues(alpha: 0.15)),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.03),
-            blurRadius: 6,
-            offset: const Offset(0, 2),
-          ),
-        ],
-      ),
+      decoration: AppDecorations.card(),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -388,18 +378,7 @@ class _StockLedgerScreenState extends State<StockLedgerScreen> {
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: color.cardBackgroundColor,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: color.primaryColor.withValues(alpha: 0.2)),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.03),
-            blurRadius: 8,
-            offset: const Offset(0, 2),
-          ),
-        ],
-      ),
+      decoration: AppDecorations.card(),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -641,18 +620,7 @@ class _StockLedgerScreenState extends State<StockLedgerScreen> {
 
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
-      decoration: BoxDecoration(
-        color: color.cardBackgroundColor,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: color.primaryColor.withValues(alpha: 0.15)),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.03),
-            blurRadius: 6,
-            offset: const Offset(0, 2),
-          ),
-        ],
-      ),
+      decoration: AppDecorations.card(),
       child: Padding(
         padding: const EdgeInsets.all(14),
         child: Column(
@@ -743,9 +711,9 @@ class _StockLedgerScreenState extends State<StockLedgerScreen> {
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
               decoration: BoxDecoration(
-                color: Colors.grey.withValues(alpha: 0.05),
+                color: color.textMuted.withValues(alpha: 0.05),
                 borderRadius: BorderRadius.circular(8),
-                border: Border.all(color: Colors.grey.withValues(alpha: 0.15)),
+                border: Border.all(color: color.textMuted.withValues(alpha: 0.15)),
               ),
               child: Row(
                 children: [
@@ -782,7 +750,7 @@ class _StockLedgerScreenState extends State<StockLedgerScreen> {
                   Container(
                     width: 1,
                     height: 26,
-                    color: Colors.grey.withValues(alpha: 0.2),
+                    color: color.textMuted.withValues(alpha: 0.2),
                   ),
                   const SizedBox(width: 8),
                   // Qty Out
@@ -818,7 +786,7 @@ class _StockLedgerScreenState extends State<StockLedgerScreen> {
                   Container(
                     width: 1,
                     height: 26,
-                    color: Colors.grey.withValues(alpha: 0.2),
+                    color: color.textMuted.withValues(alpha: 0.2),
                   ),
                   const SizedBox(width: 8),
                   // Balance
@@ -875,7 +843,7 @@ class _StockLedgerScreenState extends State<StockLedgerScreen> {
       constraints: const BoxConstraints(maxWidth: 240),
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
       decoration: BoxDecoration(
-        color: Colors.grey.withValues(alpha: 0.08),
+        color: color.textMuted.withValues(alpha: 0.08),
         borderRadius: BorderRadius.circular(6),
       ),
       child: Row(
@@ -902,11 +870,7 @@ class _StockLedgerScreenState extends State<StockLedgerScreen> {
 
   Widget _buildTableView(List<StockLedgerModel> entries, AppLocalizations l10n) {
     return Container(
-      decoration: BoxDecoration(
-        color: color.cardBackgroundColor,
-        borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: color.primaryColor.withValues(alpha: 0.15)),
-      ),
+      decoration: AppDecorations.card(),
       child: ClipRRect(
         borderRadius: BorderRadius.circular(10),
         child: SingleChildScrollView(
@@ -1021,11 +985,7 @@ class _StockLedgerScreenState extends State<StockLedgerScreen> {
 
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-      decoration: BoxDecoration(
-        color: color.cardBackgroundColor,
-        borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: color.primaryColor.withValues(alpha: 0.15)),
-      ),
+      decoration: AppDecorations.card(),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [

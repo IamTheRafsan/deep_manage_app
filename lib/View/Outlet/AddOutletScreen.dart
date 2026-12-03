@@ -238,7 +238,7 @@ class _AddOutletScreenState extends State<AddOutletScreen> {
 
     if (_warehouses.isEmpty) {
       return Text(AppLocalizations.of(context).noWarehousesAvailablePleaseCreateAWarehouseFirst,
-        style: TextStyle(color: Colors.red),
+        style: TextStyle(color: color.danger),
       );
     }
 

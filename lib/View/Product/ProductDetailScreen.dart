@@ -22,6 +22,7 @@ import '../../Model/Product/LocationStockModel.dart';
 import '../../Repository/ProductRepository.dart';
 import '../../Styles/Color.dart';
 import 'UpdateProductScreen.dart';
+import 'package:deep_manage_app/Styles/AppTokens.dart';
 
 class ProductDetailScreen extends StatefulWidget {
   final String productId;
@@ -65,11 +66,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: color.cardBackgroundColor,
-        borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: color.borderColor),
-      ),
+      decoration: AppDecorations.card(),
       child: Column(
         children: [
           ClipRRect(
@@ -161,13 +158,13 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
             Color statusColor;
             switch (product.status) {
               case 'AVAILABLE':
-                statusColor = Colors.green;
+                statusColor = color.success;
                 break;
               case 'OUT_OF_STOCK':
-                statusColor = Colors.orange;
+                statusColor = color.warning;
                 break;
               case 'LOW_STOCK':
-                statusColor = Colors.red;
+                statusColor = color.danger;
                 break;
               default:
                 statusColor = color.textMuted;
@@ -187,13 +184,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                           Container(
                             width: double.infinity,
                             padding: const EdgeInsets.all(20),
-                            decoration: BoxDecoration(
-                              color: color.cardBackgroundColor,
-                              borderRadius: BorderRadius.circular(8),
-                              border: Border.all(
-                                color: color.primaryColor,
-                              ),
-                            ),
+                            decoration: AppDecorations.card(),
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
@@ -248,7 +239,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                                                 padding: const EdgeInsets.symmetric(
                                                     horizontal: 10, vertical: 4),
                                                 decoration: BoxDecoration(
-                                                  color: Colors.blue.shade100,
+                                                  color: color.infoTint,
                                                   borderRadius: BorderRadius.circular(20),
                                                 ),
                                                 child: Text(
@@ -256,7 +247,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                                                   maxLines: 1,
                                                   overflow: TextOverflow.ellipsis,
                                                   style: AppText.BodyText().copyWith(
-                                                    color: Colors.blue.shade800,
+                                                    color: color.info,
                                                     fontWeight: FontWeight.w500,
                                                     fontSize: 12,
                                                   ),
@@ -279,7 +270,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                                           Text(
                                             "${AppLocalizations.of(context).price}: ৳${product.price}",
                                             style: AppText.SubHeadingText().copyWith(
-                                              color: Colors.green,
+                                              color: color.success,
                                             ),
                                           ),
                                           const SizedBox(height: 4),
@@ -295,13 +286,13 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                                         padding: const EdgeInsets.symmetric(
                                             horizontal: 12, vertical: 4),
                                         decoration: BoxDecoration(
-                                          color: Colors.red.shade100,
+                                          color: color.dangerTint,
                                           borderRadius: BorderRadius.circular(20),
                                         ),
                                         child: Text(
                                           l10n.deleted,
                                           style: AppText.BodyText().copyWith(
-                                            color: Colors.red,
+                                            color: color.danger,
                                             fontWeight: FontWeight.w500,
                                           ),
                                         ),
@@ -492,7 +483,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                   Icon(
                     Icons.error_outline,
                     size: 64,
-                    color: Colors.red.shade300,
+                    color: color.danger,
                   ),
                   const SizedBox(height: 16),
                   Text(AppLocalizations.of(context).errorLoadingProduct,

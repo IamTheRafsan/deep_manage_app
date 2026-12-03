@@ -16,6 +16,7 @@ import '../../Component/SnackBar/WarningSnackBar.dart';
 import '../../Styles/AppText.dart';
 import 'package:deep_manage_app/Component/Cards/InfoCard.dart';
 import '../../Utility/ConfirmDialog.dart';
+import 'package:deep_manage_app/Styles/AppTokens.dart';
 
 import '../../Model/User/UserModel.dart';
 import '../../Styles/Color.dart';
@@ -131,13 +132,7 @@ class _UserDetailScreenState extends State<UserDetailScreen> {
                       Container(
                         width: double.infinity,
                         padding: const EdgeInsets.all(20),
-                        decoration: BoxDecoration(
-                          color: color.cardBackgroundColor,
-                          borderRadius: BorderRadius.circular(8),
-                          border: Border.all(
-                            color: color.primaryColor,
-                          ),
-                        ),
+                        decoration: AppDecorations.card(),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
@@ -313,7 +308,7 @@ class _UserDetailScreenState extends State<UserDetailScreen> {
                       // Container(
                       //   padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                       //   decoration: BoxDecoration(
-                      //     color: user.deleted ? Colors.red.shade100 : Colors.green.shade100,
+                      //     color: user.deleted ? color.dangerTint : color.successTint,
                       //     borderRadius: BorderRadius.circular(20),
                       //   ),
                       //   child: Row(
@@ -322,13 +317,13 @@ class _UserDetailScreenState extends State<UserDetailScreen> {
                       //       Icon(
                       //         user.deleted ? Icons.block : Icons.check_circle,
                       //         size: 16,
-                      //         color: user.deleted ? Colors.red : Colors.green,
+                      //         color: user.deleted ? color.danger : color.success,
                       //       ),
                       //       const SizedBox(width: 8),
                       //       Text(
                       //         user.deleted ? "Inactive" : "Active",
                       //         style: AppText.BodyText().copyWith(
-                      //           color: user.deleted ? Colors.red : Colors.green,
+                      //           color: user.deleted ? color.danger : color.success,
                       //           fontWeight: FontWeight.w600,
                       //         ),
                       //       ),
@@ -424,7 +419,7 @@ class _UserDetailScreenState extends State<UserDetailScreen> {
                   Icon(
                     Icons.error_outline,
                     size: 64,
-                    color: Colors.red.shade300,
+                    color: color.danger,
                   ),
                   const SizedBox(height: 16),
                   Text(AppLocalizations.of(context).errorLoadingUser,

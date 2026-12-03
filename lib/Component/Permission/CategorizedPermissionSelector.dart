@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../Styles/AppText.dart';
 import '../../Styles/Color.dart';
+import 'package:deep_manage_app/Styles/AppTokens.dart';
 
 class CategorizedPermissionSelector extends StatefulWidget {
   final List<String> allPermissions;
@@ -213,16 +214,7 @@ class _CategorizedPermissionSelectorState
 
         return Container(
           margin: const EdgeInsets.only(bottom: 12),
-          decoration: BoxDecoration(
-            color: color.cardBackgroundColor,
-            borderRadius: BorderRadius.circular(10),
-            border: Border.all(
-              color: selectedCount > 0
-                  ? color.primaryColor
-                  : color.borderColor,
-              width: selectedCount > 0 ? 1.5 : 1,
-            ),
-          ),
+          decoration: AppDecorations.card(),
           child: Column(
             children: [
               // Category Header
@@ -283,7 +275,7 @@ class _CategorizedPermissionSelectorState
                         decoration: BoxDecoration(
                           color: selectedCount > 0
                               ? color.primaryColor.withOpacity(0.15)
-                              : Colors.grey.withOpacity(0.1),
+                              : color.textMuted.withOpacity(0.1),
                           borderRadius: BorderRadius.circular(12),
                         ),
                         child: Text(

@@ -69,15 +69,15 @@ class _ViewDepositScreenState extends State<ViewDepositScreen> {
                 if (_showDeleted)
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                    color: Colors.orange.shade50,
+                    color: color.warningTint,
                     child: Row(
                       children: [
-                        Icon(Icons.info, size: 16, color: Colors.orange),
+                        Icon(Icons.info, size: 16, color: color.warning),
                         const SizedBox(width: 8),
                         Expanded(
                           child: Text(AppLocalizations.of(context).showingDeletedDeposits,
                             style: TextStyle(
-                              color: Colors.orange.shade800,
+                              color: color.warningText,
                               fontSize: 12,
                             ),
                           ),
@@ -159,7 +159,7 @@ class _ViewDepositScreenState extends State<ViewDepositScreen> {
                   Icon(
                     Icons.error_outline,
                     size: 64,
-                    color: Colors.red.shade300,
+                    color: color.danger,
                   ),
                   const SizedBox(height: 16),
                   Text(AppLocalizations.of(context).errorLoadingDeposits,
@@ -242,7 +242,7 @@ class _ViewDepositScreenState extends State<ViewDepositScreen> {
             child: Icon(
               showDeleted ? Icons.delete_outline : Icons.account_balance_wallet_outlined,
               size: 64,
-              color: showDeleted ? Colors.red : Theme.of(context).primaryColor,
+              color: showDeleted ? color.danger : Theme.of(context).primaryColor,
             ),
           ),
           const SizedBox(height: 24),

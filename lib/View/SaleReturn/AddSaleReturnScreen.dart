@@ -222,7 +222,7 @@ class _AddSaleReturnScreenState extends State<AddSaleReturnScreen> {
               if (returnItems.isNotEmpty) ...[
                 const SizedBox(height: 16),
                 Card(
-                  color: Colors.blue.shade50,
+                  color: color.infoTint,
                   child: Padding(
                     padding: const EdgeInsets.all(16),
                     child: Row(
@@ -231,7 +231,7 @@ class _AddSaleReturnScreenState extends State<AddSaleReturnScreen> {
                         Text(AppLocalizations.of(context).totalReturnAmount2,
                           style: TextStyle(
                             fontWeight: FontWeight.bold,
-                            color: Colors.blue.shade800,
+                            color: color.info,
                           ),
                         ),
                         Text(
@@ -239,7 +239,7 @@ class _AddSaleReturnScreenState extends State<AddSaleReturnScreen> {
                           style: TextStyle(
                             fontWeight: FontWeight.bold,
                             fontSize: 18,
-                            color: Colors.blue.shade800,
+                            color: color.info,
                           ),
                         ),
                       ],
@@ -293,11 +293,11 @@ class _AddSaleReturnScreenState extends State<AddSaleReturnScreen> {
                   ),
                 ),
                 IconButton(
-                  icon: const Icon(Icons.edit, color: Colors.blue, size: 20),
+                  icon: const Icon(Icons.edit, color: color.info, size: 20),
                   onPressed: () => _editItem(index),
                 ),
                 IconButton(
-                  icon: const Icon(Icons.delete, color: Colors.red, size: 20),
+                  icon: const Icon(Icons.delete, color: color.danger, size: 20),
                   onPressed: () => _deleteItem(index),
                 ),
               ],
@@ -593,7 +593,7 @@ class _SaleReturnItemDialogState extends State<_SaleReturnItemDialog> {
                 "${AppLocalizations.of(context).lblSaleItemId}: ${selectedSaleItemId ?? 'Not found'}",
                 style: TextStyle(
                   color: selectedSaleItemId == null
-                      ? Colors.red
+                      ? color.danger
                       : color.textMuted,
                 ),
               ),

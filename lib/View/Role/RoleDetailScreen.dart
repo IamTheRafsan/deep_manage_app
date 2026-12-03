@@ -19,6 +19,7 @@ import '../../Component/Permission/CategorizedPermissionSelector.dart';
 import 'UpdateRoleScreen.dart';
 import 'package:deep_manage_app/Component/Cards/InfoCard.dart';
 import '../../Model/RoleModel/RoleModel.dart';
+import 'package:deep_manage_app/Styles/AppTokens.dart';
 
 class RoleDetailScreen extends StatefulWidget {
   final String roleId;
@@ -90,11 +91,7 @@ class _RoleDetailScreenState extends State<RoleDetailScreen> {
                         Container(
                           width: double.infinity,
                           padding: const EdgeInsets.all(20),
-                          decoration: BoxDecoration(
-                            color: color.cardBackgroundColor,
-                            borderRadius: BorderRadius.circular(8),
-                            border: Border.all(color: color.primaryColor),
-                          ),
+                          decoration: AppDecorations.card(),
                           child: Row(
                             crossAxisAlignment: CrossAxisAlignment.center,
                             children: [
@@ -121,21 +118,21 @@ class _RoleDetailScreenState extends State<RoleDetailScreen> {
                                       Container(
                                         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
                                         decoration: BoxDecoration(
-                                          color: Colors.amber.shade100,
+                                          color: color.warningTint,
                                           borderRadius: BorderRadius.circular(12),
-                                          border: Border.all(color: Colors.amber.shade300),
+                                          border: Border.all(color: color.warning),
                                         ),
                                         child: Row(
                                           mainAxisSize: MainAxisSize.min,
                                           children: [
-                                            Icon(Icons.lock_outline_rounded, size: 13, color: Colors.amber.shade700),
+                                            Icon(Icons.lock_outline_rounded, size: 13, color: color.warningText),
                                             const SizedBox(width: 4),
                                             Text(
                                               'System Role',
                                               style: TextStyle(
                                                 fontSize: 11,
                                                 fontWeight: FontWeight.bold,
-                                                color: Colors.amber.shade800,
+                                                color: color.warningText,
                                               ),
                                             ),
                                           ],
@@ -189,19 +186,19 @@ class _RoleDetailScreenState extends State<RoleDetailScreen> {
                             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
                             margin: const EdgeInsets.symmetric(horizontal: 0),
                             decoration: BoxDecoration(
-                              color: Colors.amber.shade50,
+                              color: color.warningTint,
                               borderRadius: BorderRadius.circular(10),
-                              border: Border.all(color: Colors.amber.shade300),
+                              border: Border.all(color: color.warning),
                             ),
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
-                                Icon(Icons.lock_outline_rounded, size: 18, color: Colors.amber.shade700),
+                                Icon(Icons.lock_outline_rounded, size: 18, color: color.warningText),
                                 const SizedBox(width: 8),
                                 Text(
                                   'System role — cannot be modified or deleted',
                                   style: TextStyle(
-                                    color: Colors.amber.shade800,
+                                    color: color.warningText,
                                     fontWeight: FontWeight.w600,
                                     fontSize: 13,
                                   ),
@@ -273,13 +270,7 @@ class _RoleDetailScreenState extends State<RoleDetailScreen> {
         width: double.infinity,
         margin: const EdgeInsets.only(bottom: 12),
         padding: const EdgeInsets.all(14),
-        decoration: BoxDecoration(
-          color: color.cardBackgroundColor,
-          borderRadius: BorderRadius.circular(10),
-          border: Border.all(
-            color: color.primaryColor.withOpacity(0.2),
-          ),
-        ),
+        decoration: AppDecorations.card(),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [

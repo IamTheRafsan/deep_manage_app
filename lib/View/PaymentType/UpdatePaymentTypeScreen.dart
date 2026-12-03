@@ -93,12 +93,12 @@ class _UpdatePaymentTypeScreenState extends State<UpdatePaymentTypeScreen> {
                   Icon(
                     Icons.block,
                     size: 64,
-                    color: Colors.red,
+                    color: color.danger,
                   ),
                   const SizedBox(height: 16),
                   Text(AppLocalizations.of(context).paymentTypeIsDeleted,
                     style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                      color: Colors.red,
+                      color: color.danger,
                       fontWeight: FontWeight.w600,
                     ),
                   ),

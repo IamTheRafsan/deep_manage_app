@@ -100,7 +100,7 @@ class _StockTransferDetailScreenState extends State<StockTransferDetailScreen> {
               ),
             );
           } else if (state is StockTransferError) {
-            return Center(child: Text(state.message, style: const TextStyle(color: Colors.red)));
+            return Center(child: Text(state.message, style: const TextStyle(color: color.danger)));
           }
           return const SizedBox();
         },

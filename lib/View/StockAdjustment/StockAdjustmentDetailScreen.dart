@@ -10,6 +10,7 @@ import '../../Component/GlobalScaffold/GlobalScaffold.dart';
 import '../../Model/StockAdjustment/StockAdjustmentModel.dart';
 import '../../Styles/AppText.dart';
 import '../../Styles/Color.dart';
+import 'package:deep_manage_app/Styles/AppTokens.dart';
 
 class StockAdjustmentDetailScreen extends StatefulWidget {
   final String stockAdjustmentId;
@@ -119,11 +120,7 @@ class _StockAdjustmentDetailScreenState
     return Container(
       margin: const EdgeInsets.only(bottom: 10),
       padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        color: color.cardBackgroundColor,
-        borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: color.borderColor),
-      ),
+      decoration: AppDecorations.card(),
       child: Row(
         children: [
           Expanded(

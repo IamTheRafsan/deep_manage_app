@@ -115,9 +115,9 @@ class _ProductOverviewScreenState extends State<ProductOverviewScreen> {
   }
 
   Color _getStockStatusColor(double stock, double minLevel) {
-    if (stock <= 0) return Colors.red.shade400;
-    if (stock < minLevel) return Colors.orange.shade600;
-    return Colors.green.shade600;
+    if (stock <= 0) return color.danger;
+    if (stock < minLevel) return color.warning;
+    return color.success;
   }
 
   double get _horizontalPadding =>
@@ -373,7 +373,7 @@ class _ProductOverviewScreenState extends State<ProductOverviewScreen> {
                     child: _buildHeaderChip(
                       AppLocalizations.of(context).products,
                       NumberFormatter.quantity(totalProducts),
-                      Colors.blue.shade600,
+                      color.info,
                       isSelected: _selectedStatus == null,
                       onTap: () => _onFilterStatus(null),
                     ),
@@ -383,7 +383,7 @@ class _ProductOverviewScreenState extends State<ProductOverviewScreen> {
                     child: _buildHeaderChip(
                       "In Stock",
                       NumberFormatter.quantity(inStockCount),
-                      Colors.green.shade600,
+                      color.success,
                       isSelected: _selectedStatus == 'IN_STOCK',
                       onTap: () => _onFilterStatus('IN_STOCK'),
                     ),
@@ -393,7 +393,7 @@ class _ProductOverviewScreenState extends State<ProductOverviewScreen> {
                     child: _buildHeaderChip(
                       "Low Stock",
                       NumberFormatter.quantity(lowStockCount),
-                      Colors.orange.shade600,
+                      color.warning,
                       isSelected: _selectedStatus == 'LOW_STOCK',
                       onTap: () => _onFilterStatus('LOW_STOCK'),
                     ),
@@ -403,7 +403,7 @@ class _ProductOverviewScreenState extends State<ProductOverviewScreen> {
                     child: _buildHeaderChip(
                       "Out of Stock",
                       NumberFormatter.quantity(outOfStockCount),
-                      Colors.red.shade600,
+                      color.danger,
                       isSelected: _selectedStatus == 'OUT_OF_STOCK',
                       onTap: () => _onFilterStatus('OUT_OF_STOCK'),
                     ),
@@ -628,7 +628,7 @@ class _ProductOverviewScreenState extends State<ProductOverviewScreen> {
             ],
           ),
           const SizedBox(height: 12),
-          Divider(height: 1, color: Colors.grey.withOpacity(0.12)),
+          Divider(height: 1, color: color.textMuted.withOpacity(0.12)),
           const SizedBox(height: 12),
           LayoutBuilder(
             builder: (context, constraints) {

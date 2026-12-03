@@ -109,10 +109,10 @@ class _WeightWastageDetailScreenState extends State<WeightWastageDetailScreen> {
                             width: double.infinity,
                             padding: const EdgeInsets.all(20),
                             decoration: BoxDecoration(
-                              color: weightWastage.deleted ? Colors.red.shade50 : color.cardBackgroundColor,
+                              color: weightWastage.deleted ? color.dangerTint : color.surface,
                               borderRadius: BorderRadius.circular(8),
                               border: Border.all(
-                                color: weightWastage.deleted ? Colors.red : Colors.orange,
+                                color: weightWastage.deleted ? color.danger : color.warning,
                               ),
                             ),
                             child: Column(
@@ -123,7 +123,7 @@ class _WeightWastageDetailScreenState extends State<WeightWastageDetailScreen> {
                                     Container(
                                       padding: const EdgeInsets.all(12),
                                       decoration: BoxDecoration(
-                                        color: weightWastage.deleted ? Colors.red : Colors.orange,
+                                        color: weightWastage.deleted ? color.danger : color.warning,
                                         shape: BoxShape.circle,
                                       ),
                                       child: Icon(
@@ -151,17 +151,17 @@ class _WeightWastageDetailScreenState extends State<WeightWastageDetailScreen> {
                                             Container(
                                               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                                               decoration: BoxDecoration(
-                                                color: Colors.red.shade100,
+                                                color: color.dangerTint,
                                                 borderRadius: BorderRadius.circular(4),
                                               ),
                                               child: Row(
                                                 mainAxisSize: MainAxisSize.min,
                                                 children: [
-                                                  Icon(Icons.delete, size: 14, color: Colors.red.shade800),
+                                                  Icon(Icons.delete, size: 14, color: color.dangerText),
                                                   const SizedBox(width: 4),
                                                   Text(AppLocalizations.of(context).deleted,
                                                     style: TextStyle(
-                                                      color: Colors.red.shade800,
+                                                      color: color.dangerText,
                                                       fontSize: 12,
                                                       fontWeight: FontWeight.bold,
                                                     ),
@@ -184,7 +184,7 @@ class _WeightWastageDetailScreenState extends State<WeightWastageDetailScreen> {
                           // Summary Card
                           Card(
                             elevation: 2,
-                            color: color.cardBackgroundColor,
+                            color: color.surface,
                             child: Padding(
                               padding: const EdgeInsets.all(16),
                               child: Column(
@@ -229,7 +229,7 @@ class _WeightWastageDetailScreenState extends State<WeightWastageDetailScreen> {
                                               style: const TextStyle(
                                                 fontSize: 20,
                                                 fontWeight: FontWeight.bold,
-                                                color: Colors.orange,
+                                                color: color.warning,
                                               ),
                                             ),
                                           ],
@@ -251,7 +251,7 @@ class _WeightWastageDetailScreenState extends State<WeightWastageDetailScreen> {
                                               style: TextStyle(
                                                 fontSize: 20,
                                                 fontWeight: FontWeight.bold,
-                                                color: percentageWastage > 10 ? Colors.orange : Colors.blue,
+                                                color: percentageWastage > 10 ? color.warning : color.info,
                                               ),
                                             ),
                                           ],
@@ -349,7 +349,7 @@ class _WeightWastageDetailScreenState extends State<WeightWastageDetailScreen> {
                                     : 0.0;
 
                                 return Card(
-                                  color: color.cardBackgroundColor,
+                                  color: color.surface,
                                   margin: const EdgeInsets.only(bottom: 12),
                                   child: Padding(
                                     padding: const EdgeInsets.all(12),
@@ -386,17 +386,17 @@ class _WeightWastageDetailScreenState extends State<WeightWastageDetailScreen> {
                                                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                                                 decoration: BoxDecoration(
                                                   color: itemPercentage > 30
-                                                      ? Colors.orange.shade50
+                                                      ? color.warningTint
                                                       : itemPercentage > 10
-                                                      ? Colors.blue.shade50
-                                                      : Colors.green.shade50,
+                                                      ? color.infoTint
+                                                      : color.successTint,
                                                   borderRadius: BorderRadius.circular(12),
                                                   border: Border.all(
                                                     color: itemPercentage > 30
-                                                        ? Colors.orange.shade200
+                                                        ? color.warningTint
                                                         : itemPercentage > 10
-                                                        ? Colors.blue.shade200
-                                                        : Colors.green.shade200,
+                                                        ? color.infoTint
+                                                        : color.successTint,
                                                     width: 1,
                                                   ),
                                                 ),
@@ -406,10 +406,10 @@ class _WeightWastageDetailScreenState extends State<WeightWastageDetailScreen> {
                                                     fontSize: 12,
                                                     fontWeight: FontWeight.bold,
                                                     color: itemPercentage > 30
-                                                        ? Colors.orange.shade800
+                                                        ? color.warningText
                                                         : itemPercentage > 10
-                                                        ? Colors.blue.shade800
-                                                        : Colors.green.shade800,
+                                                        ? color.info
+                                                        : color.successText,
                                                   ),
                                                 ),
                                               ),
@@ -428,10 +428,10 @@ class _WeightWastageDetailScreenState extends State<WeightWastageDetailScreen> {
                                                       backgroundColor: color.divider,
                                                       valueColor: AlwaysStoppedAnimation<Color>(
                                                         itemPercentage > 30
-                                                            ? Colors.orange
+                                                            ? color.warning
                                                             : itemPercentage > 10
-                                                            ? Colors.blue
-                                                            : Colors.green,
+                                                            ? color.info
+                                                            : color.success,
                                                       ),
                                                       minHeight: 8,
                                                       borderRadius: BorderRadius.circular(4),
@@ -444,10 +444,10 @@ class _WeightWastageDetailScreenState extends State<WeightWastageDetailScreen> {
                                                       fontSize: 12,
                                                       fontWeight: FontWeight.bold,
                                                       color: itemPercentage > 30
-                                                          ? Colors.orange
+                                                          ? color.warning
                                                           : itemPercentage > 10
-                                                          ? Colors.blue
-                                                          : Colors.green,
+                                                          ? color.info
+                                                          : color.success,
                                                     ),
                                                   ),
                                                 ],
@@ -486,7 +486,7 @@ class _WeightWastageDetailScreenState extends State<WeightWastageDetailScreen> {
                                                   '${item.quantity.toStringAsFixed(2)} units',
                                                   style: const TextStyle(
                                                     fontWeight: FontWeight.bold,
-                                                    color: Colors.orange,
+                                                    color: color.warning,
                                                   ),
                                                 ),
                                               ],
@@ -504,7 +504,7 @@ class _WeightWastageDetailScreenState extends State<WeightWastageDetailScreen> {
                                                   '${remainingQty.toStringAsFixed(2)} units',
                                                   style: const TextStyle(
                                                     fontWeight: FontWeight.bold,
-                                                    color: Colors.green,
+                                                    color: color.success,
                                                   ),
                                                 ),
                                               ],
@@ -516,19 +516,19 @@ class _WeightWastageDetailScreenState extends State<WeightWastageDetailScreen> {
                                           Container(
                                             padding: const EdgeInsets.all(8),
                                             decoration: BoxDecoration(
-                                              color: Colors.orange.shade50,
+                                              color: color.warningTint,
                                               borderRadius: BorderRadius.circular(6),
-                                              border: Border.all(color: Colors.orange.shade200),
+                                              border: Border.all(color: color.warningTint),
                                             ),
                                             child: Row(
                                               children: [
-                                                Icon(Icons.info_outline, size: 16, color: Colors.orange.shade800),
+                                                Icon(Icons.info_outline, size: 16, color: color.warningText),
                                                 const SizedBox(width: 8),
                                                 Expanded(
                                                   child: Text(
                                                     item.reason!,
                                                     style: TextStyle(
-                                                      color: Colors.orange.shade800,
+                                                      color: color.warningText,
                                                       fontSize: 12,
                                                     ),
                                                   ),
@@ -624,7 +624,7 @@ class _WeightWastageDetailScreenState extends State<WeightWastageDetailScreen> {
                   Icon(
                     Icons.error_outline,
                     size: 64,
-                    color: Colors.red.shade300,
+                    color: color.danger,
                   ),
                   const SizedBox(height: 16),
                   Text(AppLocalizations.of(context).errorLoadingWeightWastage,

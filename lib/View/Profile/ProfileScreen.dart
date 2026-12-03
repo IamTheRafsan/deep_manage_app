@@ -24,6 +24,7 @@ import 'package:deep_manage_app/Bloc/User/UserBloc.dart';
 import 'package:deep_manage_app/Bloc/User/UserEvent.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:package_info_plus/package_info_plus.dart';
+import 'package:deep_manage_app/Styles/AppTokens.dart';
 
 import '../../Bloc/Authentication/AuthBloc.dart';
 import '../../Bloc/Authentication/AuthEvent.dart';
@@ -153,7 +154,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   : Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Text(state.message, style: const TextStyle(color: Colors.red)),
+                        Text(state.message, style: const TextStyle(color: color.danger)),
                         const SizedBox(height: 16),
                         if (_userId != null)
                           ElevatedButton(
@@ -369,7 +370,7 @@ Future<bool> _showLogoutConfirmation(BuildContext context) async {
         TextButton(
           onPressed: () => Navigator.of(context).pop(true),
           child: Text(AppLocalizations.of(context).logout,
-            style: TextStyle(color: Colors.red),
+            style: TextStyle(color: color.danger),
           ),
         ),
       ],
@@ -462,21 +463,7 @@ class _SubscriptionCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(16),
       margin: const EdgeInsets.symmetric(horizontal: 20, vertical: 6),
-      decoration: BoxDecoration(
-        color: color.cardBackgroundColor,
-        borderRadius: BorderRadius.circular(8),
-        border: Border.all(
-          color: color.highlightColor.withOpacity(0.5),
-          width: 1.0,
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.grey.withOpacity(0.1),
-            blurRadius: 5,
-            offset: const Offset(0, 2),
-          ),
-        ],
-      ),
+      decoration: AppDecorations.card(),
       child: InkWell(
         onTap: onTap,
         borderRadius: BorderRadius.circular(8),

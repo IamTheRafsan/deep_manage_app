@@ -111,7 +111,7 @@ class _ViewPaymentCollectionScreenState
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(Icons.error_outline, size: 64, color: Colors.red.shade300),
+          Icon(Icons.error_outline, size: 64, color: color.danger),
           const SizedBox(height: 16),
           Text(AppLocalizations.of(context).errorLoadingPaymentCollections,
             style: Theme.of(context)

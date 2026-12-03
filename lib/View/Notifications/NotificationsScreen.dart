@@ -103,7 +103,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
       decoration: BoxDecoration(
         color: unread
             ? color.primaryColor.withOpacity(0.04)
-            : color.cardBackgroundColor,
+            : color.surface,
         borderRadius: BorderRadius.circular(12),
         border: Border.all(
           color: unread

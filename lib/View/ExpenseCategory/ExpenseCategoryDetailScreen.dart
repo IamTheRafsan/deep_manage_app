@@ -16,6 +16,7 @@ import '../../Component/Cards/InfoCard.dart';
 import '../../Styles/Color.dart';
 import '../../Utility/ConfirmDialog.dart';
 import 'UpdateExpenseCategoryScreen.dart';
+import 'package:deep_manage_app/Styles/AppTokens.dart';
 
 class ExpenseCategoryDetailScreen extends StatefulWidget {
   final String expenseCategoryId;
@@ -78,13 +79,7 @@ class _ExpenseCategoryDetailScreenState extends State<ExpenseCategoryDetailScree
                   Container(
                     width: double.infinity,
                     padding: const EdgeInsets.all(20),
-                    decoration: BoxDecoration(
-                      color: color.cardBackgroundColor,
-                      borderRadius: BorderRadius.circular(8),
-                      border: Border.all(
-                        color: color.primaryColor,
-                      ),
-                    ),
+                    decoration: AppDecorations.card(),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -190,7 +185,7 @@ class _ExpenseCategoryDetailScreenState extends State<ExpenseCategoryDetailScree
                   Icon(
                     Icons.error_outline,
                     size: 64,
-                    color: Colors.red.shade300,
+                    color: color.danger,
                   ),
                   const SizedBox(height: 16),
                   Text(AppLocalizations.of(context).errorLoadingCategory,

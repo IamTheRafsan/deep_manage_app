@@ -134,13 +134,13 @@ class _UpdatePurchaseScreenState extends State<UpdatePurchaseScreen> {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  const Icon(Icons.block, size: 64, color: Colors.red),
+                  const Icon(Icons.block, size: 64, color: color.danger),
                   const SizedBox(height: 16),
                   Text(AppLocalizations.of(context).purchaseIsDeleted,
                       style: Theme.of(context)
                           .textTheme
                           .titleLarge
-                          ?.copyWith(color: Colors.red, fontWeight: FontWeight.w600)),
+                          ?.copyWith(color: color.danger, fontWeight: FontWeight.w600)),
                   const SizedBox(height: 8),
                   Text(AppLocalizations.of(context).thisPurchaseHasBeenDeletedAndCannotBeUpdated,
                       textAlign: TextAlign.center, style: TextStyle(color: color.textMuted)),
@@ -267,7 +267,7 @@ class _UpdatePurchaseScreenState extends State<UpdatePurchaseScreen> {
                 const SizedBox(height: 16),
 
                 Card(
-                  color: Colors.blue.shade50,
+                  color: color.infoTint,
                   child: Padding(
                     padding: const EdgeInsets.all(16),
                     child: Row(
@@ -278,7 +278,7 @@ class _UpdatePurchaseScreenState extends State<UpdatePurchaseScreen> {
                             AppLocalizations.of(context).totalAmount2,
                             style: TextStyle(
                               fontWeight: FontWeight.bold,
-                              color: Colors.blue.shade800,
+                              color: color.info,
                             ),
                           ),
                         ),
@@ -295,7 +295,7 @@ class _UpdatePurchaseScreenState extends State<UpdatePurchaseScreen> {
                             style: TextStyle(
                               fontWeight: FontWeight.bold,
                               fontSize: 18,
-                              color: Colors.blue.shade800,
+                              color: color.info,
                             ),
                           ),
                         ),
@@ -346,8 +346,8 @@ class _UpdatePurchaseScreenState extends State<UpdatePurchaseScreen> {
                 Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    IconButton(icon: const Icon(Icons.edit, color: Colors.blue, size: 20), onPressed: () => _editPurchaseItem(index)),
-                    IconButton(icon: const Icon(Icons.delete, color: Colors.red, size: 20), onPressed: () => _removePurchaseItem(index)),
+                    IconButton(icon: const Icon(Icons.edit, color: color.info, size: 20), onPressed: () => _editPurchaseItem(index)),
+                    IconButton(icon: const Icon(Icons.delete, color: color.danger, size: 20), onPressed: () => _removePurchaseItem(index)),
                   ],
                 ),
               ],
@@ -651,7 +651,7 @@ class _ProductDialogState extends State<_ProductDialog> {
                   ),
                   const SizedBox(height: 16),
                   Card(
-                    color: Colors.blue.shade50,
+                    color: color.infoTint,
                     child: Padding(
                       padding: const EdgeInsets.all(12),
                       child: Row(

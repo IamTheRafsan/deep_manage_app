@@ -11,6 +11,7 @@ import 'package:deep_manage_app/Styles/Color.dart';
 import 'package:flutter/material.dart';
 import 'package:deep_manage_app/Utility/AppPageRoute.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:deep_manage_app/Styles/AppTokens.dart';
 
 import '../../Bloc/SaleReturn/SaleReturnBloc.dart';
 import '../../Bloc/SaleReturn/SaleReturnEvent.dart';
@@ -83,11 +84,7 @@ class _SaleReturnDetailScreenState extends State<SaleReturnDetailScreen> {
                         Container(
                           width: double.infinity,
                           padding: const EdgeInsets.all(20),
-                          decoration: BoxDecoration(
-                            color: color.cardBackgroundColor,
-                            borderRadius: BorderRadius.circular(8),
-                            border: Border.all(color: color.primaryColor),
-                          ),
+                          decoration: AppDecorations.card(),
                           child: Row(
                             children: [
                               Container(
@@ -165,13 +162,7 @@ class _SaleReturnDetailScreenState extends State<SaleReturnDetailScreen> {
                               width: double.infinity,
                               margin: const EdgeInsets.only(bottom: 12),
                               padding: const EdgeInsets.all(16),
-                              decoration: BoxDecoration(
-                                color: color.cardBackgroundColor,
-                                borderRadius: BorderRadius.circular(8),
-                                border: Border.all(
-                                  color: color.primaryColor.withOpacity(0.3),
-                                ),
-                              ),
+                              decoration: AppDecorations.card(),
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [

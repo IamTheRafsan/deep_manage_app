@@ -2,6 +2,7 @@ import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:deep_manage_app/Bloc/CustomerReport/CustomerReportBloc.dart';
 import 'package:deep_manage_app/Bloc/CustomerReport/CustomerReportEvent.dart';
 import 'package:deep_manage_app/Bloc/CustomerReport/CustomerReportState.dart';
+import 'package:deep_manage_app/Styles/AppTokens.dart';
 
 import 'package:deep_manage_app/Bloc/PartyOption/PartyOptionBloc.dart';
 import 'package:deep_manage_app/Bloc/PartyOption/PartyOptionEvent.dart';
@@ -256,11 +257,7 @@ class _CustomerReportScreenState extends State<CustomerReportScreen> {
           Container(
             width: double.infinity,
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-            decoration: BoxDecoration(
-              color: color.cardBackgroundColor,
-              borderRadius: BorderRadius.circular(10),
-              border: Border.all(color: color.primaryColor.withValues(alpha: 0.2)),
-            ),
+            decoration: AppDecorations.card(),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -387,18 +384,7 @@ class _CustomerReportScreenState extends State<CustomerReportScreen> {
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: color.cardBackgroundColor,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: color.primaryColor.withValues(alpha: 0.2)),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.03),
-            blurRadius: 8,
-            offset: const Offset(0, 2),
-          ),
-        ],
-      ),
+      decoration: AppDecorations.card(),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -597,11 +583,7 @@ class _CustomerReportScreenState extends State<CustomerReportScreen> {
   }) {
     return Container(
       padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        color: color.cardBackgroundColor,
-        borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: color.primaryColor.withValues(alpha: 0.15)),
-      ),
+      decoration: AppDecorations.card(),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -649,18 +631,7 @@ class _CustomerReportScreenState extends State<CustomerReportScreen> {
       width: double.infinity,
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        color: color.cardBackgroundColor,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: color.primaryColor.withValues(alpha: 0.2)),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.02),
-            blurRadius: 6,
-            offset: const Offset(0, 2),
-          ),
-        ],
-      ),
+      decoration: AppDecorations.card(),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -724,7 +695,7 @@ class _CustomerReportScreenState extends State<CustomerReportScreen> {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
             decoration: BoxDecoration(
-              color: Colors.grey.withValues(alpha: 0.05),
+              color: color.textMuted.withValues(alpha: 0.05),
               borderRadius: BorderRadius.circular(6),
             ),
             child: Row(
@@ -754,18 +725,7 @@ class _CustomerReportScreenState extends State<CustomerReportScreen> {
       width: double.infinity,
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        color: color.cardBackgroundColor,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: color.primaryColor.withValues(alpha: 0.2)),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.02),
-            blurRadius: 6,
-            offset: const Offset(0, 2),
-          ),
-        ],
-      ),
+      decoration: AppDecorations.card(),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

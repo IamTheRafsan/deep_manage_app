@@ -67,15 +67,15 @@ class _ViewDepositCategoryScreenState extends State<ViewDepositCategoryScreen> {
                 if (_showDeleted)
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                    color: Colors.orange.shade50,
+                    color: color.warningTint,
                     child: Row(
                       children: [
-                        Icon(Icons.info, size: 16, color: Colors.orange),
+                        Icon(Icons.info, size: 16, color: color.warning),
                         const SizedBox(width: 8),
                         Expanded(
                           child: Text(AppLocalizations.of(context).showingDeletedCategories,
                             style: TextStyle(
-                              color: Colors.orange.shade800,
+                              color: color.warningText,
                               fontSize: 12,
                             ),
                           ),
@@ -157,7 +157,7 @@ class _ViewDepositCategoryScreenState extends State<ViewDepositCategoryScreen> {
                   Icon(
                     Icons.error_outline,
                     size: 64,
-                    color: Colors.red.shade300,
+                    color: color.danger,
                   ),
                   const SizedBox(height: 16),
                   Text(AppLocalizations.of(context).errorLoadingCategories,
@@ -240,7 +240,7 @@ class _ViewDepositCategoryScreenState extends State<ViewDepositCategoryScreen> {
             child: Icon(
               showDeleted ? Icons.delete_outline : Icons.category_outlined,
               size: 64,
-              color: showDeleted ? Colors.red : Theme.of(context).primaryColor,
+              color: showDeleted ? color.danger : Theme.of(context).primaryColor,
             ),
           ),
           const SizedBox(height: 24),

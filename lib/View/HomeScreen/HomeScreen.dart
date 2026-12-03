@@ -443,11 +443,11 @@ class _HomeScreenState extends State<HomeScreen> {
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: color.primaryColor.withOpacity(0.2)),
+        borderRadius: AppRadius.cardAll,
+        border: Border.all(color: color.primaryColor.withValues(alpha: 0.2)),
         boxShadow: [
           BoxShadow(
-            color: color.primaryColor.withOpacity(0.06),
+            color: color.primaryColor.withValues(alpha: 0.06),
             blurRadius: 16,
             offset: const Offset(0, 4),
           ),
@@ -462,8 +462,8 @@ class _HomeScreenState extends State<HomeScreen> {
               Container(
                 padding: const EdgeInsets.all(8),
                 decoration: BoxDecoration(
-                  color: color.primaryColor.withOpacity(0.1),
-                  borderRadius: BorderRadius.circular(10),
+                  color: color.primaryColor.withValues(alpha: 0.1),
+                  borderRadius: BorderRadius.circular(AppRadius.tile),
                 ),
                 child: Icon(Icons.rocket_launch_rounded, color: color.primaryColor, size: 20),
               ),
@@ -494,10 +494,10 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
               TextButton.icon(
                 onPressed: _showDismissSetupDialog,
-                icon: const Icon(Icons.close, size: 14, color: Colors.grey),
+                icon: const Icon(Icons.close, size: 14, color: color.textMuted),
                 label: Text(
                   l10n.dismiss,
-                  style: const TextStyle(fontSize: 12, color: Colors.grey),
+                  style: const TextStyle(fontSize: 12, color: color.textMuted),
                 ),
                 style: TextButton.styleFrom(
                   padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
@@ -512,7 +512,7 @@ class _HomeScreenState extends State<HomeScreen> {
             child: LinearProgressIndicator(
               value: completedCount / 5,
               minHeight: 6,
-              backgroundColor: Colors.grey.shade200,
+              backgroundColor: color.divider,
               valueColor: AlwaysStoppedAnimation<Color>(color.primaryColor),
             ),
           ),
@@ -536,11 +536,11 @@ class _HomeScreenState extends State<HomeScreen> {
         width: 34,
         height: 34,
         decoration: BoxDecoration(
-          color: Colors.green.shade50,
+          color: color.successTint,
           shape: BoxShape.circle,
-          border: Border.all(color: Colors.green.shade200),
+          border: Border.all(color: color.successTint),
         ),
-        child: Icon(Icons.check_rounded, color: Colors.green.shade700, size: 20),
+        child: Icon(Icons.check_rounded, color: color.successText, size: 20),
       );
     } else if (step.isActive) {
       leadingIcon = Container(
@@ -551,7 +551,7 @@ class _HomeScreenState extends State<HomeScreen> {
           shape: BoxShape.circle,
           boxShadow: [
             BoxShadow(
-              color: color.primaryColor.withOpacity(0.3),
+              color: color.primaryColor.withValues(alpha: 0.3),
               blurRadius: 6,
               offset: const Offset(0, 2),
             ),
@@ -573,24 +573,24 @@ class _HomeScreenState extends State<HomeScreen> {
         width: 34,
         height: 34,
         decoration: BoxDecoration(
-          color: Colors.grey.shade100,
+          color: color.divider,
           shape: BoxShape.circle,
         ),
-        child: Icon(Icons.lock_outline_rounded, color: Colors.grey.shade400, size: 18),
+        child: Icon(Icons.lock_outline_rounded, color: color.textHint, size: 18),
       );
     }
 
     return InkWell(
       onTap: step.isActive ? step.onTap : null,
-      borderRadius: BorderRadius.circular(12),
+      borderRadius: BorderRadius.circular(AppRadius.tile),
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 200),
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
         decoration: BoxDecoration(
-          color: step.isActive ? color.primaryColor.withOpacity(0.05) : Colors.transparent,
-          borderRadius: BorderRadius.circular(12),
+          color: step.isActive ? color.primaryColor.withValues(alpha: 0.05) : Colors.transparent,
+          borderRadius: BorderRadius.circular(AppRadius.tile),
           border: step.isActive
-              ? Border.all(color: color.primaryColor.withOpacity(0.25))
+              ? Border.all(color: color.primaryColor.withValues(alpha: 0.25))
               : null,
         ),
         child: Row(
@@ -608,8 +608,8 @@ class _HomeScreenState extends State<HomeScreen> {
                       fontSize: 14,
                       fontWeight: step.isActive ? FontWeight.bold : FontWeight.w600,
                       color: step.isDone
-                          ? Colors.grey.shade600
-                          : (step.isLocked ? Colors.grey.shade500 : color.textPrimaryColor),
+                          ? color.textMuted
+                          : (step.isLocked ? color.textMuted : color.textPrimaryColor),
                       decoration: step.isDone ? TextDecoration.lineThrough : null,
                     ),
                   ),
@@ -621,8 +621,8 @@ class _HomeScreenState extends State<HomeScreen> {
                     style: TextStyle(
                       fontSize: 12,
                       color: step.isDone
-                          ? Colors.green.shade600
-                          : (step.isLocked ? Colors.grey.shade400 : Colors.grey.shade600),
+                          ? color.success
+                          : (step.isLocked ? color.textHint : color.textMuted),
                       fontWeight: step.isDone ? FontWeight.w500 : FontWeight.normal,
                     ),
                   ),
@@ -909,7 +909,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       drawVerticalLine: false,
                       horizontalInterval: maxY / 4,
                       getDrawingHorizontalLine: (value) => FlLine(
-                        color: Colors.grey.withOpacity(0.12),
+                        color: color.textMuted.withValues(alpha: 0.12),
                         strokeWidth: 1,
                       ),
                     ),
@@ -940,7 +940,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                 titles[i],
                                 style: TextStyle(
                                   fontSize: 11,
-                                  color: Colors.grey.shade700,
+                                  color: color.textMuted,
                                 ),
                               ),
                             );
@@ -959,7 +959,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         barRods: [
                           BarChartRodData(
                             toY: data.totalRevenue.isFinite ? data.totalRevenue : 0,
-                            color: Colors.green.shade500,
+                            color: color.success,
                             width: barWidth,
                             borderRadius: BorderRadius.circular(6),
                           ),
@@ -970,7 +970,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         barRods: [
                           BarChartRodData(
                             toY: data.totalExpenses.isFinite ? data.totalExpenses : 0,
-                            color: Colors.red.shade400,
+                            color: color.danger,
                             width: barWidth,
                             borderRadius: BorderRadius.circular(6),
                           ),
@@ -990,8 +990,8 @@ class _HomeScreenState extends State<HomeScreen> {
             spacing: 20,
             runSpacing: 8,
             children: [
-              _buildLegendDot(Colors.green.shade500, l10n.revenue),
-              _buildLegendDot(Colors.red.shade400, l10n.expenses),
+              _buildLegendDot(color.success, l10n.revenue),
+              _buildLegendDot(color.danger, l10n.expenses),
             ],
           ),
         ],
@@ -1009,7 +1009,7 @@ class _HomeScreenState extends State<HomeScreen> {
         NumberFormatter.compact(value),
         textAlign: TextAlign.right,
         maxLines: 1,
-        style: TextStyle(fontSize: 10, color: Colors.grey.shade600),
+        style: TextStyle(fontSize: 10, color: color.textMuted),
       ),
     );
   }
@@ -1025,7 +1025,7 @@ class _HomeScreenState extends State<HomeScreen> {
           child: Center(
             child: Text(
               AppLocalizations.of(context).noDataAvailable,
-              style: TextStyle(color: Colors.grey.shade500, fontSize: 13),
+              style: TextStyle(color: color.textMuted, fontSize: 13),
             ),
           ),
         ),
@@ -1058,7 +1058,7 @@ class _HomeScreenState extends State<HomeScreen> {
               drawVerticalLine: false,
               horizontalInterval: maxY / 4,
               getDrawingHorizontalLine: (value) => FlLine(
-                color: Colors.grey.withOpacity(0.12),
+                color: color.textMuted.withValues(alpha: 0.12),
                 strokeWidth: 1,
               ),
             ),
@@ -1085,7 +1085,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       padding: const EdgeInsets.only(top: 6),
                       child: Text(
                         _trendDayLabel(context, i, trend.length),
-                        style: TextStyle(fontSize: 10, color: Colors.grey.shade700),
+                        style: TextStyle(fontSize: 10, color: color.textMuted),
                       ),
                     );
                   },
@@ -1107,7 +1107,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 dotData: FlDotData(show: trend.length <= 10),
                 belowBarData: BarAreaData(
                   show: true,
-                  color: color.primaryColor.withOpacity(0.10),
+                  color: color.primaryColor.withValues(alpha: 0.10),
                 ),
               ),
             ],
@@ -1137,7 +1137,7 @@ class _HomeScreenState extends State<HomeScreen> {
           decoration: BoxDecoration(color: dotColor, shape: BoxShape.circle),
         ),
         const SizedBox(width: 6),
-        Text(label, style: TextStyle(fontSize: 11.5, color: Colors.grey.shade700)),
+        Text(label, style: TextStyle(fontSize: 11.5, color: color.textMuted)),
       ],
     );
   }
@@ -1154,11 +1154,11 @@ class _HomeScreenState extends State<HomeScreen> {
 
     final slices = <_StockSlice>[
       _StockSlice(l10n.inStock, data.inStockCount, pct(data.inStockCount),
-          Colors.green.shade500),
+          color.success),
       _StockSlice(l10n.lowStock, data.lowStockCount, pct(data.lowStockCount),
-          Colors.orange.shade500),
+          color.warning),
       _StockSlice(l10n.outOfStock, data.outOfStockCount,
-          pct(data.outOfStockCount), Colors.red.shade400),
+          pct(data.outOfStockCount), color.danger),
     ];
 
     final sections = slices
@@ -1190,7 +1190,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 ? Center(
                     child: Text(
                       AppLocalizations.of(context).noDataAvailable,
-                      style: TextStyle(color: Colors.grey.shade500, fontSize: 13),
+                      style: TextStyle(color: color.textMuted, fontSize: 13),
                     ),
                   )
                 : Stack(
@@ -1223,7 +1223,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
                               fontSize: 10,
-                              color: Colors.grey.shade600,
+                              color: color.textMuted,
                             ),
                           ),
                         ],
@@ -1259,7 +1259,7 @@ class _HomeScreenState extends State<HomeScreen> {
         const SizedBox(width: 6),
         Text(
           "$label: $count",
-          style: TextStyle(fontSize: 11.5, color: Colors.grey.shade700),
+          style: TextStyle(fontSize: 11.5, color: color.textMuted),
         ),
       ],
     );
@@ -1280,7 +1280,7 @@ class _HomeScreenState extends State<HomeScreen> {
           : Container(
               padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
               decoration: BoxDecoration(
-                color: Colors.orange.withOpacity(0.12),
+                color: color.warning.withValues(alpha: 0.12),
                 borderRadius: BorderRadius.circular(8),
               ),
               child: Text(
@@ -1288,7 +1288,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 style: TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.bold,
-                  color: Colors.orange.shade800,
+                  color: color.warningText,
                 ),
               ),
             ),
@@ -1299,14 +1299,14 @@ class _HomeScreenState extends State<HomeScreen> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Icon(Icons.check_circle_rounded,
-                      color: Colors.green.shade500, size: 18),
+                      color: color.success, size: 18),
                   const SizedBox(width: 8),
                   Flexible(
                     child: Text(
                       l10n.noLowStock,
                       textAlign: TextAlign.center,
                       style:
-                          TextStyle(color: Colors.grey.shade600, fontSize: 13),
+                          TextStyle(color: color.textMuted, fontSize: 13),
                     ),
                   ),
                 ],
@@ -1327,15 +1327,15 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget _buildLowStockItem(LowStockAlert alert) {
     final l10n = AppLocalizations.of(context);
     final bool isOut = alert.currentStock <= 0;
-    final Color accent = isOut ? Colors.red.shade400 : Colors.orange.shade600;
+    final Color accent = isOut ? color.danger : color.warning;
 
     return Row(
       children: [
         Container(
           padding: const EdgeInsets.all(8),
           decoration: BoxDecoration(
-            color: accent.withOpacity(0.10),
-            borderRadius: BorderRadius.circular(10),
+            color: accent.withValues(alpha: 0.10),
+            borderRadius: BorderRadius.circular(AppRadius.tile),
           ),
           child: Icon(Icons.warning_amber_rounded, color: accent, size: 17),
         ),
@@ -1362,7 +1362,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 "${l10n.minimumLevel}: ${NumberFormatter.quantity(alert.minimumStockLevel)}",
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: TextStyle(fontSize: 11, color: Colors.grey.shade500),
+                style: TextStyle(fontSize: 11, color: color.textMuted),
               ),
             ],
           ),
@@ -1372,7 +1372,7 @@ class _HomeScreenState extends State<HomeScreen> {
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
           decoration: BoxDecoration(
-            color: accent.withOpacity(0.10),
+            color: accent.withValues(alpha: 0.10),
             borderRadius: BorderRadius.circular(8),
           ),
           child: Text(
@@ -1435,7 +1435,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 child: Text(
                   AppLocalizations.of(context).noRecentActivity,
                   textAlign: TextAlign.center,
-                  style: TextStyle(color: Colors.grey.shade500, fontSize: 13),
+                  style: TextStyle(color: color.textMuted, fontSize: 13),
                 ),
               ),
             )
@@ -1452,15 +1452,15 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Widget _buildActivityItem(_Activity activity) {
-    final accent = activity.isSale ? Colors.green.shade600 : Colors.blue.shade600;
+    final accent = activity.isSale ? color.success : color.info;
 
     return Row(
       children: [
         Container(
           padding: const EdgeInsets.all(8),
           decoration: BoxDecoration(
-            color: accent.withOpacity(0.10),
-            borderRadius: BorderRadius.circular(10),
+            color: accent.withValues(alpha: 0.10),
+            borderRadius: BorderRadius.circular(AppRadius.tile),
           ),
           child: Icon(
             activity.isSale ? Icons.sell_rounded : Icons.shopping_cart_rounded,
@@ -1489,7 +1489,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 activity.subtitle,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: TextStyle(fontSize: 11, color: Colors.grey.shade500),
+                style: TextStyle(fontSize: 11, color: color.textMuted),
               ),
             ],
           ),
@@ -1536,7 +1536,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 child: Text(
                   AppLocalizations.of(context).noProductsFound2,
                   textAlign: TextAlign.center,
-                  style: TextStyle(color: Colors.grey.shade500, fontSize: 13),
+                  style: TextStyle(color: color.textMuted, fontSize: 13),
                 ),
               ),
             )
@@ -1577,7 +1577,7 @@ class _HomeScreenState extends State<HomeScreen> {
           width: 26,
           height: 26,
           decoration: BoxDecoration(
-            color: isTop ? Colors.amber.shade100 : Colors.grey.shade200,
+            color: isTop ? color.warningTint : color.divider,
             borderRadius: BorderRadius.circular(8),
           ),
           child: Center(
@@ -1586,7 +1586,7 @@ class _HomeScreenState extends State<HomeScreen> {
               style: TextStyle(
                 fontSize: 12,
                 fontWeight: FontWeight.bold,
-                color: isTop ? Colors.amber.shade800 : Colors.grey.shade600,
+                color: isTop ? color.warningText : color.textMuted,
               ),
             ),
           ),
@@ -1614,7 +1614,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 "${l10n.sold}: ${NumberFormatter.quantity(sold)}",
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: TextStyle(fontSize: 11, color: Colors.grey.shade500),
+                style: TextStyle(fontSize: 11, color: color.textMuted),
               ),
             ],
           ),
@@ -1623,7 +1623,7 @@ class _HomeScreenState extends State<HomeScreen> {
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
           decoration: BoxDecoration(
-            color: Colors.green.withOpacity(0.10),
+            color: color.success.withValues(alpha: 0.10),
             borderRadius: BorderRadius.circular(8),
           ),
           child: Text(
@@ -1632,7 +1632,7 @@ class _HomeScreenState extends State<HomeScreen> {
             style: TextStyle(
               fontSize: 12,
               fontWeight: FontWeight.bold,
-              color: Colors.green.shade700,
+              color: color.successText,
             ),
           ),
         ),
@@ -1796,7 +1796,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                   decoration: BoxDecoration(
                     color: color.primaryColor.withValues(alpha: 0.07),
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: BorderRadius.circular(AppRadius.tile),
                     border: Border.all(
                       color: color.primaryColor.withValues(alpha: 0.18),
                       width: 1,

@@ -178,16 +178,16 @@ class _ViewProductScreenState extends State<ViewProductScreen> {
               if (_showDeleted)
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                  color: Colors.orange.shade50,
+                  color: color.warningTint,
                   child: Row(
                     children: [
-                      Icon(Icons.info_outline, size: 16, color: Colors.orange.shade700),
+                      Icon(Icons.info_outline, size: 16, color: color.warningText),
                       const SizedBox(width: 8),
                       Expanded(
                         child: Text(
                           AppLocalizations.of(context).showingDeletedProducts,
                           style: TextStyle(
-                            color: Colors.orange.shade800,
+                            color: color.warningText,
                             fontSize: 12,
                           ),
                         ),
@@ -247,10 +247,7 @@ class _ViewProductScreenState extends State<ViewProductScreen> {
 
   Widget _buildSearchBar({required bool isRefreshing}) {
     return Container(
-      decoration: BoxDecoration(
-        color: color.cardBackgroundColor,
-        border: Border(bottom: BorderSide(color: color.borderColor)),
-      ),
+      decoration: AppDecorations.card(),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -334,10 +331,10 @@ class _ViewProductScreenState extends State<ViewProductScreen> {
           leading: Container(
             padding: const EdgeInsets.all(8),
             decoration: BoxDecoration(
-              color: Colors.red.shade50,
+              color: color.dangerTint,
               shape: BoxShape.circle,
             ),
-            child: Icon(Icons.shopping_bag_outlined, color: Colors.red.shade400),
+            child: Icon(Icons.shopping_bag_outlined, color: color.danger),
           ),
           title: Text(
             product.name,
@@ -354,7 +351,7 @@ class _ViewProductScreenState extends State<ViewProductScreen> {
           trailing: TextButton.icon(
             icon: const Icon(Icons.restore, size: 18),
             label: Text(AppLocalizations.of(context).restore),
-            style: TextButton.styleFrom(foregroundColor: Colors.green.shade700),
+            style: TextButton.styleFrom(foregroundColor: color.successText),
             onPressed: () => _confirmRestore(context, product),
           ),
         ),
@@ -382,7 +379,7 @@ class _ViewProductScreenState extends State<ViewProductScreen> {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(Icons.error_outline, size: 64, color: Colors.red.shade300),
+          Icon(Icons.error_outline, size: 64, color: color.danger),
           const SizedBox(height: 16),
           Text(
             AppLocalizations.of(context).errorLoadingProducts,
@@ -422,7 +419,7 @@ class _ViewProductScreenState extends State<ViewProductScreen> {
             child: Icon(
               showDeleted ? Icons.delete_outline : Icons.shopping_bag_outlined,
               size: 64,
-              color: showDeleted ? Colors.red : Theme.of(context).primaryColor,
+              color: showDeleted ? color.danger : Theme.of(context).primaryColor,
             ),
           ),
           const SizedBox(height: 24),

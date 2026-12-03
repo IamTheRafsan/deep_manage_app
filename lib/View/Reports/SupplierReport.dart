@@ -2,6 +2,7 @@ import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:deep_manage_app/Bloc/SupplierReport/SupplierReportBloc.dart';
 import 'package:deep_manage_app/Bloc/SupplierReport/SupplierReportEvent.dart';
 import 'package:deep_manage_app/Bloc/SupplierReport/SupplierReportState.dart';
+import 'package:deep_manage_app/Styles/AppTokens.dart';
 
 import 'package:deep_manage_app/Bloc/Product/ProductBloc.dart';
 import 'package:deep_manage_app/Bloc/Product/ProductEvent.dart';
@@ -275,11 +276,7 @@ class _SupplierReportScreenState extends State<SupplierReportScreen> {
           Container(
             width: double.infinity,
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-            decoration: BoxDecoration(
-              color: color.cardBackgroundColor,
-              borderRadius: BorderRadius.circular(10),
-              border: Border.all(color: color.primaryColor.withValues(alpha: 0.2)),
-            ),
+            decoration: AppDecorations.card(),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -386,11 +383,7 @@ class _SupplierReportScreenState extends State<SupplierReportScreen> {
           Container(
             width: double.infinity,
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-            decoration: BoxDecoration(
-              color: color.cardBackgroundColor,
-              borderRadius: BorderRadius.circular(10),
-              border: Border.all(color: color.primaryColor.withValues(alpha: 0.2)),
-            ),
+            decoration: AppDecorations.card(),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -441,18 +434,7 @@ class _SupplierReportScreenState extends State<SupplierReportScreen> {
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: color.cardBackgroundColor,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: color.primaryColor.withValues(alpha: 0.2)),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.03),
-            blurRadius: 8,
-            offset: const Offset(0, 2),
-          ),
-        ],
-      ),
+      decoration: AppDecorations.card(),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -691,11 +673,7 @@ class _SupplierReportScreenState extends State<SupplierReportScreen> {
   }) {
     return Container(
       padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        color: color.cardBackgroundColor,
-        borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: color.primaryColor.withValues(alpha: 0.15)),
-      ),
+      decoration: AppDecorations.card(),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -743,18 +721,7 @@ class _SupplierReportScreenState extends State<SupplierReportScreen> {
       width: double.infinity,
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        color: color.cardBackgroundColor,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: color.primaryColor.withValues(alpha: 0.2)),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.02),
-            blurRadius: 6,
-            offset: const Offset(0, 2),
-          ),
-        ],
-      ),
+      decoration: AppDecorations.card(),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -832,7 +799,7 @@ class _SupplierReportScreenState extends State<SupplierReportScreen> {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
             decoration: BoxDecoration(
-              color: Colors.grey.withValues(alpha: 0.05),
+              color: color.textMuted.withValues(alpha: 0.05),
               borderRadius: BorderRadius.circular(6),
             ),
             child: Row(
@@ -862,18 +829,7 @@ class _SupplierReportScreenState extends State<SupplierReportScreen> {
       width: double.infinity,
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        color: color.cardBackgroundColor,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: color.primaryColor.withValues(alpha: 0.2)),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.02),
-            blurRadius: 6,
-            offset: const Offset(0, 2),
-          ),
-        ],
-      ),
+      decoration: AppDecorations.card(),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -948,7 +904,7 @@ class _SupplierReportScreenState extends State<SupplierReportScreen> {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
             decoration: BoxDecoration(
-              color: Colors.grey.withValues(alpha: 0.05),
+              color: color.textMuted.withValues(alpha: 0.05),
               borderRadius: BorderRadius.circular(6),
             ),
             child: Row(

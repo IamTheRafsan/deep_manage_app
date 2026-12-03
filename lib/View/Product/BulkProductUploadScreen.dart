@@ -13,6 +13,7 @@ import '../../Component/SnackBar/WarningSnackBar.dart';
 import '../../Repository/ProductRepository.dart';
 import '../../Service/FileExportService.dart';
 import '../../Styles/Color.dart';
+import 'package:deep_manage_app/Styles/AppTokens.dart';
 
 class BulkProductUploadScreen extends StatefulWidget {
   const BulkProductUploadScreen({super.key});
@@ -187,18 +188,18 @@ class _BulkProductUploadScreenState extends State<BulkProductUploadScreen> {
                 width: double.infinity,
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
-                  color: Colors.red.shade50,
+                  color: color.dangerTint,
                   borderRadius: BorderRadius.circular(10),
-                  border: Border.all(color: Colors.red.shade200),
+                  border: Border.all(color: color.dangerTint),
                 ),
                 child: Row(
                   children: [
-                    Icon(Icons.error_outline, color: Colors.red.shade700, size: 20),
+                    Icon(Icons.error_outline, color: color.dangerText, size: 20),
                     const SizedBox(width: 8),
                     Expanded(
                       child: Text(
                         _errorMessage!,
-                        style: TextStyle(color: Colors.red.shade800, fontSize: 13),
+                        style: TextStyle(color: color.dangerText, fontSize: 13),
                       ),
                     ),
                   ],
@@ -251,11 +252,7 @@ class _BulkProductUploadScreenState extends State<BulkProductUploadScreen> {
   Widget _buildDownloadCard(AppLocalizations loc) {
     return Container(
       padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: color.cardBackgroundColor,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: color.borderColor),
-      ),
+      decoration: AppDecorations.card(),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -337,11 +334,7 @@ class _BulkProductUploadScreenState extends State<BulkProductUploadScreen> {
   Widget _buildUploadCard(AppLocalizations loc) {
     return Container(
       padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: color.cardBackgroundColor,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: color.borderColor),
-      ),
+      decoration: AppDecorations.card(),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -394,7 +387,7 @@ class _BulkProductUploadScreenState extends State<BulkProductUploadScreen> {
                   color: color.backgroundColor,
                   borderRadius: BorderRadius.circular(12),
                   border: Border.all(
-                    color: _selectedFileName != null ? Colors.green : color.borderColor,
+                    color: _selectedFileName != null ? color.success : color.borderColor,
                   ),
                 ),
                 child: Column(
@@ -402,7 +395,7 @@ class _BulkProductUploadScreenState extends State<BulkProductUploadScreen> {
                     Icon(
                       _selectedFileName != null ? Icons.check_circle_outline : Icons.file_upload_outlined,
                       size: 38,
-                      color: _selectedFileName != null ? Colors.green : color.primaryColor,
+                      color: _selectedFileName != null ? color.success : color.primaryColor,
                     ),
                     const SizedBox(height: 8),
                     Text(
@@ -410,7 +403,7 @@ class _BulkProductUploadScreenState extends State<BulkProductUploadScreen> {
                       style: TextStyle(
                         fontWeight: FontWeight.bold,
                         fontSize: 14,
-                        color: _selectedFileName != null ? Colors.green.shade800 : color.textPrimaryColor,
+                        color: _selectedFileName != null ? color.successText : color.textPrimaryColor,
                       ),
                       textAlign: TextAlign.center,
                     ),
@@ -456,9 +449,9 @@ class _BulkProductUploadScreenState extends State<BulkProductUploadScreen> {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: isOk ? Colors.green.shade50 : Colors.orange.shade50,
+        color: isOk ? color.successTint : color.warningTint,
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: isOk ? Colors.green.shade300 : Colors.orange.shade300),
+        border: Border.all(color: isOk ? color.success : color.warning),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -466,12 +459,12 @@ class _BulkProductUploadScreenState extends State<BulkProductUploadScreen> {
           Row(
             children: [
               Icon(isOk ? Icons.check_circle : Icons.warning_amber_rounded,
-                  color: isOk ? Colors.green.shade700 : Colors.orange.shade800, size: 24),
+                  color: isOk ? color.successText : color.warningText, size: 24),
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
                   'ফলাফল সামারি (Upload Summary)',
-                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15, color: isOk ? Colors.green.shade900 : Colors.orange.shade900),
+                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15, color: isOk ? color.successText : color.warningText),
                 ),
               ),
             ],
@@ -480,8 +473,8 @@ class _BulkProductUploadScreenState extends State<BulkProductUploadScreen> {
           Row(
             children: [
               _buildStatCol('মোট প্রসেসড', '$total', Colors.black87),
-              _buildStatCol('সফলভাবে যোগ', '$success', Colors.green.shade700),
-              _buildStatCol('বাদ পড়েছে / ব্যর্থ', '$skipped', skipped > 0 ? Colors.red.shade700 : Colors.grey),
+              _buildStatCol('সফলভাবে যোগ', '$success', color.successText),
+              _buildStatCol('বাদ পড়েছে / ব্যর্থ', '$skipped', skipped > 0 ? color.dangerText : color.textMuted),
             ],
           ),
           if (names.isNotEmpty) ...[
@@ -494,7 +487,7 @@ class _BulkProductUploadScreenState extends State<BulkProductUploadScreen> {
               decoration: BoxDecoration(
                 color: Colors.white,
                 borderRadius: BorderRadius.circular(8),
-                border: Border.all(color: Colors.grey.shade300),
+                border: Border.all(color: color.inputBorder),
               ),
               child: ListView.builder(
                 shrinkWrap: true,
@@ -508,7 +501,7 @@ class _BulkProductUploadScreenState extends State<BulkProductUploadScreen> {
           ],
           if (errors.isNotEmpty) ...[
             const SizedBox(height: 12),
-            Text('ত্রুটির তালিকা (Errors):', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 12, color: Colors.red.shade800)),
+            Text('ত্রুটির তালিকা (Errors):', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 12, color: color.dangerText)),
             const SizedBox(height: 4),
             Container(
               constraints: const BoxConstraints(maxHeight: 120),
@@ -516,14 +509,14 @@ class _BulkProductUploadScreenState extends State<BulkProductUploadScreen> {
               decoration: BoxDecoration(
                 color: Colors.white,
                 borderRadius: BorderRadius.circular(8),
-                border: Border.all(color: Colors.red.shade200),
+                border: Border.all(color: color.dangerTint),
               ),
               child: ListView.builder(
                 shrinkWrap: true,
                 itemCount: errors.length,
                 itemBuilder: (_, i) => Padding(
                   padding: const EdgeInsets.symmetric(vertical: 2),
-                  child: Text('⚠️ ${errors[i]}', style: TextStyle(fontSize: 12, color: Colors.red.shade800)),
+                  child: Text('⚠️ ${errors[i]}', style: TextStyle(fontSize: 12, color: color.dangerText)),
                 ),
               ),
             ),

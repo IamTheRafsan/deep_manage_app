@@ -387,13 +387,13 @@ class _PurchaseSelectionSheetState extends State<_PurchaseSelectionSheet> {
                                   padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                                   decoration: BoxDecoration(
                                     color: p.paymentStatus?.toUpperCase() == 'PAID'
-                                        ? Colors.green.shade50
-                                        : Colors.amber.shade50,
+                                        ? color.successTint
+                                        : color.warningTint,
                                     borderRadius: BorderRadius.circular(4),
                                     border: Border.all(
                                       color: p.paymentStatus?.toUpperCase() == 'PAID'
-                                          ? Colors.green.shade300
-                                          : Colors.amber.shade300,
+                                          ? color.success
+                                          : color.warning,
                                     ),
                                   ),
                                   child: Text(
@@ -402,8 +402,8 @@ class _PurchaseSelectionSheetState extends State<_PurchaseSelectionSheet> {
                                       fontSize: 10,
                                       fontWeight: FontWeight.bold,
                                       color: p.paymentStatus?.toUpperCase() == 'PAID'
-                                          ? Colors.green.shade800
-                                          : Colors.amber.shade900,
+                                          ? color.successText
+                                          : color.warningText,
                                     ),
                                   ),
                                 ),

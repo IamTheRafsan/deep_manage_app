@@ -98,16 +98,16 @@ class _ViewPurchaseScreenState extends State<ViewPurchaseScreen> {
               if (_showDeleted)
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                  color: Colors.orange.shade50,
+                  color: color.warningTint,
                   child: Row(
                     children: [
-                      Icon(Icons.info, size: 16, color: Colors.orange),
+                      Icon(Icons.info, size: 16, color: color.warning),
                       const SizedBox(width: 8),
                       Expanded(
                         child: Text(
                           AppLocalizations.of(context).showingDeletedPurchases,
                           style: TextStyle(
-                            color: Colors.orange.shade800,
+                            color: color.warningText,
                             fontSize: 12,
                           ),
                         ),
@@ -163,10 +163,7 @@ class _ViewPurchaseScreenState extends State<ViewPurchaseScreen> {
 
   Widget _buildSearchBar({required bool isRefreshing}) {
     return Container(
-      decoration: BoxDecoration(
-        color: color.cardBackgroundColor,
-        border: Border(bottom: BorderSide(color: color.borderColor)),
-      ),
+      decoration: AppDecorations.card(),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -255,7 +252,7 @@ class _ViewPurchaseScreenState extends State<ViewPurchaseScreen> {
             child: Icon(
               showDeleted ? Icons.delete_outline : Icons.shopping_cart_outlined,
               size: 64,
-              color: showDeleted ? Colors.red : Theme.of(context).primaryColor,
+              color: showDeleted ? color.danger : Theme.of(context).primaryColor,
             ),
           ),
           const SizedBox(height: 24),

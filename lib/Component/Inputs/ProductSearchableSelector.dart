@@ -87,7 +87,7 @@ class ProductSearchableSelector extends StatelessWidget {
               borderRadius: BorderRadius.circular(8),
               border: Border.all(
                 color: selectedProduct != null
-                    ? (isOut ? Colors.red.shade400 : color.primaryColor)
+                    ? (isOut ? color.danger : color.primaryColor)
                     : color.inputBorder,
                 width: selectedProduct != null ? 1.5 : 1.0,
               ),
@@ -98,14 +98,14 @@ class ProductSearchableSelector extends StatelessWidget {
                   radius: 18,
                   backgroundColor: selectedProduct != null
                       ? (isOut
-                          ? Colors.red.shade100
+                          ? color.dangerTint
                           : color.primaryColor.withValues(alpha: 0.15))
                       : color.divider,
                   child: Icon(
                     Icons.inventory_2_outlined,
                     size: 18,
                     color: selectedProduct != null
-                        ? (isOut ? Colors.red : color.primaryColor)
+                        ? (isOut ? color.danger : color.primaryColor)
                         : color.textMuted,
                   ),
                 ),
@@ -120,7 +120,7 @@ class ProductSearchableSelector extends StatelessWidget {
                               style: TextStyle(
                                 fontWeight: FontWeight.bold,
                                 fontSize: 14,
-                                color: isOut ? Colors.red.shade900 : Colors.black87,
+                                color: isOut ? color.dangerText : Colors.black87,
                               ),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
@@ -139,7 +139,7 @@ class ProductSearchableSelector extends StatelessWidget {
                               ].join(' • '),
                               style: TextStyle(
                                 fontSize: 11.5,
-                                color: isOut ? Colors.red.shade700 : color.textMuted,
+                                color: isOut ? color.dangerText : color.textMuted,
                                 fontWeight: isOut ? FontWeight.bold : FontWeight.normal,
                               ),
                               maxLines: 1,
@@ -377,14 +377,14 @@ class _ProductSelectionSheetState extends State<_ProductSelectionSheet> {
                             backgroundColor: isSelected
                                 ? color.primaryColor
                                 : (isOut
-                                    ? Colors.red.shade50
+                                    ? color.dangerTint
                                     : color.primaryColor.withValues(alpha: 0.12)),
                             child: Icon(
                               Icons.inventory_2_outlined,
                               size: 20,
                               color: isSelected
                                   ? Colors.white
-                                  : (isOut ? Colors.red : color.primaryColor),
+                                  : (isOut ? color.danger : color.primaryColor),
                             ),
                           ),
                           title: Text(
@@ -392,7 +392,7 @@ class _ProductSelectionSheetState extends State<_ProductSelectionSheet> {
                             style: TextStyle(
                               fontWeight: isSelected ? FontWeight.bold : FontWeight.w600,
                               fontSize: 14,
-                              color: isOut ? Colors.red.shade900 : Colors.black87,
+                              color: isOut ? color.dangerText : Colors.black87,
                             ),
                           ),
                           subtitle: Text(
@@ -407,7 +407,7 @@ class _ProductSelectionSheetState extends State<_ProductSelectionSheet> {
                             ].join(' • '),
                             style: TextStyle(
                               fontSize: 12,
-                              color: isOut ? Colors.red.shade700 : color.textMuted,
+                              color: isOut ? color.dangerText : color.textMuted,
                               fontWeight: isOut ? FontWeight.bold : FontWeight.normal,
                             ),
                             maxLines: 1,

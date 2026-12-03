@@ -162,15 +162,15 @@ class _ViewUserScreenState extends State<ViewUserScreen> {
               if (_showDeleted)
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                  color: Colors.orange.shade50,
+                  color: color.warningTint,
                   child: Row(
                     children: [
-                      Icon(Icons.info_outline, size: 16, color: Colors.orange.shade700),
+                      Icon(Icons.info_outline, size: 16, color: color.warningText),
                       const SizedBox(width: 8),
                       Expanded(
                         child: Text(
                           AppLocalizations.of(context).showingDeletedUsers,
-                          style: TextStyle(color: Colors.orange.shade800, fontSize: 12),
+                          style: TextStyle(color: color.warningText, fontSize: 12),
                         ),
                       ),
                     ],
@@ -222,10 +222,7 @@ class _ViewUserScreenState extends State<ViewUserScreen> {
 
   Widget _buildSearchBar({required bool isRefreshing}) {
     return Container(
-      decoration: BoxDecoration(
-        color: color.cardBackgroundColor,
-        border: Border(bottom: BorderSide(color: color.borderColor)),
-      ),
+      decoration: AppDecorations.card(),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -306,7 +303,7 @@ class _ViewUserScreenState extends State<ViewUserScreen> {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(Icons.error_outline, size: 64, color: Colors.red.shade300),
+          Icon(Icons.error_outline, size: 64, color: color.danger),
           const SizedBox(height: 16),
           Text(
             AppLocalizations.of(context).errorLoadingUsers,
@@ -345,7 +342,7 @@ class _ViewUserScreenState extends State<ViewUserScreen> {
             child: Icon(
               _showDeleted ? Icons.delete_outline : Icons.person_outline,
               size: 64,
-              color: _showDeleted ? Colors.red : Theme.of(context).primaryColor,
+              color: _showDeleted ? color.danger : Theme.of(context).primaryColor,
             ),
           ),
           const SizedBox(height: 24),

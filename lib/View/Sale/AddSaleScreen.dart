@@ -42,6 +42,7 @@ import '../../Bloc/TaxRate/TaxRateEvent.dart';
 import '../../Bloc/TaxRate/TaxRateState.dart';
 import 'package:deep_manage_app/Component/Cards/FormCard.dart';
 import 'package:deep_manage_app/Styles/AppTokens.dart';
+import 'package:deep_manage_app/Styles/Color.dart';
 
 class AddSaleScreen extends StatefulWidget {
   const AddSaleScreen({super.key});
@@ -249,9 +250,9 @@ class _AddSaleScreenState extends State<AddSaleScreen> {
                       spacing: 8,
                       runSpacing: 8,
                       children: [
-                        _payStatusChip('PAID', AppLocalizations.of(context).paymentStatusPaid, Colors.green),
-                        _payStatusChip('PARTIAL', AppLocalizations.of(context).paymentStatusPartial, Colors.orange),
-                        _payStatusChip('UNPAID', AppLocalizations.of(context).paymentStatusUnpaid, Colors.red),
+                        _payStatusChip('PAID', AppLocalizations.of(context).paymentStatusPaid, color.success),
+                        _payStatusChip('PARTIAL', AppLocalizations.of(context).paymentStatusPartial, color.warning),
+                        _payStatusChip('UNPAID', AppLocalizations.of(context).paymentStatusUnpaid, color.danger),
                       ],
                     ),
                   ],
@@ -285,12 +286,12 @@ class _AddSaleScreenState extends State<AddSaleScreen> {
                   Container(
                     padding: const EdgeInsets.all(20),
                     decoration: BoxDecoration(
-                      border: Border.all(color: Colors.grey.shade300),
+                      border: Border.all(color: color.inputBorder),
                       borderRadius: BorderRadius.circular(8),
                     ),
                     child: Center(
                       child: Text(AppLocalizations.of(context).noItemsAddedClickTheButtonToAddItems,
-                        style: const TextStyle(color: Colors.grey),
+                        style: const TextStyle(color: color.textMuted),
                       ),
                     ),
                   ),
@@ -356,20 +357,20 @@ class _AddSaleScreenState extends State<AddSaleScreen> {
 
                   /// Summary Cards
                   Card(
-                    color: Colors.green.shade50,
+                    color: color.successTint,
                     child: Padding(
                       padding: const EdgeInsets.all(16),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Text(AppLocalizations.of(context).totalItems2, style: TextStyle(fontWeight: FontWeight.bold, color: Colors.green.shade800)),
-                          Text(saleItems.length.toString(), style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18, color: Colors.green.shade800)),
+                          Text(AppLocalizations.of(context).totalItems2, style: TextStyle(fontWeight: FontWeight.bold, color: color.successText)),
+                          Text(saleItems.length.toString(), style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18, color: color.successText)),
                         ],
                       ),
                     ),
                   ),
                   Card(
-                    color: Colors.orange.shade50,
+                    color: color.warningTint,
                     child: Padding(
                       padding: const EdgeInsets.all(16),
                       child: Row(
@@ -378,7 +379,7 @@ class _AddSaleScreenState extends State<AddSaleScreen> {
                           Expanded(
                             child: Text(
                               AppLocalizations.of(context).subTotal,
-                              style: TextStyle(fontWeight: FontWeight.bold, color: Colors.orange.shade800),
+                              style: TextStyle(fontWeight: FontWeight.bold, color: color.warningText),
                             ),
                           ),
                           const SizedBox(width: 8),
@@ -387,7 +388,7 @@ class _AddSaleScreenState extends State<AddSaleScreen> {
                             alignment: Alignment.centerRight,
                             child: Text(
                               "৳${(saleItems.fold(0.0, (sum, item) => sum + (double.tryParse(item['itemTotal']?.toString() ?? '0') ?? 0.0))).toStringAsFixed(2)}",
-                              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18, color: Colors.orange.shade800),
+                              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18, color: color.warningText),
                             ),
                           ),
                         ],
@@ -395,7 +396,7 @@ class _AddSaleScreenState extends State<AddSaleScreen> {
                     ),
                   ),
                   Card(
-                    color: Colors.blue.shade50,
+                    color: color.infoTint,
                     child: Padding(
                       padding: const EdgeInsets.all(16),
                       child: Row(
@@ -404,7 +405,7 @@ class _AddSaleScreenState extends State<AddSaleScreen> {
                           Expanded(
                             child: Text(
                               AppLocalizations.of(context).totalAmount2,
-                              style: TextStyle(fontWeight: FontWeight.bold, color: Colors.blue.shade800),
+                              style: TextStyle(fontWeight: FontWeight.bold, color: color.info),
                             ),
                           ),
                           const SizedBox(width: 8),
@@ -413,7 +414,7 @@ class _AddSaleScreenState extends State<AddSaleScreen> {
                             alignment: Alignment.centerRight,
                             child: Text(
                               "৳${_calculateTotalAmount().toStringAsFixed(2)}",
-                              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18, color: Colors.blue.shade800),
+                              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18, color: color.info),
                             ),
                           ),
                         ],
@@ -503,11 +504,11 @@ class _AddSaleScreenState extends State<AddSaleScreen> {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     IconButton(
-                      icon: const Icon(Icons.edit, color: Colors.blue, size: 20),
+                      icon: const Icon(Icons.edit, color: color.info, size: 20),
                       onPressed: () => _editItem(index),
                     ),
                     IconButton(
-                      icon: const Icon(Icons.delete, color: Colors.red, size: 20),
+                      icon: const Icon(Icons.delete, color: color.danger, size: 20),
                       onPressed: () => _deleteItem(index),
                     ),
                   ],
@@ -522,21 +523,21 @@ class _AddSaleScreenState extends State<AddSaleScreen> {
               children: [
                 Text(
                   '${AppLocalizations.of(context).quantity}: $quantity $unit',
-                  style: TextStyle(color: Colors.grey.shade600),
+                  style: TextStyle(color: color.textMuted),
                 ),
                 Text(
                   '${AppLocalizations.of(context).price}: ৳${price.toStringAsFixed(2)}',
-                  style: TextStyle(color: Colors.grey.shade600),
+                  style: TextStyle(color: color.textMuted),
                 ),
                 if (discountPercent > 0)
                   Text(
                     'Disc: $discountPercent%',
-                    style: TextStyle(color: Colors.orange.shade700),
+                    style: TextStyle(color: color.warningText),
                   ),
                 if (taxPercent > 0)
                   Text(
                     'Tax: $taxPercent%',
-                    style: TextStyle(color: Colors.red.shade700),
+                    style: TextStyle(color: color.dangerText),
                   ),
                 Text(
                   '${AppLocalizations.of(context).lblTotal}: ৳${total.toStringAsFixed(2)}',
@@ -928,18 +929,18 @@ class _ProductDialogState extends State<_ProductDialog> {
                       margin: const EdgeInsets.only(bottom: 12),
                       padding: const EdgeInsets.all(10),
                       decoration: BoxDecoration(
-                        color: Colors.red.shade100,
+                        color: color.dangerTint,
                         borderRadius: BorderRadius.circular(8),
-                        border: Border.all(color: Colors.red),
+                        border: Border.all(color: color.danger),
                       ),
                       child: Row(
                         children: [
-                          const Icon(Icons.error_outline, color: Colors.red, size: 20),
+                          const Icon(Icons.error_outline, color: color.danger, size: 20),
                           const SizedBox(width: 8),
                           Expanded(
                             child: Text(
                               errorMessage!,
-                              style: TextStyle(color: Colors.red.shade900, fontSize: 13, fontWeight: FontWeight.bold),
+                              style: TextStyle(color: color.dangerText, fontSize: 13, fontWeight: FontWeight.bold),
                             ),
                           ),
                         ],
@@ -1070,7 +1071,7 @@ class _ProductDialogState extends State<_ProductDialog> {
                   ),
                   const SizedBox(height: 16),
                   Card(
-                    color: Colors.blue.shade50,
+                    color: color.infoTint,
                     child: Padding(
                       padding: const EdgeInsets.all(12),
                       child: Row(

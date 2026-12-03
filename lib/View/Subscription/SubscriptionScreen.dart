@@ -253,13 +253,13 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
               Container(
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
-                  color: Colors.red.shade50,
+                  color: color.dangerTint,
                   borderRadius: BorderRadius.circular(10),
-                  border: Border.all(color: Colors.red.shade200),
+                  border: Border.all(color: color.dangerTint),
                 ),
                 child: Text(_error!,
                     style: TextStyle(
-                        color: Colors.red.shade800, fontSize: 13)),
+                        color: color.dangerText, fontSize: 13)),
               ),
               const SizedBox(height: 16),
             ],

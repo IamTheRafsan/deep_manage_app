@@ -75,7 +75,7 @@ class _ResetPasswordDialogState extends State<_ResetPasswordDialog> {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      backgroundColor: color.cardBackgroundColor,
+      backgroundColor: color.surface,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       title: Row(
         children: [
@@ -136,7 +136,7 @@ class _ResetPasswordDialogState extends State<_ResetPasswordDialog> {
               const SizedBox(height: 12),
               Text(
                 _error!,
-                style: AppText.BodyText().copyWith(color: Colors.red.shade700),
+                style: AppText.BodyText().copyWith(color: color.dangerText),
               ),
             ],
           ],

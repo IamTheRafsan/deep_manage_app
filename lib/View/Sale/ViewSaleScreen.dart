@@ -97,12 +97,12 @@ class _ViewSaleScreenState extends State<ViewSaleScreen> {
                 if (_showDeleted)
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                    color: Colors.orange.shade50,
+                    color: color.warningTint,
                     child: Row(children: [
-                      Icon(Icons.info, size: 16, color: Colors.orange),
+                      Icon(Icons.info, size: 16, color: color.warning),
                       const SizedBox(width: 8),
                       Expanded(child: Text(AppLocalizations.of(context).showingDeletedSales,
-                        style: TextStyle(color: Colors.orange.shade800, fontSize: 12))),
+                        style: TextStyle(color: color.warningText, fontSize: 12))),
                     ]),
                   ),
                 Expanded(
@@ -132,7 +132,7 @@ class _ViewSaleScreenState extends State<ViewSaleScreen> {
             );
           } else if (state is SaleError) {
             return Center(child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-              Icon(Icons.error_outline, size: 64, color: Colors.red.shade300),
+              Icon(Icons.error_outline, size: 64, color: color.danger),
               const SizedBox(height: 16),
               Text(AppLocalizations.of(context).errorLoadingSales,
                 style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600)),
@@ -190,7 +190,7 @@ class _ViewSaleScreenState extends State<ViewSaleScreen> {
       Container(padding: const EdgeInsets.all(24),
         decoration: BoxDecoration(color: Theme.of(context).primaryColor.withOpacity(0.1), shape: BoxShape.circle),
         child: Icon(showDeleted ? Icons.delete_outline : Icons.shopping_bag_outlined, size: 64,
-          color: showDeleted ? Colors.red : Theme.of(context).primaryColor)),
+          color: showDeleted ? color.danger : Theme.of(context).primaryColor)),
       const SizedBox(height: 24),
       Text(
         showDeleted

@@ -3,6 +3,7 @@ import 'package:deep_manage_app/Service/PosFeedbackService.dart';
 import 'package:deep_manage_app/Styles/Color.dart';
 import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
+import 'package:deep_manage_app/Styles/AppTokens.dart';
 
 /// Settings screen that lets shopkeepers toggle POS Haptic Vibration
 /// and Audio Beep Feedback on and off.
@@ -103,17 +104,7 @@ class _PosFeedbackSettingsScreenState extends State<PosFeedbackSettingsScreen> {
   }) {
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
-      decoration: BoxDecoration(
-        color: color.cardBackgroundColor,
-        borderRadius: BorderRadius.circular(10),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.grey.withValues(alpha: 0.08),
-            blurRadius: 5,
-            offset: const Offset(0, 2),
-          ),
-        ],
-      ),
+      decoration: AppDecorations.card(),
       child: ListTile(
         contentPadding:
             const EdgeInsets.symmetric(horizontal: 16, vertical: 8),

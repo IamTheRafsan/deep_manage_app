@@ -66,12 +66,12 @@ class _ViewWeightLessScreenState extends State<ViewWeightLessScreen> {
                 if (_showDeleted)
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                    color: Colors.orange.shade50,
+                    color: color.warningTint,
                     child: Row(children: [
-                      const Icon(Icons.info, size: 16, color: Colors.orange),
+                      const Icon(Icons.info, size: 16, color: color.warning),
                       const SizedBox(width: 8),
                       Expanded(child: Text(AppLocalizations.of(context).showingDeletedWeightLossRecords,
-                        style: TextStyle(color: Colors.orange.shade800, fontSize: 12))),
+                        style: TextStyle(color: color.warningText, fontSize: 12))),
                     ]),
                   ),
                 Expanded(
@@ -128,7 +128,7 @@ class _ViewWeightLessScreenState extends State<ViewWeightLessScreen> {
             );
           } else if (state is WeightLessError) {
             return Center(child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-              Icon(Icons.error_outline, size: 64, color: Colors.red.shade300),
+              Icon(Icons.error_outline, size: 64, color: color.danger),
               const SizedBox(height: 16),
               Text(AppLocalizations.of(context).errorLoadingWeightLossRecords,
                 style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600)),
@@ -173,7 +173,7 @@ class _ViewWeightLessScreenState extends State<ViewWeightLessScreen> {
       Container(padding: const EdgeInsets.all(24),
         decoration: BoxDecoration(color: Theme.of(context).primaryColor.withOpacity(0.1), shape: BoxShape.circle),
         child: Icon(showDeleted ? Icons.delete_outline : Icons.scale_outlined, size: 64,
-          color: showDeleted ? Colors.red : Theme.of(context).primaryColor)),
+          color: showDeleted ? color.danger : Theme.of(context).primaryColor)),
       const SizedBox(height: 24),
       Text(showDeleted ? "No Deleted Weight Loss Records Found" : "No Weight Loss Records Found",
         style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w600)),

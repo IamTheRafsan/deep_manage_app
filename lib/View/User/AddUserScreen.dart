@@ -399,7 +399,7 @@ class _AddUserScreenState extends State<AddUserScreen> {
                 children: _selectedRoleNames.map((roleName) {
                   return Chip(
                     label: Text(roleName, style: AppText.BodyText(),),
-                    backgroundColor: color.cardBackgroundColor,
+                    backgroundColor: color.surface,
                     deleteIcon: const Icon(Icons.close, size: 18),
                     onDeleted: () {
                       setState(() {
@@ -489,7 +489,7 @@ class _AddUserScreenState extends State<AddUserScreen> {
                 children: _selectedWarehouseNames.map((name) {
                   return Chip(
                     label: Text(name, style: AppText.BodyText()),
-                    backgroundColor: color.cardBackgroundColor,
+                    backgroundColor: color.surface,
                     deleteIcon: const Icon(Icons.close, size: 18),
                     onDeleted: () {
                       setState(() {
@@ -568,7 +568,7 @@ class _AddUserScreenState extends State<AddUserScreen> {
                 children: _selectedOutletNames.map((name) {
                   return Chip(
                     label: Text(name, style: AppText.BodyText()),
-                    backgroundColor: color.cardBackgroundColor,
+                    backgroundColor: color.surface,
                     deleteIcon: const Icon(Icons.close, size: 18),
                     onDeleted: () {
                       setState(() {

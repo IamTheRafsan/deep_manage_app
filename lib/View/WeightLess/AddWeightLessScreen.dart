@@ -163,7 +163,7 @@ class _AddWeightLessScreenState extends State<AddWeightLessScreen> {
                   if (_weightLessItems.isNotEmpty) ...[
                     const SizedBox(height: 16),
                     Card(
-                      color: Colors.blue.shade50,
+                      color: color.infoTint,
                       child: Padding(
                         padding: const EdgeInsets.all(16),
                         child: Row(
@@ -172,7 +172,7 @@ class _AddWeightLessScreenState extends State<AddWeightLessScreen> {
                             Text(AppLocalizations.of(context).totalItems2,
                               style: TextStyle(
                                 fontWeight: FontWeight.bold,
-                                color: Colors.blue.shade800,
+                                color: color.info,
                               ),
                             ),
                             Text(
@@ -180,7 +180,7 @@ class _AddWeightLessScreenState extends State<AddWeightLessScreen> {
                               style: TextStyle(
                                 fontWeight: FontWeight.bold,
                                 fontSize: 18,
-                                color: Colors.blue.shade800,
+                                color: color.info,
                               ),
                             ),
                           ],
@@ -188,7 +188,7 @@ class _AddWeightLessScreenState extends State<AddWeightLessScreen> {
                       ),
                     ),
                     Card(
-                      color: Colors.red.shade50,
+                      color: color.dangerTint,
                       child: Padding(
                         padding: const EdgeInsets.all(16),
                         child: Row(
@@ -197,7 +197,7 @@ class _AddWeightLessScreenState extends State<AddWeightLessScreen> {
                             Text(AppLocalizations.of(context).totalWeightLoss2,
                               style: TextStyle(
                                 fontWeight: FontWeight.bold,
-                                color: Colors.red.shade800,
+                                color: color.dangerText,
                               ),
                             ),
                             Text(
@@ -205,7 +205,7 @@ class _AddWeightLessScreenState extends State<AddWeightLessScreen> {
                               style: TextStyle(
                                 fontWeight: FontWeight.bold,
                                 fontSize: 18,
-                                color: Colors.red.shade800,
+                                color: color.dangerText,
                               ),
                             ),
                           ],
@@ -265,11 +265,11 @@ class _AddWeightLessScreenState extends State<AddWeightLessScreen> {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     IconButton(
-                      icon: const Icon(Icons.edit, color: Colors.blue, size: 20),
+                      icon: const Icon(Icons.edit, color: color.info, size: 20),
                       onPressed: () => _editItem(index),
                     ),
                     IconButton(
-                      icon: const Icon(Icons.delete, color: Colors.red, size: 20),
+                      icon: const Icon(Icons.delete, color: color.danger, size: 20),
                       onPressed: () => _deleteItem(index),
                     ),
                   ],
@@ -288,7 +288,7 @@ class _AddWeightLessScreenState extends State<AddWeightLessScreen> {
                   child: Text(
                     'Weight Loss: ${quantity.toStringAsFixed(2)} units',
                     style: const TextStyle(
-                      color: Colors.red,
+                      color: color.danger,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
@@ -297,7 +297,7 @@ class _AddWeightLessScreenState extends State<AddWeightLessScreen> {
                   child: Text(
                     'Remaining: ${(originalQuantity - quantity).toStringAsFixed(2)} units',
                     style: const TextStyle(
-                      color: Colors.green,
+                      color: color.success,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
@@ -309,7 +309,7 @@ class _AddWeightLessScreenState extends State<AddWeightLessScreen> {
               Text(
                 'Reason: $reason',
                 style: TextStyle(
-                  color: Colors.orange.shade800,
+                  color: color.warningText,
                   fontSize: 12,
                 ),
               ),
@@ -318,7 +318,7 @@ class _AddWeightLessScreenState extends State<AddWeightLessScreen> {
               const SizedBox(height: 4),
               Text(AppLocalizations.of(context).lossExceeds30OfOriginalQuantity,
                 style: TextStyle(
-                  color: Colors.orange.shade800,
+                  color: color.warningText,
                   fontSize: 12,
                   fontWeight: FontWeight.bold,
                 ),
@@ -564,7 +564,7 @@ class _WeightLessItemDialogState extends State<_WeightLessItemDialog> {
 
             if (availableItems.isEmpty)
               Text(AppLocalizations.of(context).noItemsAvailableFromThisPurchase,
-                style: TextStyle(color: Colors.red),
+                style: TextStyle(color: color.danger),
               ),
 
             const SizedBox(height: 16),
@@ -609,7 +609,7 @@ class _WeightLessItemDialogState extends State<_WeightLessItemDialog> {
                 child: Text(
                   "⚠️ Maximum allowed loss: ${maxLoss.toStringAsFixed(2)} units (30% of original)",
                   style: TextStyle(
-                    color: Colors.orange.shade800,
+                    color: color.warningText,
                     fontSize: 12,
                   ),
                 ),

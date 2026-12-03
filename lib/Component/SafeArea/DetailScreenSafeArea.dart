@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../Styles/Color.dart';
+import 'package:deep_manage_app/Styles/AppTokens.dart';
 
 class CustomSafeArea extends StatelessWidget {
   final Widget child;
@@ -16,16 +17,7 @@ class CustomSafeArea extends StatelessWidget {
       top: false,
       child: Container(
         padding: const EdgeInsets.fromLTRB(20, 12, 20, 16),
-        decoration: BoxDecoration(
-          color: color.cardBackgroundColor,
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withOpacity(0.08),
-              blurRadius: 8,
-              offset: const Offset(0, -2),
-            ),
-          ],
-        ),
+        decoration: AppDecorations.card(),
         child: child
       ),
     );

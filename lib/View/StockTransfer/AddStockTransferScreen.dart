@@ -348,7 +348,7 @@ class _AddStockTransferScreenState extends State<AddStockTransferScreen> {
                         ),
                       ),
                       IconButton(
-                        icon: const Icon(Icons.delete, color: Colors.red),
+                        icon: const Icon(Icons.delete, color: color.danger),
                         onPressed: () {
                           setState(() {
                             _transferItems.removeAt(index);
@@ -548,7 +548,7 @@ class _ProductTransferSelectionSheetState
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
                     borderSide:
-                        const BorderSide(color: Colors.blue, width: 1.5),
+                        const BorderSide(color: color.info, width: 1.5),
                   ),
                   contentPadding: const EdgeInsets.symmetric(
                       horizontal: 14, vertical: 10),
@@ -593,9 +593,9 @@ class _ProductTransferSelectionSheetState
                         return ListTile(
                           leading: CircleAvatar(
                             backgroundColor:
-                                Colors.blue.withValues(alpha: 0.12),
+                                color.info.withValues(alpha: 0.12),
                             child: const Icon(Icons.inventory_2_outlined,
-                                size: 20, color: Colors.blue),
+                                size: 20, color: color.info),
                           ),
                           title: Text(
                             p.name ?? '',

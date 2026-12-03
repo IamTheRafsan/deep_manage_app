@@ -109,10 +109,10 @@ class _PurchaseDetailScreenState extends State<PurchaseDetailScreen> {
                             width: double.infinity,
                             padding: const EdgeInsets.all(20),
                             decoration: BoxDecoration(
-                              color: purchase.deleted ? Colors.red.shade50 : color.cardBackgroundColor,
+                              color: purchase.deleted ? color.dangerTint : color.surface,
                               borderRadius: BorderRadius.circular(8),
                               border: Border.all(
-                                color: purchase.deleted ? Colors.red : color.primaryColor,
+                                color: purchase.deleted ? color.danger : color.primaryColor,
                               ),
                             ),
                             child: Column(
@@ -123,7 +123,7 @@ class _PurchaseDetailScreenState extends State<PurchaseDetailScreen> {
                                     Container(
                                       padding: const EdgeInsets.all(12),
                                       decoration: BoxDecoration(
-                                        color: purchase.deleted ? Colors.red : color.primaryColor,
+                                        color: purchase.deleted ? color.danger : color.primaryColor,
                                         shape: BoxShape.circle,
                                       ),
                                       child: Icon(
@@ -156,7 +156,7 @@ class _PurchaseDetailScreenState extends State<PurchaseDetailScreen> {
                           // Summary Card
                           Card(
                             elevation: 2,
-                            color: color.cardBackgroundColor,
+                            color: color.surface,
                             child: Padding(
                               padding: const EdgeInsets.all(16),
                               child: Row(
@@ -219,7 +219,7 @@ class _PurchaseDetailScreenState extends State<PurchaseDetailScreen> {
                                         style: const TextStyle(
                                           fontSize: 20,
                                           fontWeight: FontWeight.bold,
-                                          color: Colors.green,
+                                          color: color.success,
                                         ),
                                       ),
                                     ],
@@ -313,7 +313,7 @@ class _PurchaseDetailScreenState extends State<PurchaseDetailScreen> {
                                 final productName = item['productName']?.toString() ?? 'Unknown Product';
 
                                 return Card(
-                                  color: color.cardBackgroundColor,
+                                  color: color.surface,
                                   margin: const EdgeInsets.only(bottom: 12),
                                   child: Padding(
                                     padding: const EdgeInsets.all(12),
@@ -343,7 +343,7 @@ class _PurchaseDetailScreenState extends State<PurchaseDetailScreen> {
                                               '${AppLocalizations.of(context).lblTotal}: ৳$totalPrice',
                                               style: const TextStyle(
                                                 fontWeight: FontWeight.bold,
-                                                color: Colors.green,
+                                                color: color.success,
                                               ),
                                             ),
                                           ],
@@ -424,7 +424,7 @@ class _PurchaseDetailScreenState extends State<PurchaseDetailScreen> {
                   Icon(
                     Icons.error_outline,
                     size: 64,
-                    color: Colors.red.shade300,
+                    color: color.danger,
                   ),
                   const SizedBox(height: 16),
                   Text(AppLocalizations.of(context).errorLoadingPurchase,

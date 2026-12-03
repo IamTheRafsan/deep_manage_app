@@ -476,18 +476,18 @@ class _UpdateDepositScreenState extends State<UpdateDepositScreen> {
           Container(
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
-              border: Border.all(color: Colors.red),
+              border: Border.all(color: color.danger),
               borderRadius: BorderRadius.circular(8),
             ),
             child: Column(
               children: [
                 Text(AppLocalizations.of(context).failedToLoadCategoriesPleaseCheckYourConnectionAndTryAgain,
-                  style: TextStyle(color: Colors.red),
+                  style: TextStyle(color: color.danger),
                 ),
                 SizedBox(height: 8),
                 Text(
                   "You can continue without selecting a category, but the deposit may not save properly.",
-                  style: TextStyle(fontSize: 12, color: Colors.orange),
+                  style: TextStyle(fontSize: 12, color: color.warning),
                 ),
               ],
             ),

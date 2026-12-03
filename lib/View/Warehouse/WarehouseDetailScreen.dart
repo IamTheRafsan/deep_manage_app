@@ -115,10 +115,10 @@ class _WarehouseDetailScreenState extends State<WarehouseDetailScreen> {
                             width: double.infinity,
                             padding: const EdgeInsets.all(20),
                             decoration: BoxDecoration(
-                              color: warehouse.deleted ? Colors.red.shade50 : color.cardBackgroundColor,
+                              color: warehouse.deleted ? color.dangerTint : color.surface,
                               borderRadius: BorderRadius.circular(8),
                               border: Border.all(
-                                color: warehouse.deleted ? Colors.red : color.primaryColor,
+                                color: warehouse.deleted ? color.danger : color.primaryColor,
                               ),
                             ),
                             child: Column(
@@ -129,7 +129,7 @@ class _WarehouseDetailScreenState extends State<WarehouseDetailScreen> {
                                     Container(
                                       padding: const EdgeInsets.all(12),
                                       decoration: BoxDecoration(
-                                        color: warehouse.deleted ? Colors.red : color.primaryColor,
+                                        color: warehouse.deleted ? color.danger : color.primaryColor,
                                         shape: BoxShape.circle,
                                       ),
                                       child: Icon(
@@ -155,16 +155,16 @@ class _WarehouseDetailScreenState extends State<WarehouseDetailScreen> {
                                                     horizontal: 12, vertical: 4),
                                                 decoration: BoxDecoration(
                                                   color: warehouse.status == 'ACTIVE'
-                                                      ? Colors.green.shade100
-                                                      : Colors.orange.shade100,
+                                                      ? color.successTint
+                                                      : color.warningTint,
                                                   borderRadius: BorderRadius.circular(20),
                                                 ),
                                                 child: Text(
                                                   warehouse.status,
                                                   style: AppText.BodyText().copyWith(
                                                     color: warehouse.status == 'ACTIVE'
-                                                        ? Colors.green
-                                                        : Colors.orange,
+                                                        ? color.success
+                                                        : color.warning,
                                                     fontWeight: FontWeight.w500,
                                                   ),
                                                 ),
@@ -175,12 +175,12 @@ class _WarehouseDetailScreenState extends State<WarehouseDetailScreen> {
                                                   padding: const EdgeInsets.symmetric(
                                                       horizontal: 12, vertical: 4),
                                                   decoration: BoxDecoration(
-                                                    color: Colors.red.shade100,
+                                                    color: color.dangerTint,
                                                     borderRadius: BorderRadius.circular(20),
                                                   ),
                                                   child: Text(AppLocalizations.of(context).deleted,
                                                     style: AppText.BodyText().copyWith(
-                                                      color: Colors.red,
+                                                      color: color.danger,
                                                       fontWeight: FontWeight.w500,
                                                     ),
                                                   ),
@@ -195,16 +195,16 @@ class _WarehouseDetailScreenState extends State<WarehouseDetailScreen> {
                                 ),
                                 if (warehouse.deleted) ...[
                                   const SizedBox(height: 12),
-                                  Divider(color: Colors.red.shade200),
+                                  Divider(color: color.dangerTint),
                                   Row(
                                     children: [
-                                      Icon(Icons.delete_outline, size: 16, color: Colors.red),
+                                      Icon(Icons.delete_outline, size: 16, color: color.danger),
                                       const SizedBox(width: 8),
                                       Expanded(
                                         child: Text(
                                           "Deleted by ${warehouse.deletedByName} on ${warehouse.deletedDate}",
                                           style: TextStyle(
-                                            color: Colors.red,
+                                            color: color.danger,
                                             fontSize: 14,
                                           ),
                                         ),
@@ -395,7 +395,7 @@ class _WarehouseDetailScreenState extends State<WarehouseDetailScreen> {
                   Icon(
                     Icons.error_outline,
                     size: 64,
-                    color: Colors.red.shade300,
+                    color: color.danger,
                   ),
                   const SizedBox(height: 16),
                   Text(AppLocalizations.of(context).errorLoadingWarehouse,

@@ -22,6 +22,7 @@ import '../../Styles/AppText.dart';
 import 'ViewPaymentCollectionScreen.dart';
 import 'package:deep_manage_app/Component/Cards/FormCard.dart';
 import 'package:deep_manage_app/Styles/AppTokens.dart';
+import 'package:deep_manage_app/Styles/Color.dart';
 
 class AddPaymentCollectionScreen extends StatefulWidget {
   const AddPaymentCollectionScreen({super.key});
@@ -138,16 +139,16 @@ class _AddPaymentCollectionScreenState
                   Container(
                     padding: const EdgeInsets.all(12),
                     decoration: BoxDecoration(
-                      color: Colors.blue.withOpacity(0.08),
+                      color: color.info.withOpacity(0.08),
                       borderRadius: BorderRadius.circular(8),
-                      border: Border.all(color: Colors.blue.withOpacity(0.3)),
+                      border: Border.all(color: color.info.withOpacity(0.3)),
                     ),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text("${AppLocalizations.of(context).lblTotal}: ৳${totalAmt.toStringAsFixed(2)}", style: const TextStyle(fontWeight: FontWeight.w600)),
-                        Text("${AppLocalizations.of(context).lblPaid}: ৳${paidAmt.toStringAsFixed(2)}", style: const TextStyle(color: Colors.green, fontWeight: FontWeight.w600)),
-                        Text("${AppLocalizations.of(context).lblDue}: ৳${remainingDue.toStringAsFixed(2)}", style: const TextStyle(color: Colors.red, fontWeight: FontWeight.bold)),
+                        Text("${AppLocalizations.of(context).lblPaid}: ৳${paidAmt.toStringAsFixed(2)}", style: const TextStyle(color: color.success, fontWeight: FontWeight.w600)),
+                        Text("${AppLocalizations.of(context).lblDue}: ৳${remainingDue.toStringAsFixed(2)}", style: const TextStyle(color: color.danger, fontWeight: FontWeight.bold)),
                       ],
                     ),
                   ),

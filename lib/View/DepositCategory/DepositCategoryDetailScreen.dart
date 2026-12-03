@@ -15,6 +15,7 @@ import '../../Utility/ConfirmDialog.dart';
 import '../../Component/Cards/InfoCard.dart';
 import '../../Styles/Color.dart';
 import 'UpdateDepositCategoryScreen.dart';
+import 'package:deep_manage_app/Styles/AppTokens.dart';
 
 class DepositCategoryDetailScreen extends StatefulWidget {
   final String depositCategoryId;
@@ -77,13 +78,7 @@ class _DepositCategoryDetailScreenState extends State<DepositCategoryDetailScree
                   Container(
                     width: double.infinity,
                     padding: const EdgeInsets.all(20),
-                    decoration: BoxDecoration(
-                      color: color.cardBackgroundColor,
-                      borderRadius: BorderRadius.circular(8),
-                      border: Border.all(
-                        color: color.primaryColor,
-                      ),
-                    ),
+                    decoration: AppDecorations.card(),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -116,12 +111,12 @@ class _DepositCategoryDetailScreenState extends State<DepositCategoryDetailScree
                                       padding: const EdgeInsets.symmetric(
                                           horizontal: 12, vertical: 4),
                                       decoration: BoxDecoration(
-                                        color: Colors.red.shade100,
+                                        color: color.dangerTint,
                                         borderRadius: BorderRadius.circular(20),
                                       ),
                                       child: Text(AppLocalizations.of(context).deleted,
                                         style: AppText.BodyText().copyWith(
-                                          color: Colors.red,
+                                          color: color.danger,
                                           fontWeight: FontWeight.w500,
                                         ),
                                       ),
@@ -205,7 +200,7 @@ class _DepositCategoryDetailScreenState extends State<DepositCategoryDetailScree
                   Icon(
                     Icons.error_outline,
                     size: 64,
-                    color: Colors.red.shade300,
+                    color: color.danger,
                   ),
                   const SizedBox(height: 16),
                   Text(AppLocalizations.of(context).errorLoadingCategory,

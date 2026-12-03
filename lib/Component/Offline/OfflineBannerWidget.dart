@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:deep_manage_app/Service/ConnectivityService.dart';
 import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
+import 'package:deep_manage_app/Styles/Color.dart';
 
 /// Top banner that alerts shopkeepers when they are offline or syncing data.
 class OfflineBannerWidget extends StatefulWidget {
@@ -38,7 +39,7 @@ class _OfflineBannerWidgetState extends State<OfflineBannerWidget> {
 
     return Container(
       width: double.infinity,
-      color: Colors.amber.shade800,
+      color: color.warningText,
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       child: SafeArea(
         bottom: false,

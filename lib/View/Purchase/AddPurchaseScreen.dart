@@ -268,14 +268,14 @@ class _AddPurchaseScreenState extends State<AddPurchaseScreen> {
                   ),
                   const SizedBox(height: 16),
                   Card(
-                    color: Colors.green.shade50,
+                    color: color.successTint,
                     child: Padding(
                       padding: const EdgeInsets.all(16),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Text(AppLocalizations.of(context).totalItems2, style: TextStyle(fontWeight: FontWeight.bold, color: Colors.green.shade800)),
-                          Text(purchaseItems.length.toString(), style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18, color: Colors.green.shade800)),
+                          Text(AppLocalizations.of(context).totalItems2, style: TextStyle(fontWeight: FontWeight.bold, color: color.successText)),
+                          Text(purchaseItems.length.toString(), style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18, color: color.successText)),
                         ],
                       ),
                     ),
@@ -297,7 +297,7 @@ class _AddPurchaseScreenState extends State<AddPurchaseScreen> {
                     ),
                   ),
                   Card(
-                    color: Colors.orange.shade50,
+                    color: color.warningTint,
                     child: Padding(
                       padding: const EdgeInsets.all(16),
                       child: Row(
@@ -306,7 +306,7 @@ class _AddPurchaseScreenState extends State<AddPurchaseScreen> {
                           Expanded(
                             child: Text(
                               AppLocalizations.of(context).subTotal,
-                              style: TextStyle(fontWeight: FontWeight.bold, color: Colors.orange.shade800),
+                              style: TextStyle(fontWeight: FontWeight.bold, color: color.warningText),
                             ),
                           ),
                           const SizedBox(width: 8),
@@ -315,7 +315,7 @@ class _AddPurchaseScreenState extends State<AddPurchaseScreen> {
                             alignment: Alignment.centerRight,
                             child: Text(
                               "৳${(purchaseItems.fold(0.0, (sum, item) => sum + (double.tryParse(item['itemTotal']?.toString() ?? '0') ?? 0.0))).toStringAsFixed(2)}",
-                              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18, color: Colors.orange.shade800),
+                              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18, color: color.warningText),
                             ),
                           ),
                         ],
@@ -323,7 +323,7 @@ class _AddPurchaseScreenState extends State<AddPurchaseScreen> {
                     ),
                   ),
                   Card(
-                    color: Colors.blue.shade50,
+                    color: color.infoTint,
                     child: Padding(
                       padding: const EdgeInsets.all(16),
                       child: Row(
@@ -332,7 +332,7 @@ class _AddPurchaseScreenState extends State<AddPurchaseScreen> {
                           Expanded(
                             child: Text(
                               AppLocalizations.of(context).totalAmount2,
-                              style: TextStyle(fontWeight: FontWeight.bold, color: Colors.blue.shade800),
+                              style: TextStyle(fontWeight: FontWeight.bold, color: color.info),
                             ),
                           ),
                           const SizedBox(width: 8),
@@ -341,7 +341,7 @@ class _AddPurchaseScreenState extends State<AddPurchaseScreen> {
                             alignment: Alignment.centerRight,
                             child: Text(
                               "৳${_calculateTotalAmount().toStringAsFixed(2)}",
-                              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18, color: Colors.blue.shade800),
+                              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18, color: color.info),
                             ),
                           ),
                         ],
@@ -399,11 +399,11 @@ class _AddPurchaseScreenState extends State<AddPurchaseScreen> {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     IconButton(
-                      icon: const Icon(Icons.edit, color: Colors.blue, size: 20),
+                      icon: const Icon(Icons.edit, color: color.info, size: 20),
                       onPressed: () => _editItem(index),
                     ),
                     IconButton(
-                      icon: const Icon(Icons.delete, color: Colors.red, size: 20),
+                      icon: const Icon(Icons.delete, color: color.danger, size: 20),
                       onPressed: () => _deleteItem(index),
                     ),
                   ],
@@ -427,12 +427,12 @@ class _AddPurchaseScreenState extends State<AddPurchaseScreen> {
                 if (discountPercent > 0 || discountAmount > 0)
                   Text(
                     'Disc: ${discountPercent > 0 ? '$discountPercent%' : '৳$discountAmount'}',
-                    style: TextStyle(color: Colors.orange.shade700),
+                    style: TextStyle(color: color.warningText),
                   ),
                 if (taxPercent > 0 || taxAmount > 0)
                   Text(
                     'Tax: ${taxPercent > 0 ? '$taxPercent%' : '৳$taxAmount'}',
-                    style: TextStyle(color: Colors.red.shade700),
+                    style: TextStyle(color: color.dangerText),
                   ),
                 Text(
                   '${AppLocalizations.of(context).lblTotal}: ৳${total.toStringAsFixed(2)}',
@@ -764,7 +764,7 @@ class _ProductDialogState extends State<_ProductDialog> {
                   ),
                   const SizedBox(height: 16),
                   Card(
-                    color: Colors.blue.shade50,
+                    color: color.infoTint,
                     child: Padding(
                       padding: const EdgeInsets.all(12),
                       child: Row(

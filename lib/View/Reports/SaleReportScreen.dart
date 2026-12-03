@@ -2,6 +2,7 @@ import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:deep_manage_app/Bloc/SaleReport/SaleReportBloc.dart';
 import 'package:deep_manage_app/Bloc/SaleReport/SaleReportEvent.dart';
 import 'package:deep_manage_app/Bloc/SaleReport/SaleReportState.dart';
+import 'package:deep_manage_app/Styles/AppTokens.dart';
 
 import 'package:deep_manage_app/Bloc/Outlet/OutletBloc.dart';
 import 'package:deep_manage_app/Bloc/Outlet/OutletEvent.dart';
@@ -235,18 +236,7 @@ class _SaleReportScreenState extends State<SaleReportScreen> {
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: color.cardBackgroundColor,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: color.primaryColor.withValues(alpha: 0.2)),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.03),
-            blurRadius: 8,
-            offset: const Offset(0, 2),
-          ),
-        ],
-      ),
+      decoration: AppDecorations.card(),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -628,11 +618,7 @@ class _SaleReportScreenState extends State<SaleReportScreen> {
         Container(
           width: double.infinity,
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-          decoration: BoxDecoration(
-            color: color.cardBackgroundColor,
-            borderRadius: BorderRadius.circular(10),
-            border: Border.all(color: color.primaryColor.withValues(alpha: 0.2)),
-          ),
+          decoration: AppDecorations.card(),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -668,11 +654,7 @@ class _SaleReportScreenState extends State<SaleReportScreen> {
   }) {
     return Container(
       padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        color: color.cardBackgroundColor,
-        borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: color.primaryColor.withValues(alpha: 0.15)),
-      ),
+      decoration: AppDecorations.card(),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -694,7 +676,7 @@ class _SaleReportScreenState extends State<SaleReportScreen> {
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
                     fontSize: 12,
-                    color: Colors.grey[600],
+                    color: color.textMuted,
                     fontWeight: FontWeight.w500,
                   ),
                 ),
@@ -721,18 +703,7 @@ class _SaleReportScreenState extends State<SaleReportScreen> {
     return Container(
       width: double.infinity,
       margin: const EdgeInsets.only(bottom: 14),
-      decoration: BoxDecoration(
-        color: color.cardBackgroundColor,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: color.primaryColor.withValues(alpha: 0.2)),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.02),
-            blurRadius: 6,
-            offset: const Offset(0, 2),
-          ),
-        ],
-      ),
+      decoration: AppDecorations.card(),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -764,7 +735,7 @@ class _SaleReportScreenState extends State<SaleReportScreen> {
                         "${l10n.customer}: ${sale.customerName ?? '-'}",
                         style: TextStyle(
                           fontSize: 12,
-                          color: Colors.grey[600],
+                          color: color.textMuted,
                         ),
                       ),
                     ],
@@ -786,7 +757,7 @@ class _SaleReportScreenState extends State<SaleReportScreen> {
                     ),
                     Text(
                       l10n.netRevenue,
-                      style: TextStyle(fontSize: 11, color: Colors.grey[500]),
+                      style: TextStyle(fontSize: 11, color: color.textMuted),
                     ),
                   ],
                 ),
@@ -816,7 +787,7 @@ class _SaleReportScreenState extends State<SaleReportScreen> {
             margin: const EdgeInsets.symmetric(horizontal: 14),
             padding: const EdgeInsets.all(10),
             decoration: BoxDecoration(
-              color: Colors.grey.withValues(alpha: 0.05),
+              color: color.textMuted.withValues(alpha: 0.05),
               borderRadius: BorderRadius.circular(8),
             ),
             child: Row(
@@ -827,7 +798,7 @@ class _SaleReportScreenState extends State<SaleReportScreen> {
                     value: _money(sale.grossRevenue),
                   ),
                 ),
-                Container(width: 1, height: 24, color: Colors.grey.withValues(alpha: 0.2)),
+                Container(width: 1, height: 24, color: color.textMuted.withValues(alpha: 0.2)),
                 Expanded(
                   child: _columnMetric(
                     label: l10n.returnsValue,
@@ -835,7 +806,7 @@ class _SaleReportScreenState extends State<SaleReportScreen> {
                     color: sale.returnRevenue > 0 ? const Color(0xFFDC2626) : null,
                   ),
                 ),
-                Container(width: 1, height: 24, color: Colors.grey.withValues(alpha: 0.2)),
+                Container(width: 1, height: 24, color: color.textMuted.withValues(alpha: 0.2)),
                 Expanded(
                   child: _columnMetric(
                     label: l10n.netQuantity,
@@ -895,11 +866,7 @@ class _SaleReportScreenState extends State<SaleReportScreen> {
                       width: double.infinity,
                       margin: const EdgeInsets.only(top: 8),
                       padding: const EdgeInsets.all(10),
-                      decoration: BoxDecoration(
-                        color: color.cardBackgroundColor,
-                        borderRadius: BorderRadius.circular(8),
-                        border: Border.all(color: Colors.grey.withValues(alpha: 0.2)),
-                      ),
+                      decoration: AppDecorations.card(),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -919,7 +886,7 @@ class _SaleReportScreenState extends State<SaleReportScreen> {
                                   "(${item.productCode})",
                                   style: TextStyle(
                                     fontSize: 12,
-                                    color: Colors.grey[600],
+                                    color: color.textMuted,
                                   ),
                                 ),
                             ],
@@ -932,7 +899,7 @@ class _SaleReportScreenState extends State<SaleReportScreen> {
                                   "${l10n.quantity}: ${item.netQuantity} × ${_money(item.price)}",
                                   style: TextStyle(
                                     fontSize: 12,
-                                    color: Colors.grey[700],
+                                    color: color.textMuted,
                                   ),
                                   overflow: TextOverflow.ellipsis,
                                 ),
@@ -978,12 +945,12 @@ class _SaleReportScreenState extends State<SaleReportScreen> {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon, size: 14, color: Colors.grey[600]),
+          Icon(icon, size: 14, color: color.textMuted),
           const SizedBox(width: 4),
           Flexible(
             child: Text(
               label,
-              style: TextStyle(fontSize: 12, color: Colors.grey[700]),
+              style: TextStyle(fontSize: 12, color: color.textMuted),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
             ),

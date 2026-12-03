@@ -133,10 +133,7 @@ class _ViewPurchaseReturnScreenState extends State<ViewPurchaseReturnScreen> {
 
   Widget _buildSearchBar({required bool isRefreshing}) {
     return Container(
-      decoration: BoxDecoration(
-        color: color.cardBackgroundColor,
-        border: Border(bottom: BorderSide(color: color.borderColor)),
-      ),
+      decoration: AppDecorations.card(),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [

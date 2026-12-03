@@ -427,7 +427,7 @@ class _UpdateExpenseScreenState extends State<UpdateExpenseScreen> {
           Container(
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
-              border: Border.all(color: Colors.red),
+              border: Border.all(color: color.danger),
               borderRadius: BorderRadius.circular(8),
             ),
             child: Column(
@@ -435,11 +435,11 @@ class _UpdateExpenseScreenState extends State<UpdateExpenseScreen> {
               children: [
                 Text(
                   "Error loading categories: $_categoriesError",
-                  style: const TextStyle(color: Colors.red),
+                  style: const TextStyle(color: color.danger),
                 ),
                 const SizedBox(height: 8),
                 Text(AppLocalizations.of(context).youCanStillUpdateOtherFields,
-                  style: TextStyle(fontSize: 12, color: Colors.orange),
+                  style: TextStyle(fontSize: 12, color: color.warning),
                 ),
               ],
             ),
@@ -468,7 +468,7 @@ class _UpdateExpenseScreenState extends State<UpdateExpenseScreen> {
         const SizedBox(height: 8),
         Container(
           decoration: BoxDecoration(
-            border: Border.all(color: Colors.grey.withOpacity(0.5)),
+            border: Border.all(color: color.textMuted.withOpacity(0.5)),
             borderRadius: BorderRadius.circular(8),
           ),
           child: Padding(
@@ -509,7 +509,7 @@ class _UpdateExpenseScreenState extends State<UpdateExpenseScreen> {
               'Selected: ${_selectedCategoryName ?? "Unknown"}',
               style: const TextStyle(
                 fontSize: 12,
-                color: Colors.green,
+                color: color.success,
                 fontStyle: FontStyle.italic,
               ),
             ),

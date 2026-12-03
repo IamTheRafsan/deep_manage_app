@@ -19,6 +19,7 @@ import '../../Component/SnackBar/WarningSnackBar.dart';
 import '../../Model/Purchase/PurchaseModel.dart';
 import 'package:deep_manage_app/Component/Cards/FormCard.dart';
 import 'package:deep_manage_app/Styles/AppTokens.dart';
+import 'package:deep_manage_app/Styles/Color.dart';
 
 class AddPurchaseReturnScreen extends StatefulWidget {
   const AddPurchaseReturnScreen({super.key});
@@ -244,7 +245,7 @@ class _AddPurchaseReturnScreenState extends State<AddPurchaseReturnScreen> {
                         ),
                       ),
                       IconButton(
-                        icon: const Icon(Icons.delete, color: Colors.red),
+                        icon: const Icon(Icons.delete, color: color.danger),
                         onPressed: () => setState(() => _returnItems.removeAt(index)),
                       )
                     ],

@@ -48,13 +48,13 @@ Widget _buildAppLogo() {
       errorBuilder: (context, error, stackTrace) {
         return Container(
           decoration: BoxDecoration(
-            color: Colors.blue.shade100,
+            color: color.infoTint,
             shape: BoxShape.circle,
           ),
           child: Icon(
             Icons.insights,
             size: 60,
-            color: Colors.blue,
+            color: color.info,
           ),
         );
       },

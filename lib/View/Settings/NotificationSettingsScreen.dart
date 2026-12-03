@@ -4,6 +4,7 @@ import 'package:deep_manage_app/Styles/Color.dart';
 import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import '../../Component/GlobalScaffold/GlobalScaffold.dart';
+import 'package:deep_manage_app/Styles/AppTokens.dart';
 
 /// Settings screen for notification preferences.
 /// Only two types are available:
@@ -164,17 +165,7 @@ class _NotificationSettingsScreenState
   }) {
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
-      decoration: BoxDecoration(
-        color: color.cardBackgroundColor,
-        borderRadius: BorderRadius.circular(10),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.grey.withValues(alpha: 0.08),
-            blurRadius: 5,
-            offset: const Offset(0, 2),
-          ),
-        ],
-      ),
+      decoration: AppDecorations.card(),
       child: Column(
         children: [
           ListTile(
@@ -294,7 +285,7 @@ class _NotificationSettingsScreenState
         decoration: BoxDecoration(
           color: enabled
               ? color.primaryColor.withValues(alpha: 0.12)
-              : Colors.grey.withValues(alpha: 0.08),
+              : color.textMuted.withValues(alpha: 0.08),
           borderRadius: BorderRadius.circular(6),
         ),
         child: Icon(

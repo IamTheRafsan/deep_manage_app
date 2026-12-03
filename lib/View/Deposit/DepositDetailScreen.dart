@@ -16,6 +16,7 @@ import '../../Component/Cards/InfoCard.dart';
 import '../../Styles/Color.dart';
 import '../../Utility/ConfirmDialog.dart';
 import 'UpdateDepositScreen.dart';
+import 'package:deep_manage_app/Styles/AppTokens.dart';
 
 class DepositDetailScreen extends StatefulWidget {
   final String depositId;
@@ -73,13 +74,13 @@ class _DepositDetailScreenState extends State<DepositDetailScreen> {
             Color statusColor;
             switch (deposit.status) {
               case 'PAID':
-                statusColor = Colors.green;
+                statusColor = color.success;
                 break;
               case 'PENDING':
-                statusColor = Colors.orange;
+                statusColor = color.warning;
                 break;
               case 'CANCELLED':
-                statusColor = Colors.red;
+                statusColor = color.danger;
                 break;
               default:
                 statusColor = color.textMuted;
@@ -97,13 +98,7 @@ class _DepositDetailScreenState extends State<DepositDetailScreen> {
                           Container(
                             width: double.infinity,
                             padding: const EdgeInsets.all(20),
-                            decoration: BoxDecoration(
-                              color: color.cardBackgroundColor,
-                              borderRadius: BorderRadius.circular(8),
-                              border: Border.all(
-                                color: color.primaryColor,
-                              ),
-                            ),
+                            decoration: AppDecorations.card(),
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
@@ -155,7 +150,7 @@ class _DepositDetailScreenState extends State<DepositDetailScreen> {
                                 Text(
                                   "${AppLocalizations.of(context).amount}: ৳${deposit.amount}",
                                   style: AppText.SubHeadingText().copyWith(
-                                    color: Colors.green,
+                                    color: color.success,
                                   ),
                                 ),
                               ],
@@ -292,7 +287,7 @@ class _DepositDetailScreenState extends State<DepositDetailScreen> {
                   Icon(
                     Icons.error_outline,
                     size: 64,
-                    color: Colors.red.shade300,
+                    color: color.danger,
                   ),
                   const SizedBox(height: 16),
                   Text(AppLocalizations.of(context).errorLoadingDeposit,

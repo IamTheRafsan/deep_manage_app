@@ -97,7 +97,7 @@ class _PurchaseReturnDetailScreenState extends State<PurchaseReturnDetailScreen>
               ),
             );
           } else if (state is PurchaseReturnError) {
-            return Center(child: Text(state.message, style: const TextStyle(color: Colors.red)));
+            return Center(child: Text(state.message, style: const TextStyle(color: color.danger)));
           }
           return const SizedBox();
         },

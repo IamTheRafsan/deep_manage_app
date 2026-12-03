@@ -35,7 +35,7 @@ class UpdateWeightWastageScreen extends StatelessWidget {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              const Icon(Icons.lock, size: 64, color: Colors.orange),
+              const Icon(Icons.lock, size: 64, color: color.warning),
               const SizedBox(height: 16),
               Text(
                 "Record Locked",

@@ -27,6 +27,7 @@ import '../../Bloc/StockReport/StockReportState.dart';
 import '../../Component/CircularIndicator/CustomCircularIndicator.dart';
 import '../../Model/StockReport/ProductStockModel.dart';
 import '../../Model/StockReport/StockStatus.dart';
+import 'package:deep_manage_app/Styles/AppTokens.dart';
 
 class DeadStockReportScreen extends StatefulWidget {
   const DeadStockReportScreen({super.key});
@@ -215,7 +216,7 @@ class _DeadStockReportScreenState extends State<DeadStockReportScreen> {
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
                 content: Text(state.message),
-                backgroundColor: Colors.red,
+                backgroundColor: color.danger,
               ),
             );
           }
@@ -289,12 +290,7 @@ class _DeadStockReportScreenState extends State<DeadStockReportScreen> {
                     width: double.infinity,
                     padding: const EdgeInsets.symmetric(
                         horizontal: 16, vertical: 12),
-                    decoration: BoxDecoration(
-                      color: color.cardBackgroundColor,
-                      borderRadius: BorderRadius.circular(10),
-                      border: Border.all(
-                          color: color.primaryColor.withValues(alpha: 0.15)),
-                    ),
+                    decoration: AppDecorations.card(),
                     child: Row(
                       children: [
                         Expanded(
@@ -328,7 +324,7 @@ class _DeadStockReportScreenState extends State<DeadStockReportScreen> {
                         Container(
                           width: 1,
                           height: 32,
-                          color: Colors.grey.withValues(alpha: 0.2),
+                          color: color.textMuted.withValues(alpha: 0.2),
                         ),
                         const SizedBox(width: 12),
                         Expanded(
@@ -409,18 +405,7 @@ class _DeadStockReportScreenState extends State<DeadStockReportScreen> {
   }) {
     return Container(
       padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        color: color.cardBackgroundColor,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: color.primaryColor.withValues(alpha: 0.15)),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.03),
-            blurRadius: 6,
-            offset: const Offset(0, 2),
-          ),
-        ],
-      ),
+      decoration: AppDecorations.card(),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -460,11 +445,7 @@ class _DeadStockReportScreenState extends State<DeadStockReportScreen> {
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
-      decoration: BoxDecoration(
-        color: color.cardBackgroundColor,
-        borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: color.primaryColor.withValues(alpha: 0.15)),
-      ),
+      decoration: AppDecorations.card(),
       child: Row(
         children: [
           _statusPill(
@@ -537,18 +518,7 @@ class _DeadStockReportScreenState extends State<DeadStockReportScreen> {
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: color.cardBackgroundColor,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: color.primaryColor.withValues(alpha: 0.2)),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.03),
-            blurRadius: 8,
-            offset: const Offset(0, 2),
-          ),
-        ],
-      ),
+      decoration: AppDecorations.card(),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -683,7 +653,7 @@ class _DeadStockReportScreenState extends State<DeadStockReportScreen> {
                 decoration: BoxDecoration(
                   color: isSelected
                       ? color.primaryColor
-                      : Colors.grey.withValues(alpha: 0.08),
+                      : color.textMuted.withValues(alpha: 0.08),
                   borderRadius: BorderRadius.circular(6),
                 ),
                 child: Text(
@@ -860,18 +830,7 @@ class _DeadStockReportScreenState extends State<DeadStockReportScreen> {
 
     return Container(
       margin: const EdgeInsets.only(bottom: 14),
-      decoration: BoxDecoration(
-        color: color.cardBackgroundColor,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: color.primaryColor.withValues(alpha: 0.15)),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.03),
-            blurRadius: 6,
-            offset: const Offset(0, 2),
-          ),
-        ],
-      ),
+      decoration: AppDecorations.card(),
       child: Padding(
         padding: const EdgeInsets.all(14),
         child: Column(
@@ -947,9 +906,9 @@ class _DeadStockReportScreenState extends State<DeadStockReportScreen> {
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
               decoration: BoxDecoration(
-                color: Colors.grey.withValues(alpha: 0.05),
+                color: color.textMuted.withValues(alpha: 0.05),
                 borderRadius: BorderRadius.circular(8),
-                border: Border.all(color: Colors.grey.withValues(alpha: 0.15)),
+                border: Border.all(color: color.textMuted.withValues(alpha: 0.15)),
               ),
               child: Row(
                 children: [
@@ -984,7 +943,7 @@ class _DeadStockReportScreenState extends State<DeadStockReportScreen> {
                   Container(
                     width: 1,
                     height: 30,
-                    color: Colors.grey.withValues(alpha: 0.2),
+                    color: color.textMuted.withValues(alpha: 0.2),
                   ),
                   const SizedBox(width: 10),
                   // Retail Value
@@ -1018,7 +977,7 @@ class _DeadStockReportScreenState extends State<DeadStockReportScreen> {
                   Container(
                     width: 1,
                     height: 30,
-                    color: Colors.grey.withValues(alpha: 0.2),
+                    color: color.textMuted.withValues(alpha: 0.2),
                   ),
                   const SizedBox(width: 10),
                   // Cost Value
@@ -1138,10 +1097,10 @@ class _DeadStockReportScreenState extends State<DeadStockReportScreen> {
               Container(
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
-                  color: Colors.grey.withValues(alpha: 0.04),
+                  color: color.textMuted.withValues(alpha: 0.04),
                   borderRadius: BorderRadius.circular(8),
                   border:
-                      Border.all(color: Colors.grey.withValues(alpha: 0.15)),
+                      Border.all(color: color.textMuted.withValues(alpha: 0.15)),
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -1193,13 +1152,13 @@ class _DeadStockReportScreenState extends State<DeadStockReportScreen> {
                       Icons.add_circle_outline,
                       l10n.positiveAdjustment,
                       product.positiveAdjustment,
-                      Colors.green,
+                      color.success,
                     ),
                     _buildMovementRow(
                       Icons.remove_circle_outline,
                       l10n.negativeAdjustment,
                       product.negativeAdjustment,
-                      Colors.red,
+                      color.danger,
                     ),
                   ],
                 ),
@@ -1216,7 +1175,7 @@ class _DeadStockReportScreenState extends State<DeadStockReportScreen> {
       constraints: const BoxConstraints(maxWidth: 240),
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
       decoration: BoxDecoration(
-        color: Colors.grey.withValues(alpha: 0.08),
+        color: color.textMuted.withValues(alpha: 0.08),
         borderRadius: BorderRadius.circular(6),
       ),
       child: Row(

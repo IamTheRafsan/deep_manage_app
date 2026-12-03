@@ -271,7 +271,7 @@ class _UpdateSaleReturnScreenState extends State<UpdateSaleReturnScreen> {
                 IconButton(
                   icon: const Icon(
                     Icons.edit,
-                    color: Colors.blue,
+                    color: color.info,
                     size: 20,
                   ),
                   onPressed: () => _editItem(index),
@@ -279,7 +279,7 @@ class _UpdateSaleReturnScreenState extends State<UpdateSaleReturnScreen> {
                 IconButton(
                   icon: const Icon(
                     Icons.delete,
-                    color: Colors.red,
+                    color: color.danger,
                     size: 20,
                   ),
                   onPressed: () => _deleteItem(index),
@@ -580,7 +580,7 @@ class _SaleReturnItemDialogState extends State<_SaleReturnItemDialog> {
                 "${AppLocalizations.of(context).lblSaleItemId}: ${selectedSaleItemId ?? 'Not found'}",
                 style: TextStyle(
                   color: selectedSaleItemId == null
-                      ? Colors.red
+                      ? color.danger
                       : color.textMuted,
                 ),
               ),

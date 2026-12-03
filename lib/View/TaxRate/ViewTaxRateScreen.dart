@@ -127,7 +127,7 @@ class _ViewTaxRateScreenState extends State<ViewTaxRateScreen> {
 
   Widget _buildErrorState(String message) {
     return Center(child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-      Icon(Icons.error_outline, size: 64, color: Colors.red.shade300),
+      Icon(Icons.error_outline, size: 64, color: color.danger),
       const SizedBox(height: 16),
       Text(AppLocalizations.of(context).errorLoadingTaxRates,
         style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600)),

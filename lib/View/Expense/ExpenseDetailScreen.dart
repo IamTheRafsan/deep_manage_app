@@ -16,6 +16,7 @@ import '../../Component/Cards/InfoCard.dart';
 import '../../Styles/Color.dart';
 import '../../Utility/ConfirmDialog.dart';
 import 'UpdateExpenseScreen.dart';
+import 'package:deep_manage_app/Styles/AppTokens.dart';
 
 class ExpenseDetailScreen extends StatefulWidget {
   final String expenseId;
@@ -73,13 +74,13 @@ class _ExpenseDetailScreenState extends State<ExpenseDetailScreen> {
             Color statusColor;
             switch (expense.status) {
               case 'PAID':
-                statusColor = Colors.green;
+                statusColor = color.success;
                 break;
               case 'UNPAID':
-                statusColor = Colors.orange;
+                statusColor = color.warning;
                 break;
               case 'DUE':
-                statusColor = Colors.red;
+                statusColor = color.danger;
                 break;
               default:
                 statusColor = color.textMuted;
@@ -102,13 +103,7 @@ class _ExpenseDetailScreenState extends State<ExpenseDetailScreen> {
                         Container(
                           width: double.infinity,
                           padding: const EdgeInsets.all(20),
-                          decoration: BoxDecoration(
-                            color: color.cardBackgroundColor,
-                            borderRadius: BorderRadius.circular(8),
-                            border: Border.all(
-                              color: color.primaryColor,
-                            ),
-                          ),
+                          decoration: AppDecorations.card(),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
@@ -160,7 +155,7 @@ class _ExpenseDetailScreenState extends State<ExpenseDetailScreen> {
                               Text(
                                 "${AppLocalizations.of(context).amount}: ৳${expense.amount.toStringAsFixed(2)}",
                                 style: AppText.SubHeadingText().copyWith(
-                                  color: Colors.green,
+                                  color: color.success,
                                 ),
                               ),
                             ],
@@ -296,7 +291,7 @@ class _ExpenseDetailScreenState extends State<ExpenseDetailScreen> {
                   Icon(
                     Icons.error_outline,
                     size: 64,
-                    color: Colors.red.shade300,
+                    color: color.danger,
                   ),
                   const SizedBox(height: 16),
                   Text(AppLocalizations.of(context).errorLoadingExpense,

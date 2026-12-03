@@ -2,6 +2,7 @@ import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:deep_manage_app/Bloc/ExpenseReport/ExpenseReportBloc.dart';
 import 'package:deep_manage_app/Bloc/ExpenseReport/ExpenseReportEvent.dart';
 import 'package:deep_manage_app/Bloc/ExpenseReport/ExpenseReportState.dart';
+import 'package:deep_manage_app/Styles/AppTokens.dart';
 
 import 'package:deep_manage_app/Bloc/ExpenseCategory/ExpenseCategoryBloc.dart';
 import 'package:deep_manage_app/Bloc/ExpenseCategory/ExpenseCategoryEventBloc.dart';
@@ -255,7 +256,7 @@ class _ExpenseReportState extends State<ExpenseReport> {
       case 'DUE':
         return const Color(0xFFDC2626);
       default:
-        return Colors.grey;
+        return color.textMuted;
     }
   }
 
@@ -348,18 +349,7 @@ class _ExpenseReportState extends State<ExpenseReport> {
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: color.cardBackgroundColor,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: color.primaryColor.withValues(alpha: 0.2)),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.03),
-            blurRadius: 8,
-            offset: const Offset(0, 2),
-          ),
-        ],
-      ),
+      decoration: AppDecorations.card(),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -762,11 +752,7 @@ class _ExpenseReportState extends State<ExpenseReport> {
         Container(
           width: double.infinity,
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-          decoration: BoxDecoration(
-            color: color.cardBackgroundColor,
-            borderRadius: BorderRadius.circular(10),
-            border: Border.all(color: color.primaryColor.withValues(alpha: 0.2)),
-          ),
+          decoration: AppDecorations.card(),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -797,9 +783,9 @@ class _ExpenseReportState extends State<ExpenseReport> {
           width: double.infinity,
           padding: const EdgeInsets.all(12),
           decoration: BoxDecoration(
-            color: Colors.grey.withValues(alpha: 0.05),
+            color: color.textMuted.withValues(alpha: 0.05),
             borderRadius: BorderRadius.circular(10),
-            border: Border.all(color: Colors.grey.withValues(alpha: 0.15)),
+            border: Border.all(color: color.textMuted.withValues(alpha: 0.15)),
           ),
           child: Row(
             children: [
@@ -810,7 +796,7 @@ class _ExpenseReportState extends State<ExpenseReport> {
                   color: const Color(0xFF16A34A),
                 ),
               ),
-              Container(width: 1, height: 26, color: Colors.grey.withValues(alpha: 0.2)),
+              Container(width: 1, height: 26, color: color.textMuted.withValues(alpha: 0.2)),
               Expanded(
                 child: _columnMetric(
                   label: l10n.unpaidAmount,
@@ -818,7 +804,7 @@ class _ExpenseReportState extends State<ExpenseReport> {
                   color: const Color(0xFFEA580C),
                 ),
               ),
-              Container(width: 1, height: 26, color: Colors.grey.withValues(alpha: 0.2)),
+              Container(width: 1, height: 26, color: color.textMuted.withValues(alpha: 0.2)),
               Expanded(
                 child: _columnMetric(
                   label: l10n.dueAmount,
@@ -841,11 +827,7 @@ class _ExpenseReportState extends State<ExpenseReport> {
   }) {
     return Container(
       padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        color: color.cardBackgroundColor,
-        borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: color.primaryColor.withValues(alpha: 0.15)),
-      ),
+      decoration: AppDecorations.card(),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -867,7 +849,7 @@ class _ExpenseReportState extends State<ExpenseReport> {
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
                     fontSize: 12,
-                    color: Colors.grey[600],
+                    color: color.textMuted,
                     fontWeight: FontWeight.w500,
                   ),
                 ),
@@ -896,18 +878,7 @@ class _ExpenseReportState extends State<ExpenseReport> {
       width: double.infinity,
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        color: color.cardBackgroundColor,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: color.primaryColor.withValues(alpha: 0.2)),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.02),
-            blurRadius: 6,
-            offset: const Offset(0, 2),
-          ),
-        ],
-      ),
+      decoration: AppDecorations.card(),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -937,7 +908,7 @@ class _ExpenseReportState extends State<ExpenseReport> {
                     const SizedBox(height: 2),
                     Text(
                       "${l10n.category}: ${item.categoryName}",
-                      style: TextStyle(fontSize: 12, color: Colors.grey[600]),
+                      style: TextStyle(fontSize: 12, color: color.textMuted),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
@@ -1004,12 +975,12 @@ class _ExpenseReportState extends State<ExpenseReport> {
               width: double.infinity,
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
               decoration: BoxDecoration(
-                color: Colors.grey.withValues(alpha: 0.05),
+                color: color.textMuted.withValues(alpha: 0.05),
                 borderRadius: BorderRadius.circular(6),
               ),
               child: Text(
                 item.description,
-                style: TextStyle(fontSize: 12, color: Colors.grey[700]),
+                style: TextStyle(fontSize: 12, color: color.textMuted),
               ),
             ),
           ],
@@ -1024,12 +995,12 @@ class _ExpenseReportState extends State<ExpenseReport> {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon, size: 14, color: Colors.grey[600]),
+          Icon(icon, size: 14, color: color.textMuted),
           const SizedBox(width: 4),
           Flexible(
             child: Text(
               label,
-              style: TextStyle(fontSize: 12, color: Colors.grey[700]),
+              style: TextStyle(fontSize: 12, color: color.textMuted),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
             ),

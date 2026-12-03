@@ -228,10 +228,10 @@ class _TrashScreenState extends State<TrashScreen> {
                           contentPadding: const EdgeInsets.symmetric(
                               horizontal: 16, vertical: 6),
                           leading: CircleAvatar(
-                            backgroundColor: Colors.red.shade50,
+                            backgroundColor: color.dangerTint,
                             child: Icon(
                               Icons.restore_from_trash_rounded,
-                              color: Colors.red.shade700,
+                              color: color.dangerText,
                               size: 22,
                             ),
                           ),

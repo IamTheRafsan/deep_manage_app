@@ -428,7 +428,7 @@ class _AddProductScreenState extends State<AddProductScreen> {
                       controller: _barcodeController,
                       label: AppLocalizations.of(context).barcode,
                       hintText: AppLocalizations.of(context).optionalProductBarcode,
-                      suffixIcon: const Icon(Icons.qr_code_scanner, color: Colors.blue),
+                      suffixIcon: const Icon(Icons.qr_code_scanner, color: color.info),
                       onSuffixPressed: () async {
                         final scanned = await BarcodeScannerDialog.scan(context);
                         if (scanned != null && scanned.isNotEmpty) {
@@ -511,7 +511,7 @@ class _AddProductScreenState extends State<AddProductScreen> {
                                   onPressed: () => setState(() => _pickedImage = null),
                                   icon: const Icon(Icons.delete_outline, size: 18),
                                   label: Text(AppLocalizations.of(context).remove),
-                                  style: TextButton.styleFrom(foregroundColor: Colors.red),
+                                  style: TextButton.styleFrom(foregroundColor: color.danger),
                                 ),
                             ],
                           ),

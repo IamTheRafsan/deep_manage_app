@@ -113,10 +113,10 @@ class _SaleDetailScreenState extends State<SaleDetailScreen> {
                             width: double.infinity,
                             padding: const EdgeInsets.all(20),
                             decoration: BoxDecoration(
-                              color: sale.deleted ? Colors.red.shade50 : color.cardBackgroundColor,
+                              color: sale.deleted ? color.dangerTint : color.surface,
                               borderRadius: BorderRadius.circular(8),
                               border: Border.all(
-                                color: sale.deleted ? Colors.red : color.primaryColor,
+                                color: sale.deleted ? color.danger : color.primaryColor,
                               ),
                             ),
                             child: Column(
@@ -127,7 +127,7 @@ class _SaleDetailScreenState extends State<SaleDetailScreen> {
                                     Container(
                                       padding: const EdgeInsets.all(12),
                                       decoration: BoxDecoration(
-                                        color: sale.deleted ? Colors.red : color.primaryColor,
+                                        color: sale.deleted ? color.danger : color.primaryColor,
                                         shape: BoxShape.circle,
                                       ),
                                       child: const Icon(
@@ -160,7 +160,7 @@ class _SaleDetailScreenState extends State<SaleDetailScreen> {
                           // Summary Card
                           Card(
                             elevation: 2,
-                            color: color.cardBackgroundColor,
+                            color: color.surface,
                             child: Padding(
                               padding: const EdgeInsets.all(16),
                               child: Row(
@@ -222,7 +222,7 @@ class _SaleDetailScreenState extends State<SaleDetailScreen> {
                                         style: const TextStyle(
                                           fontSize: 20,
                                           fontWeight: FontWeight.bold,
-                                          color: Colors.green,
+                                          color: color.success,
                                         ),
                                       ),
                                     ],
@@ -328,7 +328,7 @@ class _SaleDetailScreenState extends State<SaleDetailScreen> {
                                 final productName = item['productName']?.toString() ?? 'Unknown Product';
 
                                 return Card(
-                                  color: color.cardBackgroundColor,
+                                  color: color.surface,
                                   margin: const EdgeInsets.only(bottom: 12),
                                   child: Padding(
                                     padding: const EdgeInsets.all(12),
@@ -358,7 +358,7 @@ class _SaleDetailScreenState extends State<SaleDetailScreen> {
                                               '${AppLocalizations.of(context).lblTotal}: \$$totalPrice',
                                               style: const TextStyle(
                                                 fontWeight: FontWeight.bold,
-                                                color: Colors.green,
+                                                color: color.success,
                                               ),
                                             ),
                                           ],
@@ -467,7 +467,7 @@ class _SaleDetailScreenState extends State<SaleDetailScreen> {
                   Icon(
                     Icons.error_outline,
                     size: 64,
-                    color: Colors.red.shade300,
+                    color: color.danger,
                   ),
                   const SizedBox(height: 16),
                   Text(AppLocalizations.of(context).errorLoadingSale,

@@ -109,10 +109,10 @@ class _WeightLessDetailScreenState extends State<WeightLessDetailScreen> {
                             width: double.infinity,
                             padding: const EdgeInsets.all(20),
                             decoration: BoxDecoration(
-                              color: weightLess.deleted ? Colors.red.shade50 : color.cardBackgroundColor,
+                              color: weightLess.deleted ? color.dangerTint : color.surface,
                               borderRadius: BorderRadius.circular(8),
                               border: Border.all(
-                                color: weightLess.deleted ? Colors.red : color.primaryColor,
+                                color: weightLess.deleted ? color.danger : color.primaryColor,
                               ),
                             ),
                             child: Column(
@@ -123,7 +123,7 @@ class _WeightLessDetailScreenState extends State<WeightLessDetailScreen> {
                                     Container(
                                       padding: const EdgeInsets.all(12),
                                       decoration: BoxDecoration(
-                                        color: weightLess.deleted ? Colors.red : color.primaryColor,
+                                        color: weightLess.deleted ? color.danger : color.primaryColor,
                                         shape: BoxShape.circle,
                                       ),
                                       child: Icon(
@@ -151,17 +151,17 @@ class _WeightLessDetailScreenState extends State<WeightLessDetailScreen> {
                                             Container(
                                               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                                               decoration: BoxDecoration(
-                                                color: Colors.red.shade100,
+                                                color: color.dangerTint,
                                                 borderRadius: BorderRadius.circular(4),
                                               ),
                                               child: Row(
                                                 mainAxisSize: MainAxisSize.min,
                                                 children: [
-                                                  Icon(Icons.delete, size: 14, color: Colors.red.shade800),
+                                                  Icon(Icons.delete, size: 14, color: color.dangerText),
                                                   const SizedBox(width: 4),
                                                   Text(AppLocalizations.of(context).deleted,
                                                     style: TextStyle(
-                                                      color: Colors.red.shade800,
+                                                      color: color.dangerText,
                                                       fontSize: 12,
                                                       fontWeight: FontWeight.bold,
                                                     ),
@@ -184,7 +184,7 @@ class _WeightLessDetailScreenState extends State<WeightLessDetailScreen> {
                           // Summary Card
                           Card(
                             elevation: 2,
-                            color: color.cardBackgroundColor,
+                            color: color.surface,
                             child: Padding(
                               padding: const EdgeInsets.all(16),
                               child: Column(
@@ -226,7 +226,7 @@ class _WeightLessDetailScreenState extends State<WeightLessDetailScreen> {
                                             style: const TextStyle(
                                               fontSize: 20,
                                               fontWeight: FontWeight.bold,
-                                              color: Colors.red,
+                                              color: color.danger,
                                             ),
                                           ),
                                         ],
@@ -246,7 +246,7 @@ class _WeightLessDetailScreenState extends State<WeightLessDetailScreen> {
                                             style: TextStyle(
                                               fontSize: 20,
                                               fontWeight: FontWeight.bold,
-                                              color: percentageLoss > 10 ? Colors.red : Colors.orange,
+                                              color: percentageLoss > 10 ? color.danger : color.warning,
                                             ),
                                           ),
                                         ],
@@ -343,7 +343,7 @@ class _WeightLessDetailScreenState extends State<WeightLessDetailScreen> {
                                     : 0.0;
 
                                 return Card(
-                                  color: color.cardBackgroundColor,
+                                  color: color.surface,
                                   margin: const EdgeInsets.only(bottom: 12),
                                   child: Padding(
                                     padding: const EdgeInsets.all(12),
@@ -380,17 +380,17 @@ class _WeightLessDetailScreenState extends State<WeightLessDetailScreen> {
                                                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                                                 decoration: BoxDecoration(
                                                   color: itemPercentage > 30
-                                                      ? Colors.red.shade50
+                                                      ? color.dangerTint
                                                       : itemPercentage > 10
-                                                      ? Colors.orange.shade50
-                                                      : Colors.green.shade50,
+                                                      ? color.warningTint
+                                                      : color.successTint,
                                                   borderRadius: BorderRadius.circular(12),
                                                   border: Border.all(
                                                     color: itemPercentage > 30
-                                                        ? Colors.red.shade200
+                                                        ? color.dangerTint
                                                         : itemPercentage > 10
-                                                        ? Colors.orange.shade200
-                                                        : Colors.green.shade200,
+                                                        ? color.warningTint
+                                                        : color.successTint,
                                                     width: 1,
                                                   ),
                                                 ),
@@ -400,10 +400,10 @@ class _WeightLessDetailScreenState extends State<WeightLessDetailScreen> {
                                                     fontSize: 12,
                                                     fontWeight: FontWeight.bold,
                                                     color: itemPercentage > 30
-                                                        ? Colors.red.shade800
+                                                        ? color.dangerText
                                                         : itemPercentage > 10
-                                                        ? Colors.orange.shade800
-                                                        : Colors.green.shade800,
+                                                        ? color.warningText
+                                                        : color.successText,
                                                   ),
                                                 ),
                                               ),
@@ -422,10 +422,10 @@ class _WeightLessDetailScreenState extends State<WeightLessDetailScreen> {
                                                       backgroundColor: color.divider,
                                                       valueColor: AlwaysStoppedAnimation<Color>(
                                                         itemPercentage > 30
-                                                            ? Colors.red
+                                                            ? color.danger
                                                             : itemPercentage > 10
-                                                            ? Colors.orange
-                                                            : Colors.green,
+                                                            ? color.warning
+                                                            : color.success,
                                                       ),
                                                       minHeight: 8,
                                                       borderRadius: BorderRadius.circular(4),
@@ -438,10 +438,10 @@ class _WeightLessDetailScreenState extends State<WeightLessDetailScreen> {
                                                       fontSize: 12,
                                                       fontWeight: FontWeight.bold,
                                                       color: itemPercentage > 30
-                                                          ? Colors.red
+                                                          ? color.danger
                                                           : itemPercentage > 10
-                                                          ? Colors.orange
-                                                          : Colors.green,
+                                                          ? color.warning
+                                                          : color.success,
                                                     ),
                                                   ),
                                                 ],
@@ -480,7 +480,7 @@ class _WeightLessDetailScreenState extends State<WeightLessDetailScreen> {
                                                   '${item.quantity.toStringAsFixed(2)} units',
                                                   style: const TextStyle(
                                                     fontWeight: FontWeight.bold,
-                                                    color: Colors.red,
+                                                    color: color.danger,
                                                   ),
                                                 ),
                                               ],
@@ -498,7 +498,7 @@ class _WeightLessDetailScreenState extends State<WeightLessDetailScreen> {
                                                   '${remainingQty.toStringAsFixed(2)} units',
                                                   style: const TextStyle(
                                                     fontWeight: FontWeight.bold,
-                                                    color: Colors.green,
+                                                    color: color.success,
                                                   ),
                                                 ),
                                               ],
@@ -510,19 +510,19 @@ class _WeightLessDetailScreenState extends State<WeightLessDetailScreen> {
                                           Container(
                                             padding: const EdgeInsets.all(8),
                                             decoration: BoxDecoration(
-                                              color: Colors.orange.shade50,
+                                              color: color.warningTint,
                                               borderRadius: BorderRadius.circular(6),
-                                              border: Border.all(color: Colors.orange.shade200),
+                                              border: Border.all(color: color.warningTint),
                                             ),
                                             child: Row(
                                               children: [
-                                                Icon(Icons.info_outline, size: 16, color: Colors.orange.shade800),
+                                                Icon(Icons.info_outline, size: 16, color: color.warningText),
                                                 const SizedBox(width: 8),
                                                 Expanded(
                                                   child: Text(
                                                     item.reason!,
                                                     style: TextStyle(
-                                                      color: Colors.orange.shade800,
+                                                      color: color.warningText,
                                                       fontSize: 12,
                                                     ),
                                                   ),
@@ -595,7 +595,7 @@ class _WeightLessDetailScreenState extends State<WeightLessDetailScreen> {
                   Icon(
                     Icons.error_outline,
                     size: 64,
-                    color: Colors.red.shade300,
+                    color: color.danger,
                   ),
                   const SizedBox(height: 16),
                   Text(AppLocalizations.of(context).errorLoadingWeightLoss,
