@@ -8059,12 +8059,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Searching products...'**
   String get searchingProducts;
+
   /// No description provided for @languageLabel.
   ///
   /// In en, this message translates to:
   /// **'Language'**
   String get languageLabel;
-
 }
 
 class _AppLocalizationsDelegate
