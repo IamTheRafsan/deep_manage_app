@@ -1,4 +1,5 @@
 import 'package:deep_manage_app/l10n/app_localizations.dart';
+import 'package:deep_manage_app/Styles/AppTheme.dart';
 import 'package:deep_manage_app/Styles/Color.dart';
 import 'package:deep_manage_app/Utility/AppPageRoute.dart';
 import 'package:flutter/material.dart';
@@ -15,7 +16,11 @@ class WelcomeScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
 
-    return Scaffold(
+    // Intentionally kept on the pre-refresh theme so this screen looks
+    // exactly as before the UI refresh.
+    return Theme(
+      data: buildLegacyTheme(),
+      child: Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
@@ -175,6 +180,7 @@ class WelcomeScreen extends StatelessWidget {
             );
           },
         ),
+      ),
       ),
     );
   }

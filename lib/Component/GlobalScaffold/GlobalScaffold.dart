@@ -5,6 +5,7 @@ import 'package:deep_manage_app/Bloc/Subscription/SubscriptionCubit.dart';
 import 'package:deep_manage_app/Component/DrawerTiles/CustomExpensionTile.dart';
 import 'package:deep_manage_app/Component/PremiumGate/PremiumGate.dart';
 import 'package:deep_manage_app/Styles/Color.dart';
+import 'package:deep_manage_app/Styles/AppTokens.dart';
 import 'package:deep_manage_app/View/Brand/AddBrandScreen.dart';
 import 'package:deep_manage_app/View/Brand/ViewBrandScreen.dart';
 import 'package:deep_manage_app/View/DepositCategory/AddDepositCategoryScreen.dart';
@@ -406,7 +407,9 @@ class GlobalScaffold extends StatelessWidget{
         }
       },
       child: Scaffold(
-        backgroundColor: color.backgroundColor,
+        // Bottom stop of the page gradient: also fills the transparent strip
+        // around the raised POS button in the bottom bar.
+        backgroundColor: color.pageBackgroundBottom,
         appBar: CustomAppBar(
           title: title,
           titleWidget: titleWidget,
@@ -421,7 +424,10 @@ class GlobalScaffold extends StatelessWidget{
             children: drawerItems,
           ),
         ),
-        body: _constrainedBody(context),
+        body: DecoratedBox(
+          decoration: const BoxDecoration(gradient: AppGradients.page),
+          child: _constrainedBody(context),
+        ),
         bottomNavigationBar:
             showNavBar ? const AppBottomBar(popToRoot: true) : null,
       ),

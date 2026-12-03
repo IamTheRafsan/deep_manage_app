@@ -4,7 +4,9 @@ import 'package:deep_manage_app/Utility/AppPageRoute.dart';
 import 'package:deep_manage_app/View/Notifications/NotificationsScreen.dart';
 import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:deep_manage_app/Styles/AppText.dart';
+import 'package:deep_manage_app/Styles/AppTokens.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:deep_manage_app/Styles/Color.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -26,8 +28,12 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
     this.showBackButton = true,
   });
 
+  /// A little taller than the Material default so the rounded bottom corners
+  /// have room to breathe.
+  static const double _height = kToolbarHeight + 8;
+
   @override
-  Size get preferredSize => const Size.fromHeight(kToolbarHeight);
+  Size get preferredSize => const Size.fromHeight(_height);
 
   Future<void> _openWhatsApp(BuildContext context) async {
     const phoneNumber = '8801795584109';
@@ -76,39 +82,69 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
 
   @override
   Widget build(BuildContext context) {
-    return AppBar(
-      title: titleWidget != null
-          ? FittedBox(
-              fit: BoxFit.scaleDown,
-              alignment: Alignment.centerLeft,
-              child: titleWidget!,
-            )
-          : Padding(
-              padding: const EdgeInsets.all(0.0),
-              child: Text(title ?? '', style: AppText.AppBarHeading()),
-            ),
-      backgroundColor: color.primaryColor,
-      elevation: 2,
-      shadowColor: Colors.black.withOpacity(0.1),
-      leading: _buildLeading(context),
-      automaticallyImplyLeading: showBackButton,
-      actions: [
-        // WhatsApp Business Chat Button (left of notification icon)
-        Builder(
-          builder: (context) => IconButton(
-            icon: const Icon(Icons.chat_rounded, color: Colors.white),
-            iconSize: 22.0,
-            tooltip: AppLocalizations.of(context).whatsAppSupportTooltip,
-            onPressed: () => _openWhatsApp(context),
+    // Every IconButton in the bar (back, chat, bell and any screen-supplied
+    // actions) gets the same soft translucent circle.
+    return IconButtonTheme(
+      data: IconButtonThemeData(
+        style: IconButton.styleFrom(
+          foregroundColor: Colors.white,
+          backgroundColor: Colors.white.withValues(alpha: 0.14),
+          minimumSize: const Size(40, 40),
+          maximumSize: const Size(40, 40),
+          padding: EdgeInsets.zero,
+          shape: const CircleBorder(),
+          tapTargetSize: MaterialTapTargetSize.padded,
+        ),
+      ),
+      child: AppBar(
+        toolbarHeight: _height,
+        title: titleWidget != null
+            ? FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: Alignment.centerLeft,
+                child: titleWidget!,
+              )
+            : Text(
+                title ?? '',
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: AppTextStyles.titleLarge.copyWith(color: Colors.white),
+              ),
+        // The gradient, rounded bottom corners and glow are painted by
+        // [flexibleSpace]; the AppBar material itself stays transparent.
+        backgroundColor: Colors.transparent,
+        surfaceTintColor: Colors.transparent,
+        shadowColor: Colors.transparent,
+        elevation: 0,
+        scrolledUnderElevation: 0,
+        // Transparent background would otherwise flip the status bar icons
+        // to dark; keep them white on the teal bar.
+        systemOverlayStyle: SystemUiOverlayStyle.light,
+        flexibleSpace: Container(
+          decoration: const BoxDecoration(
+            gradient: AppGradients.bar,
+            borderRadius: AppRadius.appBarBottom,
+            boxShadow: AppShadows.appBar,
           ),
         ),
-        // Notification Icon
-        Builder(
-          builder: (context) => Padding(
-            padding: const EdgeInsets.only(right: 4.0),
-            child: IconButton(
-              icon: const Icon(Icons.notifications_active, color: Colors.white),
-              iconSize: 22.0,
+        leading: _buildLeading(context),
+        automaticallyImplyLeading: showBackButton,
+        actionsPadding: const EdgeInsets.only(right: AppSpacing.sm),
+        actions: [
+          // WhatsApp Business Chat Button (left of notification icon)
+          Builder(
+            builder: (context) => IconButton(
+              icon: const Icon(Icons.chat_rounded),
+              iconSize: 20.0,
+              tooltip: AppLocalizations.of(context).whatsAppSupportTooltip,
+              onPressed: () => _openWhatsApp(context),
+            ),
+          ),
+          // Notification Icon
+          Builder(
+            builder: (context) => IconButton(
+              icon: const Icon(Icons.notifications_active),
+              iconSize: 20.0,
               tooltip: AppLocalizations.of(context).notifications,
               onPressed: () => Navigator.push(
                 context,
@@ -116,17 +152,17 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
               ),
             ),
           ),
-        ),
-        // Custom actions passed from screen
-        ...?actions,
-      ],
+          // Custom actions passed from screen
+          ...?actions,
+        ],
+      ),
     );
   }
 
   Widget? _buildLeading(BuildContext context) {
     if (showBackButton) {
       return IconButton(
-        icon: const Icon(Icons.arrow_back_ios_new, color: color.buttonTextPrimaryColor,),
+        icon: const Icon(Icons.arrow_back_rounded),
         iconSize: 20.0,
         onPressed: onBackPressed ?? () {
           if (Navigator.of(context).canPop()) {

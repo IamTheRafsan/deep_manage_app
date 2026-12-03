@@ -1,4 +1,5 @@
 import 'package:deep_manage_app/l10n/app_localizations.dart';
+import 'package:deep_manage_app/Styles/AppText.dart';
 import 'package:deep_manage_app/Styles/Color.dart';
 import 'package:deep_manage_app/View/HomeScreen/HomeScreen.dart';
 import 'package:deep_manage_app/View/Notifications/NotificationsScreen.dart';
@@ -81,30 +82,36 @@ class _CustomBottomNavigationBarState extends State<CustomBottomNavigationBar> {
                   },
                   labelType: NavigationRailLabelType.all,
                   backgroundColor: color.primaryColor,
-                  selectedIconTheme: IconThemeData(color: color.secondaryColor, size: 30),
-                  unselectedIconTheme: const IconThemeData(color: Colors.white70, size: 25),
-                  selectedLabelTextStyle: TextStyle(color: color.secondaryColor),
-                  unselectedLabelTextStyle: const TextStyle(color: Colors.white70),
+                  indicatorColor: Colors.white.withValues(alpha: 0.18),
+                  selectedIconTheme: const IconThemeData(color: Colors.white, size: 26),
+                  unselectedIconTheme: IconThemeData(
+                      color: Colors.white.withValues(alpha: 0.72), size: 24),
+                  selectedLabelTextStyle: AppTextStyles.label
+                      .copyWith(color: Colors.white, fontWeight: FontWeight.w700),
+                  unselectedLabelTextStyle: AppTextStyles.label
+                      .copyWith(color: Colors.white.withValues(alpha: 0.72)),
+                  // Destinations mirror [_pages] one-to-one (same order and
+                  // labels as the phone bottom bar).
                   destinations: [
                     NavigationRailDestination(
-                      icon: const Icon(Icons.home),
+                      icon: const Icon(Icons.home_outlined),
+                      selectedIcon: const Icon(Icons.home_rounded),
                       label: Text(AppLocalizations.of(context).home),
                     ),
-                    const NavigationRailDestination(
-                      icon: Icon(Icons.point_of_sale_rounded),
-                      label: Text('POS'),
-                    ),
                     NavigationRailDestination(
-                      icon: const Icon(Icons.shopping_bag_rounded),
+                      icon: const Icon(Icons.shopping_bag_outlined),
+                      selectedIcon: const Icon(Icons.shopping_bag_rounded),
                       label: Text(AppLocalizations.of(context).overview),
                     ),
                     NavigationRailDestination(
-                      icon: const Icon(Icons.notifications_active),
-                      label: Text(AppLocalizations.of(context).notifications),
+                      icon: const Icon(Icons.point_of_sale_outlined),
+                      selectedIcon: const Icon(Icons.point_of_sale_rounded),
+                      label: Text(AppLocalizations.of(context).pos),
                     ),
                     NavigationRailDestination(
-                      icon: const Icon(Icons.person),
-                      label: Text(AppLocalizations.of(context).menu),
+                      icon: const Icon(Icons.person_outline_rounded),
+                      selectedIcon: const Icon(Icons.person_rounded),
+                      label: Text(AppLocalizations.of(context).profile),
                     ),
                   ],
                 ),
