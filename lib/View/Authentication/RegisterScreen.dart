@@ -3,7 +3,9 @@ import 'package:deep_manage_app/Component/Buttons/PrimaryButton.dart';
 import 'package:deep_manage_app/Component/Inputs/TextInputField.dart';
 import 'package:deep_manage_app/Component/SnackBar/WarningSnackBar.dart';
 import 'package:deep_manage_app/Styles/Color.dart';
+import 'package:deep_manage_app/Styles/AppTokens.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -119,13 +121,18 @@ class _RegisterScreenState extends State<RegisterScreen> {
           WarningSnackBar.show(context, message: cleanError.isNotEmpty ? cleanError : state.error);
         }
       },
-      child: Scaffold(
-        backgroundColor: color.backgroundColor,
+      child: DecoratedBox(
+        decoration: const BoxDecoration(gradient: AppGradients.page),
+        child: Scaffold(
+        backgroundColor: Colors.transparent,
         appBar: AppBar(
-          backgroundColor: color.backgroundColor,
+          backgroundColor: Colors.transparent,
+          foregroundColor: color.textDark,
           elevation: 0,
+          scrolledUnderElevation: 0,
+          systemOverlayStyle: SystemUiOverlayStyle.dark,
           toolbarHeight: 48,
-          iconTheme: IconThemeData(color: color.primaryColor),
+          iconTheme: const IconThemeData(color: color.textDark),
           actions: const [
             Padding(
               padding: EdgeInsets.only(right: 16.0, top: 4.0),
@@ -143,27 +150,48 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
+                    Center(
+                      child: Container(
+                        width: 64,
+                        height: 64,
+                        decoration: BoxDecoration(
+                          gradient: AppGradients.primary,
+                          borderRadius: BorderRadius.circular(AppRadius.tile + 4),
+                          boxShadow: AppShadows.button,
+                        ),
+                        child: const Icon(Icons.storefront_rounded, color: Colors.white, size: 32),
+                      ),
+                    ),
+                    const SizedBox(height: AppSpacing.lg),
                     Text(
                       l10n.createYourShopTitle,
-                      style: AppText.HeadingText(),
+                      style: AppTextStyles.headline,
                       textAlign: TextAlign.center,
                     ),
                     const SizedBox(height: 8),
                     Text(
                       l10n.createYourShopSubtitle,
-                      style: AppText.BodyText(),
+                      style: AppTextStyles.body.copyWith(color: color.textMuted),
                       textAlign: TextAlign.center,
                     ),
-                    const SizedBox(height: 24),
+                    const SizedBox(height: AppSpacing.xxl),
 
-                    Form(
+                    Container(
+                      padding: const EdgeInsets.fromLTRB(AppSpacing.xl, AppSpacing.xxl, AppSpacing.xl, AppSpacing.md),
+                      decoration: BoxDecoration(
+                        color: Colors.white.withValues(alpha: 0.92),
+                        borderRadius: AppRadius.sheetAll,
+                        border: Border.all(color: Colors.white),
+                        boxShadow: AppShadows.card,
+                      ),
+                      child: Form(
                       key: _formKey,
                       child: Column(
                         children: [
                           TextInputField(
                             label: l10n.businessName,
                             controller: _businessNameController,
-                            prefixIcon: const Icon(Icons.storefront),
+                            prefixIcon: const Icon(Icons.storefront_outlined),
                             validator: (value) {
                               if (value == null || value.trim().isEmpty) {
                                 return l10n.pleaseEnterBusinessName;
@@ -174,12 +202,12 @@ class _RegisterScreenState extends State<RegisterScreen> {
                               return null;
                             },
                           ),
-                          const SizedBox(height: 15),
+                          const SizedBox(height: AppSpacing.lg),
 
                           TextInputField(
                             label: l10n.yourName,
                             controller: _nameController,
-                            prefixIcon: const Icon(Icons.person),
+                            prefixIcon: const Icon(Icons.person_outline_rounded),
                             validator: (value) {
                               if (value == null || value.trim().isEmpty) {
                                 return l10n.pleaseEnterYourName;
@@ -190,13 +218,13 @@ class _RegisterScreenState extends State<RegisterScreen> {
                               return null;
                             },
                           ),
-                          const SizedBox(height: 15),
+                          const SizedBox(height: AppSpacing.lg),
 
                           TextInputField(
                             label: l10n.phoneNumber,
                             controller: _phoneController,
                             keyboardType: TextInputType.phone,
-                            prefixIcon: const Icon(Icons.phone),
+                            prefixIcon: const Icon(Icons.phone_outlined),
                             validator: (value) {
                               if (value == null || value.trim().isEmpty) {
                                 return l10n.pleaseEnterPhoneNumber;
@@ -210,13 +238,13 @@ class _RegisterScreenState extends State<RegisterScreen> {
                               return null;
                             },
                           ),
-                          const SizedBox(height: 15),
+                          const SizedBox(height: AppSpacing.lg),
 
                           TextInputField(
                             label: l10n.email,
                             controller: _emailController,
                             keyboardType: TextInputType.emailAddress,
-                            prefixIcon: const Icon(Icons.email),
+                            prefixIcon: const Icon(Icons.email_outlined),
                             validator: (value) {
                               if (value == null || value.trim().isEmpty) {
                                 return l10n.pleaseEnterEmail;
@@ -228,13 +256,13 @@ class _RegisterScreenState extends State<RegisterScreen> {
                               return null;
                             },
                           ),
-                          const SizedBox(height: 15),
+                          const SizedBox(height: AppSpacing.lg),
 
                           TextInputField(
                             label: l10n.password,
                             controller: _passwordController,
                             obscureText: _obscurePassword,
-                            prefixIcon: const Icon(Icons.lock),
+                            prefixIcon: const Icon(Icons.lock_outline_rounded),
                             suffixIcon: Icon(
                               _obscurePassword ? Icons.visibility : Icons.visibility_off,
                             ),
@@ -263,7 +291,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                               return null;
                             },
                           ),
-                          const SizedBox(height: 15),
+                          const SizedBox(height: AppSpacing.lg),
 
                           TextInputField(
                             label: l10n.confirmPassword,
@@ -289,7 +317,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                               return null;
                             },
                           ),
-                          const SizedBox(height: 25),
+                          const SizedBox(height: AppSpacing.xxl),
 
                           BlocBuilder<AuthBloc, AuthState>(
                             builder: (context, state) {
@@ -301,25 +329,28 @@ class _RegisterScreenState extends State<RegisterScreen> {
                               );
                             },
                           ),
-                          const SizedBox(height: 15),
+                          const SizedBox(height: AppSpacing.lg),
 
                           TextButton(
                             onPressed: () => Navigator.of(context).pop(),
                             child: Text(
                               l10n.alreadyHaveAnAccount,
-                              style: AppText.BodyText(),
+                              style: AppTextStyles.titleSmall.copyWith(color: color.primaryColor),
                             ),
                           ),
-                          const SizedBox(height: 20),
+                          const SizedBox(height: AppSpacing.xs),
                         ],
                       ),
                     ),
+                    ),
+                    const SizedBox(height: AppSpacing.xxl),
                   ],
                 ),
               ),
             ),
           ),
         ),
+      ),
       ),
     );
   }
@@ -337,9 +368,6 @@ class _LanguageSelector extends StatelessWidget {
           onSelected: (code) {
             context.read<LanguageCubit>().setLocale(code);
           },
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
-          ),
           itemBuilder: (context) => [
             const PopupMenuItem(
               value: 'en',
@@ -365,16 +393,10 @@ class _LanguageSelector extends StatelessWidget {
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
             decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(20),
-              border: Border.all(color: Colors.grey.shade300),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.05),
-                  blurRadius: 4,
-                  offset: const Offset(0, 2),
-                ),
-              ],
+              color: color.surface,
+              borderRadius: BorderRadius.circular(AppRadius.pill),
+              border: Border.all(color: color.inputBorder),
+              boxShadow: AppShadows.card,
             ),
             child: Row(
               mainAxisSize: MainAxisSize.min,
@@ -383,14 +405,10 @@ class _LanguageSelector extends StatelessWidget {
                 const SizedBox(width: 6),
                 Text(
                   isBn ? 'বাংলা' : 'English',
-                  style: const TextStyle(
-                    fontWeight: FontWeight.w600,
-                    fontSize: 13,
-                    color: color.primaryColor,
-                  ),
+                  style: AppTextStyles.titleSmall.copyWith(color: color.textDark),
                 ),
                 const SizedBox(width: 4),
-                const Icon(Icons.arrow_drop_down, size: 18, color: color.primaryColor),
+                const Icon(Icons.keyboard_arrow_down_rounded, size: 18, color: color.textMuted),
               ],
             ),
           ),

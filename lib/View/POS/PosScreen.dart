@@ -45,6 +45,9 @@ import '../../Model/Sale/SaleModel.dart';
 import '../../Model/User/UserModel.dart';
 import '../../Service/AppSetup.dart';
 import '../../Component/Scanner/BarcodeScannerDialog.dart';
+import '../../Component/Buttons/AppButton.dart';
+import '../../Styles/AppText.dart';
+import '../../Styles/AppTokens.dart';
 import '../../Styles/Color.dart';
 
 class POSCartItem {
@@ -247,19 +250,19 @@ class _PosScreenState extends State<PosScreen> {
           children: [
             TextField(
               controller: _custFirstNameController,
-              decoration: InputDecoration(labelText: l.customerNameRequired, border: const OutlineInputBorder()),
+              decoration: InputDecoration(labelText: l.customerNameRequired),
             ),
             const SizedBox(height: 12),
             TextField(
               controller: _custPhoneController,
               keyboardType: TextInputType.phone,
-              decoration: InputDecoration(labelText: l.phoneNumber, border: const OutlineInputBorder()),
+              decoration: InputDecoration(labelText: l.phoneNumber),
             ),
             const SizedBox(height: 12),
             TextField(
               controller: _custEmailController,
               keyboardType: TextInputType.emailAddress,
-              decoration: InputDecoration(labelText: l.emailAddress, border: const OutlineInputBorder()),
+              decoration: InputDecoration(labelText: l.emailAddress),
             ),
           ],
         ),
@@ -436,9 +439,6 @@ class _PosScreenState extends State<PosScreen> {
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
-      ),
       builder: (ctx) {
         return StatefulBuilder(
           builder: (context, setModalState) {
@@ -462,7 +462,7 @@ class _PosScreenState extends State<PosScreen> {
                       children: [
                         Text(
                           l.fastPosCheckout,
-                          style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: color.primaryColor),
+                          style: AppTextStyles.headline,
                         ),
                         IconButton(
                           icon: const Icon(Icons.close),
@@ -476,16 +476,17 @@ class _PosScreenState extends State<PosScreen> {
                     Container(
                       padding: const EdgeInsets.all(16),
                       decoration: BoxDecoration(
-                        color: Colors.teal.shade50,
-                        borderRadius: BorderRadius.circular(12),
+                        gradient: AppGradients.primary,
+                        borderRadius: AppRadius.cardAll,
+                        boxShadow: AppShadows.button,
                       ),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Text(l.totalAmountDue, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
+                          Flexible(child: Text(l.totalAmountDue, style: AppTextStyles.title.copyWith(color: Colors.white))),
                           Text(
                             '৳${_subtotal.toStringAsFixed(2)}',
-                            style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: color.primaryColor),
+                            style: AppTextStyles.display.copyWith(fontSize: 24, color: Colors.white),
                           ),
                         ],
                       ),
@@ -498,7 +499,6 @@ class _PosScreenState extends State<PosScreen> {
                       decoration: InputDecoration(
                         labelText: l.receivedAmount,
                         prefixIcon: const Icon(Icons.payments_outlined),
-                        border: const OutlineInputBorder(),
                       ),
                       onChanged: (val) => setModalState(() {}),
                     ),
@@ -509,7 +509,9 @@ class _PosScreenState extends State<PosScreen> {
                       children: [50, 100, 500, 1000].map((denom) {
                         return ActionChip(
                           label: Text('৳$denom'),
-                          backgroundColor: Colors.grey.shade200,
+                          backgroundColor: color.primaryTint,
+                          side: BorderSide.none,
+                          labelStyle: AppTextStyles.titleSmall.copyWith(color: color.primaryColor),
                           onPressed: () {
                             _receivedAmountController.text = denom.toString();
                             setModalState(() {});
@@ -522,13 +524,11 @@ class _PosScreenState extends State<PosScreen> {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text(l.changeToGiveBack, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w500)),
+                        Flexible(child: Text(l.changeToGiveBack, style: AppTextStyles.titleSmall)),
                         Text(
                           '৳${changeDue.toStringAsFixed(2)}',
-                          style: TextStyle(
-                            fontSize: 18,
-                            fontWeight: FontWeight.bold,
-                            color: changeDue > 0 ? Colors.green.shade700 : Colors.black87,
+                          style: AppTextStyles.titleLarge.copyWith(
+                            color: changeDue > 0 ? color.success : color.textDark,
                           ),
                         ),
                       ],
@@ -537,17 +537,11 @@ class _PosScreenState extends State<PosScreen> {
 
                     SizedBox(
                       width: double.infinity,
-                      height: 50,
-                      child: ElevatedButton.icon(
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: color.primaryColor,
-                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-                        ),
-                        icon: const Icon(Icons.check_circle_outline, color: Colors.white, size: 22),
-                        label: Text(
-                          l.completeSaleAndGenerateReceipt,
-                          style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: Colors.white),
-                        ),
+                      height: 52,
+                      child: AppButton(
+                        variant: AppButtonVariant.primary,
+                        icon: Icons.check_circle_outline,
+                        text: l.completeSaleAndGenerateReceipt,
                         onPressed: _isSubmittingSale
                             ? null
                             : () {
@@ -945,7 +939,7 @@ class _PosScreenState extends State<PosScreen> {
               // Handle
               Container(
                 width: 40, height: 4,
-                decoration: BoxDecoration(color: Colors.grey.shade300, borderRadius: BorderRadius.circular(2)),
+                decoration: BoxDecoration(color: color.inputBorder, borderRadius: BorderRadius.circular(2)),
               ),
               const SizedBox(height: 20),
               // Header
@@ -954,10 +948,10 @@ class _PosScreenState extends State<PosScreen> {
                   Container(
                     padding: const EdgeInsets.all(10),
                     decoration: BoxDecoration(
-                      color: Colors.green.shade50,
+                      color: color.successTint,
                       borderRadius: BorderRadius.circular(12),
                     ),
-                    child: Icon(Icons.check_circle, color: Colors.green.shade600, size: 28),
+                    child: Icon(Icons.check_circle, color: color.success, size: 28),
                   ),
                   const SizedBox(width: 12),
                   Expanded(
@@ -967,18 +961,18 @@ class _PosScreenState extends State<PosScreen> {
                         Text('${l.saleCompleted}!',
                             style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
                         Text('${l.ref} ${sale.reference}',
-                            style: TextStyle(fontSize: 12, color: Colors.grey.shade600)),
+                            style: TextStyle(fontSize: 12, color: color.textMuted)),
                       ],
                     ),
                   ),
                 ],
               ),
               const SizedBox(height: 8),
-              Divider(color: Colors.grey.shade200),
+              Divider(color: color.divider),
               const SizedBox(height: 4),
               Align(
                 alignment: Alignment.centerLeft,
-                child: Text(l.receiptOptions, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: Colors.grey)),
+                child: Text(l.receiptOptions, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: color.textMuted)),
               ),
               const SizedBox(height: 12),
               // Option buttons grid
@@ -1005,7 +999,7 @@ class _PosScreenState extends State<PosScreen> {
                   _receiptOptionButton(
                     icon: Icons.download_outlined,
                     label: l.download,
-                    color: Colors.blue.shade600,
+                    color: color.info,
                     onTap: () async {
                       Navigator.pop(ctx);
                       try {
@@ -1023,7 +1017,7 @@ class _PosScreenState extends State<PosScreen> {
                   _receiptOptionButton(
                     icon: Icons.share_outlined,
                     label: l.share,
-                    color: Colors.orange.shade600,
+                    color: color.warning,
                     onTap: () async {
                       Navigator.pop(ctx);
                       try {
@@ -1119,7 +1113,7 @@ class _PosScreenState extends State<PosScreen> {
       context: context,
       isScrollControlled: true,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadius.sheet)),
       ),
       builder: (ctx) {
         return StatefulBuilder(
@@ -1146,14 +1140,14 @@ class _PosScreenState extends State<PosScreen> {
                               _clearCart();
                               setSheetState(() {});
                             },
-                            child: Text(l.clearCart, style: const TextStyle(color: Colors.red)),
+                            child: Text(l.clearCart, style: const TextStyle(color: color.danger)),
                           ),
                       ],
                     ),
                     const Divider(),
                     Expanded(
                       child: _cart.isEmpty
-                          ? Center(child: Text(l.yourCartIsEmpty, style: const TextStyle(color: Colors.grey)))
+                          ? Center(child: Text(l.yourCartIsEmpty, style: const TextStyle(color: color.textMuted)))
                           : ListView.separated(
                               itemCount: _cart.length,
                               separatorBuilder: (_, __) => const SizedBox(height: 8),
@@ -1171,14 +1165,14 @@ class _PosScreenState extends State<PosScreen> {
                                             crossAxisAlignment: CrossAxisAlignment.start,
                                             children: [
                                               Text(item.product.name, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
-                                              Text('৳${item.price.toStringAsFixed(2)} ${l.each}', style: const TextStyle(fontSize: 12, color: Colors.grey)),
+                                              Text('৳${item.price.toStringAsFixed(2)} ${l.each}', style: const TextStyle(fontSize: 12, color: color.textMuted)),
                                             ],
                                           ),
                                         ),
                                         Row(
                                           children: [
                                             IconButton(
-                                              icon: const Icon(Icons.remove_circle_outline, color: Colors.red),
+                                              icon: const Icon(Icons.remove_circle_outline, color: color.danger),
                                               onPressed: () {
                                                 _updateQuantity(i, -1);
                                                 setSheetState(() {});
@@ -1186,7 +1180,7 @@ class _PosScreenState extends State<PosScreen> {
                                             ),
                                             Text('${item.quantity}', style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 15)),
                                             IconButton(
-                                              icon: const Icon(Icons.add_circle_outline, color: Colors.green),
+                                              icon: const Icon(Icons.add_circle_outline, color: color.success),
                                               onPressed: () {
                                                 _updateQuantity(i, 1);
                                                 setSheetState(() {});
@@ -1207,8 +1201,8 @@ class _PosScreenState extends State<PosScreen> {
                     Container(
                       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
                       decoration: BoxDecoration(
-                        color: Colors.teal.shade50,
-                        borderRadius: BorderRadius.circular(10),
+                        color: color.primaryTint,
+                        borderRadius: BorderRadius.circular(AppRadius.tile),
                       ),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -1221,14 +1215,14 @@ class _PosScreenState extends State<PosScreen> {
                     const SizedBox(height: 10),
                     SizedBox(
                       width: double.infinity,
-                      height: 46,
+                      height: 50,
                       child: ElevatedButton.icon(
                         style: ElevatedButton.styleFrom(
                           backgroundColor: color.primaryColor,
-                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                          shape: RoundedRectangleBorder(borderRadius: AppRadius.controlAll),
                         ),
                         icon: const Icon(Icons.payment, color: Colors.white),
-                        label: Text(l.proceedToCheckout, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: Colors.white)),
+                        label: Text(l.proceedToCheckout, style: AppTextStyles.button.copyWith(color: Colors.white)),
                         onPressed: () {
                           Navigator.pop(ctx);
                           _openCheckoutModal();
@@ -1255,8 +1249,9 @@ class _PosScreenState extends State<PosScreen> {
         children: [
           // Customer & Outlet Select Header
           Container(
-            color: Colors.white,
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+            margin: const EdgeInsets.fromLTRB(AppSpacing.md, AppSpacing.md, AppSpacing.md, AppSpacing.sm),
+            padding: const EdgeInsets.all(AppSpacing.md),
+            decoration: AppDecorations.card(),
             child: Column(
               children: [
                 Row(
@@ -1285,10 +1280,9 @@ class _PosScreenState extends State<PosScreen> {
                             isExpanded: true,
                             value: _selectedOutletId,
                             decoration: InputDecoration(
-                              contentPadding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+                              contentPadding: const EdgeInsets.symmetric(horizontal: 10, vertical: 12),
                               hintText: '${l.selectOutlet} *',
                               prefixIcon: const Icon(Icons.storefront_outlined, color: color.primaryColor, size: 20),
-                              border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
                             ),
                             items: outlets.map((o) {
                               return DropdownMenuItem<String>(
@@ -1326,13 +1320,13 @@ class _PosScreenState extends State<PosScreen> {
                           padding: const EdgeInsets.symmetric(horizontal: 10),
                           decoration: BoxDecoration(
                             border: Border.all(
-                              color: _selectedCustomerId != null ? color.primaryColor : Colors.grey.shade400,
-                              width: _selectedCustomerId != null ? 1.5 : 1.0,
+                              color: _selectedCustomerId != null ? color.primaryColor : Colors.transparent,
+                              width: 1.5,
                             ),
                             borderRadius: BorderRadius.circular(8),
                             color: _selectedCustomerId != null
-                                ? color.primaryColor.withValues(alpha: 0.04)
-                                : Colors.white,
+                                ? color.primaryTint
+                                : color.inputFill,
                           ),
                           child: Row(
                             children: [
@@ -1347,10 +1341,9 @@ class _PosScreenState extends State<PosScreen> {
                                   _selectedCustomerId != null
                                       ? '$_selectedCustomerName${(_selectedCustomerPhone != null && _selectedCustomerPhone!.isNotEmpty) ? ' ($_selectedCustomerPhone)' : ''}'
                                       : '${l.selectCustomer} (${l.optional})',
-                                  style: TextStyle(
-                                    fontSize: 13,
+                                  style: AppTextStyles.body.copyWith(
                                     fontWeight: _selectedCustomerId != null ? FontWeight.w600 : FontWeight.normal,
-                                    color: _selectedCustomerId != null ? Colors.black87 : Colors.grey.shade600,
+                                    color: _selectedCustomerId != null ? color.textDark : color.textHint,
                                   ),
                                   overflow: TextOverflow.ellipsis,
                                 ),
@@ -1368,14 +1361,14 @@ class _PosScreenState extends State<PosScreen> {
                                   child: Container(
                                     padding: const EdgeInsets.all(4.0),
                                     decoration: BoxDecoration(
-                                      color: Colors.grey.shade200,
+                                      color: color.surface,
                                       shape: BoxShape.circle,
                                     ),
-                                    child: Icon(Icons.close, size: 14, color: Colors.grey.shade700),
+                                    child: const Icon(Icons.close, size: 14, color: color.textMuted),
                                   ),
                                 )
                               else
-                                Icon(Icons.search, size: 18, color: Colors.grey.shade500),
+                                const Icon(Icons.search, size: 18, color: color.textHint),
                             ],
                           ),
                         ),
@@ -1385,7 +1378,8 @@ class _PosScreenState extends State<PosScreen> {
                     IconButton.filled(
                       style: IconButton.styleFrom(
                         backgroundColor: color.primaryColor,
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                        fixedSize: const Size(48, 48),
+                        shape: RoundedRectangleBorder(borderRadius: AppRadius.controlAll),
                       ),
                       icon: const Icon(Icons.person_add_alt_1, color: Colors.white, size: 20),
                       tooltip: l.quickRegisterCustomer,
@@ -1399,7 +1393,7 @@ class _PosScreenState extends State<PosScreen> {
 
           // Search Bar & Barcode Scanner
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+            padding: const EdgeInsets.fromLTRB(AppSpacing.md, AppSpacing.xs, AppSpacing.md, AppSpacing.xs),
             child: Row(
               children: [
                 Expanded(
@@ -1417,15 +1411,18 @@ class _PosScreenState extends State<PosScreen> {
                               },
                             )
                           : null,
-                      border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
-                      contentPadding: const EdgeInsets.symmetric(vertical: 0),
+                      contentPadding: const EdgeInsets.symmetric(vertical: 12),
                     ),
                     onChanged: (val) => setState(() {}),
                   ),
                 ),
                 const SizedBox(width: 8),
                 IconButton.filled(
-                  style: IconButton.styleFrom(backgroundColor: color.primaryColor),
+                  style: IconButton.styleFrom(
+                    backgroundColor: color.primaryColor,
+                    fixedSize: const Size(48, 48),
+                    shape: RoundedRectangleBorder(borderRadius: AppRadius.controlAll),
+                  ),
                   icon: const Icon(Icons.qr_code_scanner, color: Colors.white),
                   tooltip: 'Scan Barcode',
                   onPressed: _openBarcodeScanner,
@@ -1471,13 +1468,13 @@ class _PosScreenState extends State<PosScreen> {
                             child: Column(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
-                                Icon(Icons.inventory_2_outlined, size: 48, color: Colors.grey.shade400),
+                                const Icon(Icons.inventory_2_outlined, size: 48, color: color.textHint),
                                 const SizedBox(height: 8),
                                 Text(
                                   _selectedOutletId != null && _outletStockMap.isNotEmpty
                                       ? l.noProductsAvailableAtOutlet
                                       : l.noProductsFound,
-                                  style: const TextStyle(color: Colors.grey, fontSize: 14),
+                                  style: AppTextStyles.body.copyWith(color: color.textMuted),
                                 ),
                               ],
                             ),
@@ -1485,12 +1482,12 @@ class _PosScreenState extends State<PosScreen> {
                         }
 
                         return GridView.builder(
-                          padding: const EdgeInsets.only(left: 10, right: 10, top: 10, bottom: 100),
+                          padding: const EdgeInsets.fromLTRB(AppSpacing.md, AppSpacing.sm, AppSpacing.md, 100),
                           gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                             crossAxisCount: isMobile ? 2 : 3,
                             childAspectRatio: isMobile ? 1.05 : 0.85,
-                            crossAxisSpacing: 8,
-                            mainAxisSpacing: 8,
+                            crossAxisSpacing: AppSpacing.md,
+                            mainAxisSpacing: AppSpacing.md,
                           ),
                           itemCount: filteredProducts.length,
                           itemBuilder: (ctx, i) {
@@ -1498,14 +1495,19 @@ class _PosScreenState extends State<PosScreen> {
                             final outletStock = _outletStockMap.containsKey(prod.id)
                                 ? _outletStockMap[prod.id]!
                                 : prod.stock;
-                            return InkWell(
-                              onTap: () => _addToCart(prod),
-                              borderRadius: BorderRadius.circular(12),
-                              child: Card(
-                                elevation: 2,
-                                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-                                child: Padding(
-                                  padding: const EdgeInsets.all(8),
+                            return Container(
+                              decoration: BoxDecoration(
+                                borderRadius: AppRadius.cardAll,
+                                boxShadow: AppShadows.card,
+                              ),
+                              child: Material(
+                                color: color.surface,
+                                borderRadius: AppRadius.cardAll,
+                                clipBehavior: Clip.antiAlias,
+                                child: InkWell(
+                                  onTap: () => _addToCart(prod),
+                                  child: Padding(
+                                  padding: const EdgeInsets.all(AppSpacing.md),
                                   child: Column(
                                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -1514,25 +1516,23 @@ class _PosScreenState extends State<PosScreen> {
                                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                         children: [
                                           Container(
-                                            padding: const EdgeInsets.all(5),
-                                            decoration: BoxDecoration(
-                                              color: Colors.teal.shade50,
-                                              borderRadius: BorderRadius.circular(6),
-                                            ),
-                                            child: const Icon(Icons.inventory_2_outlined, color: color.primaryColor, size: 20),
+                                            width: 36,
+                                            height: 36,
+                                            alignment: Alignment.center,
+                                            decoration: AppDecorations.iconCircle(color.primaryTint),
+                                            child: const Icon(Icons.inventory_2_outlined, color: color.primaryColor, size: 19),
                                           ),
                                           Container(
                                             padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                                             decoration: BoxDecoration(
-                                              color: outletStock > 0 ? Colors.green.shade100 : Colors.red.shade100,
-                                              borderRadius: BorderRadius.circular(4),
+                                              color: outletStock > 0 ? color.successTint : color.dangerTint,
+                                              borderRadius: BorderRadius.circular(AppRadius.pill),
                                             ),
                                             child: Text(
                                               '${outletStock.toInt()}',
-                                              style: TextStyle(
-                                                fontSize: 11,
-                                                fontWeight: FontWeight.bold,
-                                                color: outletStock > 0 ? Colors.green.shade800 : Colors.red.shade800,
+                                              style: AppTextStyles.label.copyWith(
+                                                fontWeight: FontWeight.w700,
+                                                color: outletStock > 0 ? color.successText : color.dangerText,
                                               ),
                                             ),
                                           ),
@@ -1542,18 +1542,18 @@ class _PosScreenState extends State<PosScreen> {
                                         prod.name,
                                         maxLines: 2,
                                         overflow: TextOverflow.ellipsis,
-                                        style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 12),
+                                        style: AppTextStyles.titleSmall.copyWith(height: 1.3),
                                       ),
                                       Text(
                                         '৳${prod.price.toStringAsFixed(2)}',
-                                        style: const TextStyle(
+                                        style: AppTextStyles.title.copyWith(
                                           color: color.primaryColor,
-                                          fontWeight: FontWeight.w800,
-                                          fontSize: 13,
+                                          fontWeight: FontWeight.w700,
                                         ),
                                       ),
                                     ],
                                   ),
+                                ),
                                 ),
                               ),
                             );
@@ -1570,12 +1570,12 @@ class _PosScreenState extends State<PosScreen> {
 
     Widget cartPanel() {
       return Container(
-        color: Colors.grey.shade100,
+        color: color.pageBackgroundBottom,
         child: Column(
           children: [
             Container(
-              padding: const EdgeInsets.all(12),
-              color: Colors.grey.shade200,
+              padding: const EdgeInsets.all(AppSpacing.md),
+              color: color.primaryTint,
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
@@ -1583,13 +1583,13 @@ class _PosScreenState extends State<PosScreen> {
                     children: [
                       const Icon(Icons.shopping_cart_outlined, color: color.primaryColor),
                       const SizedBox(width: 6),
-                      Text('${l.cart} (${_cart.length})', style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+                      Text('${l.cart} (${_cart.length})', style: AppTextStyles.title),
                     ],
                   ),
                   if (_cart.isNotEmpty)
                     TextButton(
                       onPressed: _clearCart,
-                      child: Text(l.clearAll, style: const TextStyle(color: Colors.red)),
+                      child: Text(l.clearAll, style: AppTextStyles.titleSmall.copyWith(color: color.danger)),
                     ),
                 ],
               ),
@@ -1600,9 +1600,9 @@ class _PosScreenState extends State<PosScreen> {
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          const Icon(Icons.add_shopping_cart, size: 44, color: Colors.grey),
+                          const Icon(Icons.add_shopping_cart, size: 44, color: color.textHint),
                           const SizedBox(height: 6),
-                          Text(l.tapProductsToAddToCart, style: const TextStyle(color: Colors.grey, fontSize: 12)),
+                          Text(l.tapProductsToAddToCart, style: AppTextStyles.caption),
                         ],
                       ),
                     )
@@ -1612,18 +1612,18 @@ class _PosScreenState extends State<PosScreen> {
                       separatorBuilder: (_, __) => const SizedBox(height: 4),
                       itemBuilder: (ctx, i) {
                         final item = _cart[i];
-                        return Card(
-                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                        return Container(
+                          decoration: AppDecorations.card(),
                           child: Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+                            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: AppSpacing.sm),
                             child: Row(
                               children: [
                                 Expanded(
                                   child: Column(
                                     crossAxisAlignment: CrossAxisAlignment.start,
                                     children: [
-                                      Text(item.product.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 12)),
-                                      Text('৳${item.price.toStringAsFixed(2)} x ${item.quantity}', style: const TextStyle(fontSize: 11, color: Colors.grey)),
+                                      Text(item.product.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: AppTextStyles.titleSmall),
+                                      Text('৳${item.price.toStringAsFixed(2)} x ${item.quantity}', style: AppTextStyles.caption),
                                     ],
                                   ),
                                 ),
@@ -1632,23 +1632,23 @@ class _PosScreenState extends State<PosScreen> {
                                     IconButton(
                                       constraints: const BoxConstraints(),
                                       padding: EdgeInsets.zero,
-                                      icon: const Icon(Icons.remove_circle_outline, color: Colors.red, size: 20),
+                                      icon: const Icon(Icons.remove_circle_outline, color: color.danger, size: 22),
                                       onPressed: () => _updateQuantity(i, -1),
                                     ),
                                     Padding(
                                       padding: const EdgeInsets.symmetric(horizontal: 4),
-                                      child: Text('${item.quantity}', style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13)),
+                                      child: Text('${item.quantity}', style: AppTextStyles.title),
                                     ),
                                     IconButton(
                                       constraints: const BoxConstraints(),
                                       padding: EdgeInsets.zero,
-                                      icon: const Icon(Icons.add_circle_outline, color: Colors.green, size: 20),
+                                      icon: const Icon(Icons.add_circle_outline, color: color.primaryColor, size: 22),
                                       onPressed: () => _updateQuantity(i, 1),
                                     ),
                                   ],
                                 ),
                                 const SizedBox(width: 4),
-                                Text('৳${item.total.toStringAsFixed(0)}', style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 12)),
+                                Text('৳${item.total.toStringAsFixed(0)}', style: AppTextStyles.titleSmall),
                               ],
                             ),
                           ),
@@ -1657,31 +1657,28 @@ class _PosScreenState extends State<PosScreen> {
                     ),
             ),
             Container(
-              padding: const EdgeInsets.all(12),
+              padding: const EdgeInsets.all(AppSpacing.lg),
               decoration: const BoxDecoration(
-                color: Colors.white,
-                boxShadow: [BoxShadow(color: Colors.black12, blurRadius: 4, offset: Offset(0, -2))],
+                color: color.surface,
+                boxShadow: AppShadows.bottomNav,
               ),
               child: Column(
                 children: [
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Text('${l.subtotal}:', style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
-                      Text('৳${_subtotal.toStringAsFixed(2)}', style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: color.primaryColor)),
+                      Text('${l.subtotal}:', style: AppTextStyles.titleSmall),
+                      Text('৳${_subtotal.toStringAsFixed(2)}', style: AppTextStyles.headline.copyWith(fontSize: 20, color: color.primaryColor)),
                     ],
                   ),
                   const SizedBox(height: 10),
                   SizedBox(
                     width: double.infinity,
-                    height: 44,
-                    child: ElevatedButton.icon(
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: color.primaryColor,
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-                      ),
-                      icon: const Icon(Icons.payment, color: Colors.white, size: 18),
-                      label: Text(l.payAndCheckout, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: Colors.white)),
+                    height: 50,
+                    child: AppButton(
+                      variant: AppButtonVariant.primary,
+                      icon: Icons.payment,
+                      text: l.payAndCheckout,
                       onPressed: _openCheckoutModal,
                     ),
                   ),
@@ -1708,7 +1705,7 @@ class _PosScreenState extends State<PosScreen> {
                         if (_cart.isNotEmpty) ...[
                           FloatingActionButton.small(
                             heroTag: 'clear_pos_cart',
-                            backgroundColor: Colors.red.shade600,
+                            backgroundColor: color.danger,
                             tooltip: l.clearCart,
                             onPressed: _clearCart,
                             child: const Icon(Icons.delete_sweep_outlined, color: Colors.white),
@@ -1721,7 +1718,7 @@ class _PosScreenState extends State<PosScreen> {
                           icon: const Icon(Icons.shopping_cart, color: Colors.white),
                           label: Text(
                             '${l.cart} (${_cart.length}) • ৳${_subtotal.toStringAsFixed(0)}',
-                            style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+                            style: AppTextStyles.button.copyWith(color: Colors.white),
                           ),
                           onPressed: _showCartSheet,
                         ),
@@ -1835,7 +1832,7 @@ class _CustomerSelectionSheetState extends State<_CustomerSelectionSheet> {
       height: targetHeight,
       decoration: const BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadius.sheet)),
       ),
       padding: EdgeInsets.only(bottom: keyboardHeight),
       child: SafeArea(
@@ -1848,7 +1845,7 @@ class _CustomerSelectionSheetState extends State<_CustomerSelectionSheet> {
               width: 40,
               height: 4,
               decoration: BoxDecoration(
-                color: Colors.grey.shade300,
+                color: color.inputBorder,
                 borderRadius: BorderRadius.circular(2),
               ),
             ),
@@ -1924,21 +1921,7 @@ class _CustomerSelectionSheetState extends State<_CustomerSelectionSheet> {
                           },
                         )
                       : null,
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                    borderSide: BorderSide(color: Colors.grey.shade300),
-                  ),
-                  enabledBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                    borderSide: BorderSide(color: Colors.grey.shade300),
-                  ),
-                  focusedBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                    borderSide: const BorderSide(color: color.primaryColor, width: 1.5),
-                  ),
                   contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-                  filled: true,
-                  fillColor: Colors.grey.shade50,
                 ),
                 onChanged: (val) => setState(() {}),
               ),
@@ -1955,18 +1938,18 @@ class _CustomerSelectionSheetState extends State<_CustomerSelectionSheet> {
                     widget.onCustomerSelected(null);
                     Navigator.pop(context);
                   },
-                  borderRadius: BorderRadius.circular(10),
+                  borderRadius: BorderRadius.circular(AppRadius.tile),
                   child: Container(
                     padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
                     decoration: BoxDecoration(
                       color: widget.selectedCustomerId == null
                           ? color.primaryColor.withValues(alpha: 0.08)
-                          : Colors.grey.shade50,
-                      borderRadius: BorderRadius.circular(10),
+                          : color.inputFill,
+                      borderRadius: BorderRadius.circular(AppRadius.tile),
                       border: Border.all(
                         color: widget.selectedCustomerId == null
                             ? color.primaryColor.withValues(alpha: 0.5)
-                            : Colors.grey.shade200,
+                            : color.divider,
                       ),
                     ),
                     child: Row(
@@ -1975,13 +1958,13 @@ class _CustomerSelectionSheetState extends State<_CustomerSelectionSheet> {
                           radius: 18,
                           backgroundColor: widget.selectedCustomerId == null
                               ? color.primaryColor.withValues(alpha: 0.15)
-                              : Colors.grey.shade200,
+                              : color.divider,
                           child: Icon(
                             Icons.person_off_outlined,
                             size: 18,
                             color: widget.selectedCustomerId == null
                                 ? color.primaryColor
-                                : Colors.grey.shade700,
+                                : color.textMuted,
                           ),
                         ),
                         const SizedBox(width: 12),
@@ -1996,12 +1979,12 @@ class _CustomerSelectionSheetState extends State<_CustomerSelectionSheet> {
                                   fontSize: 14,
                                   color: widget.selectedCustomerId == null
                                       ? color.primaryColor
-                                      : Colors.black87,
+                                      : color.textDark,
                                 ),
                               ),
                               Text(
                                 'Walk-in / Guest sale without customer account',
-                                style: TextStyle(fontSize: 11, color: Colors.grey.shade600),
+                                style: TextStyle(fontSize: 11, color: color.textMuted),
                               ),
                             ],
                           ),
@@ -2028,13 +2011,13 @@ class _CustomerSelectionSheetState extends State<_CustomerSelectionSheet> {
                             child: Column(
                               mainAxisSize: MainAxisSize.min,
                               children: [
-                                Icon(Icons.person_search_outlined, size: 36, color: Colors.grey.shade400),
+                                Icon(Icons.person_search_outlined, size: 36, color: color.textHint),
                                 const SizedBox(height: 6),
                                 Text(
                                   query.isEmpty
                                       ? 'No customers found'
                                       : 'No customers found matching "$query"',
-                                  style: TextStyle(color: Colors.grey.shade600, fontSize: 13),
+                                  style: TextStyle(color: color.textMuted, fontSize: 13),
                                   textAlign: TextAlign.center,
                                 ),
                                 const SizedBox(height: 10),
@@ -2058,7 +2041,7 @@ class _CustomerSelectionSheetState extends State<_CustomerSelectionSheet> {
                             height: 1,
                             thickness: 0.5,
                             indent: 64,
-                            color: Colors.grey.shade200,
+                            color: color.divider,
                           ),
                           itemBuilder: (ctx, idx) {
                             final cust = filteredCustomers[idx];
@@ -2092,7 +2075,7 @@ class _CustomerSelectionSheetState extends State<_CustomerSelectionSheet> {
                                   if (cust.mobile.isNotEmpty) cust.mobile,
                                   if (cust.email.isNotEmpty && !cust.email.contains('@customer.local') && !cust.email.contains('@shopaide.com')) cust.email,
                                 ].join(' • '),
-                                style: TextStyle(fontSize: 12, color: Colors.grey.shade700),
+                                style: TextStyle(fontSize: 12, color: color.textMuted),
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                               ),

@@ -25,13 +25,12 @@ import '../../Component/GlobalScaffold/GlobalScaffold.dart';
 import '../../Service/ConnectivityService.dart';
 import '../../Service/LocalNotificationService.dart';
 import '../../Styles/AppText.dart';
+import '../../Styles/AppTokens.dart';
 import '../../Styles/Color.dart';
 import '../../Utility/NumberFormatter.dart';
 import '../../Component/Responsive/ResponsiveLayout.dart';
 import '../NoInternet/NoInternetScreen.dart';
 
-const Color _kPageBackground = Color(0xFFF4F6F8);
-const Color _kCardBorder = Color(0x14000000);
 
 /// Upper bound applied to the OS font-scale setting. The dashboard is a
 /// density-driven layout: past ~1.3 the numbers stop fitting their cards no
@@ -73,10 +72,6 @@ class _HomeScreenState extends State<HomeScreen> {
             child: Text(l10n.noKeep),
           ),
           ElevatedButton(
-            style: ElevatedButton.styleFrom(
-              backgroundColor: color.primaryColor,
-              foregroundColor: Colors.white,
-            ),
             onPressed: () {
               Navigator.pop(ctx);
               setState(() {
@@ -106,18 +101,7 @@ class _HomeScreenState extends State<HomeScreen> {
   bool get _isWide =>
       ResponsiveLayout.isDesktop(context) || ResponsiveLayout.isTablet(context);
 
-  BoxDecoration get _cardDecoration => BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: _kCardBorder),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.03),
-            blurRadius: 12,
-            offset: const Offset(0, 4),
-          ),
-        ],
-      );
+  BoxDecoration get _cardDecoration => AppDecorations.card();
 
   // ===========================================================================
   // BUILD
@@ -133,22 +117,16 @@ class _HomeScreenState extends State<HomeScreen> {
         children: [
           Text(
             AppLocalizations.of(context).businessDashboard,
-            style: const TextStyle(
-              color: Colors.white,
-              fontSize: 17,
-              fontWeight: FontWeight.bold,
-              letterSpacing: 0.15,
-            ),
+            style: AppTextStyles.titleLarge.copyWith(color: Colors.white),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
           ),
           const SizedBox(height: 1),
           Text(
             _getFormattedDate(),
-            style: TextStyle(
-              color: Colors.white.withOpacity(0.85),
-              fontSize: 11,
-              fontWeight: FontWeight.w400,
+            style: AppTextStyles.caption.copyWith(
+              color: Colors.white.withValues(alpha: 0.85),
+              height: 1.2,
             ),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
@@ -162,7 +140,7 @@ class _HomeScreenState extends State<HomeScreen> {
               MediaQuery.textScalerOf(context).clamp(maxScaleFactor: _kMaxTextScale),
         ),
         child: ColoredBox(
-          color: _kPageBackground,
+          color: Colors.transparent,
           child: BlocBuilder<HomeScreenBloc, HomeScreenState>(
             builder: (context, state) {
               if (state is HomeLoading) {
@@ -300,12 +278,12 @@ class _HomeScreenState extends State<HomeScreen> {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(Icons.cloud_off_rounded, size: 56, color: Colors.grey.shade400),
+              const Icon(Icons.cloud_off_rounded, size: 56, color: color.textHint),
               const SizedBox(height: 16),
               Text(
                 message,
                 textAlign: TextAlign.center,
-                style: AppText.BodyText().copyWith(color: Colors.grey.shade700),
+                style: AppTextStyles.body.copyWith(color: color.textMuted),
               ),
               const SizedBox(height: 20),
               ElevatedButton.icon(
@@ -314,15 +292,6 @@ class _HomeScreenState extends State<HomeScreen> {
                 },
                 icon: const Icon(Icons.refresh_rounded, size: 18),
                 label: Text(AppLocalizations.of(context).retry),
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: color.primaryColor,
-                  foregroundColor: Colors.white,
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                ),
               ),
             ],
           ),
@@ -693,87 +662,87 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget _buildStatsGrid(HomeDashboardData data) {
     final l10n = AppLocalizations.of(context);
 
+    // Calm, semantic palette: green = money in, red = money out,
+    // teal/blue = neutral totals, amber = waiting to be settled.
     final stats = <_StatItem>[
       _StatItem(
         title: l10n.todaySSales,
         value: data.totalRevenue,
         change: l10n.today,
-        changeColor: Colors.green.shade600,
+        changeColor: color.success,
         icon: Icons.trending_up_rounded,
-        color: Colors.green.shade600,
+        color: color.success,
       ),
       _StatItem(
         title: l10n.todaySExpenses,
         value: data.totalExpenses,
         change: l10n.today,
-        changeColor: Colors.red.shade600,
+        changeColor: color.danger,
         icon: Icons.trending_down_rounded,
-        color: Colors.red.shade600,
+        color: color.danger,
       ),
       _StatItem(
         title: l10n.todaySProfit,
         value: data.todayProfit,
         change: l10n.today,
-        changeColor:
-            data.todayProfit >= 0 ? Colors.green.shade600 : Colors.red.shade600,
+        changeColor: data.todayProfit >= 0 ? color.success : color.danger,
         icon: Icons.account_balance_wallet_rounded,
-        color: Colors.blue.shade600,
+        color: color.primaryColor,
       ),
       _StatItem(
         title: l10n.salesOrders,
         value: data.salesCount.toDouble(),
         change: l10n.today,
-        changeColor: Colors.blueGrey,
+        changeColor: color.textMuted,
         icon: Icons.shopping_cart_rounded,
-        color: Colors.orange.shade700,
+        color: color.info,
         isCurrency: false,
       ),
       _StatItem(
         title: l10n.monthlySales,
         value: data.monthlySales,
         change: l10n.thisMonth,
-        changeColor: Colors.green.shade600,
+        changeColor: color.success,
         icon: Icons.auto_graph_rounded,
-        color: Colors.teal.shade600,
+        color: color.primaryColor,
       ),
       _StatItem(
         title: l10n.monthlyProfit,
         value: data.monthlyProfit,
         change: l10n.thisMonth,
-        changeColor: data.monthlyProfit >= 0
-            ? Colors.green.shade600
-            : Colors.red.shade600,
+        changeColor: data.monthlyProfit >= 0 ? color.success : color.danger,
         icon: Icons.monetization_on_rounded,
-        color: Colors.indigo.shade500,
+        color: color.info,
       ),
       _StatItem(
         title: l10n.salesDue,
         value: data.salesDue,
         change: l10n.outstanding,
-        changeColor: Colors.orange.shade700,
+        changeColor: color.warning,
         icon: Icons.pending_actions_rounded,
-        color: Colors.deepOrange.shade400,
+        color: color.warning,
       ),
       _StatItem(
         title: l10n.purchaseDue,
         value: data.purchaseDue,
         change: l10n.toPay,
-        changeColor: Colors.red.shade600,
+        changeColor: color.danger,
         icon: Icons.payment_rounded,
-        color: Colors.redAccent.shade200,
+        color: color.danger,
       ),
     ];
 
     // A fixed mainAxisExtent instead of childAspectRatio is the core overflow
     // fix here. With a ratio, card height is derived from the column width, so
     // a narrow phone yields a short card that its own contents don't fit. This
-    // sizes the card from the content it actually has to hold.
+    // sizes the card from the content it actually has to hold (Hind Siliguri,
+    // line height 1.35):
     //
-    //   padding 26 + icon row 34 + gap 10 + value 24 + gap 3 + title 15  ≈ 112
+    //   padding 28 + icon row 34 + gap 10 + value 27 + gap 2 + title 2×16 ≈ 133
     //
     // ...then scaled by the (clamped) font setting, which is what actually
-    // grows the three text lines.
-    final double cardExtent = 112 + (34 * (_textScale - 1.0));
+    // grows the text lines.
+    final double cardExtent = 136 + (60 * (_textScale - 1.0));
 
     return GridView.builder(
       shrinkWrap: true,
@@ -783,8 +752,8 @@ class _HomeScreenState extends State<HomeScreen> {
       // own: 2 columns on a 320dp phone, 6 on a desktop, no breakpoint table.
       gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
         maxCrossAxisExtent: 210,
-        crossAxisSpacing: 12,
-        mainAxisSpacing: 12,
+        crossAxisSpacing: AppSpacing.md,
+        mainAxisSpacing: AppSpacing.md,
         mainAxisExtent: cardExtent,
       ),
       itemCount: stats.length,
@@ -801,7 +770,7 @@ class _HomeScreenState extends State<HomeScreen> {
         : NumberFormatter.quantity(stat.value);
 
     return Container(
-      padding: const EdgeInsets.all(13),
+      padding: const EdgeInsets.all(14),
       decoration: _cardDecoration,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -809,11 +778,11 @@ class _HomeScreenState extends State<HomeScreen> {
           Row(
             children: [
               Container(
-                padding: const EdgeInsets.all(7),
-                decoration: BoxDecoration(
-                  color: stat.color.withOpacity(0.12),
-                  borderRadius: BorderRadius.circular(10),
-                ),
+                width: 34,
+                height: 34,
+                alignment: Alignment.center,
+                decoration: AppDecorations.iconCircle(
+                    stat.color.withValues(alpha: 0.12)),
                 child: Icon(stat.icon, color: stat.color, size: 18),
               ),
               const Spacer(),
@@ -822,17 +791,18 @@ class _HomeScreenState extends State<HomeScreen> {
               Flexible(
                 child: Container(
                   padding:
-                      const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
+                      const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                   decoration: BoxDecoration(
-                    color: stat.changeColor.withOpacity(0.10),
-                    borderRadius: BorderRadius.circular(8),
+                    color: stat.changeColor.withValues(alpha: 0.10),
+                    borderRadius: BorderRadius.circular(AppRadius.pill),
                   ),
                   child: Text(
                     stat.change,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
+                    style: AppTextStyles.overline.copyWith(
                       fontSize: 10,
+                      letterSpacing: 0,
                       color: stat.changeColor,
                       fontWeight: FontWeight.w600,
                     ),
@@ -852,20 +822,16 @@ class _HomeScreenState extends State<HomeScreen> {
               child: Text(
                 display,
                 maxLines: 1,
-                style: TextStyle(
-                  fontSize: 19,
-                  fontWeight: FontWeight.bold,
-                  color: color.textPrimaryColor,
-                ),
+                style: AppTextStyles.headline.copyWith(fontSize: 20),
               ),
             ),
           ),
-          const SizedBox(height: 3),
+          const SizedBox(height: 2),
           Text(
             stat.title,
-            maxLines: 1,
+            maxLines: 2,
             overflow: TextOverflow.ellipsis,
-            style: TextStyle(fontSize: 11.5, color: Colors.grey.shade600),
+            style: AppTextStyles.caption.copyWith(height: 1.3),
           ),
         ],
       ),
@@ -892,11 +858,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   title,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontSize: 15,
-                    fontWeight: FontWeight.bold,
-                    color: color.textPrimaryColor,
-                  ),
+                  style: AppTextStyles.title,
                 ),
               ),
               if (action != null) action,
@@ -1784,27 +1746,8 @@ class _HomeScreenState extends State<HomeScreen> {
         _showAllActions ? allActions : allActions.take(5).toList();
 
     return Container(
-      padding: const EdgeInsets.fromLTRB(14, 14, 14, 10),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(
-          color: color.primaryColor.withValues(alpha: 0.12),
-          width: 1.2,
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: color.primaryColor.withValues(alpha: 0.05),
-            blurRadius: 16,
-            offset: const Offset(0, 4),
-          ),
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.02),
-            blurRadius: 6,
-            offset: const Offset(0, 1),
-          ),
-        ],
-      ),
+      padding: const EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.lg, AppSpacing.lg, AppSpacing.md),
+      decoration: _cardDecoration,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
@@ -1813,21 +1756,11 @@ class _HomeScreenState extends State<HomeScreen> {
           Row(
             children: [
               Container(
-                padding: const EdgeInsets.all(6),
+                padding: const EdgeInsets.all(7),
                 decoration: BoxDecoration(
-                  gradient: const LinearGradient(
-                    colors: [Color(0xFF14B8A6), color.primaryColor],
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                  ),
-                  borderRadius: BorderRadius.circular(9),
-                  boxShadow: [
-                    BoxShadow(
-                      color: color.primaryColor.withValues(alpha: 0.30),
-                      blurRadius: 6,
-                      offset: const Offset(0, 2),
-                    ),
-                  ],
+                  gradient: AppGradients.primary,
+                  borderRadius: BorderRadius.circular(AppRadius.small + 2),
+                  boxShadow: AppShadows.button,
                 ),
                 child: const Icon(
                   Icons.bolt_rounded,
@@ -1843,22 +1776,13 @@ class _HomeScreenState extends State<HomeScreen> {
                   children: [
                     Text(
                       l10n.quickActions,
-                      style: const TextStyle(
-                        fontSize: 14.5,
-                        fontWeight: FontWeight.bold,
-                        color: Color(0xFF0F172A),
-                        letterSpacing: 0.1,
-                      ),
+                      style: AppTextStyles.title,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
                     Text(
                       l10n.quickActionsSubtitle,
-                      style: TextStyle(
-                        fontSize: 10.5,
-                        fontWeight: FontWeight.w400,
-                        color: Colors.grey.shade500,
-                      ),
+                      style: AppTextStyles.caption.copyWith(height: 1.2),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
@@ -1892,13 +1816,9 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
             ],
           ),
-          const SizedBox(height: 10),
-          Divider(
-            color: Colors.grey.shade100,
-            height: 1,
-            thickness: 1,
-          ),
-          const SizedBox(height: 10),
+          const SizedBox(height: AppSpacing.md),
+          const Divider(height: 1, thickness: 1, color: color.divider),
+          const SizedBox(height: AppSpacing.md),
           AnimatedSize(
             duration: const Duration(milliseconds: 250),
             curve: Curves.easeInOut,
@@ -1926,7 +1846,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   children: [
                     for (int r = 0; r < rows.length; r++)
                       Padding(
-                        padding: EdgeInsets.only(top: r == 0 ? 0 : 10),
+                        padding: EdgeInsets.only(top: r == 0 ? 0 : AppSpacing.md),
                         child: Row(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
@@ -2021,14 +1941,20 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget _buildActionTile(_QuickAction action, double tileWidth) {
     // Icon box shrinks on small phones, caps on tablets/desktop.
     final double boxSize = (tileWidth * 0.92).clamp(38.0, 56.0);
-    final double iconSize = boxSize * 0.48;
-    final double fontSize = tileWidth < 56 ? 9.5 : 10.5;
-    final double radius = boxSize * 0.30;
+    final double iconSize = boxSize * 0.46;
+    final double fontSize = tileWidth < 56 ? 10.0 : 11.0;
+    final double radius = boxSize * 0.32;
+
+    // Pastel tiles: the action's own colour as a soft tint + coloured icon.
+    // "Add" tiles get a stronger tint than "View" tiles so the two rows
+    // still read differently.
+    final Color accent =
+        action.isSolid ? action.gradientColors.last : action.iconColor;
 
     return Material(
       color: Colors.transparent,
       child: InkWell(
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(AppRadius.tile),
         onTap: () {
           Navigator.push(
             context,
@@ -2047,41 +1973,25 @@ class _HomeScreenState extends State<HomeScreen> {
                 width: boxSize,
                 height: boxSize,
                 decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    colors: action.gradientColors,
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                  ),
+                  color: accent.withValues(alpha: action.isSolid ? 0.14 : 0.07),
                   borderRadius: BorderRadius.circular(radius),
-                  border: action.borderColor != null
-                      ? Border.all(color: action.borderColor!, width: 1.2)
-                      : null,
-                  boxShadow: action.isSolid
-                      ? [
-                    BoxShadow(
-                      color: action.gradientColors.last
-                          .withValues(alpha: 0.32),
-                      blurRadius: 8,
-                      offset: const Offset(0, 3),
-                    ),
-                  ]
-                      : null,
+                  border: action.isSolid
+                      ? null
+                      : Border.all(color: accent.withValues(alpha: 0.18)),
                 ),
-                child: Icon(action.icon, color: action.iconColor, size: iconSize),
+                child: Icon(action.icon, color: accent, size: iconSize),
               ),
-              const SizedBox(height: 6),
+              const SizedBox(height: AppSpacing.sm),
               Text(
                 action.title,
                 textAlign: TextAlign.center,
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
-                style: TextStyle(
+                style: AppTextStyles.label.copyWith(
                   fontSize: fontSize,
-                  fontWeight: FontWeight.w600,
-                  color: action.isSolid
-                      ? const Color(0xFF1E293B)
-                      : const Color(0xFF475569),
-                  height: 1.15,
+                  fontWeight: FontWeight.w500,
+                  color: color.textDark,
+                  height: 1.25,
                 ),
               ),
             ],

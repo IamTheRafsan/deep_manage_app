@@ -3,7 +3,9 @@ import 'package:deep_manage_app/Component/Buttons/PrimaryButton.dart';
 import 'package:deep_manage_app/Component/Inputs/TextInputField.dart';
 import 'package:deep_manage_app/Component/SnackBar/WarningSnackBar.dart';
 import 'package:deep_manage_app/Styles/Color.dart';
+import 'package:deep_manage_app/Styles/AppTokens.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:deep_manage_app/Utility/AppPageRoute.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lottie/lottie.dart';
@@ -89,7 +91,7 @@ class _LoginScreenState extends State<LoginScreen> {
             children: [
               Text(
                 l10n.enterRegisteredEmailInstructions,
-                style: const TextStyle(fontSize: 13, color: Colors.black87),
+                style: AppTextStyles.body.copyWith(color: color.textMuted),
               ),
               const SizedBox(height: 16),
               TextField(
@@ -97,7 +99,6 @@ class _LoginScreenState extends State<LoginScreen> {
                 keyboardType: TextInputType.emailAddress,
                 decoration: InputDecoration(
                   labelText: l10n.emailAddress,
-                  border: const OutlineInputBorder(),
                   prefixIcon: const Icon(Icons.email_outlined),
                 ),
               ),
@@ -109,10 +110,6 @@ class _LoginScreenState extends State<LoginScreen> {
               child: Text(l10n.cancel),
             ),
             ElevatedButton(
-              style: ElevatedButton.styleFrom(
-                backgroundColor: color.primaryColor,
-                foregroundColor: Colors.white,
-              ),
               onPressed: () {
                 final email = resetEmailController.text.trim();
                 if (email.isEmpty || !email.contains('@')) {
@@ -124,7 +121,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 Navigator.pop(dialogContext);
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
-                    backgroundColor: Colors.green,
+                    backgroundColor: color.success,
                     content: Text(l10n.resetInstructionsSent),
                   ),
                 );
@@ -169,11 +166,16 @@ class _LoginScreenState extends State<LoginScreen> {
           );
         }
       },
-      child: Scaffold(
-        backgroundColor: color.backgroundColor,
+      child: DecoratedBox(
+        decoration: const BoxDecoration(gradient: AppGradients.page),
+        child: Scaffold(
+        backgroundColor: Colors.transparent,
         appBar: AppBar(
           backgroundColor: Colors.transparent,
+          foregroundColor: color.textDark,
           elevation: 0,
+          scrolledUnderElevation: 0,
+          systemOverlayStyle: SystemUiOverlayStyle.dark,
           toolbarHeight: 48,
           actions: const [
             Padding(
@@ -204,26 +206,62 @@ class _LoginScreenState extends State<LoginScreen> {
                           children: [
                             const Spacer(flex: 1),
 
-                            // Lottie Animation
+                            // Lottie Animation (unchanged) on a soft teal glow
                             Center(
                               child: SizedBox(
-                                height: lottieHeight,
-                                child: Lottie.asset(
-                                  'assets/lotties/cctv.json',
-                                  fit: BoxFit.contain,
+                                height: lottieHeight + 24,
+                                child: Stack(
+                                  alignment: Alignment.center,
+                                  children: [
+                                    Container(
+                                      width: lottieHeight * 1.5,
+                                      height: lottieHeight * 1.5,
+                                      decoration: BoxDecoration(
+                                        shape: BoxShape.circle,
+                                        gradient: RadialGradient(
+                                          colors: [
+                                            color.primaryColor.withValues(alpha: 0.16),
+                                            color.primaryColor.withValues(alpha: 0.0),
+                                          ],
+                                        ),
+                                      ),
+                                    ),
+                                    SizedBox(
+                                      height: lottieHeight,
+                                      child: Lottie.asset(
+                                        'assets/lotties/cctv.json',
+                                        fit: BoxFit.contain,
+                                      ),
+                                    ),
+                                  ],
                                 ),
                               ),
                             ),
-                            const SizedBox(height: 12),
+                            const SizedBox(height: AppSpacing.md),
 
-                            // Heading
-                            Center(
-                              child: Text(
-                                l10n.login,
-                                style: AppText.HeadingText(),
+                            // White glass card: heading + form
+                            Container(
+                              padding: EdgeInsets.fromLTRB(
+                                AppSpacing.xl,
+                                isSmallHeight ? AppSpacing.xl : AppSpacing.xxl,
+                                AppSpacing.xl,
+                                AppSpacing.lg,
                               ),
+                              decoration: BoxDecoration(
+                                color: Colors.white.withValues(alpha: 0.92),
+                                borderRadius: AppRadius.sheetAll,
+                                border: Border.all(color: Colors.white),
+                                boxShadow: AppShadows.card,
+                              ),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.stretch,
+                                children: [
+                            // Heading
+                            Text(
+                              l10n.login,
+                              style: AppTextStyles.headline,
                             ),
-                            SizedBox(height: isSmallHeight ? 16 : 24),
+                            SizedBox(height: isSmallHeight ? AppSpacing.lg : AppSpacing.xl),
 
                             // Form
                             Form(
@@ -283,11 +321,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                       ),
                                       child: Text(
                                         l10n.forgotPassword,
-                                        style: TextStyle(
-                                          color: color.primaryColor,
-                                          fontWeight: FontWeight.w600,
-                                          fontSize: 13,
-                                        ),
+                                        style: AppTextStyles.titleSmall.copyWith(color: color.primaryColor),
                                       ),
                                     ),
                                   ),
@@ -297,7 +331,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                     builder: (context, state) {
                                       return SizedBox(
                                         width: double.infinity,
-                                        height: 48,
+                                        height: 52,
                                         child: PrimaryButton(
                                           text: state is AuthLoading
                                               ? l10n.signingIn
@@ -326,7 +360,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                         ),
                                         child: Text(
                                           l10n.createNewShop,
-                                          style: AppText.BodyTextBold(),
+                                          style: AppTextStyles.titleSmall.copyWith(color: color.primaryColor),
                                         ),
                                       );
                                     },
@@ -334,7 +368,9 @@ class _LoginScreenState extends State<LoginScreen> {
                                 ],
                               ),
                             ),
-
+                                ],
+                              ),
+                            ),
                             const Spacer(flex: 2),
                             const SizedBox(height: 16),
                             _buildPoweredBySection(),
@@ -348,6 +384,7 @@ class _LoginScreenState extends State<LoginScreen> {
             },
           ),
         ),
+      ),
       ),
     );
   }
@@ -409,9 +446,6 @@ class _LanguageSelector extends StatelessWidget {
           onSelected: (code) {
             context.read<LanguageCubit>().setLocale(code);
           },
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
-          ),
           itemBuilder: (context) => [
             const PopupMenuItem(
               value: 'en',
@@ -437,16 +471,10 @@ class _LanguageSelector extends StatelessWidget {
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
             decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(20),
-              border: Border.all(color: Colors.grey.shade300),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.05),
-                  blurRadius: 4,
-                  offset: const Offset(0, 2),
-                ),
-              ],
+              color: color.surface,
+              borderRadius: BorderRadius.circular(AppRadius.pill),
+              border: Border.all(color: color.inputBorder),
+              boxShadow: AppShadows.card,
             ),
             child: Row(
               mainAxisSize: MainAxisSize.min,
@@ -455,14 +483,10 @@ class _LanguageSelector extends StatelessWidget {
                 const SizedBox(width: 6),
                 Text(
                   isBn ? 'বাংলা' : 'English',
-                  style: const TextStyle(
-                    fontWeight: FontWeight.w600,
-                    fontSize: 13,
-                    color: color.primaryColor,
-                  ),
+                  style: AppTextStyles.titleSmall.copyWith(color: color.textDark),
                 ),
                 const SizedBox(width: 4),
-                const Icon(Icons.arrow_drop_down, size: 18, color: color.primaryColor),
+                const Icon(Icons.keyboard_arrow_down_rounded, size: 18, color: color.textMuted),
               ],
             ),
           ),
