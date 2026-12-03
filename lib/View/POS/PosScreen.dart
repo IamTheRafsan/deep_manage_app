@@ -13,6 +13,7 @@ import 'package:intl/intl.dart';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
+import 'package:deep_manage_app/Component/Inputs/DropDownInputField.dart';
 
 import '../../Bloc/Product/ProductBloc.dart';
 import '../../Bloc/Product/ProductEvent.dart';
@@ -1276,14 +1277,12 @@ class _PosScreenState extends State<PosScreen> {
                               });
                             }
                           }
-                          return DropdownButtonFormField<String>(
-                            isExpanded: true,
+                          return DropDownInputField<String>(
                             value: _selectedOutletId,
-                            decoration: InputDecoration(
-                              contentPadding: const EdgeInsets.symmetric(horizontal: 10, vertical: 12),
-                              hintText: '${l.selectOutlet} *',
-                              prefixIcon: const Icon(Icons.storefront_outlined, color: color.primaryColor, size: 20),
-                            ),
+                            label: null,
+                            contentPadding: const EdgeInsets.symmetric(horizontal: 10, vertical: 12),
+                            hintText: '${l.selectOutlet} *',
+                            prefixIcon: const Icon(Icons.storefront_outlined, color: color.primaryColor, size: 20),
                             items: outlets.map((o) {
                               return DropdownMenuItem<String>(
                                 value: o.id,

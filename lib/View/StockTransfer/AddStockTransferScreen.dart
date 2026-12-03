@@ -23,6 +23,7 @@ import '../../Model/Outlet/OutletModel.dart';
 import 'package:intl/intl.dart';
 import '../../Component/Inputs/ProductSearchableSelector.dart';
 import 'package:deep_manage_app/Styles/Color.dart';
+import 'package:deep_manage_app/Component/Inputs/DropDownInputField.dart';
 
 class AddStockTransferScreen extends StatefulWidget {
   const AddStockTransferScreen({super.key});
@@ -226,12 +227,9 @@ class _AddStockTransferScreenState extends State<AddStockTransferScreen> {
           return const CircularProgressIndicator();
         } else if (state is WarehouseLoaded) {
           final activeWarehouses = state.warehouses.where((w) => !w.deleted).toList();
-          return DropdownButtonFormField<WarehouseModel>(
-            decoration: InputDecoration(
-              labelText: "${AppLocalizations.of(context).fromWarehouse} *",
-              border: const OutlineInputBorder(),
-              prefixIcon: const Icon(Icons.warehouse),
-            ),
+          return DropDownInputField<WarehouseModel>(
+            label: "${AppLocalizations.of(context).fromWarehouse} *",
+            prefixIcon: const Icon(Icons.warehouse),
             value: _selectedWarehouse,
             items: activeWarehouses.map((w) {
               return DropdownMenuItem(value: w, child: Text(w.name ?? ''));
@@ -256,12 +254,9 @@ class _AddStockTransferScreenState extends State<AddStockTransferScreen> {
           return const CircularProgressIndicator();
         } else if (state is WarehouseLoaded) {
           final activeWarehouses = state.warehouses.where((w) => !w.deleted).toList();
-          return DropdownButtonFormField<WarehouseModel>(
-            decoration: InputDecoration(
-              labelText: "${AppLocalizations.of(context).toWarehouse} *",
-              border: const OutlineInputBorder(),
-              prefixIcon: const Icon(Icons.warehouse),
-            ),
+          return DropDownInputField<WarehouseModel>(
+            label: "${AppLocalizations.of(context).toWarehouse} *",
+            prefixIcon: const Icon(Icons.warehouse),
             value: _selectedDestinationWarehouse,
             items: activeWarehouses.map((w) {
               return DropdownMenuItem(value: w, child: Text(w.name ?? ''));

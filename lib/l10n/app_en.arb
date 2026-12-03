@@ -1347,5 +1347,7 @@
   "lblScanBarcode": "Scan Barcode",
   "autoCodeHint": "A unique code will be generated automatically from the name.",
   "searchingProducts": "Searching products...",
-  "languageLabel": "Language"
+  "languageLabel": "Language",
+  "selectSearchHint": "Search...",
+  "selectNoMatches": "No matches found"
 }

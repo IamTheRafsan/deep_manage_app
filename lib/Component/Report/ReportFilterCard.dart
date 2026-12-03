@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:deep_manage_app/Styles/Color.dart';
 import 'package:deep_manage_app/Styles/AppTokens.dart';
+import 'package:deep_manage_app/Component/Inputs/DropDownInputField.dart';
 
 class ReportFilterCard extends StatelessWidget {
   final String selectedValue;
@@ -30,12 +30,9 @@ class ReportFilterCard extends StatelessWidget {
       decoration: AppDecorations.card(),
       child: Column(
         children: [
-          DropdownButtonFormField<String>(
+          DropDownInputField<String>(
             value: selectedValue,
-            decoration: InputDecoration(
-              labelText: dropdownLabel,
-              border: const OutlineInputBorder(),
-            ),
+            label: dropdownLabel,
             items: items,
             onChanged: onChanged,
           ),

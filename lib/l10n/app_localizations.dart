@@ -8065,6 +8065,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Language'**
   String get languageLabel;
+  /// No description provided for @selectSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search...'**
+  String get selectSearchHint;
+
+  /// No description provided for @selectNoMatches.
+  ///
+  /// In en, this message translates to:
+  /// **'No matches found'**
+  String get selectNoMatches;
+
 }
 
 class _AppLocalizationsDelegate

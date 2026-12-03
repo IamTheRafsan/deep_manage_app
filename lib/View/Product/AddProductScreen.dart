@@ -569,16 +569,9 @@ class _AddProductScreenState extends State<AddProductScreen> {
           ],
         ),
         const SizedBox(height: 8),
-        DropdownButtonFormField<String>(
+        DropDownInputField<String>(
           value: _selectedBrandId,
-          decoration: InputDecoration(
-            labelText: AppLocalizations.of(context).selectBrandOptional,
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(8),
-            ),
-            filled: true,
-            fillColor: Colors.white,
-          ),
+          label: AppLocalizations.of(context).selectBrandOptional,
           items: [
             DropdownMenuItem<String>(
               value: null,
@@ -632,17 +625,10 @@ class _AddProductScreenState extends State<AddProductScreen> {
           ],
         ),
         const SizedBox(height: 8),
-        DropdownButtonFormField<String>(
+        DropDownInputField<String>(
           value: _selectedCategoryId,
-          decoration: InputDecoration(
-            labelText: AppLocalizations.of(context).selectCategory,
-            hintText: _categories.isEmpty ? AppLocalizations.of(context).noCategoriesAvailable : null,
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(8),
-            ),
-            filled: true,
-            fillColor: Colors.white,
-          ),
+          label: AppLocalizations.of(context).selectCategory,
+          hintText: _categories.isEmpty ? AppLocalizations.of(context).noCategoriesAvailable : null,
           items: _categories.map((category) {
             return DropdownMenuItem<String>(
               value: category.id,

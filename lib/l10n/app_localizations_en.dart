@@ -4198,4 +4198,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get languageLabel => 'Language';
+
+  @override
+  String get selectSearchHint => 'Search...';
+
+  @override
+  String get selectNoMatches => 'No matches found';
 }

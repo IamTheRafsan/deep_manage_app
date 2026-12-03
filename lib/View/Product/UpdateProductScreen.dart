@@ -367,16 +367,9 @@ class _UpdateProductScreenState extends State<UpdateProductScreen> {
           style: AppText.BodyText(),
         ),
         const SizedBox(height: 8),
-        DropdownButtonFormField<String>(
+        DropDownInputField<String>(
           value: _selectedBrandId,
-          decoration: InputDecoration(
-            labelText: AppLocalizations.of(context).selectBrandOptional,
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(8),
-            ),
-            filled: true,
-            fillColor: Colors.white,
-          ),
+          label: AppLocalizations.of(context).selectBrandOptional,
           items: [
             DropdownMenuItem<String>(
               value: null,
@@ -442,16 +435,9 @@ class _UpdateProductScreenState extends State<UpdateProductScreen> {
           style: AppText.BodyText(),
         ),
         const SizedBox(height: 8),
-        DropdownButtonFormField<String>(
+        DropDownInputField<String>(
           value: _selectedCategoryId,
-          decoration: InputDecoration(
-            labelText: AppLocalizations.of(context).selectCategoryOptional,
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(8),
-            ),
-            filled: true,
-            fillColor: Colors.white,
-          ),
+          label: AppLocalizations.of(context).selectCategoryOptional,
           items: [
             DropdownMenuItem<String>(
               value: null,

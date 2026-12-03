@@ -462,45 +462,30 @@ class _UpdateExpenseScreenState extends State<UpdateExpenseScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(AppLocalizations.of(context).category2,
-          style: AppText.BodyText(),
-        ),
-        const SizedBox(height: 8),
-        Container(
-          decoration: BoxDecoration(
-            border: Border.all(color: color.textMuted.withOpacity(0.5)),
-            borderRadius: BorderRadius.circular(8),
-          ),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 12.0),
-            child: DropdownButtonHideUnderline(
-              child: DropdownButton<String>(
-                value: _selectedCategoryId,
-                isExpanded: true,
-                hint: Text(AppLocalizations.of(context).selectCategory),
-                items: _categories.map((category) {
-                  return DropdownMenuItem<String>(
-                    value: category.id,
-                    child: Text(category.name),
+        DropDownInputField<String>(
+          value: _selectedCategoryId,
+          label: AppLocalizations.of(context).category2,
+          hintText: AppLocalizations.of(context).selectCategory,
+          items: _categories.map((category) {
+            return DropdownMenuItem<String>(
+              value: category.id,
+              child: Text(category.name),
+            );
+          }).toList(),
+          onChanged: (String? newValue) {
+            setState(() {
+              _selectedCategoryId = newValue;
+              if (newValue != null) {
+                try {
+                  final selectedCategory = _categories.firstWhere(
+                        (category) => category.id == newValue,
                   );
-                }).toList(),
-                onChanged: (String? newValue) {
-                  setState(() {
-                    _selectedCategoryId = newValue;
-                    if (newValue != null) {
-                      try {
-                        final selectedCategory = _categories.firstWhere(
-                              (category) => category.id == newValue,
-                        );
-                        _selectedCategoryName = selectedCategory.name;
-                      } catch (_) {
-                      }
-                    }
-                  });
-                },
-              ),
-            ),
-          ),
+                  _selectedCategoryName = selectedCategory.name;
+                } catch (_) {
+                }
+              }
+            });
+          },
         ),
         if (_selectedCategoryId != null && _selectedCategoryId!.isNotEmpty)
           Padding(

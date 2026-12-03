@@ -1332,5 +1332,7 @@
   "lblScanBarcode": "বারকোড স্ক্যান করুন",
   "autoCodeHint": "নাম থেকে স্বয়ংক্রিয়ভাবে একটি ইউনিক কোড তৈরি হবে।",
   "searchingProducts": "পণ্য খোঁজা হচ্ছে...",
-  "languageLabel": "ভাষা"
+  "languageLabel": "ভাষা",
+  "selectSearchHint": "খুঁজুন...",
+  "selectNoMatches": "কোনো মিল পাওয়া যায়নি"
 }

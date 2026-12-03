@@ -4200,4 +4200,10 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get languageLabel => 'ভাষা';
+
+  @override
+  String get selectSearchHint => 'খুঁজুন...';
+
+  @override
+  String get selectNoMatches => 'কোনো মিল পাওয়া যায়নি';
 }

@@ -5,6 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:deep_manage_app/Component/Cards/FormCard.dart';
 import 'package:deep_manage_app/Styles/AppTokens.dart';
 import 'package:deep_manage_app/Styles/Color.dart';
+import 'package:deep_manage_app/Component/Inputs/DropDownInputField.dart';
 
 import '../../Bloc/Sale/SaleBloc.dart';
 import '../../Bloc/Sale/SaleEvent.dart';
@@ -516,12 +517,9 @@ class _SaleReturnItemDialogState extends State<_SaleReturnItemDialog> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            DropdownButtonFormField<int>(
-              initialValue: selectedIndex,
-              decoration: InputDecoration(
-                labelText: AppLocalizations.of(context).saleItem,
-                border: OutlineInputBorder(),
-              ),
+            DropDownInputField<int>(
+              value: selectedIndex,
+              label: AppLocalizations.of(context).saleItem,
               items: List.generate(saleItems.length, (index) {
                 final item = saleItems[index];
 
