@@ -4063,7 +4063,8 @@ class AppLocalizationsBn extends AppLocalizations {
   String get paywallTitle => 'প্রফেশনাল সংস্করণ প্রয়োজন';
 
   @override
-  String get paywallPending => 'আপনার পেমেন্ট যাচাইয়ের অনুরোধ পর্যালোচনাধীন আছে। অনুমোদনের পরে প্রিমিয়াম ফিচার চালু হবে।';
+  String get paywallPending =>
+      'আপনার পেমেন্ট যাচাইয়ের অনুরোধ পর্যালোচনাধীন আছে। অনুমোদনের পরে প্রিমিয়াম ফিচার চালু হবে।';
 
   @override
   String get paywallRequestRejected => 'আপনার অনুরোধ বাতিল করা হয়েছে।';
@@ -4074,10 +4075,12 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get paywallPreviousRejected => 'আপনার আগের অনুরোধ বাতিল হয়েছিল। নতুন পেমেন্ট করে আবেদন করুন।';
+  String get paywallPreviousRejected =>
+      'আপনার আগের অনুরোধ বাতিল হয়েছিল। নতুন পেমেন্ট করে আবেদন করুন।';
 
   @override
-  String get paywallExpired => 'আপনার প্রফেশনাল সাবস্ক্রিপশনের মেয়াদ শেষ হয়েছে।';
+  String get paywallExpired =>
+      'আপনার প্রফেশনাল সাবস্ক্রিপশনের মেয়াদ শেষ হয়েছে।';
 
   @override
   String get paywallRenew => 'নতুন পেমেন্ট করে নবায়ন করুন।';
@@ -4107,7 +4110,8 @@ class AppLocalizationsBn extends AppLocalizations {
   String get paywallNotNow => 'এখন নয়';
 
   @override
-  String get paywallFeatureReports => 'সকল রিপোর্ট (বিক্রয়, ক্রয়, লাভ-লোকসান, স্টক)';
+  String get paywallFeatureReports =>
+      'সকল রিপোর্ট (বিক্রয়, ক্রয়, লাভ-লোকসান, স্টক)';
 
   @override
   String get paywallFeatureUsersRoles => 'ব্যবহারকারী ও রোল ব্যবস্থাপনা';
@@ -4188,8 +4192,12 @@ class AppLocalizationsBn extends AppLocalizations {
   String get lblScanBarcode => 'বারকোড স্ক্যান করুন';
 
   @override
-  String get autoCodeHint => 'নাম থেকে স্বয়ংক্রিয়ভাবে একটি ইউনিক কোড তৈরি হবে।';
+  String get autoCodeHint =>
+      'নাম থেকে স্বয়ংক্রিয়ভাবে একটি ইউনিক কোড তৈরি হবে।';
 
   @override
   String get searchingProducts => 'পণ্য খোঁজা হচ্ছে...';
+
+  @override
+  String get languageLabel => 'ভাষা';
 }

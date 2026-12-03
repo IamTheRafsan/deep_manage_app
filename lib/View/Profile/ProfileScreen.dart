@@ -19,12 +19,12 @@ import 'package:deep_manage_app/View/AuditLog/AuditLogScreen.dart';
 import 'package:flutter/material.dart';
 import 'package:deep_manage_app/Utility/AppPageRoute.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:deep_manage_app/Bloc/Language/LanguageCubit.dart';
 import 'package:deep_manage_app/Bloc/User/UserBloc.dart';
 import 'package:deep_manage_app/Bloc/User/UserEvent.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:deep_manage_app/Styles/AppTokens.dart';
+import 'package:deep_manage_app/Component/Buttons/LanguageToggle.dart';
 
 import '../../Bloc/Authentication/AuthBloc.dart';
 import '../../Bloc/Authentication/AuthEvent.dart';
@@ -232,12 +232,11 @@ Widget _buildProfileScreen(BuildContext context, UserModel user){
             //       AppPageRoute(builder: (context) => RolePermissionsScreen())
             //   );
             // },),
-            BlocBuilder<LanguageCubit, Locale>(
-              builder: (context, locale) => ProfileScreenCard(
-                icon: Icons.language,
-                header: locale.languageCode == 'bn' ? "ভাষা: বাংলা (English করুন)" : "Language: English (Switch to বাংলা)",
-                onTap: () => context.read<LanguageCubit>().toggle(),
-              ),
+            ProfileScreenCard(
+              icon: Icons.translate_rounded,
+              header: AppLocalizations.of(context).languageLabel,
+              onTap: null,
+              trailing: const LanguageToggle(),
             ),
             ProfileScreenCard(icon: Icons.password, header: AppLocalizations.of(context).changePassword, onTap: (){
               Navigator.push(

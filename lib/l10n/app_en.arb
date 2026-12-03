@@ -1346,5 +1346,6 @@
   "lblSaleRef": "Sale",
   "lblScanBarcode": "Scan Barcode",
   "autoCodeHint": "A unique code will be generated automatically from the name.",
-  "searchingProducts": "Searching products..."
+  "searchingProducts": "Searching products...",
+  "languageLabel": "Language"
 }

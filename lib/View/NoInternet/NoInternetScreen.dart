@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../Bloc/Language/LanguageCubit.dart';
+import '../../Component/Buttons/LanguageToggle.dart';
 import '../../Service/ConnectivityService.dart';
 import '../../Styles/AppText.dart';
 import '../../Styles/AppTokens.dart';
@@ -29,7 +28,7 @@ class _NoInternetScreenState extends State<NoInternetScreen> {
         actions: const [
           Padding(
             padding: EdgeInsets.only(right: 16.0, top: 4.0),
-            child: _LanguageToggleButton(),
+            child: LanguageToggle(),
           ),
         ],
       ),
@@ -126,7 +125,7 @@ class _NoInternetWidgetState extends State<NoInternetWidget> {
             if (widget.showLanguageToggle) ...[
               const Align(
                 alignment: Alignment.topRight,
-                child: _LanguageToggleButton(),
+                child: LanguageToggle(),
               ),
               const SizedBox(height: 16),
             ],
@@ -228,53 +227,3 @@ class _NoInternetWidgetState extends State<NoInternetWidget> {
   }
 }
 
-/// Language toggle button to switch effortlessly between বাংলা and English.
-class _LanguageToggleButton extends StatelessWidget {
-  const _LanguageToggleButton();
-
-  @override
-  Widget build(BuildContext context) {
-    return BlocBuilder<LanguageCubit, Locale>(
-      builder: (context, locale) {
-        final isBn = locale.languageCode == 'bn';
-        return Material(
-          color: Colors.transparent,
-          child: InkWell(
-            onTap: () => context.read<LanguageCubit>().toggle(),
-            borderRadius: BorderRadius.circular(AppRadius.pill),
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-              decoration: BoxDecoration(
-                color: color.primaryColor.withValues(alpha: 0.08),
-                borderRadius: BorderRadius.circular(AppRadius.pill),
-                border: Border.all(
-                  color: color.primaryColor.withValues(alpha: 0.22),
-                  width: 1,
-                ),
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  const Icon(
-                    Icons.language_rounded,
-                    size: 16,
-                    color: color.primaryColor,
-                  ),
-                  const SizedBox(width: 6),
-                  Text(
-                    isBn ? 'English' : 'বাংলা',
-                    style: const TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.bold,
-                      color: color.primaryColor,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        );
-      },
-    );
-  }
-}

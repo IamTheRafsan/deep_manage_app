@@ -4061,7 +4061,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get paywallTitle => 'Professional version required';
 
   @override
-  String get paywallPending => 'Your payment verification request is under review. Premium features will be enabled after approval.';
+  String get paywallPending =>
+      'Your payment verification request is under review. Premium features will be enabled after approval.';
 
   @override
   String get paywallRequestRejected => 'Your request has been rejected.';
@@ -4072,7 +4073,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get paywallPreviousRejected => 'Your previous request was rejected. Make a new payment and apply.';
+  String get paywallPreviousRejected =>
+      'Your previous request was rejected. Make a new payment and apply.';
 
   @override
   String get paywallExpired => 'Your Professional subscription has expired.';
@@ -4105,7 +4107,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get paywallNotNow => 'Not now';
 
   @override
-  String get paywallFeatureReports => 'All reports (sales, purchase, profit & loss, stock)';
+  String get paywallFeatureReports =>
+      'All reports (sales, purchase, profit & loss, stock)';
 
   @override
   String get paywallFeatureUsersRoles => 'User and role management';
@@ -4114,7 +4117,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get paywallFeatureMultiOutlet => 'Multi-outlet management';
 
   @override
-  String get paywallFeatureStockTransfer => 'Stock transfer (between warehouses)';
+  String get paywallFeatureStockTransfer =>
+      'Stock transfer (between warehouses)';
 
   @override
   String get paywallFeatureLowStock => 'Low stock notifications';
@@ -4186,8 +4190,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get lblScanBarcode => 'Scan Barcode';
 
   @override
-  String get autoCodeHint => 'A unique code will be generated automatically from the name.';
+  String get autoCodeHint =>
+      'A unique code will be generated automatically from the name.';
 
   @override
   String get searchingProducts => 'Searching products...';
+
+  @override
+  String get languageLabel => 'Language';
 }

@@ -7783,6 +7783,7 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Fit Screen'**
   String get zoomToFit;
+
   /// No description provided for @roleSystemBadge.
   ///
   /// In en, this message translates to:
@@ -8058,6 +8059,11 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Searching products...'**
   String get searchingProducts;
+  /// No description provided for @languageLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get languageLabel;
 
 }
 

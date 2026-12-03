@@ -14,12 +14,15 @@ class ProfileScreenCard extends StatelessWidget {
   final String header;
   final VoidCallback? onTap;
   final Color iconColor;
+  /// Replaces the chevron (e.g. an inline switch). Defaults to a chevron.
+  final Widget? trailing;
 
   const ProfileScreenCard({super.key,
   required this.icon,
     required this.header,
     required this.onTap,
-    this.iconColor = color.primaryColor
+    this.iconColor = color.primaryColor,
+    this.trailing,
   });
 
   @override
@@ -58,10 +61,11 @@ class ProfileScreenCard extends StatelessWidget {
                     style: AppTextStyles.titleSmall.copyWith(color: textColor),
                   ),
                 ),
-                Icon(
-                  Icons.chevron_right_rounded,
-                  color: isDefaultTint ? color.textHint : iconColor,
-                ),
+                trailing ??
+                    Icon(
+                      Icons.chevron_right_rounded,
+                      color: isDefaultTint ? color.textHint : iconColor,
+                    ),
               ],
             ),
           ),
