@@ -7927,6 +7927,36 @@ abstract class AppLocalizations {
   /// **'Coupon and discount management'**
   String get paywallFeatureCoupons;
 
+  /// No description provided for @menuGroupSales.
+  ///
+  /// In en, this message translates to:
+  /// **'Sales'**
+  String get menuGroupSales;
+
+  /// No description provided for @menuGroupPurchase.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase'**
+  String get menuGroupPurchase;
+
+  /// No description provided for @menuGroupStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Products & Stock'**
+  String get menuGroupStock;
+
+  /// No description provided for @menuGroupAccounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Accounts'**
+  String get menuGroupAccounts;
+
+  /// No description provided for @menuGroupSetup.
+  ///
+  /// In en, this message translates to:
+  /// **'Setup'**
+  String get menuGroupSetup;
+
 }
 
 class _AppLocalizationsDelegate

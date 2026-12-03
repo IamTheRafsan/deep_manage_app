@@ -4124,4 +4124,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get paywallFeatureCoupons => 'Coupon and discount management';
+
+  @override
+  String get menuGroupSales => 'Sales';
+
+  @override
+  String get menuGroupPurchase => 'Purchase';
+
+  @override
+  String get menuGroupStock => 'Products & Stock';
+
+  @override
+  String get menuGroupAccounts => 'Accounts';
+
+  @override
+  String get menuGroupSetup => 'Setup';
 }

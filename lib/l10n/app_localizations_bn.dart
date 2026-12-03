@@ -4126,4 +4126,19 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get paywallFeatureCoupons => 'কুপন ও ছাড় ব্যবস্থাপনা';
+
+  @override
+  String get menuGroupSales => 'বিক্রি';
+
+  @override
+  String get menuGroupPurchase => 'কেনা';
+
+  @override
+  String get menuGroupStock => 'পণ্য ও স্টক';
+
+  @override
+  String get menuGroupAccounts => 'হিসাব';
+
+  @override
+  String get menuGroupSetup => 'সেটআপ';
 }

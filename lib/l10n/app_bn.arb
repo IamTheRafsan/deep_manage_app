@@ -1309,5 +1309,10 @@
   "paywallFeatureStockTransfer": "স্টক ট্রান্সফার (গুদামের মধ্যে)",
   "paywallFeatureLowStock": "কম স্টক নোটিফিকেশন",
   "paywallFeatureAuditLog": "অডিট লগ ও কার্যক্রমের ইতিহাস",
-  "paywallFeatureCoupons": "কুপন ও ছাড় ব্যবস্থাপনা"
+  "paywallFeatureCoupons": "কুপন ও ছাড় ব্যবস্থাপনা",
+  "menuGroupSales": "বিক্রি",
+  "menuGroupPurchase": "কেনা",
+  "menuGroupStock": "পণ্য ও স্টক",
+  "menuGroupAccounts": "হিসাব",
+  "menuGroupSetup": "সেটআপ"
 }

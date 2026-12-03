@@ -1324,5 +1324,10 @@
   "paywallFeatureStockTransfer": "Stock transfer (between warehouses)",
   "paywallFeatureLowStock": "Low stock notifications",
   "paywallFeatureAuditLog": "Audit log and activity history",
-  "paywallFeatureCoupons": "Coupon and discount management"
+  "paywallFeatureCoupons": "Coupon and discount management",
+  "menuGroupSales": "Sales",
+  "menuGroupPurchase": "Purchase",
+  "menuGroupStock": "Products & Stock",
+  "menuGroupAccounts": "Accounts",
+  "menuGroupSetup": "Setup"
 }

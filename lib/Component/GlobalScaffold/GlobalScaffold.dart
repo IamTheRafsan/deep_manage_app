@@ -40,11 +40,8 @@ import 'package:deep_manage_app/View/WeightLess/ViewWeightLessScreen.dart';
 import 'package:deep_manage_app/View/WeightWastage/ViewWeightWastageScreen.dart';
 import 'package:deep_manage_app/View/WeightWastage/WeightWastageScreen.dart';
 import 'package:deep_manage_app/View/TaxRate/ViewTaxRateScreen.dart';
-import 'package:deep_manage_app/View/TaxRate/AddTaxRateScreen.dart';
 import 'package:deep_manage_app/View/Coupon/ViewCouponScreen.dart';
-import 'package:deep_manage_app/View/Coupon/AddCouponScreen.dart';
 import 'package:deep_manage_app/View/PaymentCollection/ViewPaymentCollectionScreen.dart';
-import 'package:deep_manage_app/View/PaymentCollection/AddPaymentCollectionScreen.dart';
 import 'package:deep_manage_app/View/StockAdjustment/ViewStockAdjustmentScreen.dart';
 import 'package:deep_manage_app/View/StockAdjustment/AddStockAdjustmentScreen.dart';
 import 'package:deep_manage_app/View/StockTransfer/ViewStockTransferScreen.dart';
@@ -57,7 +54,6 @@ import 'package:deep_manage_app/View/NoInternet/NoInternetScreen.dart';
 import 'package:flutter/material.dart';
 import 'package:deep_manage_app/Utility/AppPageRoute.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../Styles/AppText.dart';
 import '../../View/Deposit/AddDepositScreen.dart';
 import '../../View/Deposit/ViewDepositScreen.dart';
 import '../../View/Expense/AddExpenseScreen.dart';
@@ -102,297 +98,193 @@ class GlobalScaffold extends StatelessWidget{
         : <String>{};
     final isPro = context.watch<SubscriptionCubit>().state.isProfessional;
 
-    // Returns a drawer item guarded by a role permission.
-    DrawerSubMenuItem? subItem(String permission, IconData icon, String title, VoidCallback onTap) {
-      if (!perms.contains(permission)) return null;
-      return DrawerSubMenuItem(icon: icon, title: title, onTap: onTap);
+    final l10n = AppLocalizations.of(context);
+    const Widget lockIcon =
+        Icon(Icons.lock_rounded, size: 16, color: color.primaryColor);
+
+    void open(Widget Function() screen) =>
+        Navigator.push(context, AppPageRoute(builder: (_) => screen()));
+
+    // One menu entry per feature. Opens the list screen (the Add button lives
+    // there). A user who can add but not view goes straight to the add screen,
+    // so nobody loses access they had before. A null permission = not gated.
+    DrawerSubMenuItem? entry({
+      required IconData icon,
+      required String title,
+      String? viewPerm,
+      String? createPerm,
+      required Widget Function() list,
+      Widget Function()? add,
+      bool premiumList = false,
+      bool premiumAdd = false,
+    }) {
+      final bool canView = viewPerm == null || perms.contains(viewPerm);
+      final bool canAdd =
+          add != null && (createPerm == null || perms.contains(createPerm));
+
+      final Widget Function() target;
+      final bool premium;
+      if (canView) {
+        target = list;
+        premium = premiumList;
+      } else if (canAdd) {
+        target = add!;
+        premium = premiumAdd;
+      } else {
+        return null;
+      }
+
+      if (premium && !isPro) {
+        return DrawerSubMenuItem(
+          icon: icon,
+          title: title,
+          trailing: lockIcon,
+          onTap: () => PremiumGate.showPaywall(context),
+        );
+      }
+      return DrawerSubMenuItem(icon: icon, title: title, onTap: () => open(target));
     }
 
-    // Returns a premium-gated drawer item. Shows lock icon; tapping shows paywall.
-    DrawerSubMenuItem? premiumItem(String permission, IconData icon, String title, VoidCallback onTap) {
+    // Premium-gated report item. Shows a lock icon; tapping shows the paywall.
+    DrawerSubMenuItem? premiumItem(String permission, IconData icon, String title, Widget Function() screen) {
       if (!perms.contains(permission)) return null;
       if (isPro) {
-        return DrawerSubMenuItem(icon: icon, title: title, onTap: onTap);
+        return DrawerSubMenuItem(icon: icon, title: title, onTap: () => open(screen));
       }
-      // Locked: show the item dimmed with a lock icon suffix; tap opens paywall.
       return DrawerSubMenuItem(
         icon: icon,
         title: title,
-        trailing: const Icon(Icons.lock_rounded, size: 14, color: color.primaryColor),
+        trailing: lockIcon,
         onTap: () => PremiumGate.showPaywall(context),
       );
     }
 
-    DrawerSubMenuItem unGatedItem(IconData icon, String title, VoidCallback onTap) {
-      return DrawerSubMenuItem(icon: icon, title: title, onTap: onTap);
+    Widget? group(String title, List<DrawerSubMenuItem?> items) {
+      final valid = items.whereType<DrawerSubMenuItem>().toList();
+      if (valid.isEmpty) return null;
+      return DrawerMenuGroup(
+        title: title,
+        children: valid.map((i) => DrawerMenuTile(item: i)).toList(),
+      );
     }
 
-    Widget? section(IconData icon, String title, List<DrawerSubMenuItem?> items) {
-      final validItems = items.whereType<DrawerSubMenuItem>().toList();
-      if (validItems.isEmpty) return null;
-      return DrawerExpansionTile(icon: icon, title: title, children: validItems);
+    Widget? reportsGroup() {
+      final valid = <DrawerSubMenuItem?>[
+        premiumItem('VIEW_PURCHASE_REPORT', Icons.shopping_cart_outlined, l10n.purchaseReports, () => const PurchaseReport()),
+        premiumItem('VIEW_SALE_REPORT', Icons.receipt_long_outlined, l10n.saleReports, () => const SaleReportScreen()),
+        premiumItem('VIEW_SUPPLIER_REPORT', Icons.local_shipping_outlined, l10n.supplierReports, () => const SupplierReportScreen()),
+        premiumItem('VIEW_CUSTOMER_SALE_REPORT', Icons.people_outline_rounded, l10n.customerReports, () => const CustomerReportScreen()),
+        premiumItem('VIEW_EXPENSE_REPORT', Icons.account_balance_wallet_outlined, l10n.expenseReports, () => const ExpenseReport()),
+        premiumItem('VIEW_PROFIT_LOSS_REPORT', Icons.trending_up_rounded, l10n.profitLossReports, () => const ProfitLossReportScreen()),
+        premiumItem('VIEW_STOCK_REPORT', Icons.inventory_2_outlined, l10n.stockReports, () => const StockReportScreen()),
+        premiumItem('VIEW_STOCK_REPORT', Icons.hourglass_bottom_rounded, l10n.deadStockReports, () => const DeadStockReportScreen()),
+        premiumItem('VIEW_STOCK', Icons.menu_book_rounded, l10n.stockLedger, () => const StockLedgerScreen()),
+      ].whereType<DrawerSubMenuItem>().toList();
+      if (valid.isEmpty) return null;
+      return DrawerMenuGroup(
+        title: l10n.reports,
+        children: [
+          DrawerExpansionTile(icon: Icons.bar_chart_rounded, title: l10n.reports, children: valid),
+        ],
+      );
     }
 
     final drawerItems = <Widget?>[
-      Container(
-        height: 150,
-        padding: const EdgeInsets.only(left: 16, bottom: 14),
-        alignment: Alignment.bottomLeft,
-        decoration: BoxDecoration(
-          color: color.primaryColor,
-        ),
-        child: Text(
-          AppLocalizations.of(context).menu,
-          style: AppText.HeadingTextWhite(),
-        ),
-      ),
-      // Reports — ALL premium
-      section(Icons.bar_chart_rounded, AppLocalizations.of(context).reports, [
-        premiumItem('VIEW_PURCHASE_REPORT', Icons.remove_red_eye_outlined, AppLocalizations.of(context).purchaseReports, () {
-          Navigator.push(context, AppPageRoute(builder: (_) => const PurchaseReport()));
-        }),
-        premiumItem('VIEW_SALE_REPORT', Icons.remove_red_eye_outlined, AppLocalizations.of(context).saleReports, () {
-          Navigator.push(context, AppPageRoute(builder: (_) => const SaleReportScreen()));
-        }),
-        premiumItem('VIEW_SUPPLIER_REPORT', Icons.remove_red_eye_outlined, AppLocalizations.of(context).supplierReports, () {
-          Navigator.push(context, AppPageRoute(builder: (_) => const SupplierReportScreen()));
-        }),
-        premiumItem('VIEW_CUSTOMER_SALE_REPORT', Icons.remove_red_eye_outlined, AppLocalizations.of(context).customerReports, () {
-          Navigator.push(context, AppPageRoute(builder: (_) => const CustomerReportScreen()));
-        }),
-        premiumItem('VIEW_EXPENSE_REPORT', Icons.remove_red_eye_outlined, AppLocalizations.of(context).expenseReports, () {
-          Navigator.push(context, AppPageRoute(builder: (_) => const ExpenseReport()));
-        }),
-        premiumItem('VIEW_PROFIT_LOSS_REPORT', Icons.remove_red_eye_outlined, AppLocalizations.of(context).profitLossReports, () {
-          Navigator.push(context, AppPageRoute(builder: (_) => const ProfitLossReportScreen()));
-        }),
-        premiumItem('VIEW_STOCK_REPORT', Icons.remove_red_eye_outlined, AppLocalizations.of(context).stockReports, () {
-          Navigator.push(context, AppPageRoute(builder: (_) => const StockReportScreen()));
-        }),
-        premiumItem('VIEW_STOCK_REPORT', Icons.remove_red_eye_outlined, AppLocalizations.of(context).deadStockReports, () {
-          Navigator.push(context, AppPageRoute(builder: (_) => const DeadStockReportScreen()));
-        }),
-        premiumItem('VIEW_STOCK', Icons.remove_red_eye_outlined, AppLocalizations.of(context).stockLedger, () {
-          Navigator.push(context, AppPageRoute(builder: (_) => const StockLedgerScreen()));
-        }),
+      AppDrawerHeader(title: l10n.menu),
+
+      // Sales
+      group(l10n.menuGroupSales, [
+        entry(icon: Icons.point_of_sale_rounded, title: l10n.sale,
+            viewPerm: 'VIEW_SALE', createPerm: 'CREATE_SALE',
+            list: () => const ViewSaleScreen(), add: () => const AddSaleScreen()),
+        entry(icon: Icons.assignment_return_rounded, title: l10n.saleReturn,
+            viewPerm: 'VIEW_SALE', createPerm: 'CREATE_SALE',
+            list: () => const ViewSaleReturnScreen(), add: () => const AddSaleReturnScreen()),
+        entry(icon: Icons.payments_rounded, title: l10n.paymentCollection,
+            list: () => const ViewPaymentCollectionScreen()),
+        entry(icon: Icons.local_offer_rounded, title: l10n.coupon,
+            list: () => const ViewCouponScreen()),
       ]),
-      // Role — Add/Edit is premium; View is free
-      section(Icons.security_update_good_outlined, AppLocalizations.of(context).role, [
-        subItem('VIEW_ROLE', Icons.remove_red_eye_outlined, AppLocalizations.of(context).viewRole, () {
-          Navigator.push(context, AppPageRoute(builder: (_) => const ViewRoleScreen()));
-        }),
-        premiumItem('CREATE_ROLE', Icons.add_box_outlined, AppLocalizations.of(context).addRole, () {
-          Navigator.push(context, AppPageRoute(builder: (_) => const AddRoleScreen()));
-        }),
-      ]),
-      // User — Add is premium; View is free
-      section(Icons.person_sharp, AppLocalizations.of(context).user, [
-        subItem('VIEW_USER', Icons.remove_red_eye_outlined, AppLocalizations.of(context).viewUser, () {
-          Navigator.push(context, AppPageRoute(builder: (_) => const ViewUserScreen()));
-        }),
-        premiumItem('CREATE_USER', Icons.add_box_outlined, AppLocalizations.of(context).addUser, () {
-          Navigator.push(context, AppPageRoute(builder: (_) => const AddUserScreen()));
-        }),
-      ]),
-      // Warehouse
-      section(Icons.warehouse, AppLocalizations.of(context).warehouse, [
-        subItem('VIEW_WAREHOUSE', Icons.remove_red_eye_outlined, AppLocalizations.of(context).viewWarehouse, () {
-          Navigator.push(context, AppPageRoute(builder: (_) => const ViewWarehouseScreen()));
-        }),
-        subItem('CREATE_WAREHOUSE', Icons.add_box_outlined, AppLocalizations.of(context).addWarehouse, () {
-          Navigator.push(context, AppPageRoute(builder: (_) => const AddWarehouseScreen()));
-        }),
-      ]),
-      // Outlet — View is free (needed for sale/purchase context); Add is premium
-      section(Icons.shopping_basket_rounded, AppLocalizations.of(context).outlet, [
-        subItem('VIEW_OUTLET', Icons.remove_red_eye_outlined, AppLocalizations.of(context).viewOutlet, () {
-          Navigator.push(context, AppPageRoute(builder: (_) => const ViewOutletScreen()));
-        }),
-        premiumItem('CREATE_OUTLET', Icons.add_box_outlined, AppLocalizations.of(context).addOutlet, () {
-          Navigator.push(context, AppPageRoute(builder: (_) => const AddOutletScreen()));
-        }),
-      ]),
-      // Expense
-      section(Icons.money_rounded, AppLocalizations.of(context).expense, [
-        subItem('VIEW_EXPENSE', Icons.remove_red_eye_outlined, AppLocalizations.of(context).viewExpense, () {
-          Navigator.push(context, AppPageRoute(builder: (_) => const ViewExpenseScreen()));
-        }),
-        subItem('CREATE_EXPENSE', Icons.add_box_outlined, AppLocalizations.of(context).addExpense, () {
-          Navigator.push(context, AppPageRoute(builder: (_) => const AddExpenseScreen()));
-        }),
-      ]),
-      // Expense Category
-      section(Icons.category_rounded, AppLocalizations.of(context).expenseCategory, [
-        subItem('VIEW_EXPENSE_CATEGORY', Icons.remove_red_eye_outlined, AppLocalizations.of(context).viewExpenseCategory, () {
-          Navigator.push(context, AppPageRoute(builder: (_) => const ViewExpenseCategoryScreen()));
-        }),
-        subItem('CREATE_EXPENSE_CATEGORY', Icons.add_box_outlined, AppLocalizations.of(context).addExpenseCategory, () {
-          Navigator.push(context, AppPageRoute(builder: (_) => const AddExpenseCategoryScreen()));
-        }),
-      ]),
-      // Deposit
-      section(Icons.credit_card_sharp, AppLocalizations.of(context).deposit, [
-        subItem('VIEW_DEPOSIT', Icons.remove_red_eye_outlined, AppLocalizations.of(context).viewDeposit, () {
-          Navigator.push(context, AppPageRoute(builder: (_) => const ViewDepositScreen()));
-        }),
-        subItem('CREATE_DEPOSIT', Icons.add_box_outlined, AppLocalizations.of(context).addDeposit, () {
-          Navigator.push(context, AppPageRoute(builder: (_) => const AddDepositScreen()));
-        }),
-      ]),
-      // Deposit Category
-      section(Icons.category_rounded, AppLocalizations.of(context).depositCategory, [
-        subItem('VIEW_DEPOSIT_CATEGORY', Icons.remove_red_eye_outlined, AppLocalizations.of(context).viewDepositCategory, () {
-          Navigator.push(context, AppPageRoute(builder: (_) => const ViewDepositCategoryScreen()));
-        }),
-        subItem('CREATE_DEPOSIT_CATEGORY', Icons.add_box_outlined, AppLocalizations.of(context).addDepositCategory, () {
-          Navigator.push(context, AppPageRoute(builder: (_) => const AddDepositCategoryScreen()));
-        }),
-      ]),
-      // Brand
-      section(Icons.branding_watermark_rounded, AppLocalizations.of(context).brand, [
-        subItem('VIEW_BRAND', Icons.remove_red_eye_outlined, AppLocalizations.of(context).viewBrand, () {
-          Navigator.push(context, AppPageRoute(builder: (_) => const ViewBrandScreen()));
-        }),
-        subItem('CREATE_BRAND', Icons.add_box_outlined, AppLocalizations.of(context).addBrand, () {
-          Navigator.push(context, AppPageRoute(builder: (_) => const AddBrandScreen()));
-        }),
-      ]),
-      // Category
-      section(Icons.category, AppLocalizations.of(context).productCategory, [
-        subItem('VIEW_CATEGORY', Icons.remove_red_eye_outlined, AppLocalizations.of(context).viewProductCategory, () {
-          Navigator.push(context, AppPageRoute(builder: (_) => const ViewProductCategoryScreen()));
-        }),
-        subItem('CREATE_CATEGORY', Icons.add_box_outlined, AppLocalizations.of(context).addProductCategory, () {
-          Navigator.push(context, AppPageRoute(builder: (_) => const AddProductCategoryScreen()));
-        }),
-      ]),
-      // Product
-      section(Icons.card_giftcard_rounded, AppLocalizations.of(context).product, [
-        subItem('VIEW_PRODUCT', Icons.remove_red_eye_outlined, AppLocalizations.of(context).viewProduct, () {
-          Navigator.push(context, AppPageRoute(builder: (_) => const ViewProductScreen()));
-        }),
-        subItem('CREATE_PRODUCT', Icons.add_box_outlined, AppLocalizations.of(context).addProduct, () {
-          Navigator.push(context, AppPageRoute(builder: (_) => const AddProductScreen()));
-        }),
-      ]),
-      // Payment Type
-      section(Icons.credit_card_rounded, AppLocalizations.of(context).paymentType, [
-        subItem('VIEW_PAYMENT_TYPE', Icons.remove_red_eye_outlined, AppLocalizations.of(context).viewPaymentType, () {
-          Navigator.push(context, AppPageRoute(builder: (_) => const ViewPaymentTypeScreen()));
-        }),
-        subItem('CREATE_PAYMENT_TYPE', Icons.add_box_outlined, AppLocalizations.of(context).addPaymentType, () {
-          Navigator.push(context, AppPageRoute(builder: (_) => const AddPaymentTypeScreen()));
-        }),
-      ]),
+
       // Purchase
-      section(Icons.production_quantity_limits, AppLocalizations.of(context).purchase, [
-        subItem('VIEW_PURCHASE', Icons.remove_red_eye_outlined, AppLocalizations.of(context).viewPurchase, () {
-          Navigator.push(context, AppPageRoute(builder: (_) => const ViewPurchaseScreen()));
-        }),
-        subItem('CREATE_PURCHASE', Icons.add_box_outlined, AppLocalizations.of(context).addPurchase, () {
-          Navigator.push(context, AppPageRoute(builder: (_) => const AddPurchaseScreen()));
-        }),
+      group(l10n.menuGroupPurchase, [
+        entry(icon: Icons.shopping_cart_rounded, title: l10n.purchase,
+            viewPerm: 'VIEW_PURCHASE', createPerm: 'CREATE_PURCHASE',
+            list: () => const ViewPurchaseScreen(), add: () => const AddPurchaseScreen()),
+        entry(icon: Icons.keyboard_return_rounded, title: l10n.purchaseReturns,
+            viewPerm: 'VIEW_PURCHASE', createPerm: 'CREATE_PURCHASE',
+            list: () => const ViewPurchaseReturnScreen(), add: () => const AddPurchaseReturnScreen()),
       ]),
-      //Purchase return
-      section(Icons.production_quantity_limits, AppLocalizations.of(context).purchaseReturns, [
-        subItem('VIEW_PURCHASE', Icons.assignment_return_outlined, AppLocalizations.of(context).purchaseReturnList, () {
-          Navigator.push(context, AppPageRoute(builder: (_) => const ViewPurchaseReturnScreen()));
-        }),
-        subItem('CREATE_PURCHASE', Icons.add_box_outlined, AppLocalizations.of(context).addPurchaseReturn, () {
-          Navigator.push(context, AppPageRoute(builder: (_) => const AddPurchaseReturnScreen()));
-        }),
+
+      // Products & Stock
+      group(l10n.menuGroupStock, [
+        entry(icon: Icons.inventory_2_rounded, title: l10n.product,
+            viewPerm: 'VIEW_PRODUCT', createPerm: 'CREATE_PRODUCT',
+            list: () => const ViewProductScreen(), add: () => const AddProductScreen()),
+        entry(icon: Icons.category_rounded, title: l10n.productCategory,
+            viewPerm: 'VIEW_CATEGORY', createPerm: 'CREATE_CATEGORY',
+            list: () => const ViewProductCategoryScreen(), add: () => const AddProductCategoryScreen()),
+        entry(icon: Icons.sell_rounded, title: l10n.brand,
+            viewPerm: 'VIEW_BRAND', createPerm: 'CREATE_BRAND',
+            list: () => const ViewBrandScreen(), add: () => const AddBrandScreen()),
+        entry(icon: Icons.tune_rounded, title: l10n.stockAdjustment,
+            viewPerm: 'VIEW_STOCK', createPerm: 'CREATE_STOCK',
+            list: () => const ViewStockAdjustmentScreen(), add: () => const AddStockAdjustmentScreen()),
+        entry(icon: Icons.local_shipping_rounded, title: l10n.stockTransfer,
+            viewPerm: 'VIEW_STOCK', createPerm: 'CREATE_STOCK',
+            list: () => const ViewStockTransferScreen(), add: () => const AddStockTransferScreen(),
+            premiumList: true, premiumAdd: true),
+        entry(icon: Icons.scale_rounded, title: l10n.weightLess,
+            viewPerm: 'VIEW_WEIGHT_LESS', createPerm: 'CREATE_WEIGHT_LESS',
+            list: () => const ViewWeightLessScreen(), add: () => const AddWeightLessScreen()),
+        entry(icon: Icons.balance_rounded, title: l10n.weightWastage,
+            viewPerm: 'VIEW_WEIGHT_WASTAGE', createPerm: 'CREATE_WEIGHT_WASTAGE',
+            list: () => const ViewWeightWastageScreen(), add: () => const AddWeightWastageScreen()),
+        entry(icon: Icons.warehouse_rounded, title: l10n.warehouse,
+            viewPerm: 'VIEW_WAREHOUSE', createPerm: 'CREATE_WAREHOUSE',
+            list: () => const ViewWarehouseScreen(), add: () => const AddWarehouseScreen()),
       ]),
-      // Sale
-      section(Icons.attach_money_rounded, AppLocalizations.of(context).sale, [
-        subItem('VIEW_SALE', Icons.remove_red_eye_outlined, AppLocalizations.of(context).viewSale, () {
-          Navigator.push(context, AppPageRoute(builder: (_) => const ViewSaleScreen()));
-        }),
-        subItem('CREATE_SALE', Icons.add_box_outlined, AppLocalizations.of(context).addSale, () {
-          Navigator.push(context, AppPageRoute(builder: (_) => const AddSaleScreen()));
-        }),
+
+      // Accounts
+      group(l10n.menuGroupAccounts, [
+        entry(icon: Icons.account_balance_wallet_rounded, title: l10n.expense,
+            viewPerm: 'VIEW_EXPENSE', createPerm: 'CREATE_EXPENSE',
+            list: () => const ViewExpenseScreen(), add: () => const AddExpenseScreen()),
+        entry(icon: Icons.folder_open_rounded, title: l10n.expenseCategory,
+            viewPerm: 'VIEW_EXPENSE_CATEGORY', createPerm: 'CREATE_EXPENSE_CATEGORY',
+            list: () => const ViewExpenseCategoryScreen(), add: () => const AddExpenseCategoryScreen()),
+        entry(icon: Icons.savings_rounded, title: l10n.deposit,
+            viewPerm: 'VIEW_DEPOSIT', createPerm: 'CREATE_DEPOSIT',
+            list: () => const ViewDepositScreen(), add: () => const AddDepositScreen()),
+        entry(icon: Icons.folder_special_rounded, title: l10n.depositCategory,
+            viewPerm: 'VIEW_DEPOSIT_CATEGORY', createPerm: 'CREATE_DEPOSIT_CATEGORY',
+            list: () => const ViewDepositCategoryScreen(), add: () => const AddDepositCategoryScreen()),
+        entry(icon: Icons.credit_card_rounded, title: l10n.paymentType,
+            viewPerm: 'VIEW_PAYMENT_TYPE', createPerm: 'CREATE_PAYMENT_TYPE',
+            list: () => const ViewPaymentTypeScreen(), add: () => const AddPaymentTypeScreen()),
+        entry(icon: Icons.percent_rounded, title: l10n.taxRate,
+            list: () => const ViewTaxRateScreen()),
       ]),
-      // Sale Return
-      section(Icons.attach_money_rounded, AppLocalizations.of(context).saleReturn, [
-        subItem('VIEW_SALE', Icons.remove_red_eye_outlined, AppLocalizations.of(context).viewSaleReturn, () {
-          Navigator.push(context, AppPageRoute(builder: (_) => const ViewSaleReturnScreen()));
-        }),
-        subItem('CREATE_SALE', Icons.add_box_outlined, AppLocalizations.of(context).addSaleReturn, () {
-          Navigator.push(context, AppPageRoute(builder: (_) => const AddSaleReturnScreen()));
-        }),
-      ]),
-      // WeightLess
-      section(Icons.balance_rounded, AppLocalizations.of(context).weightLess, [
-        subItem('VIEW_WEIGHT_LESS', Icons.remove_red_eye_outlined, AppLocalizations.of(context).viewWeightLess, () {
-          Navigator.push(context, AppPageRoute(builder: (_) => const ViewWeightLessScreen()));
-        }),
-        subItem('CREATE_WEIGHT_LESS', Icons.add_box_outlined, AppLocalizations.of(context).addWeightLess, () {
-          Navigator.push(context, AppPageRoute(builder: (_) => const AddWeightLessScreen()));
-        }),
-      ]),
-      // WeightWastage
-      section(Icons.balance_rounded, AppLocalizations.of(context).weightWastage, [
-        subItem('VIEW_WEIGHT_WASTAGE', Icons.remove_red_eye_outlined, AppLocalizations.of(context).viewWeightWastage, () {
-          Navigator.push(context, AppPageRoute(builder: (_) => const ViewWeightWastageScreen()));
-        }),
-        subItem('CREATE_WEIGHT_WASTAGE', Icons.add_box_outlined, AppLocalizations.of(context).addWeightWastage, () {
-          Navigator.push(context, AppPageRoute(builder: (_) => const AddWeightWastageScreen()));
-        }),
-      ]),
-      // Stock Adjustment
-      section(Icons.tune_rounded, AppLocalizations.of(context).stockAdjustment, [
-        subItem('VIEW_STOCK', Icons.remove_red_eye_outlined, AppLocalizations.of(context).viewStockAdjustments, () {
-          Navigator.push(context, AppPageRoute(builder: (_) => const ViewStockAdjustmentScreen()));
-        }),
-        subItem('CREATE_STOCK', Icons.add_box_outlined, AppLocalizations.of(context).addStockAdjustment, () {
-          Navigator.push(context, AppPageRoute(builder: (_) => const AddStockAdjustmentScreen()));
-        }),
-      ]),
-      // Stock Transfer — premium
-      section(Icons.local_shipping_rounded, AppLocalizations.of(context).stockTransfer, [
-        premiumItem('VIEW_STOCK', Icons.remove_red_eye_outlined, AppLocalizations.of(context).viewStockTransfers, () {
-          Navigator.push(context, AppPageRoute(builder: (_) => const ViewStockTransferScreen()));
-        }),
-        premiumItem('CREATE_STOCK', Icons.add_box_outlined, AppLocalizations.of(context).addStockTransfer, () {
-          Navigator.push(context, AppPageRoute(builder: (_) => const AddStockTransferScreen()));
-        }),
-      ]),
-      // Tax Rate
-      section(Icons.percent_rounded, AppLocalizations.of(context).taxRate, [
-        unGatedItem(Icons.remove_red_eye_outlined, AppLocalizations.of(context).viewTaxRates, () {
-          Navigator.push(context, AppPageRoute(builder: (_) => const ViewTaxRateScreen()));
-        }),
-        unGatedItem(Icons.add_box_outlined, AppLocalizations.of(context).addTaxRate, () {
-          Navigator.push(context, AppPageRoute(builder: (_) => const AddTaxRateScreen()));
-        }),
-      ]),
-      // Coupon — premium
-      section(Icons.local_offer_rounded, AppLocalizations.of(context).coupon, [
-        unGatedItem(Icons.remove_red_eye_outlined, AppLocalizations.of(context).viewCoupons, () {
-          Navigator.push(context, AppPageRoute(builder: (_) => const ViewCouponScreen()));
-        }),
-        DrawerSubMenuItem(
-          icon: Icons.add_box_outlined,
-          title: AppLocalizations.of(context).addCoupon,
-          trailing: isPro ? null : const Icon(Icons.lock_rounded, size: 14, color: color.primaryColor),
-          onTap: () => isPro
-              ? Navigator.push(context, AppPageRoute(builder: (_) => const AddCouponScreen()))
-              : PremiumGate.showPaywall(context),
-        ),
-      ]),
-      // Payment Collection
-      section(Icons.payments_rounded, AppLocalizations.of(context).paymentCollection, [
-        unGatedItem(Icons.remove_red_eye_outlined, AppLocalizations.of(context).viewCollections, () {
-          Navigator.push(context, AppPageRoute(builder: (_) => const ViewPaymentCollectionScreen()));
-        }),
-        unGatedItem(Icons.add_box_outlined, AppLocalizations.of(context).addCollection, () {
-          Navigator.push(context, AppPageRoute(builder: (_) => const AddPaymentCollectionScreen()));
-        }),
-      ]),
-      // Trash
-      section(Icons.delete_outline_rounded, AppLocalizations.of(context).trash, [
-        unGatedItem(Icons.restore_from_trash_outlined, AppLocalizations.of(context).deletedRecords, () {
-          Navigator.push(context, AppPageRoute(builder: (_) => const TrashScreen()));
-        }),
+
+      // Reports (all premium)
+      reportsGroup(),
+
+      // Setup
+      group(l10n.menuGroupSetup, [
+        entry(icon: Icons.storefront_rounded, title: l10n.outlet,
+            viewPerm: 'VIEW_OUTLET', createPerm: 'CREATE_OUTLET',
+            list: () => const ViewOutletScreen(), add: () => const AddOutletScreen(),
+            premiumAdd: true),
+        entry(icon: Icons.person_rounded, title: l10n.user,
+            viewPerm: 'VIEW_USER', createPerm: 'CREATE_USER',
+            list: () => const ViewUserScreen(), add: () => const AddUserScreen(),
+            premiumAdd: true),
+        entry(icon: Icons.badge_rounded, title: l10n.role,
+            viewPerm: 'VIEW_ROLE', createPerm: 'CREATE_ROLE',
+            list: () => const ViewRoleScreen(), add: () => const AddRoleScreen(),
+            premiumAdd: true),
+        entry(icon: Icons.delete_outline_rounded, title: l10n.trash,
+            list: () => const TrashScreen()),
       ]),
     ].whereType<Widget>().toList();
 
@@ -418,9 +310,9 @@ class GlobalScaffold extends StatelessWidget{
           onBackPressed: onBackPressed,
         ),
         endDrawer: Drawer(
-          backgroundColor: color.backgroundColor,
+          backgroundColor: color.pageBackgroundTop,
           child: ListView(
-            padding: const EdgeInsets.only(bottom: 100),
+            padding: const EdgeInsets.only(bottom: AppSpacing.section * 3),
             children: drawerItems,
           ),
         ),
