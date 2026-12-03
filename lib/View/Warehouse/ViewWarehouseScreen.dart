@@ -10,6 +10,9 @@ import '../../Bloc/Warehouse/WarehouseEvent.dart';
 import '../../Component/GlobalScaffold/GlobalScaffold.dart';
 import '../../Component/Responsive/ResponsiveLayout.dart';
 import 'WarehouseDetailScreen.dart';
+import 'package:deep_manage_app/Component/Buttons/ListAddButton.dart';
+import 'package:deep_manage_app/Styles/AppTokens.dart';
+import 'package:deep_manage_app/View/Warehouse/AddWarehouseScreen.dart';
 
 class ViewWarehouseScreen extends StatefulWidget {
   const ViewWarehouseScreen({super.key});
@@ -38,6 +41,12 @@ class _ViewWarehouseScreenState extends State<ViewWarehouseScreen> {
   @override
   Widget build(BuildContext context) {
     return GlobalScaffold(
+      floatingActionButton: ListAddButton(
+        label: AppLocalizations.of(context).addWarehouse,
+        permission: 'CREATE_WAREHOUSE',
+        screen: () => const AddWarehouseScreen(),
+        onReturn: () => context.read<WarehouseBloc>().add(LoadWarehouse(showDeleted: _showDeleted)),
+      ),
       title: AppLocalizations.of(context).warehouses,
       body: BlocBuilder<WarehouseBloc, WarehouseState>(
         builder: (context, state) {
@@ -85,7 +94,7 @@ class _ViewWarehouseScreenState extends State<ViewWarehouseScreen> {
                     },
                     child: ResponsiveLayout.isMobile(context)
                         ? ListView.builder(
-                            padding: const EdgeInsets.all(16),
+                            padding: const EdgeInsets.fromLTRB(16, 16, 16, AppSpacing.fabClearance),
                             itemCount: warehouses.length,
                             itemBuilder: (context, index) {
                               final warehouse = warehouses[index];
@@ -111,7 +120,7 @@ class _ViewWarehouseScreenState extends State<ViewWarehouseScreen> {
                             },
                           )
                         : GridView.builder(
-                            padding: const EdgeInsets.all(16),
+                            padding: const EdgeInsets.fromLTRB(16, 16, 16, AppSpacing.fabClearance),
                             gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                               crossAxisCount: ResponsiveLayout.isDesktop(context) ? 3 : 2,
                               childAspectRatio: 2.5,

@@ -11,6 +11,9 @@ import '../../Bloc/ExpenseCategory/ExpenseCategoryStateBloc.dart';
 import '../../Model/ExpenseCategory/ExpenseCategoryModel.dart';
 import '../../Component/GlobalScaffold/GlobalScaffold.dart';
 import 'ExpenseCategoryDetailScreen.dart';
+import 'package:deep_manage_app/Component/Buttons/ListAddButton.dart';
+import 'package:deep_manage_app/Styles/AppTokens.dart';
+import 'package:deep_manage_app/View/ExpenseCategory/AddExpenseCategoryScreen.dart';
 
 class ViewExpenseCategoryScreen extends StatefulWidget {
   const ViewExpenseCategoryScreen({super.key});
@@ -38,6 +41,12 @@ class _ViewExpenseCategoryScreenState extends State<ViewExpenseCategoryScreen> {
   @override
   Widget build(BuildContext context) {
     return GlobalScaffold(
+      floatingActionButton: ListAddButton(
+        label: AppLocalizations.of(context).addExpenseCategory,
+        permission: 'CREATE_EXPENSE_CATEGORY',
+        screen: () => const AddExpenseCategoryScreen(),
+        onReturn: () => context.read<ExpenseCategoryBloc>().add(LoadExpenseCategory()),
+      ),
       title: AppLocalizations.of(context).expenseCategories,
       body: BlocBuilder<ExpenseCategoryBloc, ExpenseCategoryState>(
         builder: (context, state) {
@@ -62,7 +71,7 @@ class _ViewExpenseCategoryScreenState extends State<ViewExpenseCategoryScreen> {
                             context.read<ExpenseCategoryBloc>().add(LoadExpenseCategory());
                           },
                           child: ListView.builder(
-                            padding: const EdgeInsets.all(16),
+                            padding: const EdgeInsets.fromLTRB(16, 16, 16, AppSpacing.fabClearance),
                             itemCount: categories.length,
                             itemBuilder: (context, index) {
                               final category = categories[index];

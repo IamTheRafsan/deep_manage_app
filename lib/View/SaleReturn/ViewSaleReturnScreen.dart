@@ -11,6 +11,9 @@ import '../../Bloc/SaleReturn/SaleReturnState.dart';
 import '../../Component/GlobalScaffold/GlobalScaffold.dart';
 import '../../Component/Responsive/ResponsiveLayout.dart';
 import 'SaleReturnDetailScreen.dart';
+import 'package:deep_manage_app/Component/Buttons/ListAddButton.dart';
+import 'package:deep_manage_app/Styles/AppTokens.dart';
+import 'package:deep_manage_app/View/SaleReturn/AddSaleReturnScreen.dart';
 
 class ViewSaleReturnScreen extends StatefulWidget {
   const ViewSaleReturnScreen({super.key});
@@ -38,6 +41,12 @@ class _ViewSaleReturnScreenState extends State<ViewSaleReturnScreen> {
   @override
   Widget build(BuildContext context) {
     return GlobalScaffold(
+      floatingActionButton: ListAddButton(
+        label: AppLocalizations.of(context).addSaleReturn,
+        permission: 'CREATE_SALE',
+        screen: () => const AddSaleReturnScreen(),
+        onReturn: () => context.read<SaleReturnBloc>().add(LoadSaleReturns()),
+      ),
       title: AppLocalizations.of(context).saleReturns,
       body: BlocBuilder<SaleReturnBloc, SaleReturnState>(
         builder: (context, state) {
@@ -63,7 +72,7 @@ class _ViewSaleReturnScreenState extends State<ViewSaleReturnScreen> {
                           onRefresh: () async => context.read<SaleReturnBloc>().add(LoadSaleReturns()),
                           child: ResponsiveLayout.isMobile(context)
                               ? ListView.builder(
-                                  padding: const EdgeInsets.all(16),
+                                  padding: const EdgeInsets.fromLTRB(16, 16, 16, AppSpacing.fabClearance),
                                   itemCount: saleReturns.length,
                                   itemBuilder: (context, index) {
                                     final saleReturn = saleReturns[index];
@@ -82,7 +91,7 @@ class _ViewSaleReturnScreenState extends State<ViewSaleReturnScreen> {
                                   },
                                 )
                               : GridView.builder(
-                                  padding: const EdgeInsets.all(16),
+                                  padding: const EdgeInsets.fromLTRB(16, 16, 16, AppSpacing.fabClearance),
                                   gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                                     crossAxisCount: ResponsiveLayout.isDesktop(context) ? 3 : 2,
                                     childAspectRatio: 2.2, crossAxisSpacing: 16, mainAxisSpacing: 16,

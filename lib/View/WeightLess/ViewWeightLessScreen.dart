@@ -10,6 +10,9 @@ import '../../Component/Cards/ViewCard.dart';
 import '../../Component/CircularIndicator/CustomCircularIndicator.dart';
 import '../../Component/Responsive/ResponsiveLayout.dart';
 import 'WeightLessDetailScreen.dart';
+import 'package:deep_manage_app/Component/Buttons/ListAddButton.dart';
+import 'package:deep_manage_app/Styles/AppTokens.dart';
+import 'package:deep_manage_app/View/WeightLess/AddWeightLessScreen.dart';
 
 class ViewWeightLessScreen extends StatefulWidget {
   const ViewWeightLessScreen({super.key});
@@ -38,6 +41,12 @@ class _ViewWeightLessScreenState extends State<ViewWeightLessScreen> {
   @override
   Widget build(BuildContext context) {
     return GlobalScaffold(
+      floatingActionButton: ListAddButton(
+        label: AppLocalizations.of(context).addWeightLess,
+        permission: 'CREATE_WEIGHT_LESS',
+        screen: () => const AddWeightLessScreen(),
+        onReturn: () => context.read<WeightLessBloc>().add(LoadWeightLesses(showDeleted: _showDeleted)),
+      ),
       title: AppLocalizations.of(context).weightLessRecords,
       body: BlocBuilder<WeightLessBloc, WeightLessState>(
         builder: (context, state) {
@@ -71,7 +80,7 @@ class _ViewWeightLessScreenState extends State<ViewWeightLessScreen> {
                           onRefresh: () async => context.read<WeightLessBloc>().add(LoadWeightLesses(showDeleted: _showDeleted)),
                           child: ResponsiveLayout.isMobile(context)
                               ? ListView.builder(
-                                  padding: const EdgeInsets.all(16),
+                                  padding: const EdgeInsets.fromLTRB(16, 16, 16, AppSpacing.fabClearance),
                                   itemCount: weightLesses.length,
                                   itemBuilder: (context, index) {
                                     final weightLess = weightLesses[index];
@@ -90,7 +99,7 @@ class _ViewWeightLessScreenState extends State<ViewWeightLessScreen> {
                                   },
                                 )
                               : GridView.builder(
-                                  padding: const EdgeInsets.all(16),
+                                  padding: const EdgeInsets.fromLTRB(16, 16, 16, AppSpacing.fabClearance),
                                   gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                                     crossAxisCount: ResponsiveLayout.isDesktop(context) ? 3 : 2,
                                     childAspectRatio: 2.2, crossAxisSpacing: 16, mainAxisSpacing: 16,

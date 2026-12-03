@@ -11,6 +11,8 @@ import '../../Component/GlobalScaffold/GlobalScaffold.dart';
 import '../../Component/Responsive/ResponsiveLayout.dart';
 import '../../Model/TaxRate/TaxRateModel.dart';
 import 'AddTaxRateScreen.dart';
+import 'package:deep_manage_app/Component/Buttons/ListAddButton.dart';
+import 'package:deep_manage_app/Styles/AppTokens.dart';
 
 class ViewTaxRateScreen extends StatefulWidget {
   const ViewTaxRateScreen({super.key});
@@ -38,6 +40,11 @@ class _ViewTaxRateScreenState extends State<ViewTaxRateScreen> {
   @override
   Widget build(BuildContext context) {
     return GlobalScaffold(
+      floatingActionButton: ListAddButton(
+        label: AppLocalizations.of(context).addTaxRate,
+        screen: () => const AddTaxRateScreen(),
+        onReturn: () => context.read<TaxRateBloc>().add(LoadTaxRates()),
+      ),
       title: AppLocalizations.of(context).taxRates,
       body: BlocBuilder<TaxRateBloc, TaxRateState>(
         builder: (context, state) {
@@ -59,12 +66,12 @@ class _ViewTaxRateScreenState extends State<ViewTaxRateScreen> {
                           onRefresh: () async => context.read<TaxRateBloc>().add(LoadTaxRates()),
                           child: ResponsiveLayout.isMobile(context)
                               ? ListView.builder(
-                                  padding: const EdgeInsets.all(16),
+                                  padding: const EdgeInsets.fromLTRB(16, 16, 16, AppSpacing.fabClearance),
                                   itemCount: taxRates.length,
                                   itemBuilder: (context, index) => _buildCard(taxRates[index]),
                                 )
                               : GridView.builder(
-                                  padding: const EdgeInsets.all(16),
+                                  padding: const EdgeInsets.fromLTRB(16, 16, 16, AppSpacing.fabClearance),
                                   gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                                     crossAxisCount: ResponsiveLayout.isDesktop(context) ? 3 : 2,
                                     childAspectRatio: 2.6, crossAxisSpacing: 16, mainAxisSpacing: 16,

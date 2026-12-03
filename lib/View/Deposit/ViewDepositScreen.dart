@@ -10,6 +10,9 @@ import '../../Bloc/Deposit/DepositEvent.dart';
 import '../../Component/GlobalScaffold/GlobalScaffold.dart';
 import '../../Component/Responsive/ResponsiveLayout.dart';
 import 'DepositDetailScreen.dart';
+import 'package:deep_manage_app/Component/Buttons/ListAddButton.dart';
+import 'package:deep_manage_app/Styles/AppTokens.dart';
+import 'package:deep_manage_app/View/Deposit/AddDepositScreen.dart';
 
 class ViewDepositScreen extends StatefulWidget {
   const ViewDepositScreen({super.key});
@@ -38,6 +41,12 @@ class _ViewDepositScreenState extends State<ViewDepositScreen> {
   @override
   Widget build(BuildContext context) {
     return GlobalScaffold(
+      floatingActionButton: ListAddButton(
+        label: AppLocalizations.of(context).addDeposit,
+        permission: 'CREATE_DEPOSIT',
+        screen: () => const AddDepositScreen(),
+        onReturn: () => context.read<DepositBloc>().add(LoadDeposit(showDeleted: _showDeleted)),
+      ),
       title: AppLocalizations.of(context).deposits,
       body: BlocBuilder<DepositBloc, DepositState>(
         builder: (context, state) {
@@ -84,7 +93,7 @@ class _ViewDepositScreenState extends State<ViewDepositScreen> {
                     },
                     child: ResponsiveLayout.isMobile(context)
                         ? ListView.builder(
-                            padding: const EdgeInsets.all(16),
+                            padding: const EdgeInsets.fromLTRB(16, 16, 16, AppSpacing.fabClearance),
                             itemCount: deposits.length,
                             itemBuilder: (context, index) {
                               final deposit = deposits[index];
@@ -108,7 +117,7 @@ class _ViewDepositScreenState extends State<ViewDepositScreen> {
                             },
                           )
                         : GridView.builder(
-                            padding: const EdgeInsets.all(16),
+                            padding: const EdgeInsets.fromLTRB(16, 16, 16, AppSpacing.fabClearance),
                             gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                               crossAxisCount: ResponsiveLayout.isDesktop(context) ? 3 : 2,
                               childAspectRatio: 2.2,

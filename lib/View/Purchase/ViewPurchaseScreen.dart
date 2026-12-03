@@ -15,6 +15,9 @@ import '../../Component/CircularIndicator/CustomCircularIndicator.dart';
 import '../../Component/Responsive/ResponsiveLayout.dart';
 import '../../Model/Purchase/PurchaseModel.dart';
 import 'PurchaseDetailScreen.dart';
+import 'package:deep_manage_app/Component/Buttons/ListAddButton.dart';
+import 'package:deep_manage_app/Styles/AppTokens.dart';
+import 'package:deep_manage_app/View/Purchase/AddPurchaseScreen.dart';
 
 class ViewPurchaseScreen extends StatefulWidget {
   const ViewPurchaseScreen({super.key});
@@ -62,6 +65,12 @@ class _ViewPurchaseScreenState extends State<ViewPurchaseScreen> {
   @override
   Widget build(BuildContext context) {
     return GlobalScaffold(
+      floatingActionButton: ListAddButton(
+        label: AppLocalizations.of(context).addPurchase,
+        permission: 'CREATE_PURCHASE',
+        screen: () => const AddPurchaseScreen(),
+        onReturn: () => context.read<PurchaseBloc>().add(LoadPurchases(showDeleted: _showDeleted)),
+      ),
       title: AppLocalizations.of(context).purchases,
       body: BlocConsumer<PurchaseBloc, PurchaseState>(
         listener: (context, state) {
@@ -124,14 +133,14 @@ class _ViewPurchaseScreenState extends State<ViewPurchaseScreen> {
                         },
                         child: ResponsiveLayout.isMobile(context)
                             ? ListView.builder(
-                                padding: const EdgeInsets.all(16),
+                                padding: const EdgeInsets.fromLTRB(16, 16, 16, AppSpacing.fabClearance),
                                 itemCount: purchases.length,
                                 itemBuilder: (context, index) {
                                   return _buildPurchaseCard(purchases[index]);
                                 },
                               )
                             : GridView.builder(
-                                padding: const EdgeInsets.all(16),
+                                padding: const EdgeInsets.fromLTRB(16, 16, 16, AppSpacing.fabClearance),
                                 gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                                   crossAxisCount: ResponsiveLayout.isDesktop(context) ? 3 : 2,
                                   childAspectRatio: ResponsiveLayout.isDesktop(context) ? 3 : 2.5,

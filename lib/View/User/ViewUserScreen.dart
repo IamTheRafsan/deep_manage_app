@@ -15,6 +15,9 @@ import '../../Model/User/UserModel.dart';
 import '../../Component/GlobalScaffold/GlobalScaffold.dart';
 import '../../Component/Responsive/ResponsiveLayout.dart';
 import 'UserDetailScreen.dart';
+import 'package:deep_manage_app/Component/Buttons/ListAddButton.dart';
+import 'package:deep_manage_app/Styles/AppTokens.dart';
+import 'package:deep_manage_app/View/User/AddUserScreen.dart';
 
 class ViewUserScreen extends StatefulWidget {
   const ViewUserScreen({super.key});
@@ -107,6 +110,13 @@ class _ViewUserScreenState extends State<ViewUserScreen> {
   @override
   Widget build(BuildContext context) {
     return GlobalScaffold(
+      floatingActionButton: ListAddButton(
+        label: AppLocalizations.of(context).addUser,
+        permission: 'CREATE_USER',
+        premium: true,
+        screen: () => const AddUserScreen(),
+        onReturn: () => context.read<UserBloc>().add(LoadUser(showDeleted: _showDeleted)),
+      ),
       title: AppLocalizations.of(context).users,
       actions: [
         IconButton(
@@ -180,14 +190,14 @@ class _ViewUserScreenState extends State<ViewUserScreen> {
                           child: ResponsiveLayout.isMobile(context)
                               ? ListView.builder(
                                   key: ValueKey(users.length),
-                                  padding: const EdgeInsets.all(16),
+                                  padding: const EdgeInsets.fromLTRB(16, 16, 16, AppSpacing.fabClearance),
                                   itemCount: users.length,
                                   itemBuilder: (context, index) =>
                                       _buildUserCard(users[index], context),
                                 )
                               : GridView.builder(
                                   key: ValueKey(users.length),
-                                  padding: const EdgeInsets.all(16),
+                                  padding: const EdgeInsets.fromLTRB(16, 16, 16, AppSpacing.fabClearance),
                                   gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                                     crossAxisCount: ResponsiveLayout.isDesktop(context) ? 3 : 2,
                                     childAspectRatio: ResponsiveLayout.isDesktop(context) ? 3 : 2.5,

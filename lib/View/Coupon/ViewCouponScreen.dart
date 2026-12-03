@@ -11,6 +11,8 @@ import '../../Component/GlobalScaffold/GlobalScaffold.dart';
 import '../../Component/Responsive/ResponsiveLayout.dart';
 import '../../Model/Coupon/CouponModel.dart';
 import 'AddCouponScreen.dart';
+import 'package:deep_manage_app/Component/Buttons/ListAddButton.dart';
+import 'package:deep_manage_app/Styles/AppTokens.dart';
 
 class ViewCouponScreen extends StatefulWidget {
   const ViewCouponScreen({super.key});
@@ -38,6 +40,12 @@ class _ViewCouponScreenState extends State<ViewCouponScreen> {
   @override
   Widget build(BuildContext context) {
     return GlobalScaffold(
+      floatingActionButton: ListAddButton(
+        label: AppLocalizations.of(context).addCoupon,
+        premium: true,
+        screen: () => const AddCouponScreen(),
+        onReturn: () => context.read<CouponBloc>().add(LoadCoupons()),
+      ),
       title: AppLocalizations.of(context).coupons,
       body: BlocBuilder<CouponBloc, CouponState>(
         builder: (context, state) {
@@ -59,12 +67,12 @@ class _ViewCouponScreenState extends State<ViewCouponScreen> {
                           onRefresh: () async => context.read<CouponBloc>().add(LoadCoupons()),
                           child: ResponsiveLayout.isMobile(context)
                               ? ListView.builder(
-                                  padding: const EdgeInsets.all(16),
+                                  padding: const EdgeInsets.fromLTRB(16, 16, 16, AppSpacing.fabClearance),
                                   itemCount: coupons.length,
                                   itemBuilder: (context, index) => _buildCard(coupons[index]),
                                 )
                               : GridView.builder(
-                                  padding: const EdgeInsets.all(16),
+                                  padding: const EdgeInsets.fromLTRB(16, 16, 16, AppSpacing.fabClearance),
                                   gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                                     crossAxisCount: ResponsiveLayout.isDesktop(context) ? 3 : 2,
                                     childAspectRatio: 2.4, crossAxisSpacing: 16, mainAxisSpacing: 16,

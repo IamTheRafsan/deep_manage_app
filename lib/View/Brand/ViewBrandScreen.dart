@@ -11,6 +11,9 @@ import '../../Model/Brand/BrandModel.dart';
 import '../../Component/GlobalScaffold/GlobalScaffold.dart';
 import '../../Component/Responsive/ResponsiveLayout.dart';
 import 'BrandDetailScreen.dart';
+import 'package:deep_manage_app/Component/Buttons/ListAddButton.dart';
+import 'package:deep_manage_app/Styles/AppTokens.dart';
+import 'package:deep_manage_app/View/Brand/AddBrandScreen.dart';
 
 class ViewBrandScreen extends StatefulWidget {
   const ViewBrandScreen({super.key});
@@ -38,6 +41,12 @@ class _ViewBrandScreenState extends State<ViewBrandScreen> {
   @override
   Widget build(BuildContext context) {
     return GlobalScaffold(
+      floatingActionButton: ListAddButton(
+        label: AppLocalizations.of(context).addBrand,
+        permission: 'CREATE_BRAND',
+        screen: () => const AddBrandScreen(),
+        onReturn: () => context.read<BrandBloc>().add(LoadBrand()),
+      ),
       title: AppLocalizations.of(context).brands,
       body: BlocBuilder<BrandBloc, BrandState>(
         builder: (context, state) {
@@ -65,7 +74,7 @@ class _ViewBrandScreenState extends State<ViewBrandScreen> {
                           },
                           child: ResponsiveLayout.isMobile(context)
                               ? ListView.builder(
-                                  padding: const EdgeInsets.all(16),
+                                  padding: const EdgeInsets.fromLTRB(16, 16, 16, AppSpacing.fabClearance),
                                   itemCount: brands.length,
                                   itemBuilder: (context, index) {
                                     final brand = brands[index];
@@ -73,7 +82,7 @@ class _ViewBrandScreenState extends State<ViewBrandScreen> {
                                   },
                                 )
                               : GridView.builder(
-                                  padding: const EdgeInsets.all(16),
+                                  padding: const EdgeInsets.fromLTRB(16, 16, 16, AppSpacing.fabClearance),
                                   gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                                     crossAxisCount: ResponsiveLayout.isDesktop(context) ? 3 : 2,
                                     childAspectRatio: 2.5,

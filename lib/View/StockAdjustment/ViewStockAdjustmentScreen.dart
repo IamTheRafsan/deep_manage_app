@@ -12,6 +12,8 @@ import '../../Component/Responsive/ResponsiveLayout.dart';
 import '../../Model/StockAdjustment/StockAdjustmentModel.dart';
 import 'StockAdjustmentDetailScreen.dart';
 import 'AddStockAdjustmentScreen.dart';
+import 'package:deep_manage_app/Component/Buttons/ListAddButton.dart';
+import 'package:deep_manage_app/Styles/AppTokens.dart';
 
 class ViewStockAdjustmentScreen extends StatefulWidget {
   const ViewStockAdjustmentScreen({super.key});
@@ -39,16 +41,13 @@ class _ViewStockAdjustmentScreenState extends State<ViewStockAdjustmentScreen> {
   @override
   Widget build(BuildContext context) {
     return GlobalScaffold(
+      floatingActionButton: ListAddButton(
+        label: AppLocalizations.of(context).addStockAdjustment,
+        permission: 'CREATE_STOCK',
+        screen: () => const AddStockAdjustmentScreen(),
+        onReturn: () => context.read<StockAdjustmentBloc>().add(LoadStockAdjustments()),
+      ),
       title: AppLocalizations.of(context).stockAdjustments,
-      actions: [
-        IconButton(
-          icon: const Icon(Icons.add),
-          onPressed: () async {
-            await Navigator.push(context, AppPageRoute(builder: (_) => const AddStockAdjustmentScreen()));
-            if (mounted) context.read<StockAdjustmentBloc>().add(LoadStockAdjustments());
-          },
-        ),
-      ],
       body: BlocBuilder<StockAdjustmentBloc, StockAdjustmentState>(
         builder: (context, state) {
           if (state is StockAdjustmentLoading) {
@@ -71,12 +70,12 @@ class _ViewStockAdjustmentScreenState extends State<ViewStockAdjustmentScreen> {
                           onRefresh: () async => context.read<StockAdjustmentBloc>().add(LoadStockAdjustments()),
                           child: ResponsiveLayout.isMobile(context)
                               ? ListView.builder(
-                                  padding: const EdgeInsets.all(16),
+                                  padding: const EdgeInsets.fromLTRB(16, 16, 16, AppSpacing.fabClearance),
                                   itemCount: adjustments.length,
                                   itemBuilder: (context, index) => _buildCard(adjustments[index]),
                                 )
                               : GridView.builder(
-                                  padding: const EdgeInsets.all(16),
+                                  padding: const EdgeInsets.fromLTRB(16, 16, 16, AppSpacing.fabClearance),
                                   gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                                     crossAxisCount: ResponsiveLayout.isDesktop(context) ? 3 : 2,
                                     childAspectRatio: 2.4, crossAxisSpacing: 16, mainAxisSpacing: 16,

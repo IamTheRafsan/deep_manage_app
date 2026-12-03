@@ -42,6 +42,10 @@ class AppSpacing {
   /// Height of the content hidden behind the bottom navigation bar; scrollable
   /// pages add this to their bottom padding so the last item stays visible.
   static const double bottomNavClearance = 24;
+
+  /// Extra bottom padding for lists that have a bottom-right Add button,
+  /// so the last card can scroll clear of it.
+  static const double fabClearance = 88;
 }
 
 /// Shadows — soft, teal-tinted, never harsh.

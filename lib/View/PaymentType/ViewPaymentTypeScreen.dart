@@ -10,6 +10,9 @@ import '../../Component/Cards/ViewCard.dart';
 import '../../Component/CircularIndicator/CustomCircularIndicator.dart';
 import '../../Component/Responsive/ResponsiveLayout.dart';
 import '../PaymentType/PaymentTypeDetailScreen.dart';
+import 'package:deep_manage_app/Component/Buttons/ListAddButton.dart';
+import 'package:deep_manage_app/Styles/AppTokens.dart';
+import 'package:deep_manage_app/View/PaymentType/AddPaymentTypeScreen.dart';
 
 class ViewPaymentTypeScreen extends StatefulWidget {
   const ViewPaymentTypeScreen({super.key});
@@ -38,6 +41,12 @@ class _ViewPaymentTypeScreenState extends State<ViewPaymentTypeScreen> {
   @override
   Widget build(BuildContext context) {
     return GlobalScaffold(
+      floatingActionButton: ListAddButton(
+        label: AppLocalizations.of(context).addPaymentType,
+        permission: 'CREATE_PAYMENT_TYPE',
+        screen: () => const AddPaymentTypeScreen(),
+        onReturn: () => context.read<PaymentTypeBloc>().add(LoadPaymentTypes(showDeleted: _showDeleted)),
+      ),
       title: AppLocalizations.of(context).paymentTypes,
       body: BlocBuilder<PaymentTypeBloc, PaymentTypeState>(
         builder: (context, state) {
@@ -72,7 +81,7 @@ class _ViewPaymentTypeScreenState extends State<ViewPaymentTypeScreen> {
                           },
                           child: ResponsiveLayout.isMobile(context)
                               ? ListView.builder(
-                                  padding: const EdgeInsets.all(16),
+                                  padding: const EdgeInsets.fromLTRB(16, 16, 16, AppSpacing.fabClearance),
                                   itemCount: paymentTypes.length,
                                   itemBuilder: (context, index) {
                                     final paymentType = paymentTypes[index];
@@ -91,7 +100,7 @@ class _ViewPaymentTypeScreenState extends State<ViewPaymentTypeScreen> {
                                   },
                                 )
                               : GridView.builder(
-                                  padding: const EdgeInsets.all(16),
+                                  padding: const EdgeInsets.fromLTRB(16, 16, 16, AppSpacing.fabClearance),
                                   gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                                     crossAxisCount: ResponsiveLayout.isDesktop(context) ? 3 : 2,
                                     childAspectRatio: 2.5, crossAxisSpacing: 16, mainAxisSpacing: 16,

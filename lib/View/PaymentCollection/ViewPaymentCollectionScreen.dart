@@ -11,6 +11,8 @@ import '../../Component/GlobalScaffold/GlobalScaffold.dart';
 import '../../Component/Responsive/ResponsiveLayout.dart';
 import '../../Model/PaymentCollection/PaymentCollectionModel.dart';
 import 'AddPaymentCollectionScreen.dart';
+import 'package:deep_manage_app/Component/Buttons/ListAddButton.dart';
+import 'package:deep_manage_app/Styles/AppTokens.dart';
 
 class ViewPaymentCollectionScreen extends StatefulWidget {
   const ViewPaymentCollectionScreen({super.key});
@@ -31,6 +33,11 @@ class _ViewPaymentCollectionScreenState
   @override
   Widget build(BuildContext context) {
     return GlobalScaffold(
+      floatingActionButton: ListAddButton(
+        label: AppLocalizations.of(context).addCollection,
+        screen: () => const AddPaymentCollectionScreen(),
+        onReturn: () => context.read<PaymentCollectionBloc>().add(LoadPaymentCollections()),
+      ),
       title: AppLocalizations.of(context).paymentCollections,
       body: BlocBuilder<PaymentCollectionBloc, PaymentCollectionState>(
         builder: (context, state) {
@@ -52,13 +59,13 @@ class _ViewPaymentCollectionScreenState
               },
               child: ResponsiveLayout.isMobile(context)
                   ? ListView.builder(
-                      padding: const EdgeInsets.all(16),
+                      padding: const EdgeInsets.fromLTRB(16, 16, 16, AppSpacing.fabClearance),
                       itemCount: collections.length,
                       itemBuilder: (context, index) =>
                           _buildCard(collections[index]),
                     )
                   : GridView.builder(
-                      padding: const EdgeInsets.all(16),
+                      padding: const EdgeInsets.fromLTRB(16, 16, 16, AppSpacing.fabClearance),
                       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                         crossAxisCount:
                             ResponsiveLayout.isDesktop(context) ? 3 : 2,

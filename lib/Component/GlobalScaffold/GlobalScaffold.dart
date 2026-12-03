@@ -77,6 +77,8 @@ class GlobalScaffold extends StatelessWidget{
   final VoidCallback? onBackPressed;
   final bool showNavBar;
   final VoidCallback? onRetry;
+  /// Bottom-right action, e.g. a [ListAddButton] on list screens.
+  final Widget? floatingActionButton;
 
   GlobalScaffold({
     super.key,
@@ -88,6 +90,7 @@ class GlobalScaffold extends StatelessWidget{
     this.onBackPressed,
     this.showNavBar = true,
     this.onRetry,
+    this.floatingActionButton,
   });
 
   @override
@@ -320,6 +323,8 @@ class GlobalScaffold extends StatelessWidget{
           decoration: const BoxDecoration(gradient: AppGradients.page),
           child: _constrainedBody(context),
         ),
+        floatingActionButton: floatingActionButton,
+        floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
         bottomNavigationBar:
             showNavBar ? const AppBottomBar(popToRoot: true) : null,
       ),

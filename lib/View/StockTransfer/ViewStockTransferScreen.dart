@@ -12,6 +12,8 @@ import '../../Component/Responsive/ResponsiveLayout.dart';
 import '../../Model/StockTransfer/StockTransferModel.dart';
 import 'AddStockTransferScreen.dart';
 import 'StockTransferDetailScreen.dart';
+import 'package:deep_manage_app/Component/Buttons/ListAddButton.dart';
+import 'package:deep_manage_app/Styles/AppTokens.dart';
 
 class ViewStockTransferScreen extends StatefulWidget {
   const ViewStockTransferScreen({super.key});
@@ -39,16 +41,14 @@ class _ViewStockTransferScreenState extends State<ViewStockTransferScreen> {
   @override
   Widget build(BuildContext context) {
     return GlobalScaffold(
+      floatingActionButton: ListAddButton(
+        label: AppLocalizations.of(context).addStockTransfer,
+        permission: 'CREATE_STOCK',
+        premium: true,
+        screen: () => const AddStockTransferScreen(),
+        onReturn: () => context.read<StockTransferBloc>().add(LoadStockTransfers()),
+      ),
       title: AppLocalizations.of(context).stockTransfers,
-      actions: [
-        IconButton(
-          icon: const Icon(Icons.add),
-          onPressed: () async {
-            await Navigator.push(context, AppPageRoute(builder: (_) => const AddStockTransferScreen()));
-            if (mounted) context.read<StockTransferBloc>().add(LoadStockTransfers());
-          },
-        ),
-      ],
       body: BlocBuilder<StockTransferBloc, StockTransferState>(
         builder: (context, state) {
           if (state is StockTransferLoading) {
@@ -72,12 +72,12 @@ class _ViewStockTransferScreenState extends State<ViewStockTransferScreen> {
                           onRefresh: () async => context.read<StockTransferBloc>().add(LoadStockTransfers()),
                           child: ResponsiveLayout.isMobile(context)
                               ? ListView.builder(
-                                  padding: const EdgeInsets.all(16),
+                                  padding: const EdgeInsets.fromLTRB(16, 16, 16, AppSpacing.fabClearance),
                                   itemCount: transfers.length,
                                   itemBuilder: (context, index) => _buildCard(transfers[index]),
                                 )
                               : GridView.builder(
-                                  padding: const EdgeInsets.all(16),
+                                  padding: const EdgeInsets.fromLTRB(16, 16, 16, AppSpacing.fabClearance),
                                   gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                                     crossAxisCount: ResponsiveLayout.isDesktop(context) ? 3 : 2,
                                     childAspectRatio: 2.4, crossAxisSpacing: 16, mainAxisSpacing: 16,

@@ -10,6 +10,9 @@ import '../../Component/Cards/ViewCard.dart';
 import '../../Component/CircularIndicator/CustomCircularIndicator.dart';
 import '../../Component/Responsive/ResponsiveLayout.dart';
 import 'WeightWastageDetailScreen.dart';
+import 'package:deep_manage_app/Component/Buttons/ListAddButton.dart';
+import 'package:deep_manage_app/Styles/AppTokens.dart';
+import 'package:deep_manage_app/View/WeightWastage/WeightWastageScreen.dart';
 
 class ViewWeightWastageScreen extends StatefulWidget {
   const ViewWeightWastageScreen({super.key});
@@ -38,6 +41,12 @@ class _ViewWeightWastageScreenState extends State<ViewWeightWastageScreen> {
   @override
   Widget build(BuildContext context) {
     return GlobalScaffold(
+      floatingActionButton: ListAddButton(
+        label: AppLocalizations.of(context).addWeightWastage,
+        permission: 'CREATE_WEIGHT_WASTAGE',
+        screen: () => const AddWeightWastageScreen(),
+        onReturn: () => context.read<WeightWastageBloc>().add(LoadWeightWastages(showDeleted: _showDeleted)),
+      ),
       title: AppLocalizations.of(context).weightWastageRecords,
       body: BlocBuilder<WeightWastageBloc, WeightWastageState>(
         builder: (context, state) {
@@ -71,7 +80,7 @@ class _ViewWeightWastageScreenState extends State<ViewWeightWastageScreen> {
                           onRefresh: () async => context.read<WeightWastageBloc>().add(LoadWeightWastages(showDeleted: _showDeleted)),
                           child: ResponsiveLayout.isMobile(context)
                               ? ListView.builder(
-                                  padding: const EdgeInsets.all(16),
+                                  padding: const EdgeInsets.fromLTRB(16, 16, 16, AppSpacing.fabClearance),
                                   itemCount: weightWastages.length,
                                   itemBuilder: (context, index) {
                                     final weightWastage = weightWastages[index];
@@ -90,7 +99,7 @@ class _ViewWeightWastageScreenState extends State<ViewWeightWastageScreen> {
                                   },
                                 )
                               : GridView.builder(
-                                  padding: const EdgeInsets.all(16),
+                                  padding: const EdgeInsets.fromLTRB(16, 16, 16, AppSpacing.fabClearance),
                                   gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                                     crossAxisCount: ResponsiveLayout.isDesktop(context) ? 3 : 2,
                                     childAspectRatio: 2.2, crossAxisSpacing: 16, mainAxisSpacing: 16,

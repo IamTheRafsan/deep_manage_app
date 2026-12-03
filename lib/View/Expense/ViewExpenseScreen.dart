@@ -16,6 +16,9 @@ import '../../Component/GlobalScaffold/GlobalScaffold.dart';
 import '../../Component/Responsive/ResponsiveLayout.dart';
 import '../../Model/User/UserModel.dart';
 import 'ExpenseDetailScreen.dart';
+import 'package:deep_manage_app/Component/Buttons/ListAddButton.dart';
+import 'package:deep_manage_app/Styles/AppTokens.dart';
+import 'package:deep_manage_app/View/Expense/AddExpenseScreen.dart';
 
 class ViewExpenseScreen extends StatefulWidget {
   const ViewExpenseScreen({super.key});
@@ -43,6 +46,12 @@ class _ViewExpenseScreenState extends State<ViewExpenseScreen> {
   @override
   Widget build(BuildContext context) {
     return GlobalScaffold(
+      floatingActionButton: ListAddButton(
+        label: AppLocalizations.of(context).addExpense,
+        permission: 'CREATE_EXPENSE',
+        screen: () => const AddExpenseScreen(),
+        onReturn: () => context.read<ExpenseBloc>().add(LoadExpense()),
+      ),
       title: AppLocalizations.of(context).expenses,
       body: BlocBuilder<ExpenseBloc, ExpenseState>(
         builder: (context, expenseState) {
@@ -70,7 +79,7 @@ class _ViewExpenseScreenState extends State<ViewExpenseScreen> {
                           },
                           child: ResponsiveLayout.isMobile(context)
                               ? ListView.builder(
-                                  padding: const EdgeInsets.all(16),
+                                  padding: const EdgeInsets.fromLTRB(16, 16, 16, AppSpacing.fabClearance),
                                   itemCount: expenses.length,
                                   itemBuilder: (context, index) {
                                     final expense = expenses[index];
@@ -100,7 +109,7 @@ class _ViewExpenseScreenState extends State<ViewExpenseScreen> {
                                   },
                                 )
                               : GridView.builder(
-                                  padding: const EdgeInsets.all(16),
+                                  padding: const EdgeInsets.fromLTRB(16, 16, 16, AppSpacing.fabClearance),
                                   gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                                     crossAxisCount: ResponsiveLayout.isDesktop(context) ? 3 : 2,
                                     childAspectRatio: 2.2,

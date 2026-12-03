@@ -11,6 +11,9 @@ import '../../Model/ProductCategory/ProductCategoryModel.dart';
 import '../../Component/GlobalScaffold/GlobalScaffold.dart';
 import '../../Component/Responsive/ResponsiveLayout.dart';
 import 'ProductCategoryDetailScreen.dart';
+import 'package:deep_manage_app/Component/Buttons/ListAddButton.dart';
+import 'package:deep_manage_app/Styles/AppTokens.dart';
+import 'package:deep_manage_app/View/ProductCategory/AddProductCategoryScreen.dart';
 
 class ViewProductCategoryScreen extends StatefulWidget {
   const ViewProductCategoryScreen({super.key});
@@ -39,6 +42,12 @@ class _ViewProductCategoryScreenState extends State<ViewProductCategoryScreen> {
   @override
   Widget build(BuildContext context) {
     return GlobalScaffold(
+      floatingActionButton: ListAddButton(
+        label: AppLocalizations.of(context).addProductCategory,
+        permission: 'CREATE_CATEGORY',
+        screen: () => const AddProductCategoryScreen(),
+        onReturn: () => context.read<ProductCategoryBloc>().add(LoadProductCategory(showDeleted: _showDeleted)),
+      ),
       title: AppLocalizations.of(context).productCategories,
       body: BlocBuilder<ProductCategoryBloc, ProductCategoryState>(
         builder: (context, state) {
@@ -85,7 +94,7 @@ class _ViewProductCategoryScreenState extends State<ViewProductCategoryScreen> {
                           },
                           child: ResponsiveLayout.isMobile(context)
                               ? ListView.builder(
-                                  padding: const EdgeInsets.all(16),
+                                  padding: const EdgeInsets.fromLTRB(16, 16, 16, AppSpacing.fabClearance),
                                   itemCount: categories.length,
                                   itemBuilder: (context, index) {
                                     final category = categories[index];
@@ -93,7 +102,7 @@ class _ViewProductCategoryScreenState extends State<ViewProductCategoryScreen> {
                                   },
                                 )
                               : GridView.builder(
-                                  padding: const EdgeInsets.all(16),
+                                  padding: const EdgeInsets.fromLTRB(16, 16, 16, AppSpacing.fabClearance),
                                   gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                                     crossAxisCount: ResponsiveLayout.isDesktop(context) ? 3 : 2,
                                     childAspectRatio: 2.5,

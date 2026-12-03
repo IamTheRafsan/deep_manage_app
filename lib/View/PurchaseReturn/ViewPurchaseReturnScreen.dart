@@ -14,6 +14,8 @@ import '../../Component/Responsive/ResponsiveLayout.dart';
 import '../../Model/PurchaseReturn/PurchaseReturnModel.dart';
 import 'AddPurchaseReturnScreen.dart';
 import 'PurchaseReturnDetailScreen.dart';
+import 'package:deep_manage_app/Component/Buttons/ListAddButton.dart';
+import 'package:deep_manage_app/Styles/AppTokens.dart';
 
 class ViewPurchaseReturnScreen extends StatefulWidget {
   const ViewPurchaseReturnScreen({super.key});
@@ -58,21 +60,13 @@ class _ViewPurchaseReturnScreenState extends State<ViewPurchaseReturnScreen> {
   @override
   Widget build(BuildContext context) {
     return GlobalScaffold(
+      floatingActionButton: ListAddButton(
+        label: AppLocalizations.of(context).addPurchaseReturn,
+        permission: 'CREATE_PURCHASE',
+        screen: () => const AddPurchaseReturnScreen(),
+        onReturn: () => context.read<PurchaseReturnBloc>().add(LoadPurchaseReturns()),
+      ),
       title: AppLocalizations.of(context).purchaseReturns,
-      actions: [
-        IconButton(
-          icon: const Icon(Icons.add),
-          onPressed: () async {
-            await Navigator.push(
-              context,
-              AppPageRoute(builder: (_) => const AddPurchaseReturnScreen()),
-            );
-            if (mounted) {
-              context.read<PurchaseReturnBloc>().add(LoadPurchaseReturns());
-            }
-          },
-        ),
-      ],
       body: BlocConsumer<PurchaseReturnBloc, PurchaseReturnState>(
         listener: (context, state) {
           if (state is PurchaseReturnLoaded) {
@@ -113,12 +107,12 @@ class _ViewPurchaseReturnScreenState extends State<ViewPurchaseReturnScreen> {
                         },
                         child: ResponsiveLayout.isMobile(context)
                             ? ListView.builder(
-                                padding: const EdgeInsets.all(16),
+                                padding: const EdgeInsets.fromLTRB(16, 16, 16, AppSpacing.fabClearance),
                                 itemCount: returns.length,
                                 itemBuilder: (context, index) => _buildCard(returns[index]),
                               )
                             : GridView.builder(
-                                padding: const EdgeInsets.all(16),
+                                padding: const EdgeInsets.fromLTRB(16, 16, 16, AppSpacing.fabClearance),
                                 gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                                   crossAxisCount: ResponsiveLayout.isDesktop(context) ? 3 : 2,
                                   childAspectRatio: 2.2,

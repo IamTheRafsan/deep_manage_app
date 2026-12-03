@@ -15,6 +15,9 @@ import '../../Component/SnackBar/SuccessSnackBar.dart';
 import '../../Component/SnackBar/WarningSnackBar.dart';
 import '../../Service/FileExportService.dart';
 import 'SaleDetailScreen.dart';
+import 'package:deep_manage_app/Component/Buttons/ListAddButton.dart';
+import 'package:deep_manage_app/Styles/AppTokens.dart';
+import 'package:deep_manage_app/View/Sale/AddSaleScreen.dart';
 
 class ViewSaleScreen extends StatefulWidget {
   const ViewSaleScreen({super.key});
@@ -59,6 +62,12 @@ class _ViewSaleScreenState extends State<ViewSaleScreen> {
   @override
   Widget build(BuildContext context) {
     return GlobalScaffold(
+      floatingActionButton: ListAddButton(
+        label: AppLocalizations.of(context).addSale,
+        permission: 'CREATE_SALE',
+        screen: () => const AddSaleScreen(),
+        onReturn: () => context.read<SaleBloc>().add(LoadSales(showDeleted: _showDeleted)),
+      ),
       title: AppLocalizations.of(context).sales,
       actions: [
         IconButton(
@@ -102,12 +111,12 @@ class _ViewSaleScreenState extends State<ViewSaleScreen> {
                           onRefresh: () async => context.read<SaleBloc>().add(LoadSales(showDeleted: _showDeleted)),
                           child: ResponsiveLayout.isMobile(context)
                               ? ListView.builder(
-                                  padding: const EdgeInsets.all(16),
+                                  padding: const EdgeInsets.fromLTRB(16, 16, 16, AppSpacing.fabClearance),
                                   itemCount: sales.length,
                                   itemBuilder: (context, index) => _buildSaleCard(sales[index]),
                                 )
                               : GridView.builder(
-                                  padding: const EdgeInsets.all(16),
+                                  padding: const EdgeInsets.fromLTRB(16, 16, 16, AppSpacing.fabClearance),
                                   gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                                     crossAxisCount: ResponsiveLayout.isDesktop(context) ? 3 : 2,
                                     childAspectRatio: ResponsiveLayout.isDesktop(context) ? 3 : 2.5,
