@@ -422,6 +422,7 @@ class _SaleReportScreenState extends State<SaleReportScreen> {
 
         if (state is UserLoaded) {
           return DropDownInputField<String>(
+            subtitleOf: subtitleLookup(state.users, (u) => u.userId, (u) => u.mobile),
             value: selectedCustomerId,
             label: l10n.customer,
             hintText: l10n.selectCustomer,
@@ -460,6 +461,7 @@ class _SaleReportScreenState extends State<SaleReportScreen> {
 
         if (state is UserLoaded) {
           return DropDownInputField<String>(
+            subtitleOf: subtitleLookup(state.users, (u) => u.userId, (u) => u.mobile),
             value: selectedSoldById,
             label: l10n.soldBy,
             hintText: l10n.selectUser,
@@ -498,6 +500,7 @@ class _SaleReportScreenState extends State<SaleReportScreen> {
 
         if (state is ProductLoaded) {
           return DropDownInputField<int>(
+            subtitleOf: subtitleLookup(state.products, (p) => int.parse(p.id.toString()), (p) => p.code),
             value: selectedProductId,
             label: l10n.product,
             hintText: l10n.selectProduct2,

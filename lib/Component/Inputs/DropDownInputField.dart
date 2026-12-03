@@ -20,6 +20,10 @@ class DropDownInputField<T> extends StatelessWidget {
   final Widget? prefixIcon;
   final EdgeInsetsGeometry? contentPadding;
 
+  /// Optional second line per item (phone, code, due...). Shown in the
+  /// sheet and searched, not shown in the field itself.
+  final String? Function(T value)? subtitleOf;
+
   const DropDownInputField({
     super.key,
     required this.value,
@@ -31,6 +35,7 @@ class DropDownInputField<T> extends StatelessWidget {
     this.enabled = true,
     this.prefixIcon,
     this.contentPadding,
+    this.subtitleOf,
   });
 
   @override
@@ -49,6 +54,7 @@ class DropDownInputField<T> extends StatelessWidget {
           SelectOption<T>(
             value: item.value,
             label: textOf(item.child) ?? item.value?.toString() ?? '',
+            subtitle: (subtitleOf == null || item.value == null) ? null : subtitleOf!(item.value as T),
           ),
       ],
     );
@@ -67,4 +73,15 @@ class DropDownInputField<T> extends StatelessWidget {
     }
     return null;
   }
+}
+
+/// Builds a fast [DropDownInputField.subtitleOf] from a list, e.g.
+/// `subtitleLookup(users, (u) => u.userId, (u) => u.mobile)`.
+String? Function(K) subtitleLookup<E, K>(
+  Iterable<E> items,
+  K Function(E) key,
+  String? Function(E) subtitle,
+) {
+  final map = {for (final e in items) key(e): subtitle(e)};
+  return (k) => map[k];
 }

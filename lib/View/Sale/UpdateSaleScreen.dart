@@ -206,6 +206,7 @@ class _UpdateSaleScreenState extends State<UpdateSaleScreen> {
                   builder: (context, state) {
                     if (state is UserLoaded) {
                       return DropDownInputField<String>(
+                        subtitleOf: subtitleLookup(state.users, (u) => u.userId, (u) => u.mobile),
                         label: AppLocalizations.of(context).customer,
                         value: _selectedCustomerId,
                         items: state.users

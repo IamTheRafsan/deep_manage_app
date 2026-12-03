@@ -112,12 +112,18 @@ class _AddPaymentCollectionScreenState
                         value: _selectedSale?.id.toString(),
                         label: AppLocalizations.of(context).selectSaleUnpaidPartial,
                         hintText: _dueSales.isEmpty ? 'No due sales found' : 'Select a sale order',
-                        items: _dueSales.map((sale) {
+                        // Reference on the first line; customer, status and due
+                        // underneath (also searchable).
+                        subtitleOf: subtitleLookup(_dueSales, (s) => s.id.toString(), (sale) {
                           final due = (sale.totalAmount ?? 0.0) - (sale.paidAmount ?? 0.0);
                           final statusText = sale.paymentStatus ?? 'UNPAID';
+                          final customer = sale.customerName;
+                          return "${customer != null && customer.isNotEmpty ? '$customer · ' : ''}$statusText - Due: ৳${due.toStringAsFixed(2)}";
+                        }),
+                        items: _dueSales.map((sale) {
                           return DropdownMenuItem<String>(
                             value: sale.id.toString(),
-                            child: Text("${sale.reference} ($statusText) - Due: ৳${due.toStringAsFixed(2)}"),
+                            child: Text(sale.reference),
                           );
                         }).toList(),
                         onChanged: (saleIdStr) {

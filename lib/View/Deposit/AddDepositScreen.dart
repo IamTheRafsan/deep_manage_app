@@ -184,6 +184,7 @@ class _AddDepositScreenState extends State<AddDepositScreen> {
                         }
 
                         return DropDownInputField<String>(
+                          subtitleOf: subtitleLookup(users, (u) => u.userId, (u) => u.mobile),
                           label: AppLocalizations.of(context).assignedUserOptional,
                           value: validUserId,
                           items: users

@@ -161,6 +161,7 @@ class _AddSaleScreenState extends State<AddSaleScreen> {
                   builder: (context, state) {
                     if (state is UserLoaded) {
                       return DropDownInputField<String>(
+                        subtitleOf: subtitleLookup(state.users, (u) => u.userId, (u) => u.mobile),
                         label: '${AppLocalizations.of(context).customer} (${AppLocalizations.of(context).optional})',
                         value: customerId,
                         hintText: AppLocalizations.of(context).walkInCustomerDefault,

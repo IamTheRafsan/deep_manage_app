@@ -149,6 +149,7 @@ class _AddPurchaseScreenState extends State<AddPurchaseScreen> {
                   builder: (context, state) {
                     if (state is UserLoaded) {
                       return DropDownInputField<String>(
+                        subtitleOf: subtitleLookup(state.users, (u) => u.userId, (u) => u.mobile),
                         label: '${AppLocalizations.of(context).supplier} (${AppLocalizations.of(context).optional})',
                         value: supplierId,
                         hintText: AppLocalizations.of(context).unknownSupplierDefault,

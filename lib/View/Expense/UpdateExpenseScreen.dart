@@ -216,6 +216,7 @@ class _UpdateExpenseScreenState extends State<UpdateExpenseScreen> {
                     builder: (context, state) {
                       if (state is UserLoaded) {
                         return DropDownInputField<String>(
+                          subtitleOf: subtitleLookup(state.users, (u) => u.userId, (u) => u.mobile),
                           label: AppLocalizations.of(context).assignedUser,
                           value: userId,
                           items: state.users

@@ -175,6 +175,7 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
                         }
 
                         return DropDownInputField<String>(
+                          subtitleOf: subtitleLookup(state.users, (u) => u.userId, (u) => u.mobile),
                           label: AppLocalizations.of(context).assignedUserOptional,
                           value: validUserId,
                           // This is correct - using userId as String

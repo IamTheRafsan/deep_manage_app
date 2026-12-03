@@ -216,12 +216,17 @@ class _SelectSheetState<T> extends State<_SelectSheet<T>> {
     final l = AppLocalizations.of(context);
     final media = MediaQuery.of(context);
 
-    return Padding(
-      padding: EdgeInsets.only(bottom: media.viewInsets.bottom),
-      child: ConstrainedBox(
-        constraints: BoxConstraints(maxHeight: media.size.height * 0.85),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
+    // Searchable (long) lists get a fixed tall sheet, so it doesn't jump as
+    // results filter, and the list can fill it and build only visible rows.
+    // Short lists keep a compact sheet sized to their content.
+    final bool tall = _showSearch;
+    final double keyboard = media.viewInsets.bottom;
+    final double sheetHeight = media.size.height * (keyboard > 0 ? 0.90 : 0.85);
+
+    final content = Padding(
+      padding: EdgeInsets.only(bottom: keyboard),
+      child: Column(
+          mainAxisSize: tall ? MainAxisSize.max : MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             const SizedBox(height: AppSpacing.sm),
@@ -275,10 +280,11 @@ class _SelectSheetState<T> extends State<_SelectSheet<T>> {
               ),
             if (_loading) const LinearProgressIndicator(minHeight: 2),
             Flexible(
+              fit: tall ? FlexFit.tight : FlexFit.loose,
               child: _results.isEmpty
-                  ? _empty(l)
+                  ? Align(alignment: Alignment.topCenter, child: _empty(l))
                   : ListView.builder(
-                      shrinkWrap: true,
+                      shrinkWrap: !tall,
                       padding: const EdgeInsets.fromLTRB(AppSpacing.sm, 0, AppSpacing.sm, AppSpacing.lg),
                       itemCount: _results.length,
                       itemBuilder: (context, i) => _tile(_results[i]),
@@ -286,8 +292,14 @@ class _SelectSheetState<T> extends State<_SelectSheet<T>> {
             ),
           ],
         ),
-      ),
     );
+
+    return tall
+        ? SizedBox(height: sheetHeight, child: content)
+        : ConstrainedBox(
+            constraints: BoxConstraints(maxHeight: media.size.height * 0.85),
+            child: content,
+          );
   }
 
   Widget _tile(SelectOption<T> o) {

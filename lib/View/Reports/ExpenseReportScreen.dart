@@ -670,6 +670,7 @@ class _ExpenseReportState extends State<ExpenseReport> {
 
         if (state is UserLoaded) {
           return DropDownInputField<String>(
+            subtitleOf: subtitleLookup(state.users, (u) => u.userId, (u) => u.mobile),
             value: selectedUserId,
             label: l10n.assignedUser,
             hintText: l10n.selectUser,

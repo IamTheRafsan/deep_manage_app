@@ -636,6 +636,7 @@ class _SupplierReportScreenState extends State<SupplierReportScreen> {
 
         if (state is ProductLoaded) {
           return DropDownInputField<int>(
+            subtitleOf: subtitleLookup(state.products, (p) => int.parse(p.id.toString()), (p) => p.code),
             value: selectedProductId,
             label: l10n.product,
             hintText: l10n.selectProduct2,
