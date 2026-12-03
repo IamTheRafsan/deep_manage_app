@@ -13,6 +13,7 @@ import 'WarehouseDetailScreen.dart';
 import 'package:deep_manage_app/Component/Buttons/ListAddButton.dart';
 import 'package:deep_manage_app/Styles/AppTokens.dart';
 import 'package:deep_manage_app/View/Warehouse/AddWarehouseScreen.dart';
+import 'package:deep_manage_app/Styles/Color.dart';
 
 class ViewWarehouseScreen extends StatefulWidget {
   const ViewWarehouseScreen({super.key});
@@ -175,7 +176,7 @@ class _ViewWarehouseScreenState extends State<ViewWarehouseScreen> {
                   Text(
                     state.message,
                     textAlign: TextAlign.center,
-                    style: TextStyle(color: Colors.grey[600]),
+                    style: TextStyle(color: color.textMuted),
                   ),
                   const SizedBox(height: 24),
                   ElevatedButton(
@@ -217,15 +218,15 @@ class _ViewWarehouseScreenState extends State<ViewWarehouseScreen> {
                 )
               : null,
           filled: true,
-          fillColor: Colors.grey.shade100,
+          fillColor: color.divider,
           contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(12),
-            borderSide: BorderSide(color: Colors.grey.shade300),
+            borderSide: BorderSide(color: color.inputBorder),
           ),
           enabledBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(12),
-            borderSide: BorderSide(color: Colors.grey.shade300),
+            borderSide: BorderSide(color: color.inputBorder),
           ),
         ),
       ),
@@ -262,7 +263,7 @@ class _ViewWarehouseScreenState extends State<ViewWarehouseScreen> {
                 ? "There are no deleted warehouses to show"
                 : "Create your first warehouse to get started",
             style: TextStyle(
-              color: Colors.grey[600],
+              color: color.textMuted,
               fontSize: 16,
             ),
             textAlign: TextAlign.center,

@@ -109,7 +109,7 @@ class _ResetPasswordDialogState extends State<_ResetPasswordDialog> {
               suffixIcon: IconButton(
                 icon: Icon(
                   _obscurePassword ? Icons.visibility_off : Icons.visibility,
-                  color: Colors.grey,
+                  color: color.textMuted,
                 ),
                 onPressed: () =>
                     setState(() => _obscurePassword = !_obscurePassword),
@@ -126,7 +126,7 @@ class _ResetPasswordDialogState extends State<_ResetPasswordDialog> {
               suffixIcon: IconButton(
                 icon: Icon(
                   _obscureConfirm ? Icons.visibility_off : Icons.visibility,
-                  color: Colors.grey,
+                  color: color.textMuted,
                 ),
                 onPressed: () =>
                     setState(() => _obscureConfirm = !_obscureConfirm),

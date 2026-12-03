@@ -15,6 +15,8 @@ import '../../Component/SnackBar/WarningSnackBar.dart';
 import '../../Styles/AppText.dart';
 import '../../Styles/Color.dart';
 import 'ViewWarehouseScreen.dart';
+import 'package:deep_manage_app/Component/Cards/FormCard.dart';
+import 'package:deep_manage_app/Styles/AppTokens.dart';
 
 class AddWarehouseScreen extends StatefulWidget {
   const AddWarehouseScreen({super.key});
@@ -95,8 +97,8 @@ class _AddWarehouseScreenState extends State<AddWarehouseScreen> {
         },
         builder: (context, state) {
           return SingleChildScrollView(
-            padding: const EdgeInsets.all(20.0),
-            child: Column(
+            padding: const EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.lg, AppSpacing.lg, AppSpacing.section),
+            child: FormCard(child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(AppLocalizations.of(context).warehouseInformation,
@@ -195,7 +197,7 @@ class _AddWarehouseScreenState extends State<AddWarehouseScreen> {
                 ),
                 const SizedBox(height: 20),
               ],
-            ),
+            )),
           );
         },
       ),

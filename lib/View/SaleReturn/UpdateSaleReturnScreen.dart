@@ -1,6 +1,9 @@
 import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:deep_manage_app/Component/Cards/FormCard.dart';
+import 'package:deep_manage_app/Styles/AppTokens.dart';
+import 'package:deep_manage_app/Styles/Color.dart';
 
 import '../../Bloc/Sale/SaleBloc.dart';
 import '../../Bloc/Sale/SaleEvent.dart';
@@ -140,8 +143,8 @@ class _UpdateSaleReturnScreenState extends State<UpdateSaleReturnScreen> {
             }
 
             return SingleChildScrollView(
-              padding: const EdgeInsets.all(20),
-              child: Column(
+              padding: const EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.lg, AppSpacing.lg, AppSpacing.section),
+              child: FormCard(child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(AppLocalizations.of(context).saleReturnInformation,
@@ -166,7 +169,7 @@ class _UpdateSaleReturnScreenState extends State<UpdateSaleReturnScreen> {
                   if (!saleDetailsLoaded && saleId != null) ...[
                     const SizedBox(height: 8),
                     Text(AppLocalizations.of(context).loadingSaleItems,
-                      style: TextStyle(color: Colors.grey),
+                      style: TextStyle(color: color.textMuted),
                     ),
                   ],
 
@@ -205,12 +208,12 @@ class _UpdateSaleReturnScreenState extends State<UpdateSaleReturnScreen> {
                       width: double.infinity,
                       padding: const EdgeInsets.all(20),
                       decoration: BoxDecoration(
-                        border: Border.all(color: Colors.grey.shade300),
+                        border: Border.all(color: color.inputBorder),
                         borderRadius: BorderRadius.circular(8),
                       ),
                       child: Center(
                         child: Text(AppLocalizations.of(context).noReturnItemsAdded,
-                          style: TextStyle(color: Colors.grey),
+                          style: TextStyle(color: color.textMuted),
                         ),
                       ),
                     ),
@@ -227,7 +230,7 @@ class _UpdateSaleReturnScreenState extends State<UpdateSaleReturnScreen> {
                     onPressed: _submit,
                   ),
                 ],
-              ),
+              )),
             );
           },
         ),
@@ -284,10 +287,10 @@ class _UpdateSaleReturnScreenState extends State<UpdateSaleReturnScreen> {
               ],
             ),
             const SizedBox(height: 8),
-            Text("Sale Item ID: ${item['saleItemId']}"),
-            Text("Quantity: $quantity"),
-            Text("Price: ৳ ${price.toStringAsFixed(2)}"),
-            Text("Total: ৳ ${total.toStringAsFixed(2)}"),
+            Text("${AppLocalizations.of(context).lblSaleItemId}: ${item['saleItemId']}"),
+            Text("${AppLocalizations.of(context).quantity}: $quantity"),
+            Text("${AppLocalizations.of(context).price}: ৳ ${price.toStringAsFixed(2)}"),
+            Text("${AppLocalizations.of(context).lblTotal}: ৳ ${total.toStringAsFixed(2)}"),
           ],
         ),
       ),
@@ -565,7 +568,7 @@ class _SaleReturnItemDialogState extends State<_SaleReturnItemDialog> {
               alignment: Alignment.centerLeft,
               child: Text(
                 "Sold Quantity: $soldQuantity",
-                style: TextStyle(color: Colors.grey.shade600),
+                style: TextStyle(color: color.textMuted),
               ),
             ),
 
@@ -574,11 +577,11 @@ class _SaleReturnItemDialogState extends State<_SaleReturnItemDialog> {
             Align(
               alignment: Alignment.centerLeft,
               child: Text(
-                "Sale Item ID: ${selectedSaleItemId ?? 'Not found'}",
+                "${AppLocalizations.of(context).lblSaleItemId}: ${selectedSaleItemId ?? 'Not found'}",
                 style: TextStyle(
                   color: selectedSaleItemId == null
                       ? Colors.red
-                      : Colors.grey.shade600,
+                      : color.textMuted,
                 ),
               ),
             ),

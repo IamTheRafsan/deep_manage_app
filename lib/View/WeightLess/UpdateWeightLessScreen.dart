@@ -19,6 +19,9 @@ import '../../Model/WeightLess/WeightLessItemModel.dart';
 import '../../Styles/AppText.dart';
 import '../../Model/WeightLess/WeightLessModel.dart';
 import '../../Model/Purchase/PurchaseModel.dart';
+import 'package:deep_manage_app/Component/Cards/FormCard.dart';
+import 'package:deep_manage_app/Styles/AppTokens.dart';
+import 'package:deep_manage_app/Styles/Color.dart';
 
 class UpdateWeightLessScreen extends StatefulWidget {
   final String weightLessId;
@@ -111,7 +114,7 @@ class _UpdateWeightLessScreenState extends State<UpdateWeightLessScreen> {
                           ?.copyWith(color: Colors.red, fontWeight: FontWeight.w600)),
                   const SizedBox(height: 8),
                   Text(AppLocalizations.of(context).thisWeightLossRecordHasBeenDeletedAndCannotBeUpdated,
-                      textAlign: TextAlign.center, style: TextStyle(color: Colors.grey[600])),
+                      textAlign: TextAlign.center, style: TextStyle(color: color.textMuted)),
                   const SizedBox(height: 24),
                   ElevatedButton(onPressed: () => Navigator.pop(context), child: Text(AppLocalizations.of(context).goBack)),
                 ],
@@ -135,8 +138,8 @@ class _UpdateWeightLessScreenState extends State<UpdateWeightLessScreen> {
               }
 
               return SingleChildScrollView(
-                padding: const EdgeInsets.all(20),
-                child: Column(
+                padding: const EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.lg, AppSpacing.lg, AppSpacing.section),
+                child: FormCard(child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(AppLocalizations.of(context).weightLossInformation, style: AppText.SubHeadingText()),
@@ -146,7 +149,7 @@ class _UpdateWeightLessScreenState extends State<UpdateWeightLessScreen> {
                     Container(
                       padding: const EdgeInsets.all(16),
                       decoration: BoxDecoration(
-                        border: Border.all(color: Colors.grey.shade300),
+                        border: Border.all(color: color.inputBorder),
                         borderRadius: BorderRadius.circular(8),
                       ),
                       child: Column(
@@ -155,7 +158,7 @@ class _UpdateWeightLessScreenState extends State<UpdateWeightLessScreen> {
                           Text(AppLocalizations.of(context).purchase,
                             style: TextStyle(
                               fontWeight: FontWeight.bold,
-                              color: Colors.grey,
+                              color: color.textMuted,
                             ),
                           ),
                           const SizedBox(height: 4),
@@ -188,7 +191,7 @@ class _UpdateWeightLessScreenState extends State<UpdateWeightLessScreen> {
                           icon: Icon(Icons.add_circle_outline,
                               color: _selectedPurchase != null
                                   ? Theme.of(context).primaryColor
-                                  : Colors.grey),
+                                  : color.textMuted),
                         ),
                       ],
                     ),
@@ -199,12 +202,12 @@ class _UpdateWeightLessScreenState extends State<UpdateWeightLessScreen> {
                       Container(
                         padding: const EdgeInsets.all(20),
                         decoration: BoxDecoration(
-                          border: Border.all(color: Colors.grey.shade300),
+                          border: Border.all(color: color.inputBorder),
                           borderRadius: BorderRadius.circular(8),
                         ),
                         child: Center(
                           child: Text(AppLocalizations.of(context).noItemsAvailableInThisPurchase,
-                            style: TextStyle(color: Colors.grey),
+                            style: TextStyle(color: color.textMuted),
                           ),
                         ),
                       )
@@ -212,12 +215,12 @@ class _UpdateWeightLessScreenState extends State<UpdateWeightLessScreen> {
                       Container(
                         padding: const EdgeInsets.all(20),
                         decoration: BoxDecoration(
-                          border: Border.all(color: Colors.grey.shade300),
+                          border: Border.all(color: color.inputBorder),
                           borderRadius: BorderRadius.circular(8),
                         ),
                         child: Center(
                           child: Text(AppLocalizations.of(context).noItemsAddedClickTheButtonToAddWeightLossItems,
-                            style: TextStyle(color: Colors.grey.shade600),
+                            style: TextStyle(color: color.textMuted),
                           ),
                         ),
                       ),
@@ -291,7 +294,7 @@ class _UpdateWeightLessScreenState extends State<UpdateWeightLessScreen> {
                       ),
                     ),
                   ],
-                ),
+                )),
               );
             },
           );
@@ -356,7 +359,7 @@ class _UpdateWeightLessScreenState extends State<UpdateWeightLessScreen> {
             const SizedBox(height: 8),
             Text(
               'Original Quantity: ${originalQuantity.toStringAsFixed(2)} units',
-              style: TextStyle(color: Colors.grey.shade600),
+              style: TextStyle(color: color.textMuted),
             ),
             const SizedBox(height: 4),
             Row(
@@ -638,7 +641,7 @@ class _WeightLessItemDialogState extends State<_WeightLessItemDialog> {
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
               decoration: BoxDecoration(
-                border: Border.all(color: Colors.grey.shade300),
+                border: Border.all(color: color.inputBorder),
                 borderRadius: BorderRadius.circular(8),
               ),
               child: Row(

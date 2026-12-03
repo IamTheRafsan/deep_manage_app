@@ -70,7 +70,7 @@ class ProductSearchableSelector extends StatelessWidget {
             style: TextStyle(
               fontSize: 13,
               fontWeight: FontWeight.w600,
-              color: Colors.grey.shade700,
+              color: color.textMuted,
             ),
           ),
           const SizedBox(height: 6),
@@ -83,12 +83,12 @@ class ProductSearchableSelector extends StatelessWidget {
             decoration: BoxDecoration(
               color: selectedProduct != null
                   ? color.primaryColor.withValues(alpha: 0.04)
-                  : Colors.grey.shade50,
+                  : color.inputFill,
               borderRadius: BorderRadius.circular(8),
               border: Border.all(
                 color: selectedProduct != null
                     ? (isOut ? Colors.red.shade400 : color.primaryColor)
-                    : Colors.grey.shade300,
+                    : color.inputBorder,
                 width: selectedProduct != null ? 1.5 : 1.0,
               ),
             ),
@@ -100,13 +100,13 @@ class ProductSearchableSelector extends StatelessWidget {
                       ? (isOut
                           ? Colors.red.shade100
                           : color.primaryColor.withValues(alpha: 0.15))
-                      : Colors.grey.shade200,
+                      : color.divider,
                   child: Icon(
                     Icons.inventory_2_outlined,
                     size: 18,
                     color: selectedProduct != null
                         ? (isOut ? Colors.red : color.primaryColor)
-                        : Colors.grey.shade600,
+                        : color.textMuted,
                   ),
                 ),
                 const SizedBox(width: 12),
@@ -139,7 +139,7 @@ class ProductSearchableSelector extends StatelessWidget {
                               ].join(' • '),
                               style: TextStyle(
                                 fontSize: 11.5,
-                                color: isOut ? Colors.red.shade700 : Colors.grey.shade600,
+                                color: isOut ? Colors.red.shade700 : color.textMuted,
                                 fontWeight: isOut ? FontWeight.bold : FontWeight.normal,
                               ),
                               maxLines: 1,
@@ -151,13 +151,13 @@ class ProductSearchableSelector extends StatelessWidget {
                           hintText ?? l.tapToSearchAndSelectProduct,
                           style: TextStyle(
                             fontSize: 13,
-                            color: Colors.grey.shade500,
+                            color: color.textMuted,
                           ),
                         ),
                 ),
                 Icon(
                   selectedProduct != null ? Icons.swap_vert_rounded : Icons.search,
-                  color: selectedProduct != null ? color.primaryColor : Colors.grey.shade400,
+                  color: selectedProduct != null ? color.primaryColor : color.textHint,
                   size: 20,
                 ),
               ],
@@ -240,7 +240,7 @@ class _ProductSelectionSheetState extends State<_ProductSelectionSheet> {
               width: 40,
               height: 4,
               decoration: BoxDecoration(
-                color: Colors.grey.shade300,
+                color: color.inputBorder,
                 borderRadius: BorderRadius.circular(2),
               ),
             ),
@@ -313,11 +313,11 @@ class _ProductSelectionSheetState extends State<_ProductSelectionSheet> {
                       : null,
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
-                    borderSide: BorderSide(color: Colors.grey.shade300),
+                    borderSide: BorderSide(color: color.inputBorder),
                   ),
                   enabledBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
-                    borderSide: BorderSide(color: Colors.grey.shade300),
+                    borderSide: BorderSide(color: color.inputBorder),
                   ),
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
@@ -325,7 +325,7 @@ class _ProductSelectionSheetState extends State<_ProductSelectionSheet> {
                   ),
                   contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
                   filled: true,
-                  fillColor: Colors.grey.shade50,
+                  fillColor: color.inputFill,
                 ),
                 onChanged: (_) => setState(() {}),
               ),
@@ -342,13 +342,13 @@ class _ProductSelectionSheetState extends State<_ProductSelectionSheet> {
                         child: Column(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            Icon(Icons.inventory_2_outlined, size: 36, color: Colors.grey.shade400),
+                            Icon(Icons.inventory_2_outlined, size: 36, color: color.textHint),
                             const SizedBox(height: 6),
                             Text(
                               query.isEmpty
                                   ? 'No products available'
                                   : 'No products found matching "$query"',
-                              style: TextStyle(color: Colors.grey.shade600, fontSize: 13),
+                              style: TextStyle(color: color.textMuted, fontSize: 13),
                               textAlign: TextAlign.center,
                             ),
                           ],
@@ -361,7 +361,7 @@ class _ProductSelectionSheetState extends State<_ProductSelectionSheet> {
                         height: 1,
                         thickness: 0.5,
                         indent: 64,
-                        color: Colors.grey.shade200,
+                        color: color.divider,
                       ),
                       itemBuilder: (ctx, idx) {
                         final p = filteredProducts[idx];
@@ -407,7 +407,7 @@ class _ProductSelectionSheetState extends State<_ProductSelectionSheet> {
                             ].join(' • '),
                             style: TextStyle(
                               fontSize: 12,
-                              color: isOut ? Colors.red.shade700 : Colors.grey.shade700,
+                              color: isOut ? Colors.red.shade700 : color.textMuted,
                               fontWeight: isOut ? FontWeight.bold : FontWeight.normal,
                             ),
                             maxLines: 1,

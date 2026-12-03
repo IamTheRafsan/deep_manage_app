@@ -7957,6 +7957,108 @@ abstract class AppLocalizations {
   /// **'Setup'**
   String get menuGroupSetup;
 
+  /// No description provided for @lblCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Code'**
+  String get lblCode;
+
+  /// No description provided for @lblCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'Created'**
+  String get lblCreated;
+
+  /// No description provided for @lblQty.
+  ///
+  /// In en, this message translates to:
+  /// **'Qty'**
+  String get lblQty;
+
+  /// No description provided for @lblTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get lblTotal;
+
+  /// No description provided for @lblStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Stock'**
+  String get lblStock;
+
+  /// No description provided for @lblFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'From'**
+  String get lblFrom;
+
+  /// No description provided for @lblTo.
+  ///
+  /// In en, this message translates to:
+  /// **'To'**
+  String get lblTo;
+
+  /// No description provided for @lblRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate'**
+  String get lblRate;
+
+  /// No description provided for @lblDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Due'**
+  String get lblDue;
+
+  /// No description provided for @lblPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid'**
+  String get lblPaid;
+
+  /// No description provided for @lblPurchaseId.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase Id'**
+  String get lblPurchaseId;
+
+  /// No description provided for @lblPurchasedQty.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchased Qty'**
+  String get lblPurchasedQty;
+
+  /// No description provided for @lblSaleItemId.
+  ///
+  /// In en, this message translates to:
+  /// **'Sale Item ID'**
+  String get lblSaleItemId;
+
+  /// No description provided for @lblSaleRef.
+  ///
+  /// In en, this message translates to:
+  /// **'Sale'**
+  String get lblSaleRef;
+
+  /// No description provided for @lblScanBarcode.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan Barcode'**
+  String get lblScanBarcode;
+
+  /// No description provided for @autoCodeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A unique code will be generated automatically from the name.'**
+  String get autoCodeHint;
+
+  /// No description provided for @searchingProducts.
+  ///
+  /// In en, this message translates to:
+  /// **'Searching products...'**
+  String get searchingProducts;
+
 }
 
 class _AppLocalizationsDelegate

@@ -20,6 +20,8 @@ import '../../Component/SnackBar/SuccessSnackBar.dart';
 import '../../Component/SnackBar/WarningSnackBar.dart';
 import '../../Styles/AppText.dart';
 import 'ViewPaymentCollectionScreen.dart';
+import 'package:deep_manage_app/Component/Cards/FormCard.dart';
+import 'package:deep_manage_app/Styles/AppTokens.dart';
 
 class AddPaymentCollectionScreen extends StatefulWidget {
   const AddPaymentCollectionScreen({super.key});
@@ -95,8 +97,8 @@ class _AddPaymentCollectionScreenState
         },
         builder: (context, state) {
           return SingleChildScrollView(
-            padding: const EdgeInsets.all(20.0),
-            child: Column(
+            padding: const EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.lg, AppSpacing.lg, AppSpacing.section),
+            child: FormCard(child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(AppLocalizations.of(context).collectionInformation, style: AppText.SubHeadingText()),
@@ -143,9 +145,9 @@ class _AddPaymentCollectionScreenState
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text("Total: ৳${totalAmt.toStringAsFixed(2)}", style: const TextStyle(fontWeight: FontWeight.w600)),
-                        Text("Paid: ৳${paidAmt.toStringAsFixed(2)}", style: const TextStyle(color: Colors.green, fontWeight: FontWeight.w600)),
-                        Text("Due: ৳${remainingDue.toStringAsFixed(2)}", style: const TextStyle(color: Colors.red, fontWeight: FontWeight.bold)),
+                        Text("${AppLocalizations.of(context).lblTotal}: ৳${totalAmt.toStringAsFixed(2)}", style: const TextStyle(fontWeight: FontWeight.w600)),
+                        Text("${AppLocalizations.of(context).lblPaid}: ৳${paidAmt.toStringAsFixed(2)}", style: const TextStyle(color: Colors.green, fontWeight: FontWeight.w600)),
+                        Text("${AppLocalizations.of(context).lblDue}: ৳${remainingDue.toStringAsFixed(2)}", style: const TextStyle(color: Colors.red, fontWeight: FontWeight.bold)),
                       ],
                     ),
                   ),
@@ -204,7 +206,7 @@ class _AddPaymentCollectionScreenState
                 ),
                 const SizedBox(height: 20),
               ],
-            ),
+            )),
           );
         },
       ),

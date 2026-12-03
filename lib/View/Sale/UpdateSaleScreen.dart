@@ -30,6 +30,9 @@ import '../../Repository/ProductRepository.dart';
 import '../../Bloc/TaxRate/TaxRateBloc.dart';
 import '../../Bloc/TaxRate/TaxRateEvent.dart';
 import '../../Bloc/TaxRate/TaxRateState.dart';
+import 'package:deep_manage_app/Component/Cards/FormCard.dart';
+import 'package:deep_manage_app/Styles/AppTokens.dart';
+import 'package:deep_manage_app/Styles/Color.dart';
 
 class UpdateSaleScreen extends StatefulWidget {
   final String saleId;
@@ -144,7 +147,7 @@ class _UpdateSaleScreenState extends State<UpdateSaleScreen> {
                           ?.copyWith(color: Colors.red, fontWeight: FontWeight.w600)),
                   const SizedBox(height: 8),
                   Text(AppLocalizations.of(context).thisSaleHasBeenDeletedAndCannotBeUpdated,
-                      textAlign: TextAlign.center, style: TextStyle(color: Colors.grey[600])),
+                      textAlign: TextAlign.center, style: TextStyle(color: color.textMuted)),
                   const SizedBox(height: 24),
                   ElevatedButton(onPressed: () => Navigator.pop(context), child: Text(AppLocalizations.of(context).goBack)),
                 ],
@@ -152,8 +155,8 @@ class _UpdateSaleScreenState extends State<UpdateSaleScreen> {
             );
           }
           return SingleChildScrollView(
-            padding: const EdgeInsets.all(20),
-            child: Column(
+            padding: const EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.lg, AppSpacing.lg, AppSpacing.section),
+            child: FormCard(child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(AppLocalizations.of(context).saleInformation, style: AppText.SubHeadingText()),
@@ -286,8 +289,8 @@ class _UpdateSaleScreenState extends State<UpdateSaleScreen> {
                 if (_saleItems.isEmpty)
                   Container(
                     padding: const EdgeInsets.all(20),
-                    decoration: BoxDecoration(border: Border.all(color: Colors.grey.shade300), borderRadius: BorderRadius.circular(8)),
-                    child: Center(child: Text(AppLocalizations.of(context).noItemsAddedClickTheButtonToAddItems, style: TextStyle(color: Colors.grey.shade600))),
+                    decoration: BoxDecoration(border: Border.all(color: color.inputBorder), borderRadius: BorderRadius.circular(8)),
+                    child: Center(child: Text(AppLocalizations.of(context).noItemsAddedClickTheButtonToAddItems, style: TextStyle(color: color.textMuted))),
                   ),
                 ..._saleItems.asMap().entries.map((e) => _buildSaleItemCard(e.key, e.value)),
                 const SizedBox(height: 16),
@@ -340,7 +343,7 @@ class _UpdateSaleScreenState extends State<UpdateSaleScreen> {
                   ),
                 ),
               ],
-            ),
+            )),
           );
         },
       ),
@@ -377,9 +380,9 @@ class _UpdateSaleScreenState extends State<UpdateSaleScreen> {
             const SizedBox(height: 8),
             Row(
               children: [
-                Expanded(child: Text('Quantity: $quantity', style: TextStyle(color: Colors.grey.shade600))),
-                Expanded(child: Text('Price: ৳${price.toStringAsFixed(2)}', style: TextStyle(color: Colors.grey.shade600))),
-                Expanded(child: Text('Total: ৳${total.toStringAsFixed(2)}', style: const TextStyle(fontWeight: FontWeight.bold))),
+                Expanded(child: Text('${AppLocalizations.of(context).quantity}: $quantity', style: TextStyle(color: color.textMuted))),
+                Expanded(child: Text('${AppLocalizations.of(context).price}: ৳${price.toStringAsFixed(2)}', style: TextStyle(color: color.textMuted))),
+                Expanded(child: Text('${AppLocalizations.of(context).lblTotal}: ৳${total.toStringAsFixed(2)}', style: const TextStyle(fontWeight: FontWeight.bold))),
               ],
             ),
           ],

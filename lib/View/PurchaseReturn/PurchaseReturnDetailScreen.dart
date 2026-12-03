@@ -6,6 +6,7 @@ import '../../Bloc/PurchaseReturn/PurchaseReturnEvent.dart';
 import '../../Bloc/PurchaseReturn/PurchaseReturnState.dart';
 import '../../Component/GlobalScaffold/GlobalScaffold.dart';
 import '../../Utility/ConfirmDialog.dart';
+import 'package:deep_manage_app/Styles/Color.dart';
 
 class PurchaseReturnDetailScreen extends StatefulWidget {
   final int id;
@@ -83,8 +84,8 @@ class _PurchaseReturnDetailScreenState extends State<PurchaseReturnDetailScreen>
                               return ListTile(
                                 leading: const Icon(Icons.inventory_2),
                                 title: Text(item.productName ?? "-"),
-                                subtitle: Text("Code: ${item.productCode ?? '-'}\nPrice: ৳${item.price?.toStringAsFixed(2)}"),
-                                trailing: Text("Qty: ${item.quantity.toStringAsFixed(2)}\nTotal: ৳${item.total?.toStringAsFixed(2)}", textAlign: TextAlign.right),
+                                subtitle: Text("${AppLocalizations.of(context).lblCode}: ${item.productCode ?? '-'}\n${AppLocalizations.of(context).price}: ৳${item.price?.toStringAsFixed(2)}"),
+                                trailing: Text("${AppLocalizations.of(context).lblQty}: ${item.quantity.toStringAsFixed(2)}\n${AppLocalizations.of(context).lblTotal}: ৳${item.total?.toStringAsFixed(2)}", textAlign: TextAlign.right),
                               );
                             },
                           ),
@@ -110,7 +111,7 @@ class _PurchaseReturnDetailScreenState extends State<PurchaseReturnDetailScreen>
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Expanded(flex: 2, child: Text(label, style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.grey))),
+          Expanded(flex: 2, child: Text(label, style: const TextStyle(fontWeight: FontWeight.bold, color: color.textMuted))),
           Expanded(flex: 3, child: Text(value, style: const TextStyle(fontWeight: FontWeight.w500))),
         ],
       ),

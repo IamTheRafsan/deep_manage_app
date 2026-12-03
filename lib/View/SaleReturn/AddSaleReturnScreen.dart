@@ -2,6 +2,9 @@ import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:deep_manage_app/Utility/AppPageRoute.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:deep_manage_app/Component/Cards/FormCard.dart';
+import 'package:deep_manage_app/Styles/AppTokens.dart';
+import 'package:deep_manage_app/Styles/Color.dart';
 
 import '../../Bloc/Sale/SaleBloc.dart';
 import '../../Bloc/Sale/SaleEvent.dart';
@@ -126,8 +129,8 @@ class _AddSaleReturnScreenState extends State<AddSaleReturnScreen> {
       child: GlobalScaffold(
         title: AppLocalizations.of(context).addSaleReturn,
         body: SingleChildScrollView(
-          padding: const EdgeInsets.all(20),
-          child: Column(
+          padding: const EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.lg, AppSpacing.lg, AppSpacing.section),
+          child: FormCard(child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(AppLocalizations.of(context).saleReturnInformation, style: AppText.SubHeadingText()),
@@ -165,7 +168,7 @@ class _AddSaleReturnScreenState extends State<AddSaleReturnScreen> {
               if (isSaleDetailsLoading && saleId != null) ...[
                 const SizedBox(height: 8),
                 Text(AppLocalizations.of(context).loadingSaleItems,
-                  style: TextStyle(color: Colors.grey),
+                  style: TextStyle(color: color.textMuted),
                 ),
               ],
 
@@ -202,12 +205,12 @@ class _AddSaleReturnScreenState extends State<AddSaleReturnScreen> {
                   width: double.infinity,
                   padding: const EdgeInsets.all(20),
                   decoration: BoxDecoration(
-                    border: Border.all(color: Colors.grey.shade300),
+                    border: Border.all(color: color.inputBorder),
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: Center(
                     child: Text(AppLocalizations.of(context).noReturnItemsAddedSelectASaleAndClick,
-                      style: TextStyle(color: Colors.grey),
+                      style: TextStyle(color: color.textMuted),
                     ),
                   ),
                 ),
@@ -252,7 +255,7 @@ class _AddSaleReturnScreenState extends State<AddSaleReturnScreen> {
                 onPressed: isLoading ? null : _submit,
               ),
             ],
-          ),
+          )),
         ),
       ),
     );
@@ -300,9 +303,9 @@ class _AddSaleReturnScreenState extends State<AddSaleReturnScreen> {
               ],
             ),
             const SizedBox(height: 8),
-            Text("Quantity: $quantity"),
-            Text("Price: ৳ ${price.toStringAsFixed(2)}"),
-            Text("Total: ৳ ${total.toStringAsFixed(2)}"),
+            Text("${AppLocalizations.of(context).quantity}: $quantity"),
+            Text("${AppLocalizations.of(context).price}: ৳ ${price.toStringAsFixed(2)}"),
+            Text("${AppLocalizations.of(context).lblTotal}: ৳ ${total.toStringAsFixed(2)}"),
           ],
         ),
       ),
@@ -578,7 +581,7 @@ class _SaleReturnItemDialogState extends State<_SaleReturnItemDialog> {
               alignment: Alignment.centerLeft,
               child: Text(
                 "Sold Quantity: $soldQuantity",
-                style: TextStyle(color: Colors.grey.shade600),
+                style: TextStyle(color: color.textMuted),
               ),
             ),
 
@@ -587,11 +590,11 @@ class _SaleReturnItemDialogState extends State<_SaleReturnItemDialog> {
             Align(
               alignment: Alignment.centerLeft,
               child: Text(
-                "Sale Item ID: ${selectedSaleItemId ?? 'Not found'}",
+                "${AppLocalizations.of(context).lblSaleItemId}: ${selectedSaleItemId ?? 'Not found'}",
                 style: TextStyle(
                   color: selectedSaleItemId == null
                       ? Colors.red
-                      : Colors.grey.shade600,
+                      : color.textMuted,
                 ),
               ),
             ),

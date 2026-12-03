@@ -57,7 +57,7 @@ class SaleSearchableSelector extends StatelessWidget {
             style: TextStyle(
               fontSize: 13,
               fontWeight: FontWeight.w600,
-              color: Colors.grey.shade700,
+              color: color.textMuted,
             ),
           ),
           const SizedBox(height: 6),
@@ -70,10 +70,10 @@ class SaleSearchableSelector extends StatelessWidget {
             decoration: BoxDecoration(
               color: selectedSale != null
                   ? color.primaryColor.withValues(alpha: 0.04)
-                  : Colors.grey.shade50,
+                  : color.inputFill,
               borderRadius: BorderRadius.circular(8),
               border: Border.all(
-                color: selectedSale != null ? color.primaryColor : Colors.grey.shade300,
+                color: selectedSale != null ? color.primaryColor : color.inputBorder,
                 width: selectedSale != null ? 1.5 : 1.0,
               ),
             ),
@@ -83,11 +83,11 @@ class SaleSearchableSelector extends StatelessWidget {
                   radius: 18,
                   backgroundColor: selectedSale != null
                       ? color.primaryColor.withValues(alpha: 0.15)
-                      : Colors.grey.shade200,
+                      : color.divider,
                   child: Icon(
                     Icons.point_of_sale_rounded,
                     size: 18,
-                    color: selectedSale != null ? color.primaryColor : Colors.grey.shade600,
+                    color: selectedSale != null ? color.primaryColor : color.textMuted,
                   ),
                 ),
                 const SizedBox(width: 12),
@@ -103,7 +103,7 @@ class SaleSearchableSelector extends StatelessWidget {
                             SizedBox(width: 8),
                             Text(
                               'Loading...',
-                              style: TextStyle(fontSize: 13, color: Colors.grey),
+                              style: TextStyle(fontSize: 13, color: color.textMuted),
                             ),
                           ],
                         )
@@ -133,7 +133,7 @@ class SaleSearchableSelector extends StatelessWidget {
                                   ].join(' • '),
                                   style: TextStyle(
                                     fontSize: 11.5,
-                                    color: Colors.grey.shade600,
+                                    color: color.textMuted,
                                   ),
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
@@ -144,13 +144,13 @@ class SaleSearchableSelector extends StatelessWidget {
                               hintText ?? l.tapToSearchAndSelectSale,
                               style: TextStyle(
                                 fontSize: 13,
-                                color: Colors.grey.shade500,
+                                color: color.textMuted,
                               ),
                             ),
                 ),
                 Icon(
                   selectedSale != null ? Icons.swap_vert_rounded : Icons.search,
-                  color: selectedSale != null ? color.primaryColor : Colors.grey.shade400,
+                  color: selectedSale != null ? color.primaryColor : color.textHint,
                   size: 20,
                 ),
               ],
@@ -229,7 +229,7 @@ class _SaleSelectionSheetState extends State<_SaleSelectionSheet> {
               width: 40,
               height: 4,
               decoration: BoxDecoration(
-                color: Colors.grey.shade300,
+                color: color.inputBorder,
                 borderRadius: BorderRadius.circular(2),
               ),
             ),
@@ -302,11 +302,11 @@ class _SaleSelectionSheetState extends State<_SaleSelectionSheet> {
                       : null,
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
-                    borderSide: BorderSide(color: Colors.grey.shade300),
+                    borderSide: BorderSide(color: color.inputBorder),
                   ),
                   enabledBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
-                    borderSide: BorderSide(color: Colors.grey.shade300),
+                    borderSide: BorderSide(color: color.inputBorder),
                   ),
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
@@ -314,7 +314,7 @@ class _SaleSelectionSheetState extends State<_SaleSelectionSheet> {
                   ),
                   contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
                   filled: true,
-                  fillColor: Colors.grey.shade50,
+                  fillColor: color.inputFill,
                 ),
                 onChanged: (_) => setState(() {}),
               ),
@@ -331,13 +331,13 @@ class _SaleSelectionSheetState extends State<_SaleSelectionSheet> {
                         child: Column(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            Icon(Icons.point_of_sale_outlined, size: 36, color: Colors.grey.shade400),
+                            Icon(Icons.point_of_sale_outlined, size: 36, color: color.textHint),
                             const SizedBox(height: 6),
                             Text(
                               query.isEmpty
                                   ? 'No sales available'
                                   : 'No sales found matching "$query"',
-                              style: TextStyle(color: Colors.grey.shade600, fontSize: 13),
+                              style: TextStyle(color: color.textMuted, fontSize: 13),
                               textAlign: TextAlign.center,
                             ),
                           ],
@@ -350,7 +350,7 @@ class _SaleSelectionSheetState extends State<_SaleSelectionSheet> {
                         height: 1,
                         thickness: 0.5,
                         indent: 64,
-                        color: Colors.grey.shade200,
+                        color: color.divider,
                       ),
                       itemBuilder: (ctx, idx) {
                         final s = filteredSales[idx];
@@ -418,7 +418,7 @@ class _SaleSelectionSheetState extends State<_SaleSelectionSheet> {
                             ].join(' • '),
                             style: TextStyle(
                               fontSize: 12,
-                              color: Colors.grey.shade700,
+                              color: color.textMuted,
                             ),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,

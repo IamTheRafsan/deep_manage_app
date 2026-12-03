@@ -202,11 +202,11 @@ Widget _buildProfileScreen(BuildContext context, UserModel user){
             Center(
               child: CircleAvatar(
                 radius: 55,
-                backgroundColor: Colors.grey.shade100,
+                backgroundColor: color.divider,
                 child: CircleAvatar(
                   radius: 52,
                   backgroundImage: const AssetImage('assets/images/user_icon.png'),
-                  backgroundColor: Colors.grey.shade100,
+                  backgroundColor: color.divider,
                 ),
               ),
             ),
@@ -306,7 +306,7 @@ Widget _buildProfileScreen(BuildContext context, UserModel user){
                   padding: const EdgeInsets.only(top: 12, bottom: 20),
                   child: Text(
                     'ShopAide v${info.version} (${info.buildNumber})',
-                    style: TextStyle(fontSize: 12, color: Colors.grey.shade500),
+                    style: TextStyle(fontSize: 12, color: color.textMuted),
                   ),
                 );
               },

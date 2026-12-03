@@ -6,6 +6,7 @@ import 'package:deep_manage_app/Component/SnackBar/WarningSnackBar.dart';
 import 'package:flutter/material.dart';
 import 'package:dio/dio.dart';
 import '../../Service/AppSetup.dart';
+import 'package:deep_manage_app/Styles/Color.dart';
 
 // ── model ──────────────────────────────────────────────────────────────────
 
@@ -172,7 +173,7 @@ class _TrashScreenState extends State<TrashScreen> {
                     ),
                     selected: selected,
                     selectedColor: Theme.of(context).primaryColor,
-                    backgroundColor: Colors.grey.shade200,
+                    backgroundColor: color.divider,
                     onSelected: (_) {
                       setState(() => _selected = t.$1);
                       _load(reset: true);
@@ -191,12 +192,12 @@ class _TrashScreenState extends State<TrashScreen> {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         Icon(Icons.delete_sweep_outlined,
-                            size: 64, color: Colors.grey.shade400),
+                            size: 64, color: color.textHint),
                         const SizedBox(height: 12),
                         Text(
                           AppLocalizations.of(context).noDeletedRecords,
                           style: TextStyle(
-                            color: Colors.grey.shade600,
+                            color: color.textMuted,
                             fontSize: 16,
                             fontWeight: FontWeight.w500,
                           ),
@@ -247,7 +248,7 @@ class _TrashScreenState extends State<TrashScreen> {
                               'Deleted by ${item.deletedByName ?? "Admin"}'
                               '${item.deletedDate != null ? " • ${item.deletedDate}" : ""}',
                               style: TextStyle(
-                                color: Colors.grey.shade600,
+                                color: color.textMuted,
                                 fontSize: 13,
                               ),
                               maxLines: 1,

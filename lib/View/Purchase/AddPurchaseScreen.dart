@@ -29,6 +29,9 @@ import '../../Styles/AppText.dart';
 import '../../Bloc/TaxRate/TaxRateBloc.dart';
 import '../../Bloc/TaxRate/TaxRateEvent.dart';
 import '../../Bloc/TaxRate/TaxRateState.dart';
+import 'package:deep_manage_app/Component/Cards/FormCard.dart';
+import 'package:deep_manage_app/Styles/AppTokens.dart';
+import 'package:deep_manage_app/Styles/Color.dart';
 
 class AddPurchaseScreen extends StatefulWidget {
   const AddPurchaseScreen({super.key});
@@ -95,8 +98,8 @@ class _AddPurchaseScreenState extends State<AddPurchaseScreen> {
         },
         builder: (context, state) {
           return SingleChildScrollView(
-            padding: const EdgeInsets.all(16),
-            child: Column(
+            padding: const EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.lg, AppSpacing.lg, AppSpacing.section),
+            child: FormCard(child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 /// Reference (Optional)
@@ -239,12 +242,12 @@ class _AddPurchaseScreenState extends State<AddPurchaseScreen> {
                   Container(
                     padding: const EdgeInsets.all(20),
                     decoration: BoxDecoration(
-                      border: Border.all(color: Colors.grey.shade300),
+                      border: Border.all(color: color.inputBorder),
                       borderRadius: BorderRadius.circular(8),
                     ),
                     child: Center(
                       child: Text(AppLocalizations.of(context).noItemsAddedClickTheButtonToAddItems,
-                        style: TextStyle(color: Colors.grey),
+                        style: TextStyle(color: color.textMuted),
                       ),
                     ),
                   ),
@@ -355,7 +358,7 @@ class _AddPurchaseScreenState extends State<AddPurchaseScreen> {
                   onPressed: isLoading ? null : _submit,
                 ),
               ],
-            ),
+            )),
           );
         },
       ),
@@ -414,12 +417,12 @@ class _AddPurchaseScreenState extends State<AddPurchaseScreen> {
               crossAxisAlignment: WrapCrossAlignment.center,
               children: [
                 Text(
-                  'Quantity: $quantity $unit',
-                  style: TextStyle(color: Colors.grey.shade600),
+                  '${AppLocalizations.of(context).quantity}: $quantity $unit',
+                  style: TextStyle(color: color.textMuted),
                 ),
                 Text(
-                  'Price: ৳${price.toStringAsFixed(2)}',
-                  style: TextStyle(color: Colors.grey.shade600),
+                  '${AppLocalizations.of(context).price}: ৳${price.toStringAsFixed(2)}',
+                  style: TextStyle(color: color.textMuted),
                 ),
                 if (discountPercent > 0 || discountAmount > 0)
                   Text(
@@ -432,7 +435,7 @@ class _AddPurchaseScreenState extends State<AddPurchaseScreen> {
                     style: TextStyle(color: Colors.red.shade700),
                   ),
                 Text(
-                  'Total: ৳${total.toStringAsFixed(2)}',
+                  '${AppLocalizations.of(context).lblTotal}: ৳${total.toStringAsFixed(2)}',
                   style: const TextStyle(fontWeight: FontWeight.bold),
                 ),
               ],

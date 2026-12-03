@@ -13,6 +13,7 @@ import '../../Model/TaxRate/TaxRateModel.dart';
 import 'AddTaxRateScreen.dart';
 import 'package:deep_manage_app/Component/Buttons/ListAddButton.dart';
 import 'package:deep_manage_app/Styles/AppTokens.dart';
+import 'package:deep_manage_app/Styles/Color.dart';
 
 class ViewTaxRateScreen extends StatefulWidget {
   const ViewTaxRateScreen({super.key});
@@ -105,10 +106,10 @@ class _ViewTaxRateScreenState extends State<ViewTaxRateScreen> {
           suffixIcon: _searchController.text.isNotEmpty
               ? IconButton(icon: const Icon(Icons.clear), onPressed: () { _searchController.clear(); setState(() => _searchQuery = ''); })
               : null,
-          filled: true, fillColor: Colors.grey.shade100,
+          filled: true, fillColor: color.divider,
           contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-          border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide(color: Colors.grey.shade300)),
-          enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide(color: Colors.grey.shade300)),
+          border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide(color: color.inputBorder)),
+          enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide(color: color.inputBorder)),
         ),
       ),
     );
@@ -117,7 +118,7 @@ class _ViewTaxRateScreenState extends State<ViewTaxRateScreen> {
   Widget _buildCard(TaxRateModel taxRate) {
     return ViewCard(
       title: taxRate.name,
-      subtitle: "Rate: ${taxRate.rate.toStringAsFixed(2)}%",
+      subtitle: "${AppLocalizations.of(context).lblRate}: ${taxRate.rate.toStringAsFixed(2)}%",
       icon: Icons.percent_outlined,
       dateText: taxRate.created_date ?? '',
       onTap: () {},
@@ -131,7 +132,7 @@ class _ViewTaxRateScreenState extends State<ViewTaxRateScreen> {
       Text(AppLocalizations.of(context).errorLoadingTaxRates,
         style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600)),
       const SizedBox(height: 8),
-      Text(message, textAlign: TextAlign.center, style: TextStyle(color: Colors.grey[600])),
+      Text(message, textAlign: TextAlign.center, style: TextStyle(color: color.textMuted)),
       const SizedBox(height: 24),
       ElevatedButton(
         onPressed: () => context.read<TaxRateBloc>().add(LoadTaxRates()),
@@ -149,7 +150,7 @@ class _ViewTaxRateScreenState extends State<ViewTaxRateScreen> {
         style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w600)),
       const SizedBox(height: 12),
       Text(AppLocalizations.of(context).createYourFirstTaxRateToGetStarted,
-        style: TextStyle(color: Colors.grey[600], fontSize: 16), textAlign: TextAlign.center),
+        style: TextStyle(color: color.textMuted, fontSize: 16), textAlign: TextAlign.center),
       const SizedBox(height: 24),
       ElevatedButton.icon(
         onPressed: () async {

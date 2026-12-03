@@ -193,7 +193,7 @@ class _ViewPurchaseReturnScreenState extends State<ViewPurchaseReturnScreen> {
   Widget _buildCard(PurchaseReturnModel model) {
     return ViewCard(
       title: model.reference ?? "Unknown",
-      subtitle: "Amount: ৳${model.totalReturnAmount?.toStringAsFixed(2) ?? '0.00'}\nQty: ${model.totalReturnQuantity?.toStringAsFixed(2) ?? '0'}",
+      subtitle: "${AppLocalizations.of(context).amount}: ৳${model.totalReturnAmount?.toStringAsFixed(2) ?? '0.00'}\n${AppLocalizations.of(context).lblQty}: ${model.totalReturnQuantity?.toStringAsFixed(2) ?? '0'}",
       icon: Icons.assignment_return_outlined,
       dateText: model.returnDate ?? '',
       onTap: () async {
@@ -226,7 +226,7 @@ class _ViewPurchaseReturnScreenState extends State<ViewPurchaseReturnScreen> {
           const SizedBox(height: 24),
           Text(AppLocalizations.of(context).noPurchaseReturns, style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w600)),
           const SizedBox(height: 12),
-          Text(AppLocalizations.of(context).purchaseReturnsWillAppearHere, style: TextStyle(color: Colors.grey[600], fontSize: 16)),
+          Text(AppLocalizations.of(context).purchaseReturnsWillAppearHere, style: TextStyle(color: color.textMuted, fontSize: 16)),
         ],
       ),
     );

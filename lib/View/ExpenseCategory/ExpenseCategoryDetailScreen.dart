@@ -202,7 +202,7 @@ class _ExpenseCategoryDetailScreenState extends State<ExpenseCategoryDetailScree
                   Text(
                     state.message,
                     textAlign: TextAlign.center,
-                    style: TextStyle(color: Colors.grey[600]),
+                    style: TextStyle(color: color.textMuted),
                   ),
                   const SizedBox(height: 24),
                   ElevatedButton(

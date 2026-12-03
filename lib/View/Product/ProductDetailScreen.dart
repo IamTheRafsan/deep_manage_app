@@ -110,7 +110,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
       height: 180,
       width: double.infinity,
       color: color.inputBackgroundColor,
-      child: Icon(Icons.image_outlined, size: 56, color: Colors.grey[400]),
+      child: Icon(Icons.image_outlined, size: 56, color: color.textHint),
     );
   }
 
@@ -170,7 +170,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                 statusColor = Colors.red;
                 break;
               default:
-                statusColor = Colors.grey;
+                statusColor = color.textMuted;
             }
 
             return Column(
@@ -252,7 +252,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                                                   borderRadius: BorderRadius.circular(20),
                                                 ),
                                                 child: Text(
-                                                  "Code: ${product.code}",
+                                                  "${AppLocalizations.of(context).lblCode}: ${product.code}",
                                                   maxLines: 1,
                                                   overflow: TextOverflow.ellipsis,
                                                   style: AppText.BodyText().copyWith(
@@ -277,14 +277,14 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                                         crossAxisAlignment: CrossAxisAlignment.start,
                                         children: [
                                           Text(
-                                            "Price: ৳${product.price}",
+                                            "${AppLocalizations.of(context).price}: ৳${product.price}",
                                             style: AppText.SubHeadingText().copyWith(
                                               color: Colors.green,
                                             ),
                                           ),
                                           const SizedBox(height: 4),
                                           Text(
-                                            "Stock: ${product.stock} units",
+                                            "${AppLocalizations.of(context).lblStock}: ${product.stock} units",
                                             style: AppText.BodyText(),
                                           ),
                                         ],
@@ -504,7 +504,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                   Text(
                     state.message,
                     textAlign: TextAlign.center,
-                    style: TextStyle(color: Colors.grey[600]),
+                    style: TextStyle(color: color.textMuted),
                   ),
                   const SizedBox(height: 24),
                   ElevatedButton(

@@ -305,7 +305,7 @@ class _DeadStockReportScreenState extends State<DeadStockReportScreen> {
                                 l10n.retailValue,
                                 style: const TextStyle(
                                   fontSize: 12,
-                                  color: Colors.grey,
+                                  color: color.textMuted,
                                   fontWeight: FontWeight.w500,
                                 ),
                               ),
@@ -339,7 +339,7 @@ class _DeadStockReportScreenState extends State<DeadStockReportScreen> {
                                 l10n.costValue,
                                 style: const TextStyle(
                                   fontSize: 12,
-                                  color: Colors.grey,
+                                  color: color.textMuted,
                                   fontWeight: FontWeight.w500,
                                 ),
                               ),
@@ -352,7 +352,7 @@ class _DeadStockReportScreenState extends State<DeadStockReportScreen> {
                                   style: TextStyle(
                                     fontSize: 16,
                                     fontWeight: FontWeight.bold,
-                                    color: Colors.grey.shade800,
+                                    color: color.textDark,
                                   ),
                                 ),
                               ),
@@ -435,7 +435,7 @@ class _DeadStockReportScreenState extends State<DeadStockReportScreen> {
           const SizedBox(height: 10),
           Text(
             title,
-            style: const TextStyle(fontSize: 12, color: Colors.grey),
+            style: const TextStyle(fontSize: 12, color: color.textMuted),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
           ),
@@ -692,7 +692,7 @@ class _DeadStockReportScreenState extends State<DeadStockReportScreen> {
                     fontSize: 11,
                     fontWeight:
                         isSelected ? FontWeight.bold : FontWeight.w500,
-                    color: isSelected ? Colors.white : Colors.grey.shade800,
+                    color: isSelected ? Colors.white : color.textDark,
                   ),
                 ),
               ),
@@ -912,7 +912,7 @@ class _DeadStockReportScreenState extends State<DeadStockReportScreen> {
                         product.productCode,
                         style: const TextStyle(
                           fontSize: 12,
-                          color: Colors.grey,
+                          color: color.textMuted,
                         ),
                       ),
                     ],
@@ -962,7 +962,7 @@ class _DeadStockReportScreenState extends State<DeadStockReportScreen> {
                           l10n.currentStock,
                           style: const TextStyle(
                             fontSize: 11,
-                            color: Colors.grey,
+                            color: color.textMuted,
                           ),
                         ),
                         const SizedBox(height: 2),
@@ -996,7 +996,7 @@ class _DeadStockReportScreenState extends State<DeadStockReportScreen> {
                           l10n.retailValue,
                           style: const TextStyle(
                             fontSize: 11,
-                            color: Colors.grey,
+                            color: color.textMuted,
                           ),
                         ),
                         const SizedBox(height: 2),
@@ -1030,7 +1030,7 @@ class _DeadStockReportScreenState extends State<DeadStockReportScreen> {
                           l10n.costValue,
                           style: const TextStyle(
                             fontSize: 11,
-                            color: Colors.grey,
+                            color: color.textMuted,
                           ),
                         ),
                         const SizedBox(height: 2),
@@ -1042,7 +1042,7 @@ class _DeadStockReportScreenState extends State<DeadStockReportScreen> {
                             style: TextStyle(
                               fontSize: 14,
                               fontWeight: FontWeight.bold,
-                              color: Colors.grey.shade800,
+                              color: color.textDark,
                             ),
                           ),
                         ),
@@ -1222,14 +1222,14 @@ class _DeadStockReportScreenState extends State<DeadStockReportScreen> {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon, size: 13, color: Colors.grey.shade700),
+          Icon(icon, size: 13, color: color.textMuted),
           const SizedBox(width: 5),
           Flexible(
             child: Text(
               label,
               style: TextStyle(
                 fontSize: 11,
-                color: Colors.grey.shade800,
+                color: color.textDark,
                 fontWeight: FontWeight.w500,
               ),
               overflow: TextOverflow.ellipsis,
@@ -1255,14 +1255,14 @@ class _DeadStockReportScreenState extends State<DeadStockReportScreen> {
           Expanded(
             child: Row(
               children: [
-                Icon(icon, size: 15, color: Colors.grey.shade600),
+                Icon(icon, size: 15, color: color.textMuted),
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(
                     title,
                     style: TextStyle(
                       fontSize: 12,
-                      color: Colors.grey.shade800,
+                      color: color.textDark,
                       fontWeight: FontWeight.w500,
                     ),
                     overflow: TextOverflow.ellipsis,
@@ -1277,7 +1277,7 @@ class _DeadStockReportScreenState extends State<DeadStockReportScreen> {
             style: TextStyle(
               fontSize: 12,
               fontWeight: FontWeight.bold,
-              color: valueColor ?? Colors.grey.shade900,
+              color: valueColor ?? color.textDark,
             ),
           ),
         ],

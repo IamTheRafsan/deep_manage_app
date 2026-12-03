@@ -4141,4 +4141,55 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get menuGroupSetup => 'সেটআপ';
+
+  @override
+  String get lblCode => 'কোড';
+
+  @override
+  String get lblCreated => 'তৈরি';
+
+  @override
+  String get lblQty => 'পরিমাণ';
+
+  @override
+  String get lblTotal => 'মোট';
+
+  @override
+  String get lblStock => 'স্টক';
+
+  @override
+  String get lblFrom => 'যেখান থেকে';
+
+  @override
+  String get lblTo => 'যেখানে';
+
+  @override
+  String get lblRate => 'হার';
+
+  @override
+  String get lblDue => 'বাকি';
+
+  @override
+  String get lblPaid => 'পরিশোধ';
+
+  @override
+  String get lblPurchaseId => 'কেনার আইডি';
+
+  @override
+  String get lblPurchasedQty => 'কেনা পরিমাণ';
+
+  @override
+  String get lblSaleItemId => 'বিক্রির আইটেম আইডি';
+
+  @override
+  String get lblSaleRef => 'বিক্রি';
+
+  @override
+  String get lblScanBarcode => 'বারকোড স্ক্যান করুন';
+
+  @override
+  String get autoCodeHint => 'নাম থেকে স্বয়ংক্রিয়ভাবে একটি ইউনিক কোড তৈরি হবে।';
+
+  @override
+  String get searchingProducts => 'পণ্য খোঁজা হচ্ছে...';
 }

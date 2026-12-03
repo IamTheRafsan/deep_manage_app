@@ -82,7 +82,7 @@ class _ExpenseDetailScreenState extends State<ExpenseDetailScreen> {
                 statusColor = Colors.red;
                 break;
               default:
-                statusColor = Colors.grey;
+                statusColor = color.textMuted;
             }
 
             // Get user name from user object
@@ -158,7 +158,7 @@ class _ExpenseDetailScreenState extends State<ExpenseDetailScreen> {
                               ),
                               const SizedBox(height: 12),
                               Text(
-                                "Amount: ৳${expense.amount.toStringAsFixed(2)}",
+                                "${AppLocalizations.of(context).amount}: ৳${expense.amount.toStringAsFixed(2)}",
                                 style: AppText.SubHeadingText().copyWith(
                                   color: Colors.green,
                                 ),
@@ -308,7 +308,7 @@ class _ExpenseDetailScreenState extends State<ExpenseDetailScreen> {
                   Text(
                     state.message,
                     textAlign: TextAlign.center,
-                    style: TextStyle(color: Colors.grey[600]),
+                    style: TextStyle(color: color.textMuted),
                   ),
                   const SizedBox(height: 24),
                   ElevatedButton(

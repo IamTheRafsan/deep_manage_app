@@ -11,6 +11,9 @@ import '../../Component/Inputs/TextInputField.dart';
 import '../../Component/SnackBar/SuccessSnackBar.dart';
 import '../../Component/SnackBar/WarningSnackBar.dart';
 import '../../Styles/AppText.dart';
+import 'package:deep_manage_app/Component/Cards/FormCard.dart';
+import 'package:deep_manage_app/Styles/AppTokens.dart';
+import 'package:deep_manage_app/Styles/Color.dart';
 
 class UpdatePaymentTypeScreen extends StatefulWidget {
   final String paymentTypeId;
@@ -74,7 +77,7 @@ class _UpdatePaymentTypeScreenState extends State<UpdatePaymentTypeScreen> {
                   Text(AppLocalizations.of(context).loadingPaymentTypeData,
                     style: TextStyle(
                       fontSize: 16,
-                      color: Colors.grey,
+                      color: color.textMuted,
                     ),
                   ),
                 ],
@@ -102,7 +105,7 @@ class _UpdatePaymentTypeScreenState extends State<UpdatePaymentTypeScreen> {
                   const SizedBox(height: 8),
                   Text(AppLocalizations.of(context).thisPaymentTypeHasBeenDeletedAndCannotBeUpdated,
                     textAlign: TextAlign.center,
-                    style: TextStyle(color: Colors.grey[600]),
+                    style: TextStyle(color: color.textMuted),
                   ),
                   const SizedBox(height: 24),
                   ElevatedButton(
@@ -117,8 +120,8 @@ class _UpdatePaymentTypeScreenState extends State<UpdatePaymentTypeScreen> {
           }
 
           return SingleChildScrollView(
-            padding: const EdgeInsets.all(20.0),
-            child: Column(
+            padding: const EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.lg, AppSpacing.lg, AppSpacing.section),
+            child: FormCard(child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(AppLocalizations.of(context).paymentTypeInformation,
@@ -145,7 +148,7 @@ class _UpdatePaymentTypeScreenState extends State<UpdatePaymentTypeScreen> {
                 ),
                 const SizedBox(height: 20),
               ],
-            ),
+            )),
           );
         },
       ),

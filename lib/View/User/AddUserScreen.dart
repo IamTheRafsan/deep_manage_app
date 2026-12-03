@@ -27,6 +27,8 @@ import '../../Bloc/Outlet/OutletState.dart';
 import '../../Styles/AppText.dart';
 import '../../Styles/Color.dart';
 import 'ViewUserScreen.dart';
+import 'package:deep_manage_app/Component/Cards/FormCard.dart';
+import 'package:deep_manage_app/Styles/AppTokens.dart';
 
 class AddUserScreen extends StatefulWidget {
   const AddUserScreen({super.key});
@@ -174,8 +176,8 @@ class _AddUserScreenState extends State<AddUserScreen> {
               ),
             ],
             child: SingleChildScrollView(
-              padding: const EdgeInsets.all(20.0),
-              child: Column(
+              padding: const EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.lg, AppSpacing.lg, AppSpacing.section),
+              child: FormCard(child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(AppLocalizations.of(context).personalInformation,
@@ -356,7 +358,7 @@ class _AddUserScreenState extends State<AddUserScreen> {
                   ),
                   const SizedBox(height: 20),
                 ],
-              ),
+              )),
             ),
           );
         },
@@ -373,7 +375,7 @@ class _AddUserScreenState extends State<AddUserScreen> {
 
     if (_availableRoles.isEmpty) {
       return Text(AppLocalizations.of(context).noRolesAvailable,
-        style: TextStyle(color: Colors.grey),
+        style: TextStyle(color: color.textMuted),
       );
     }
 
@@ -387,7 +389,7 @@ class _AddUserScreenState extends State<AddUserScreen> {
               Text(AppLocalizations.of(context).selectedRoles,
                 style: TextStyle(
                   fontWeight: FontWeight.bold,
-                  color: Colors.grey[700],
+                  color: color.textMuted,
                 ),
               ),
               const SizedBox(height: 8),
@@ -448,7 +450,7 @@ class _AddUserScreenState extends State<AddUserScreen> {
         Text(AppLocalizations.of(context).tipSelectRolesFromDropdownToAssignToUser,
           style: TextStyle(
             fontSize: 12,
-            color: Colors.grey[600],
+            color: color.textMuted,
             fontStyle: FontStyle.italic,
           ),
         ),
@@ -463,7 +465,7 @@ class _AddUserScreenState extends State<AddUserScreen> {
 
     if (_availableWarehouses.isEmpty) {
       return Text(AppLocalizations.of(context).noWarehousesAvailable,
-        style: TextStyle(color: Colors.grey),
+        style: TextStyle(color: color.textMuted),
       );
     }
 
@@ -477,7 +479,7 @@ class _AddUserScreenState extends State<AddUserScreen> {
               Text(AppLocalizations.of(context).selectedWarehouses,
                 style: TextStyle(
                   fontWeight: FontWeight.bold,
-                  color: Colors.grey[700],
+                  color: color.textMuted,
                 ),
               ),
               const SizedBox(height: 8),
@@ -527,7 +529,7 @@ class _AddUserScreenState extends State<AddUserScreen> {
         Text(AppLocalizations.of(context).tipSelectWarehouse,
           style: TextStyle(
             fontSize: 12,
-            color: Colors.grey[600],
+            color: color.textMuted,
             fontStyle: FontStyle.italic,
           ),
         ),
@@ -542,7 +544,7 @@ class _AddUserScreenState extends State<AddUserScreen> {
 
     if (_availableOutlets.isEmpty) {
       return Text(AppLocalizations.of(context).noOutletsAvailable,
-        style: TextStyle(color: Colors.grey),
+        style: TextStyle(color: color.textMuted),
       );
     }
 
@@ -556,7 +558,7 @@ class _AddUserScreenState extends State<AddUserScreen> {
               Text(AppLocalizations.of(context).selectedOutlets,
                 style: TextStyle(
                   fontWeight: FontWeight.bold,
-                  color: Colors.grey[700],
+                  color: color.textMuted,
                 ),
               ),
               const SizedBox(height: 8),
@@ -606,7 +608,7 @@ class _AddUserScreenState extends State<AddUserScreen> {
         Text(AppLocalizations.of(context).tipSelectOutlet,
           style: TextStyle(
             fontSize: 12,
-            color: Colors.grey[600],
+            color: color.textMuted,
             fontStyle: FontStyle.italic,
           ),
         ),

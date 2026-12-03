@@ -4139,4 +4139,55 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get menuGroupSetup => 'Setup';
+
+  @override
+  String get lblCode => 'Code';
+
+  @override
+  String get lblCreated => 'Created';
+
+  @override
+  String get lblQty => 'Qty';
+
+  @override
+  String get lblTotal => 'Total';
+
+  @override
+  String get lblStock => 'Stock';
+
+  @override
+  String get lblFrom => 'From';
+
+  @override
+  String get lblTo => 'To';
+
+  @override
+  String get lblRate => 'Rate';
+
+  @override
+  String get lblDue => 'Due';
+
+  @override
+  String get lblPaid => 'Paid';
+
+  @override
+  String get lblPurchaseId => 'Purchase Id';
+
+  @override
+  String get lblPurchasedQty => 'Purchased Qty';
+
+  @override
+  String get lblSaleItemId => 'Sale Item ID';
+
+  @override
+  String get lblSaleRef => 'Sale';
+
+  @override
+  String get lblScanBarcode => 'Scan Barcode';
+
+  @override
+  String get autoCodeHint => 'A unique code will be generated automatically from the name.';
+
+  @override
+  String get searchingProducts => 'Searching products...';
 }

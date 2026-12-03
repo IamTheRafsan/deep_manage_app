@@ -27,6 +27,9 @@ import '../../Component/SnackBar/SuccessSnackBar.dart';
 import '../../Component/SnackBar/WarningSnackBar.dart';
 import '../../Styles/AppText.dart';
 import '../../Model/DepositCategory/DepositCategoryModel.dart';
+import 'package:deep_manage_app/Component/Cards/FormCard.dart';
+import 'package:deep_manage_app/Styles/AppTokens.dart';
+import 'package:deep_manage_app/Styles/Color.dart';
 
 class UpdateDepositScreen extends StatefulWidget {
   final String depositId;
@@ -176,7 +179,7 @@ class _UpdateDepositScreenState extends State<UpdateDepositScreen> {
                     Text(AppLocalizations.of(context).loadingDepositData,
                       style: TextStyle(
                         fontSize: 16,
-                        color: Colors.grey,
+                        color: color.textMuted,
                       ),
                     ),
                   ],
@@ -185,8 +188,8 @@ class _UpdateDepositScreenState extends State<UpdateDepositScreen> {
             }
 
             return SingleChildScrollView(
-              padding: const EdgeInsets.all(20.0),
-              child: Column(
+              padding: const EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.lg, AppSpacing.lg, AppSpacing.section),
+              child: FormCard(child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(AppLocalizations.of(context).depositInformation,
@@ -407,7 +410,7 @@ class _UpdateDepositScreenState extends State<UpdateDepositScreen> {
                       ),
                     ),
                 ],
-              ),
+              )),
             );
           },
         ),
@@ -447,7 +450,7 @@ class _UpdateDepositScreenState extends State<UpdateDepositScreen> {
           Container(
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
-              border: Border.all(color: Colors.grey),
+              border: Border.all(color: color.textMuted),
               borderRadius: BorderRadius.circular(8),
             ),
             child: Row(

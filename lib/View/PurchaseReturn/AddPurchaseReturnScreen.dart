@@ -17,6 +17,8 @@ import '../../Component/SnackBar/ErrorSnackBar.dart';
 import '../../Component/SnackBar/SuccessSnackBar.dart';
 import '../../Component/SnackBar/WarningSnackBar.dart';
 import '../../Model/Purchase/PurchaseModel.dart';
+import 'package:deep_manage_app/Component/Cards/FormCard.dart';
+import 'package:deep_manage_app/Styles/AppTokens.dart';
 
 class AddPurchaseReturnScreen extends StatefulWidget {
   const AddPurchaseReturnScreen({super.key});
@@ -87,8 +89,8 @@ class _AddPurchaseReturnScreenState extends State<AddPurchaseReturnScreen> {
       child: GlobalScaffold(
         title: AppLocalizations.of(context).addPurchaseReturn,
         body: SingleChildScrollView(
-          padding: const EdgeInsets.all(16.0),
-          child: Form(
+          padding: const EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.lg, AppSpacing.lg, AppSpacing.section),
+          child: FormCard(child: Form(
             key: _formKey,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -108,7 +110,7 @@ class _AddPurchaseReturnScreenState extends State<AddPurchaseReturnScreen> {
                 ),
               ],
             ),
-          ),
+          )),
         ),
       ),
     );
@@ -277,7 +279,7 @@ class _AddPurchaseReturnScreenState extends State<AddPurchaseReturnScreen> {
                     final pItemId = int.tryParse(pItem['id']?.toString() ?? '0');
                     return ListTile(
                       title: Text(pItem['productName'] ?? ''),
-                      subtitle: Text("Purchased Qty: ${pItem['quantity']} | Price: ৳${pItem['purchasePrice']}"),
+                      subtitle: Text("${AppLocalizations.of(context).lblPurchasedQty}: ${pItem['quantity']} | ${AppLocalizations.of(context).price}: ৳${pItem['purchasePrice']}"),
                       onTap: () {
                         if (!_returnItems.any((e) => e['purchaseItemId'] == pItemId)) {
                           setState(() {

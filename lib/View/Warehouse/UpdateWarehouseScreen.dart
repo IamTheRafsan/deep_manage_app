@@ -13,6 +13,8 @@ import '../../Component/SnackBar/SuccessSnackBar.dart';
 import '../../Component/SnackBar/WarningSnackBar.dart';
 import '../../Styles/AppText.dart';
 import '../../Styles/Color.dart';
+import 'package:deep_manage_app/Component/Cards/FormCard.dart';
+import 'package:deep_manage_app/Styles/AppTokens.dart';
 
 class UpdateWarehouseScreen extends StatefulWidget {
   final String warehouseId;
@@ -116,7 +118,7 @@ class _UpdateWarehouseScreenState extends State<UpdateWarehouseScreen> {
                   Text(AppLocalizations.of(context).loadingWarehouseData,
                     style: TextStyle(
                       fontSize: 16,
-                      color: Colors.grey,
+                      color: color.textMuted,
                     ),
                   ),
                 ],
@@ -144,7 +146,7 @@ class _UpdateWarehouseScreenState extends State<UpdateWarehouseScreen> {
                   const SizedBox(height: 8),
                   Text(AppLocalizations.of(context).thisWarehouseHasBeenDeletedAndCannotBeUpdated,
                     textAlign: TextAlign.center,
-                    style: TextStyle(color: Colors.grey[600]),
+                    style: TextStyle(color: color.textMuted),
                   ),
                   const SizedBox(height: 24),
                   ElevatedButton(
@@ -159,8 +161,8 @@ class _UpdateWarehouseScreenState extends State<UpdateWarehouseScreen> {
           }
 
           return SingleChildScrollView(
-            padding: const EdgeInsets.all(20.0),
-            child: Column(
+            padding: const EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.lg, AppSpacing.lg, AppSpacing.section),
+            child: FormCard(child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(AppLocalizations.of(context).warehouseInformation,
@@ -260,7 +262,7 @@ class _UpdateWarehouseScreenState extends State<UpdateWarehouseScreen> {
                 ),
                 const SizedBox(height: 20),
               ],
-            ),
+            )),
           );
         },
       ),

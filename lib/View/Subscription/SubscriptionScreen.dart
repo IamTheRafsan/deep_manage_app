@@ -108,7 +108,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
           Text(
             'আপনার পেমেন্ট যাচাইয়ের অনুরোধ আমাদের কাছে পৌঁছেছে। সাধারণত ২৪ ঘণ্টার মধ্যে যাচাই সম্পন্ন হয়। অনুমোদন হলে আপনার প্রফেশনাল ফিচার স্বয়ংক্রিয়ভাবে সক্রিয় হবে।',
             style: TextStyle(
-                fontSize: 14, color: Colors.grey.shade700, height: 1.6),
+                fontSize: 14, color: color.textMuted, height: 1.6),
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: 24),
@@ -272,7 +272,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                 style: ElevatedButton.styleFrom(
                   backgroundColor: color.primaryColor,
                   foregroundColor: Colors.white,
-                  disabledBackgroundColor: Colors.grey.shade300,
+                  disabledBackgroundColor: color.inputBorder,
                   padding: const EdgeInsets.symmetric(vertical: 16),
                   shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(14)),
@@ -560,14 +560,14 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
       hintText: hint,
       prefixIcon: prefix,
       filled: true,
-      fillColor: Colors.grey.shade50,
+      fillColor: color.inputFill,
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
-        borderSide: BorderSide(color: Colors.grey.shade300),
+        borderSide: BorderSide(color: color.inputBorder),
       ),
       enabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
-        borderSide: BorderSide(color: Colors.grey.shade300),
+        borderSide: BorderSide(color: color.inputBorder),
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),

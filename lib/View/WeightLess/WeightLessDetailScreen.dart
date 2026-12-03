@@ -144,7 +144,7 @@ class _WeightLessDetailScreenState extends State<WeightLessDetailScreen> {
                                           const SizedBox(height: 4),
                                           Text(
                                             "Purchase: ${weightLess.purchaseReference ?? 'N/A'}",
-                                            style: TextStyle(color: Colors.grey.shade600),
+                                            style: TextStyle(color: color.textMuted),
                                           ),
                                           if (weightLess.deleted) ...[
                                             const SizedBox(height: 8),
@@ -197,7 +197,7 @@ class _WeightLessDetailScreenState extends State<WeightLessDetailScreen> {
                                         children: [
                                           Text(AppLocalizations.of(context).totalItems,
                                             style: TextStyle(
-                                              color: Colors.grey.shade600,
+                                              color: color.textMuted,
                                               fontSize: 14,
                                             ),
                                           ),
@@ -216,7 +216,7 @@ class _WeightLessDetailScreenState extends State<WeightLessDetailScreen> {
                                         children: [
                                           Text(AppLocalizations.of(context).totalWeightLoss,
                                             style: TextStyle(
-                                              color: Colors.grey.shade600,
+                                              color: color.textMuted,
                                               fontSize: 14,
                                             ),
                                           ),
@@ -236,7 +236,7 @@ class _WeightLessDetailScreenState extends State<WeightLessDetailScreen> {
                                         children: [
                                           Text(AppLocalizations.of(context).percentageLoss,
                                             style: TextStyle(
-                                              color: Colors.grey.shade600,
+                                              color: color.textMuted,
                                               fontSize: 14,
                                             ),
                                           ),
@@ -255,13 +255,13 @@ class _WeightLessDetailScreenState extends State<WeightLessDetailScreen> {
                                   ),
                                   if (totalOriginalQuantity > 0) ...[
                                     const SizedBox(height: 12),
-                                    Divider(color: Colors.grey.shade300),
+                                    Divider(color: color.inputBorder),
                                     Row(
                                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                       children: [
                                         Text(AppLocalizations.of(context).totalOriginalQuantity,
                                           style: TextStyle(
-                                            color: Colors.grey.shade600,
+                                            color: color.textMuted,
                                             fontSize: 14,
                                           ),
                                         ),
@@ -320,12 +320,12 @@ class _WeightLessDetailScreenState extends State<WeightLessDetailScreen> {
                             Container(
                               padding: const EdgeInsets.all(20),
                               decoration: BoxDecoration(
-                                border: Border.all(color: Colors.grey.shade300),
+                                border: Border.all(color: color.inputBorder),
                                 borderRadius: BorderRadius.circular(8),
                               ),
                               child: Center(
                                 child: Text(AppLocalizations.of(context).noWeightLossItemsFound,
-                                  style: TextStyle(color: Colors.grey.shade600),
+                                  style: TextStyle(color: color.textMuted),
                                 ),
                               ),
                             )
@@ -366,10 +366,10 @@ class _WeightLessDetailScreenState extends State<WeightLessDetailScreen> {
                                                   ),
                                                   if (item.productCode != null && item.productCode!.isNotEmpty)
                                                     Text(
-                                                      "Code: ${item.productCode!}",
+                                                      "${AppLocalizations.of(context).lblCode}: ${item.productCode!}",
                                                       style: TextStyle(
                                                         fontSize: 12,
-                                                        color: Colors.grey.shade600,
+                                                        color: color.textMuted,
                                                       ),
                                                     ),
                                                 ],
@@ -419,7 +419,7 @@ class _WeightLessDetailScreenState extends State<WeightLessDetailScreen> {
                                                   Expanded(
                                                     child: LinearProgressIndicator(
                                                       value: item.quantity / originalQty,
-                                                      backgroundColor: Colors.grey.shade200,
+                                                      backgroundColor: color.divider,
                                                       valueColor: AlwaysStoppedAnimation<Color>(
                                                         itemPercentage > 30
                                                             ? Colors.red
@@ -457,7 +457,7 @@ class _WeightLessDetailScreenState extends State<WeightLessDetailScreen> {
                                               children: [
                                                 Text(AppLocalizations.of(context).original,
                                                   style: TextStyle(
-                                                    color: Colors.grey.shade600,
+                                                    color: color.textMuted,
                                                     fontSize: 12,
                                                   ),
                                                 ),
@@ -472,7 +472,7 @@ class _WeightLessDetailScreenState extends State<WeightLessDetailScreen> {
                                               children: [
                                                 Text(AppLocalizations.of(context).weightLoss,
                                                   style: TextStyle(
-                                                    color: Colors.grey.shade600,
+                                                    color: color.textMuted,
                                                     fontSize: 12,
                                                   ),
                                                 ),
@@ -490,7 +490,7 @@ class _WeightLessDetailScreenState extends State<WeightLessDetailScreen> {
                                               children: [
                                                 Text(AppLocalizations.of(context).remaining,
                                                   style: TextStyle(
-                                                    color: Colors.grey.shade600,
+                                                    color: color.textMuted,
                                                     fontSize: 12,
                                                   ),
                                                 ),
@@ -607,7 +607,7 @@ class _WeightLessDetailScreenState extends State<WeightLessDetailScreen> {
                   Text(
                     state.message,
                     textAlign: TextAlign.center,
-                    style: TextStyle(color: Colors.grey[600]),
+                    style: TextStyle(color: color.textMuted),
                   ),
                   const SizedBox(height: 24),
                   ElevatedButton(

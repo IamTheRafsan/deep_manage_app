@@ -26,12 +26,10 @@ class AppText{
       );
     }
 
+    // Legacy styles: kept for existing screens, now mapped onto the refreshed
+    // type scale (Hind Siliguri, calm dark text instead of all-teal).
     static TextStyle HeadingText(){
-      return TextStyle(
-        fontSize: 24,
-        color: color.primaryColor,
-        fontWeight: FontWeight.w700,
-      );
+      return AppTextStyles.headline.copyWith(fontSize: 22);
     }
 
     static TextStyle HeadingTextWhite(){
@@ -43,33 +41,19 @@ class AppText{
     }
 
     static TextStyle SubHeadingText(){
-      return TextStyle(
-        fontSize: 14,
-        color: color.primaryColor,
-        fontWeight: FontWeight.w500,
-      );
+      return AppTextStyles.titleSmall.copyWith(fontSize: 15);
     }
 
     static TextStyle BodyText(){
-      return TextStyle(
-        fontSize: 14,
-        color: color.primaryColor,
-      );
+      return AppTextStyles.body;
     }
 
     static TextStyle BodyTextBold(){
-      return TextStyle(
-        fontSize: 14,
-        color: color.primaryColor,
-        fontWeight: FontWeight.w600
-      );
+      return AppTextStyles.body.copyWith(fontWeight: FontWeight.w600);
     }
 
     static TextStyle InputText(){
-      return TextStyle(
-        fontSize: 16,
-        color: color.inputTextColor,
-      );
+      return AppTextStyles.bodyLarge;
     }
 
 }

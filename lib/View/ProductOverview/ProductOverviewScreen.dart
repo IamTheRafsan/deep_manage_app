@@ -247,7 +247,7 @@ class _ProductOverviewScreenState extends State<ProductOverviewScreen> {
                   Icon(
                     Icons.lock_outline_rounded,
                     size: 64,
-                    color: Colors.grey.shade400,
+                    color: color.textHint,
                   ),
                   const SizedBox(height: 16),
                   Text(
@@ -265,7 +265,7 @@ class _ProductOverviewScreenState extends State<ProductOverviewScreen> {
                         : message,
                     textAlign: TextAlign.center,
                     style: AppText.BodyText().copyWith(
-                      color: Colors.grey.shade600,
+                      color: color.textMuted,
                     ),
                   ),
                 ],
@@ -300,14 +300,14 @@ class _ProductOverviewScreenState extends State<ProductOverviewScreen> {
                   Icon(
                     Icons.inventory_2_outlined,
                     size: 60,
-                    color: Colors.grey.shade300,
+                    color: color.inputBorder,
                   ),
                   const SizedBox(height: 16),
                   Text(
                     AppLocalizations.of(context).noProductsFound,
                     textAlign: TextAlign.center,
                     style: AppText.HeadingText().copyWith(
-                      color: Colors.grey.shade600,
+                      color: color.textMuted,
                       fontSize: 18,
                     ),
                   ),
@@ -318,7 +318,7 @@ class _ProductOverviewScreenState extends State<ProductOverviewScreen> {
                         : AppLocalizations.of(context).productsWillAppearHereOnceAdded,
                     textAlign: TextAlign.center,
                     style: AppText.BodyText().copyWith(
-                      color: Colors.grey.shade500,
+                      color: color.textMuted,
                       fontSize: 13,
                     ),
                   ),
@@ -427,7 +427,7 @@ class _ProductOverviewScreenState extends State<ProductOverviewScreen> {
                   children: [
                     Text(
                       'Filtered by: ',
-                      style: AppText.BodyText().copyWith(fontSize: 12, color: Colors.grey.shade600),
+                      style: AppText.BodyText().copyWith(fontSize: 12, color: color.textMuted),
                     ),
                     Chip(
                       label: Text(
@@ -502,7 +502,7 @@ class _ProductOverviewScreenState extends State<ProductOverviewScreen> {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: AppText.BodyText().copyWith(
-                        color: isSelected ? statusColor : Colors.grey.shade600,
+                        color: isSelected ? statusColor : color.textMuted,
                         fontWeight: isSelected ? FontWeight.w700 : FontWeight.w400,
                         fontSize: 11.5,
                       ),
@@ -589,12 +589,12 @@ class _ProductOverviewScreenState extends State<ProductOverviewScreen> {
                     ),
                     const SizedBox(height: 3),
                     Text(
-                      "Code: ${product.productCode}",
+                      "${AppLocalizations.of(context).lblCode}: ${product.productCode}",
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: AppText.BodyText().copyWith(
                         fontSize: 11.5,
-                        color: Colors.grey.shade600,
+                        color: color.textMuted,
                       ),
                     ),
                   ],
@@ -700,7 +700,7 @@ class _ProductOverviewScreenState extends State<ProductOverviewScreen> {
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
           style: AppText.BodyText().copyWith(
-            color: Colors.grey.shade600,
+            color: color.textMuted,
             fontSize: 11,
           ),
         ),

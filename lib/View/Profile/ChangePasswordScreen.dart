@@ -125,7 +125,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                 suffixIcon: IconButton(
                   icon: Icon(
                     _obscureCurrentPassword ? Icons.visibility_off : Icons.visibility,
-                    color: Colors.grey,
+                    color: color.textMuted,
                   ),
                   onPressed: () {
                     setState(() {
@@ -144,7 +144,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                 suffixIcon: IconButton(
                   icon: Icon(
                     _obscureNewPassword ? Icons.visibility_off : Icons.visibility,
-                    color: Colors.grey,
+                    color: color.textMuted,
                   ),
                   onPressed: () {
                     setState(() {
@@ -163,7 +163,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                 suffixIcon: IconButton(
                   icon: Icon(
                     _obscureConfirmPassword ? Icons.visibility_off : Icons.visibility,
-                    color: Colors.grey,
+                    color: color.textMuted,
                   ),
                   onPressed: () {
                     setState(() {
@@ -182,7 +182,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                 decoration: BoxDecoration(
                   color: color.cardBackgroundColor,
                   borderRadius: BorderRadius.circular(8),
-                  border: Border.all(color: Colors.grey[300]!),
+                  border: Border.all(color: color.inputBorder),
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -198,13 +198,13 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                         Icon(
                           Icons.check_circle_outline,
                           size: 14,
-                          color: _newPasswordController.text.length >= 6 ? Colors.green : Colors.grey,
+                          color: _newPasswordController.text.length >= 6 ? Colors.green : color.textMuted,
                         ),
                         const SizedBox(width: 8),
                         Text(AppLocalizations.of(context).atLeast6CharactersLong,
                           style: AppText.BodyText().copyWith(
                             fontSize: 12,
-                            color: _newPasswordController.text.length >= 6 ? Colors.green : Colors.grey[600],
+                            color: _newPasswordController.text.length >= 6 ? Colors.green : color.textMuted,
                           ),
                         ),
                       ],
@@ -217,7 +217,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                           size: 14,
                           color: _newPasswordController.text.isNotEmpty &&
                               _newPasswordController.text != _currentPasswordController.text
-                              ? Colors.green : Colors.grey,
+                              ? Colors.green : color.textMuted,
                         ),
                         const SizedBox(width: 8),
                         Text(AppLocalizations.of(context).differentFromCurrentPassword,
@@ -225,7 +225,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                             fontSize: 12,
                             color: _newPasswordController.text.isNotEmpty &&
                                 _newPasswordController.text != _currentPasswordController.text
-                                ? Colors.green : Colors.grey[600],
+                                ? Colors.green : color.textMuted,
                           ),
                         ),
                       ],
@@ -239,7 +239,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                           color: _newPasswordController.text.isNotEmpty &&
                               _confirmPasswordController.text.isNotEmpty &&
                               _newPasswordController.text == _confirmPasswordController.text
-                              ? Colors.green : Colors.grey,
+                              ? Colors.green : color.textMuted,
                         ),
                         const SizedBox(width: 8),
                         Text(AppLocalizations.of(context).passwordsMatch,
@@ -248,7 +248,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                             color: _newPasswordController.text.isNotEmpty &&
                                 _confirmPasswordController.text.isNotEmpty &&
                                 _newPasswordController.text == _confirmPasswordController.text
-                                ? Colors.green : Colors.grey[600],
+                                ? Colors.green : color.textMuted,
                           ),
                         ),
                       ],

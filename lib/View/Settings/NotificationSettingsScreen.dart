@@ -86,7 +86,7 @@ class _NotificationSettingsScreenState
                     l10n.notificationIntro,
                     style: TextStyle(
                       fontSize: 13,
-                      color: Colors.grey.shade600,
+                      color: color.textMuted,
                       height: 1.5,
                     ),
                   ),
@@ -141,7 +141,7 @@ class _NotificationSettingsScreenState
                           l10n.localNotificationNote,
                           style: TextStyle(
                             fontSize: 12,
-                            color: Colors.grey.shade800,
+                            color: color.textDark,
                             height: 1.5,
                           ),
                         ),
@@ -197,7 +197,7 @@ class _NotificationSettingsScreenState
               style: TextStyle(
                 fontWeight: FontWeight.w600,
                 fontSize: 14,
-                color: enabled ? Colors.black87 : Colors.grey.shade500,
+                color: enabled ? Colors.black87 : color.textMuted,
               ),
             ),
             subtitle: Padding(
@@ -206,7 +206,7 @@ class _NotificationSettingsScreenState
                 subtitle,
                 style: TextStyle(
                   fontSize: 12,
-                  color: Colors.grey.shade600,
+                  color: color.textMuted,
                   height: 1.4,
                 ),
               ),
@@ -245,7 +245,7 @@ class _NotificationSettingsScreenState
               l10n.lowStockThresholdLabel,
               style: TextStyle(
                 fontSize: 13,
-                color: Colors.grey.shade700,
+                color: color.textMuted,
                 fontWeight: FontWeight.w500,
               ),
             ),
@@ -300,7 +300,7 @@ class _NotificationSettingsScreenState
         child: Icon(
           icon,
           size: 18,
-          color: enabled ? color.primaryColor : Colors.grey.shade400,
+          color: enabled ? color.primaryColor : color.textHint,
         ),
       ),
     );

@@ -18,6 +18,7 @@ import '../../Model/WeightWastage/WeightWastageItemModel.dart';
 import '../../Styles/AppText.dart';
 import '../../Model/WeightWastage/WeightWastageModel.dart';
 import '../../Model/Purchase/PurchaseModel.dart';
+import 'package:deep_manage_app/Styles/Color.dart';
 
 class UpdateWeightWastageScreen extends StatelessWidget {
   final String weightWastageId;
@@ -46,7 +47,7 @@ class UpdateWeightWastageScreen extends StatelessWidget {
               Text(
                 "Completed Weight Wastage records are immutable and cannot be updated to maintain stock ledger and audit integrity.",
                 textAlign: TextAlign.center,
-                style: TextStyle(color: Colors.grey[600]),
+                style: TextStyle(color: color.textMuted),
               ),
               const SizedBox(height: 24),
               ElevatedButton(

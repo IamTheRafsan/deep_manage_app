@@ -144,7 +144,7 @@ class _WeightWastageDetailScreenState extends State<WeightWastageDetailScreen> {
                                           const SizedBox(height: 4),
                                           Text(
                                             "Purchase: ${weightWastage.purchaseReference ?? 'N/A'}",
-                                            style: TextStyle(color: Colors.grey.shade600),
+                                            style: TextStyle(color: color.textMuted),
                                           ),
                                           if (weightWastage.deleted) ...[
                                             const SizedBox(height: 8),
@@ -198,7 +198,7 @@ class _WeightWastageDetailScreenState extends State<WeightWastageDetailScreen> {
                                           children: [
                                             Text(AppLocalizations.of(context).totalItems,
                                               style: TextStyle(
-                                                color: Colors.grey.shade600,
+                                                color: color.textMuted,
                                                 fontSize: 14,
                                               ),
                                             ),
@@ -219,7 +219,7 @@ class _WeightWastageDetailScreenState extends State<WeightWastageDetailScreen> {
                                           children: [
                                             Text(AppLocalizations.of(context).totalWeightWastage,
                                               style: TextStyle(
-                                                color: Colors.grey.shade600,
+                                                color: color.textMuted,
                                                 fontSize: 14,
                                               ),
                                             ),
@@ -241,7 +241,7 @@ class _WeightWastageDetailScreenState extends State<WeightWastageDetailScreen> {
                                           children: [
                                             Text(AppLocalizations.of(context).percentageWastage,
                                               style: TextStyle(
-                                                color: Colors.grey.shade600,
+                                                color: color.textMuted,
                                                 fontSize: 14,
                                               ),
                                             ),
@@ -261,13 +261,13 @@ class _WeightWastageDetailScreenState extends State<WeightWastageDetailScreen> {
                                     ),
                                   if (totalOriginalQuantity > 0) ...[
                                     const SizedBox(height: 12),
-                                    Divider(color: Colors.grey.shade300),
+                                    Divider(color: color.inputBorder),
                                     Row(
                                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                       children: [
                                         Text(AppLocalizations.of(context).totalOriginalQuantity,
                                           style: TextStyle(
-                                            color: Colors.grey.shade600,
+                                            color: color.textMuted,
                                             fontSize: 14,
                                           ),
                                         ),
@@ -326,12 +326,12 @@ class _WeightWastageDetailScreenState extends State<WeightWastageDetailScreen> {
                             Container(
                               padding: const EdgeInsets.all(20),
                               decoration: BoxDecoration(
-                                border: Border.all(color: Colors.grey.shade300),
+                                border: Border.all(color: color.inputBorder),
                                 borderRadius: BorderRadius.circular(8),
                               ),
                               child: Center(
                                 child: Text(AppLocalizations.of(context).noWeightWastageItemsFound,
-                                  style: TextStyle(color: Colors.grey.shade600),
+                                  style: TextStyle(color: color.textMuted),
                                 ),
                               ),
                             )
@@ -372,10 +372,10 @@ class _WeightWastageDetailScreenState extends State<WeightWastageDetailScreen> {
                                                   ),
                                                   if (item.productCode != null && item.productCode!.isNotEmpty)
                                                     Text(
-                                                      "Code: ${item.productCode!}",
+                                                      "${AppLocalizations.of(context).lblCode}: ${item.productCode!}",
                                                       style: TextStyle(
                                                         fontSize: 12,
-                                                        color: Colors.grey.shade600,
+                                                        color: color.textMuted,
                                                       ),
                                                     ),
                                                 ],
@@ -425,7 +425,7 @@ class _WeightWastageDetailScreenState extends State<WeightWastageDetailScreen> {
                                                   Expanded(
                                                     child: LinearProgressIndicator(
                                                       value: item.quantity / originalQty,
-                                                      backgroundColor: Colors.grey.shade200,
+                                                      backgroundColor: color.divider,
                                                       valueColor: AlwaysStoppedAnimation<Color>(
                                                         itemPercentage > 30
                                                             ? Colors.orange
@@ -463,7 +463,7 @@ class _WeightWastageDetailScreenState extends State<WeightWastageDetailScreen> {
                                               children: [
                                                 Text(AppLocalizations.of(context).original,
                                                   style: TextStyle(
-                                                    color: Colors.grey.shade600,
+                                                    color: color.textMuted,
                                                     fontSize: 12,
                                                   ),
                                                 ),
@@ -478,7 +478,7 @@ class _WeightWastageDetailScreenState extends State<WeightWastageDetailScreen> {
                                               children: [
                                                 Text(AppLocalizations.of(context).weightWastage,
                                                   style: TextStyle(
-                                                    color: Colors.grey.shade600,
+                                                    color: color.textMuted,
                                                     fontSize: 12,
                                                   ),
                                                 ),
@@ -496,7 +496,7 @@ class _WeightWastageDetailScreenState extends State<WeightWastageDetailScreen> {
                                               children: [
                                                 Text(AppLocalizations.of(context).remaining,
                                                   style: TextStyle(
-                                                    color: Colors.grey.shade600,
+                                                    color: color.textMuted,
                                                     fontSize: 12,
                                                   ),
                                                 ),
@@ -594,18 +594,18 @@ class _WeightWastageDetailScreenState extends State<WeightWastageDetailScreen> {
                   child: Container(
                     padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                     decoration: BoxDecoration(
-                      color: Colors.grey.shade100,
+                      color: color.divider,
                       borderRadius: BorderRadius.circular(8),
-                      border: Border.all(color: Colors.grey.shade300),
+                      border: Border.all(color: color.inputBorder),
                     ),
                     child: Row(
                       children: [
-                        const Icon(Icons.lock_outline, size: 20, color: Colors.grey),
+                        const Icon(Icons.lock_outline, size: 20, color: color.textMuted),
                         const SizedBox(width: 12),
                         const Expanded(
                           child: Text(
                             "Completed Weight Wastage records are locked and immutable for audit integrity.",
-                            style: TextStyle(fontSize: 12, color: Colors.grey, fontWeight: FontWeight.w500),
+                            style: TextStyle(fontSize: 12, color: color.textMuted, fontWeight: FontWeight.w500),
                           ),
                         ),
                       ],
@@ -636,7 +636,7 @@ class _WeightWastageDetailScreenState extends State<WeightWastageDetailScreen> {
                   Text(
                     state.message,
                     textAlign: TextAlign.center,
-                    style: TextStyle(color: Colors.grey[600]),
+                    style: TextStyle(color: color.textMuted),
                   ),
                   const SizedBox(height: 24),
                   ElevatedButton(

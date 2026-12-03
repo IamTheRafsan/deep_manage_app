@@ -121,7 +121,7 @@ class _ProductCategoryDetailScreenState extends State<ProductCategoryDetailScree
                                           borderRadius: BorderRadius.circular(20),
                                         ),
                                         child: Text(
-                                          "Code: ${category.code}",
+                                          "${AppLocalizations.of(context).lblCode}: ${category.code}",
                                           style: AppText.BodyText().copyWith(
                                             color: Colors.blue,
                                             fontWeight: FontWeight.w500,
@@ -272,7 +272,7 @@ class _ProductCategoryDetailScreenState extends State<ProductCategoryDetailScree
                   Text(
                     state.message,
                     textAlign: TextAlign.center,
-                    style: TextStyle(color: Colors.grey[600]),
+                    style: TextStyle(color: color.textMuted),
                   ),
                   const SizedBox(height: 24),
                   ElevatedButton(

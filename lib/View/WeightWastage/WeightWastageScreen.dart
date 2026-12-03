@@ -25,6 +25,9 @@ import '../../Model/Product/ProductModel.dart';
 import '../../Model/WeightWastage/WeightWastageItemModel.dart';
 import '../../Styles/AppText.dart';
 import '../../Model/WeightWastage/WeightWastageModel.dart';
+import 'package:deep_manage_app/Component/Cards/FormCard.dart';
+import 'package:deep_manage_app/Styles/AppTokens.dart';
+import 'package:deep_manage_app/Styles/Color.dart';
 
 class AddWeightWastageScreen extends StatefulWidget {
   const AddWeightWastageScreen({super.key});
@@ -76,8 +79,8 @@ class _AddWeightWastageScreenState extends State<AddWeightWastageScreen> {
         },
         builder: (context, state) {
           return SingleChildScrollView(
-            padding: const EdgeInsets.all(16),
-            child: Column(
+            padding: const EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.lg, AppSpacing.lg, AppSpacing.section),
+            child: FormCard(child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 /// Optional Warehouse Selection
@@ -170,13 +173,13 @@ class _AddWeightWastageScreenState extends State<AddWeightWastageScreen> {
                   Container(
                     padding: const EdgeInsets.all(20),
                     decoration: BoxDecoration(
-                      border: Border.all(color: Colors.grey.shade300),
+                      border: Border.all(color: color.inputBorder),
                       borderRadius: BorderRadius.circular(8),
                     ),
                     child: Center(
                       child: Text(
                         AppLocalizations.of(context).noItemsAddedClickTheButtonToAddWeightWastageItems,
-                        style: const TextStyle(color: Colors.grey),
+                        style: const TextStyle(color: color.textMuted),
                       ),
                     ),
                   ),
@@ -247,7 +250,7 @@ class _AddWeightWastageScreenState extends State<AddWeightWastageScreen> {
                   onPressed: _isLoading ? null : _submit,
                 ),
               ],
-            ),
+            )),
           );
         },
       ),

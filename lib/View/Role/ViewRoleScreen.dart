@@ -145,7 +145,7 @@ class _ViewRoleScreenState extends State<ViewRoleScreen> {
                   Text(
                     state.message,
                     textAlign: TextAlign.center,
-                    style: TextStyle(color: Colors.grey[600]),
+                    style: TextStyle(color: color.textMuted),
                   ),
                   const SizedBox(height: 24),
                   ElevatedButton(
@@ -187,15 +187,15 @@ class _ViewRoleScreenState extends State<ViewRoleScreen> {
                 )
               : null,
           filled: true,
-          fillColor: Colors.grey.shade100,
+          fillColor: color.divider,
           contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(12),
-            borderSide: BorderSide(color: Colors.grey.shade300),
+            borderSide: BorderSide(color: color.inputBorder),
           ),
           enabledBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(12),
-            borderSide: BorderSide(color: Colors.grey.shade300),
+            borderSide: BorderSide(color: color.inputBorder),
           ),
         ),
       ),
@@ -228,7 +228,7 @@ class _ViewRoleScreenState extends State<ViewRoleScreen> {
           const SizedBox(height: 12),
           Text(AppLocalizations.of(context).createYourFirstRoleToGetStarted,
             style: TextStyle(
-              color: Colors.grey[600],
+              color: color.textMuted,
               fontSize: 16,
             ),
             textAlign: TextAlign.center,

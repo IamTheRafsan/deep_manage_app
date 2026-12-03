@@ -24,6 +24,9 @@ import '../../Component/SnackBar/WarningSnackBar.dart';
 import '../../Model/Product/ProductModel.dart';
 import '../../Styles/AppText.dart';
 import '../../Model/StockAdjustment/StockAdjustmentModel.dart';
+import 'package:deep_manage_app/Component/Cards/FormCard.dart';
+import 'package:deep_manage_app/Styles/AppTokens.dart';
+import 'package:deep_manage_app/Styles/Color.dart';
 
 class AddStockAdjustmentScreen extends StatefulWidget {
   const AddStockAdjustmentScreen({super.key});
@@ -82,8 +85,8 @@ class _AddStockAdjustmentScreenState extends State<AddStockAdjustmentScreen> {
         },
         builder: (context, state) {
           return SingleChildScrollView(
-            padding: const EdgeInsets.all(16),
-            child: Column(
+            padding: const EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.lg, AppSpacing.lg, AppSpacing.section),
+            child: FormCard(child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 TextInputField(
@@ -180,7 +183,7 @@ class _AddStockAdjustmentScreenState extends State<AddStockAdjustmentScreen> {
                   children: [
                     Text(
                       AppLocalizations.of(context).quickReasons,
-                      style: const TextStyle(fontSize: 12, color: Colors.grey, fontWeight: FontWeight.w500),
+                      style: const TextStyle(fontSize: 12, color: color.textMuted, fontWeight: FontWeight.w500),
                     ),
                     const SizedBox(height: 6),
                     Wrap(
@@ -247,12 +250,12 @@ class _AddStockAdjustmentScreenState extends State<AddStockAdjustmentScreen> {
                   Container(
                     padding: const EdgeInsets.all(20),
                     decoration: BoxDecoration(
-                      border: Border.all(color: Colors.grey.shade300),
+                      border: Border.all(color: color.inputBorder),
                       borderRadius: BorderRadius.circular(8),
                     ),
                     child: Center(
                       child: Text(AppLocalizations.of(context).noItemsAddedClickTheButtonToAddItems,
-                        style: TextStyle(color: Colors.grey),
+                        style: TextStyle(color: color.textMuted),
                       ),
                     ),
                   ),
@@ -297,7 +300,7 @@ class _AddStockAdjustmentScreenState extends State<AddStockAdjustmentScreen> {
                   onPressed: _isLoading ? null : _submit,
                 ),
               ],
-            ),
+            )),
           );
         },
       ),
@@ -343,8 +346,8 @@ class _AddStockAdjustmentScreenState extends State<AddStockAdjustmentScreen> {
             ),
             const SizedBox(height: 8),
             Text(
-              'Quantity: ${quantity.toStringAsFixed(2)}',
-              style: TextStyle(color: Colors.grey.shade700),
+              '${AppLocalizations.of(context).quantity}: ${quantity.toStringAsFixed(2)}',
+              style: TextStyle(color: color.textMuted),
             ),
           ],
         ),

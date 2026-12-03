@@ -61,7 +61,7 @@ class ReportPeriodPresets extends StatelessWidget {
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(20),
                 side: BorderSide(
-                  color: isSelected ? color.primaryColor : Colors.grey.shade300,
+                  color: isSelected ? color.primaryColor : color.inputBorder,
                 ),
               ),
             ),

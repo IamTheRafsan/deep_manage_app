@@ -14,6 +14,7 @@ import 'AddStockTransferScreen.dart';
 import 'StockTransferDetailScreen.dart';
 import 'package:deep_manage_app/Component/Buttons/ListAddButton.dart';
 import 'package:deep_manage_app/Styles/AppTokens.dart';
+import 'package:deep_manage_app/Styles/Color.dart';
 
 class ViewStockTransferScreen extends StatefulWidget {
   const ViewStockTransferScreen({super.key});
@@ -111,10 +112,10 @@ class _ViewStockTransferScreenState extends State<ViewStockTransferScreen> {
           suffixIcon: _searchController.text.isNotEmpty
               ? IconButton(icon: const Icon(Icons.clear), onPressed: () { _searchController.clear(); setState(() => _searchQuery = ''); })
               : null,
-          filled: true, fillColor: Colors.grey.shade100,
+          filled: true, fillColor: color.divider,
           contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-          border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide(color: Colors.grey.shade300)),
-          enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide(color: Colors.grey.shade300)),
+          border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide(color: color.inputBorder)),
+          enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide(color: color.inputBorder)),
         ),
       ),
     );
@@ -123,7 +124,7 @@ class _ViewStockTransferScreenState extends State<ViewStockTransferScreen> {
   Widget _buildCard(StockTransferModel transfer) {
     return ViewCard(
       title: transfer.reference ?? '',
-      subtitle: "From: ${transfer.fromWarehouseName}\nTo: ${transfer.toOutletName}\nItems: ${transfer.items.length}",
+      subtitle: "${AppLocalizations.of(context).lblFrom}: ${transfer.fromWarehouseName}\n${AppLocalizations.of(context).lblTo}: ${transfer.toOutletName}\n${AppLocalizations.of(context).items}: ${transfer.items.length}",
       icon: Icons.local_shipping_outlined,
       dateText: transfer.transferDate ?? '',
       onTap: () async {
@@ -142,7 +143,7 @@ class _ViewStockTransferScreenState extends State<ViewStockTransferScreen> {
       Text(AppLocalizations.of(context).errorLoadingStockTransfers,
         style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600)),
       const SizedBox(height: 8),
-      Text(message, textAlign: TextAlign.center, style: TextStyle(color: Colors.grey[600])),
+      Text(message, textAlign: TextAlign.center, style: TextStyle(color: color.textMuted)),
       const SizedBox(height: 24),
       ElevatedButton(
         onPressed: () => context.read<StockTransferBloc>().add(LoadStockTransfers()),
@@ -160,7 +161,7 @@ class _ViewStockTransferScreenState extends State<ViewStockTransferScreen> {
         style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w600)),
       const SizedBox(height: 12),
       Text(AppLocalizations.of(context).stockTransfersWillAppearHere,
-        style: TextStyle(color: Colors.grey[600], fontSize: 16), textAlign: TextAlign.center),
+        style: TextStyle(color: color.textMuted, fontSize: 16), textAlign: TextAlign.center),
     ]));
   }
 }

@@ -1329,5 +1329,22 @@
   "menuGroupPurchase": "Purchase",
   "menuGroupStock": "Products & Stock",
   "menuGroupAccounts": "Accounts",
-  "menuGroupSetup": "Setup"
+  "menuGroupSetup": "Setup",
+  "lblCode": "Code",
+  "lblCreated": "Created",
+  "lblQty": "Qty",
+  "lblTotal": "Total",
+  "lblStock": "Stock",
+  "lblFrom": "From",
+  "lblTo": "To",
+  "lblRate": "Rate",
+  "lblDue": "Due",
+  "lblPaid": "Paid",
+  "lblPurchaseId": "Purchase Id",
+  "lblPurchasedQty": "Purchased Qty",
+  "lblSaleItemId": "Sale Item ID",
+  "lblSaleRef": "Sale",
+  "lblScanBarcode": "Scan Barcode",
+  "autoCodeHint": "A unique code will be generated automatically from the name.",
+  "searchingProducts": "Searching products..."
 }

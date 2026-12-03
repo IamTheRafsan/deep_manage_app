@@ -223,8 +223,8 @@ class _ViewPurchaseScreenState extends State<ViewPurchaseScreen> {
   Widget _buildPurchaseCard(PurchaseModel purchase) {
     return ViewCard(
       title: purchase.reference,
-      subtitle: "Purchased By: ${purchase.purchasedByName}\n"
-          "Total: ৳${(purchase.totalAmount ?? 0).toStringAsFixed(2)}",
+      subtitle: "${AppLocalizations.of(context).purchasedBy}: ${purchase.purchasedByName}\n"
+          "${AppLocalizations.of(context).lblTotal}: ৳${(purchase.totalAmount ?? 0).toStringAsFixed(2)}",
       icon: Icons.shopping_cart_outlined,
       dateText: purchase.purchaseDate ?? purchase.createdDate ?? '',
       onTap: () async {
@@ -273,7 +273,7 @@ class _ViewPurchaseScreenState extends State<ViewPurchaseScreen> {
                 ? AppLocalizations.of(context).noDeletedPurchasesToShow
                 : AppLocalizations.of(context).createYourFirstPurchaseToGetStarted,
             style: TextStyle(
-              color: Colors.grey[600],
+              color: color.textMuted,
               fontSize: 16,
             ),
             textAlign: TextAlign.center,

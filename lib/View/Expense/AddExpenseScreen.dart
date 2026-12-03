@@ -30,6 +30,8 @@ import '../../Component/SnackBar/WarningSnackBar.dart';
 import '../../Styles/AppText.dart';
 import '../../Model/ExpenseCategory/ExpenseCategoryModel.dart';
 import 'ViewExpenseScreen.dart';
+import 'package:deep_manage_app/Component/Cards/FormCard.dart';
+import 'package:deep_manage_app/Styles/AppTokens.dart';
 
 class AddExpenseScreen extends StatefulWidget {
   const AddExpenseScreen({super.key});
@@ -118,8 +120,8 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
               }
             },
             child: SingleChildScrollView(
-              padding: const EdgeInsets.all(20.0),
-              child: Column(
+              padding: const EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.lg, AppSpacing.lg, AppSpacing.section),
+              child: FormCard(child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(AppLocalizations.of(context).expenseInformation,
@@ -324,7 +326,7 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
                   ),
                   const SizedBox(height: 20),
                 ],
-              ),
+              )),
             ),
           );
         },

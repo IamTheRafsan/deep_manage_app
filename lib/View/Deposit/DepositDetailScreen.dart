@@ -82,7 +82,7 @@ class _DepositDetailScreenState extends State<DepositDetailScreen> {
                 statusColor = Colors.red;
                 break;
               default:
-                statusColor = Colors.grey;
+                statusColor = color.textMuted;
             }
 
             return Column(
@@ -153,7 +153,7 @@ class _DepositDetailScreenState extends State<DepositDetailScreen> {
                                 ),
                                 const SizedBox(height: 12),
                                 Text(
-                                  "Amount: ৳${deposit.amount}",
+                                  "${AppLocalizations.of(context).amount}: ৳${deposit.amount}",
                                   style: AppText.SubHeadingText().copyWith(
                                     color: Colors.green,
                                   ),
@@ -304,7 +304,7 @@ class _DepositDetailScreenState extends State<DepositDetailScreen> {
                   Text(
                     state.message,
                     textAlign: TextAlign.center,
-                    style: TextStyle(color: Colors.grey[600]),
+                    style: TextStyle(color: color.textMuted),
                   ),
                   const SizedBox(height: 24),
                   ElevatedButton(

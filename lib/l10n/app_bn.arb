@@ -1314,5 +1314,22 @@
   "menuGroupPurchase": "কেনা",
   "menuGroupStock": "পণ্য ও স্টক",
   "menuGroupAccounts": "হিসাব",
-  "menuGroupSetup": "সেটআপ"
+  "menuGroupSetup": "সেটআপ",
+  "lblCode": "কোড",
+  "lblCreated": "তৈরি",
+  "lblQty": "পরিমাণ",
+  "lblTotal": "মোট",
+  "lblStock": "স্টক",
+  "lblFrom": "যেখান থেকে",
+  "lblTo": "যেখানে",
+  "lblRate": "হার",
+  "lblDue": "বাকি",
+  "lblPaid": "পরিশোধ",
+  "lblPurchaseId": "কেনার আইডি",
+  "lblPurchasedQty": "কেনা পরিমাণ",
+  "lblSaleItemId": "বিক্রির আইটেম আইডি",
+  "lblSaleRef": "বিক্রি",
+  "lblScanBarcode": "বারকোড স্ক্যান করুন",
+  "autoCodeHint": "নাম থেকে স্বয়ংক্রিয়ভাবে একটি ইউনিক কোড তৈরি হবে।",
+  "searchingProducts": "পণ্য খোঁজা হচ্ছে..."
 }

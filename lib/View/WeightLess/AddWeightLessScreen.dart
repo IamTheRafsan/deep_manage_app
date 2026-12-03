@@ -20,6 +20,9 @@ import '../../Model/WeightLess/WeightLessItemModel.dart';
 import '../../Styles/AppText.dart';
 import '../../Model/WeightLess/WeightLessModel.dart';
 import '../../Model/Purchase/PurchaseModel.dart';
+import 'package:deep_manage_app/Component/Cards/FormCard.dart';
+import 'package:deep_manage_app/Styles/AppTokens.dart';
+import 'package:deep_manage_app/Styles/Color.dart';
 
 class AddWeightLessScreen extends StatefulWidget {
   const AddWeightLessScreen({super.key});
@@ -73,8 +76,8 @@ class _AddWeightLessScreenState extends State<AddWeightLessScreen> {
         },
         builder: (context, state) {
           return SingleChildScrollView(
-            padding: const EdgeInsets.all(16),
-            child: Column(
+            padding: const EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.lg, AppSpacing.lg, AppSpacing.section),
+            child: FormCard(child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 /// Purchase Selection
@@ -128,12 +131,12 @@ class _AddWeightLessScreenState extends State<AddWeightLessScreen> {
                     Container(
                       padding: const EdgeInsets.all(20),
                       decoration: BoxDecoration(
-                        border: Border.all(color: Colors.grey.shade300),
+                        border: Border.all(color: color.inputBorder),
                         borderRadius: BorderRadius.circular(8),
                       ),
                       child: Center(
                         child: Text(AppLocalizations.of(context).noItemsAvailableInThisPurchase,
-                          style: TextStyle(color: Colors.grey),
+                          style: TextStyle(color: color.textMuted),
                         ),
                       ),
                     ),
@@ -142,12 +145,12 @@ class _AddWeightLessScreenState extends State<AddWeightLessScreen> {
                     Container(
                       padding: const EdgeInsets.all(20),
                       decoration: BoxDecoration(
-                        border: Border.all(color: Colors.grey.shade300),
+                        border: Border.all(color: color.inputBorder),
                         borderRadius: BorderRadius.circular(8),
                       ),
                       child: Center(
                         child: Text(AppLocalizations.of(context).noItemsAddedClickTheButtonToAddWeightLossItems,
-                          style: TextStyle(color: Colors.grey),
+                          style: TextStyle(color: color.textMuted),
                         ),
                       ),
                     ),
@@ -219,7 +222,7 @@ class _AddWeightLessScreenState extends State<AddWeightLessScreen> {
                   onPressed: _isLoading ? null : _submit,
                 ),
               ],
-            ),
+            )),
           );
         },
       ),
@@ -276,7 +279,7 @@ class _AddWeightLessScreenState extends State<AddWeightLessScreen> {
             const SizedBox(height: 8),
             Text(
               'Original Quantity: ${originalQuantity.toStringAsFixed(2)} units',
-              style: TextStyle(color: Colors.grey.shade600),
+              style: TextStyle(color: color.textMuted),
             ),
             const SizedBox(height: 4),
             Row(
@@ -570,7 +573,7 @@ class _WeightLessItemDialogState extends State<_WeightLessItemDialog> {
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
               decoration: BoxDecoration(
-                border: Border.all(color: Colors.grey.shade300),
+                border: Border.all(color: color.inputBorder),
                 borderRadius: BorderRadius.circular(8),
               ),
               child: Row(

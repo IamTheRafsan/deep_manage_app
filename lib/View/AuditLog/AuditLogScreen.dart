@@ -114,7 +114,7 @@ class _AuditLogScreenState extends State<AuditLogScreen> {
 
   Widget _buildAuditLogCard(AuditLogModel log) {
     IconData iconData = Icons.history_rounded;
-    Color iconColor = Colors.grey;
+    Color iconColor = color.textMuted;
     Color bgColor = Colors.grey.withOpacity(0.12);
 
     if (log.entityType == 'PRODUCT_STOCK') {
@@ -258,7 +258,7 @@ class _AuditLogScreenState extends State<AuditLogScreen> {
                       subtitle,
                       textAlign: TextAlign.center,
                       style: AppText.BodyText().copyWith(
-                        color: Colors.grey.shade600,
+                        color: color.textMuted,
                         fontSize: 14,
                       ),
                     ),

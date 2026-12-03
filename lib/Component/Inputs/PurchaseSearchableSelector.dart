@@ -57,7 +57,7 @@ class PurchaseSearchableSelector extends StatelessWidget {
             style: TextStyle(
               fontSize: 13,
               fontWeight: FontWeight.w600,
-              color: Colors.grey.shade700,
+              color: color.textMuted,
             ),
           ),
           const SizedBox(height: 6),
@@ -70,10 +70,10 @@ class PurchaseSearchableSelector extends StatelessWidget {
             decoration: BoxDecoration(
               color: selectedPurchase != null
                   ? color.primaryColor.withValues(alpha: 0.04)
-                  : Colors.grey.shade50,
+                  : color.inputFill,
               borderRadius: BorderRadius.circular(8),
               border: Border.all(
-                color: selectedPurchase != null ? color.primaryColor : Colors.grey.shade300,
+                color: selectedPurchase != null ? color.primaryColor : color.inputBorder,
                 width: selectedPurchase != null ? 1.5 : 1.0,
               ),
             ),
@@ -83,11 +83,11 @@ class PurchaseSearchableSelector extends StatelessWidget {
                   radius: 18,
                   backgroundColor: selectedPurchase != null
                       ? color.primaryColor.withValues(alpha: 0.15)
-                      : Colors.grey.shade200,
+                      : color.divider,
                   child: Icon(
                     Icons.receipt_long_rounded,
                     size: 18,
-                    color: selectedPurchase != null ? color.primaryColor : Colors.grey.shade600,
+                    color: selectedPurchase != null ? color.primaryColor : color.textMuted,
                   ),
                 ),
                 const SizedBox(width: 12),
@@ -103,7 +103,7 @@ class PurchaseSearchableSelector extends StatelessWidget {
                             const SizedBox(width: 8),
                             const Text(
                               'Loading...',
-                              style: TextStyle(fontSize: 13, color: Colors.grey),
+                              style: TextStyle(fontSize: 13, color: color.textMuted),
                             ),
                           ],
                         )
@@ -136,7 +136,7 @@ class PurchaseSearchableSelector extends StatelessWidget {
                                   ].join(' • '),
                                   style: TextStyle(
                                     fontSize: 11.5,
-                                    color: Colors.grey.shade600,
+                                    color: color.textMuted,
                                   ),
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
@@ -147,13 +147,13 @@ class PurchaseSearchableSelector extends StatelessWidget {
                               hintText ?? l.tapToSearchAndSelectPurchase,
                               style: TextStyle(
                                 fontSize: 13,
-                                color: Colors.grey.shade500,
+                                color: color.textMuted,
                               ),
                             ),
                 ),
                 Icon(
                   selectedPurchase != null ? Icons.swap_vert_rounded : Icons.search,
-                  color: selectedPurchase != null ? color.primaryColor : Colors.grey.shade400,
+                  color: selectedPurchase != null ? color.primaryColor : color.textHint,
                   size: 20,
                 ),
               ],
@@ -232,7 +232,7 @@ class _PurchaseSelectionSheetState extends State<_PurchaseSelectionSheet> {
               width: 40,
               height: 4,
               decoration: BoxDecoration(
-                color: Colors.grey.shade300,
+                color: color.inputBorder,
                 borderRadius: BorderRadius.circular(2),
               ),
             ),
@@ -305,11 +305,11 @@ class _PurchaseSelectionSheetState extends State<_PurchaseSelectionSheet> {
                       : null,
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
-                    borderSide: BorderSide(color: Colors.grey.shade300),
+                    borderSide: BorderSide(color: color.inputBorder),
                   ),
                   enabledBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
-                    borderSide: BorderSide(color: Colors.grey.shade300),
+                    borderSide: BorderSide(color: color.inputBorder),
                   ),
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
@@ -317,7 +317,7 @@ class _PurchaseSelectionSheetState extends State<_PurchaseSelectionSheet> {
                   ),
                   contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
                   filled: true,
-                  fillColor: Colors.grey.shade50,
+                  fillColor: color.inputFill,
                 ),
                 onChanged: (_) => setState(() {}),
               ),
@@ -334,13 +334,13 @@ class _PurchaseSelectionSheetState extends State<_PurchaseSelectionSheet> {
                         child: Column(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            Icon(Icons.receipt_long_outlined, size: 36, color: Colors.grey.shade400),
+                            Icon(Icons.receipt_long_outlined, size: 36, color: color.textHint),
                             const SizedBox(height: 6),
                             Text(
                               query.isEmpty
                                   ? 'No purchases available'
                                   : 'No purchases found matching "$query"',
-                              style: TextStyle(color: Colors.grey.shade600, fontSize: 13),
+                              style: TextStyle(color: color.textMuted, fontSize: 13),
                               textAlign: TextAlign.center,
                             ),
                           ],
@@ -353,7 +353,7 @@ class _PurchaseSelectionSheetState extends State<_PurchaseSelectionSheet> {
                         height: 1,
                         thickness: 0.5,
                         indent: 64,
-                        color: Colors.grey.shade200,
+                        color: color.divider,
                       ),
                       itemBuilder: (ctx, idx) {
                         final p = filteredPurchases[idx];
@@ -420,7 +420,7 @@ class _PurchaseSelectionSheetState extends State<_PurchaseSelectionSheet> {
                             ].join(' • '),
                             style: TextStyle(
                               fontSize: 12,
-                              color: Colors.grey.shade700,
+                              color: color.textMuted,
                             ),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,

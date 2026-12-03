@@ -204,14 +204,14 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                           Icon(
                             Icons.access_time,
                             size: 11,
-                            color: Colors.grey.shade500,
+                            color: color.textMuted,
                           ),
                           const SizedBox(width: 4),
                           Text(
                             "${notification.created_date} ${notification.created_time ?? ''}".trim(),
                             style: TextStyle(
                               fontSize: 10,
-                              color: Colors.grey.shade600,
+                              color: color.textMuted,
                             ),
                           ),
                         ],
@@ -288,7 +288,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                       subtitle,
                       textAlign: TextAlign.center,
                       style: AppText.BodyText().copyWith(
-                        color: Colors.grey.shade600,
+                        color: color.textMuted,
                         fontSize: 14,
                       ),
                     ),

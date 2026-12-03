@@ -13,6 +13,7 @@ import 'DepositCategoryDetailScreen.dart';
 import 'package:deep_manage_app/Component/Buttons/ListAddButton.dart';
 import 'package:deep_manage_app/Styles/AppTokens.dart';
 import 'package:deep_manage_app/View/DepositCategory/AddDepositCategoryScreen.dart';
+import 'package:deep_manage_app/Styles/Color.dart';
 
 class ViewDepositCategoryScreen extends StatefulWidget {
   const ViewDepositCategoryScreen({super.key});
@@ -98,7 +99,7 @@ class _ViewDepositCategoryScreenState extends State<ViewDepositCategoryScreen> {
 
                               return ViewCard(
                                 title: category.name,
-                                subtitle: "Created: ${category.created_date}",
+                                subtitle: "${AppLocalizations.of(context).lblCreated}: ${category.created_date}",
                                 icon: Icons.category_outlined,
                                 dateText: "${category.created_date}",
                                 //isDeleted: category.deleted,
@@ -128,7 +129,7 @@ class _ViewDepositCategoryScreenState extends State<ViewDepositCategoryScreen> {
 
                               return ViewCard(
                                 title: category.name,
-                                subtitle: "Created: ${category.created_date}",
+                                subtitle: "${AppLocalizations.of(context).lblCreated}: ${category.created_date}",
                                 icon: Icons.category_outlined,
                                 dateText: "${category.created_date}",
                                 //isDeleted: category.deleted,
@@ -168,7 +169,7 @@ class _ViewDepositCategoryScreenState extends State<ViewDepositCategoryScreen> {
                   Text(
                     state.message,
                     textAlign: TextAlign.center,
-                    style: TextStyle(color: Colors.grey[600]),
+                    style: TextStyle(color: color.textMuted),
                   ),
                   const SizedBox(height: 24),
                   ElevatedButton(
@@ -210,15 +211,15 @@ class _ViewDepositCategoryScreenState extends State<ViewDepositCategoryScreen> {
                 )
               : null,
           filled: true,
-          fillColor: Colors.grey.shade100,
+          fillColor: color.divider,
           contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(12),
-            borderSide: BorderSide(color: Colors.grey.shade300),
+            borderSide: BorderSide(color: color.inputBorder),
           ),
           enabledBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(12),
-            borderSide: BorderSide(color: Colors.grey.shade300),
+            borderSide: BorderSide(color: color.inputBorder),
           ),
         ),
       ),
@@ -255,7 +256,7 @@ class _ViewDepositCategoryScreenState extends State<ViewDepositCategoryScreen> {
                 ? "There are no deleted categories to show"
                 : "Create your first deposit category to get started",
             style: TextStyle(
-              color: Colors.grey[600],
+              color: color.textMuted,
               fontSize: 16,
             ),
             textAlign: TextAlign.center,

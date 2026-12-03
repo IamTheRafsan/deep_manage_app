@@ -88,7 +88,7 @@ class _RolePermissionsScreenState extends State<RolePermissionsScreen> {
                     Icon(
                       Icons.security_outlined,
                       size: 64,
-                      color: Colors.grey[400],
+                      color: color.textHint,
                     ),
                     const SizedBox(height: 16),
                     Text(AppLocalizations.of(context).noPermissionsFound,
@@ -97,7 +97,7 @@ class _RolePermissionsScreenState extends State<RolePermissionsScreen> {
                     const SizedBox(height: 8),
                     Text(AppLocalizations.of(context).youDonTHaveAnyPermissionsAssignedYet,
                       style: AppText.BodyText().copyWith(
-                        color: Colors.grey[600],
+                        color: color.textMuted,
                       ),
                     ),
                   ],
@@ -229,7 +229,7 @@ class _RolePermissionsScreenState extends State<RolePermissionsScreen> {
                   Container(
                     padding: const EdgeInsets.all(16),
                     decoration: BoxDecoration(
-                      color: Colors.grey[100],
+                      color: color.divider,
                       borderRadius: BorderRadius.circular(8),
                     ),
                     child: Column(

@@ -70,7 +70,7 @@ class _PosFeedbackSettingsScreenState extends State<PosFeedbackSettingsScreen> {
                     l10n.posFeedbackIntro,
                     style: TextStyle(
                       fontSize: 13,
-                      color: Colors.grey.shade600,
+                      color: color.textMuted,
                       height: 1.5,
                     ),
                   ),
@@ -134,7 +134,7 @@ class _PosFeedbackSettingsScreenState extends State<PosFeedbackSettingsScreen> {
           style: TextStyle(
             fontWeight: FontWeight.w600,
             fontSize: 14,
-            color: value ? Colors.black87 : Colors.grey.shade500,
+            color: value ? Colors.black87 : color.textMuted,
           ),
         ),
         subtitle: Padding(
@@ -143,7 +143,7 @@ class _PosFeedbackSettingsScreenState extends State<PosFeedbackSettingsScreen> {
             subtitle,
             style: TextStyle(
               fontSize: 12,
-              color: Colors.grey.shade600,
+              color: color.textMuted,
               height: 1.4,
             ),
           ),

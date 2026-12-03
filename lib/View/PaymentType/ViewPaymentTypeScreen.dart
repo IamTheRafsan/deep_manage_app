@@ -13,6 +13,7 @@ import '../PaymentType/PaymentTypeDetailScreen.dart';
 import 'package:deep_manage_app/Component/Buttons/ListAddButton.dart';
 import 'package:deep_manage_app/Styles/AppTokens.dart';
 import 'package:deep_manage_app/View/PaymentType/AddPaymentTypeScreen.dart';
+import 'package:deep_manage_app/Styles/Color.dart';
 
 class ViewPaymentTypeScreen extends StatefulWidget {
   const ViewPaymentTypeScreen({super.key});
@@ -133,7 +134,7 @@ class _ViewPaymentTypeScreenState extends State<ViewPaymentTypeScreen> {
               Text(AppLocalizations.of(context).errorLoadingPaymentTypes,
                 style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600)),
               const SizedBox(height: 8),
-              Text(state.message, textAlign: TextAlign.center, style: TextStyle(color: Colors.grey[600])),
+              Text(state.message, textAlign: TextAlign.center, style: TextStyle(color: color.textMuted)),
               const SizedBox(height: 24),
               ElevatedButton(
                 onPressed: () => context.read<PaymentTypeBloc>().add(LoadPaymentTypes(showDeleted: _showDeleted)),
@@ -159,10 +160,10 @@ class _ViewPaymentTypeScreenState extends State<ViewPaymentTypeScreen> {
           suffixIcon: _searchController.text.isNotEmpty
               ? IconButton(icon: const Icon(Icons.clear), onPressed: () { _searchController.clear(); setState(() => _searchQuery = ''); })
               : null,
-          filled: true, fillColor: Colors.grey.shade100,
+          filled: true, fillColor: color.divider,
           contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-          border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide(color: Colors.grey.shade300)),
-          enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide(color: Colors.grey.shade300)),
+          border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide(color: color.inputBorder)),
+          enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide(color: color.inputBorder)),
         ),
       ),
     );
@@ -179,7 +180,7 @@ class _ViewPaymentTypeScreenState extends State<ViewPaymentTypeScreen> {
         style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w600)),
       const SizedBox(height: 12),
       Text(showDeleted ? "There are no deleted payment types to show" : "Create your first payment type to get started",
-        style: TextStyle(color: Colors.grey[600], fontSize: 16), textAlign: TextAlign.center),
+        style: TextStyle(color: color.textMuted, fontSize: 16), textAlign: TextAlign.center),
     ]));
   }
 }

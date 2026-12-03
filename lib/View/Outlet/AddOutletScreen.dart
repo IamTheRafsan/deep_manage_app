@@ -20,6 +20,8 @@ import '../../Component/SnackBar/WarningSnackBar.dart';
 import '../../Styles/AppText.dart';
 import '../../Styles/Color.dart';
 import 'ViewOutletScreen.dart';
+import 'package:deep_manage_app/Component/Cards/FormCard.dart';
+import 'package:deep_manage_app/Styles/AppTokens.dart';
 
 class AddOutletScreen extends StatefulWidget {
   const AddOutletScreen({super.key});
@@ -111,8 +113,8 @@ class _AddOutletScreenState extends State<AddOutletScreen> {
               }
             },
             child: SingleChildScrollView(
-              padding: const EdgeInsets.all(20.0),
-              child: Column(
+              padding: const EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.lg, AppSpacing.lg, AppSpacing.section),
+              child: FormCard(child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(AppLocalizations.of(context).outletInformation,
@@ -221,7 +223,7 @@ class _AddOutletScreenState extends State<AddOutletScreen> {
                   ),
                   const SizedBox(height: 20),
                 ],
-              ),
+              )),
             ),
           );
         },

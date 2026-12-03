@@ -4,6 +4,7 @@ import 'package:deep_manage_app/Component/CircularIndicator/CustomCircularIndica
 import 'package:flutter/material.dart';
 import 'package:deep_manage_app/Utility/AppPageRoute.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:deep_manage_app/Styles/Color.dart';
 
 import '../../Bloc/SaleReturn/SaleReturnBloc.dart';
 import '../../Bloc/SaleReturn/SaleReturnEvent.dart';
@@ -78,7 +79,7 @@ class _ViewSaleReturnScreenState extends State<ViewSaleReturnScreen> {
                                     final saleReturn = saleReturns[index];
                                     return ViewCard(
                                       title: saleReturn.reference,
-                                      subtitle: "Sale: ${saleReturn.saleReference ?? saleReturn.saleId}\nAmount: ৳ ${saleReturn.totalReturnAmount.toStringAsFixed(2)}",
+                                      subtitle: "${AppLocalizations.of(context).lblSaleRef}: ${saleReturn.saleReference ?? saleReturn.saleId}\n${AppLocalizations.of(context).amount}: ৳ ${saleReturn.totalReturnAmount.toStringAsFixed(2)}",
                                       icon: Icons.assignment_return_outlined,
                                       dateText: saleReturn.returnDate ?? '',
                                       onTap: () async {
@@ -101,7 +102,7 @@ class _ViewSaleReturnScreenState extends State<ViewSaleReturnScreen> {
                                     final saleReturn = saleReturns[index];
                                     return ViewCard(
                                       title: saleReturn.reference,
-                                      subtitle: "Sale: ${saleReturn.saleReference ?? saleReturn.saleId}\nAmount: ৳ ${saleReturn.totalReturnAmount.toStringAsFixed(2)}",
+                                      subtitle: "${AppLocalizations.of(context).lblSaleRef}: ${saleReturn.saleReference ?? saleReturn.saleId}\n${AppLocalizations.of(context).amount}: ৳ ${saleReturn.totalReturnAmount.toStringAsFixed(2)}",
                                       icon: Icons.assignment_return_outlined,
                                       dateText: saleReturn.returnDate ?? '',
                                       onTap: () async {
@@ -142,10 +143,10 @@ class _ViewSaleReturnScreenState extends State<ViewSaleReturnScreen> {
           suffixIcon: _searchController.text.isNotEmpty
               ? IconButton(icon: const Icon(Icons.clear), onPressed: () { _searchController.clear(); setState(() => _searchQuery = ''); })
               : null,
-          filled: true, fillColor: Colors.grey.shade100,
+          filled: true, fillColor: color.divider,
           contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-          border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide(color: Colors.grey.shade300)),
-          enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide(color: Colors.grey.shade300)),
+          border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide(color: color.inputBorder)),
+          enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide(color: color.inputBorder)),
         ),
       ),
     );

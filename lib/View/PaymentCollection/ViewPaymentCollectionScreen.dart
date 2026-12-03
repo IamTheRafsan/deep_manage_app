@@ -13,6 +13,7 @@ import '../../Model/PaymentCollection/PaymentCollectionModel.dart';
 import 'AddPaymentCollectionScreen.dart';
 import 'package:deep_manage_app/Component/Buttons/ListAddButton.dart';
 import 'package:deep_manage_app/Styles/AppTokens.dart';
+import 'package:deep_manage_app/Styles/Color.dart';
 
 class ViewPaymentCollectionScreen extends StatefulWidget {
   const ViewPaymentCollectionScreen({super.key});
@@ -90,11 +91,11 @@ class _ViewPaymentCollectionScreenState
 
   Widget _buildCard(PaymentCollectionModel collection) {
     final parts = <String>[
-      "Amount: ${collection.amount.toStringAsFixed(2)}",
+      "${AppLocalizations.of(context).amount}: ${collection.amount.toStringAsFixed(2)}",
       if ((collection.paymentTypeName ?? '').isNotEmpty)
         "Via: ${collection.paymentTypeName}",
       if ((collection.saleReference ?? '').isNotEmpty)
-        "Sale: ${collection.saleReference}",
+        "${AppLocalizations.of(context).lblSaleRef}: ${collection.saleReference}",
     ];
     return ViewCard(
       title: collection.reference,
@@ -121,7 +122,7 @@ class _ViewPaymentCollectionScreenState
           const SizedBox(height: 8),
           Text(message,
               textAlign: TextAlign.center,
-              style: TextStyle(color: Colors.grey[600])),
+              style: TextStyle(color: color.textMuted)),
           const SizedBox(height: 24),
           ElevatedButton(
             onPressed: () => context
@@ -157,7 +158,7 @@ class _ViewPaymentCollectionScreenState
           ),
           const SizedBox(height: 12),
           Text(AppLocalizations.of(context).recordYourFirstPaymentCollectionToGetStarted,
-            style: TextStyle(color: Colors.grey[600], fontSize: 16),
+            style: TextStyle(color: color.textMuted, fontSize: 16),
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: 24),

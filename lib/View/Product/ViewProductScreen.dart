@@ -2,6 +2,7 @@ import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'dart:async';
 import 'package:deep_manage_app/Component/Cards/ViewCard.dart';
 import 'package:deep_manage_app/Component/CircularIndicator/CustomCircularIndicator.dart';
+import 'package:deep_manage_app/Styles/AppText.dart';
 import 'package:deep_manage_app/Styles/Color.dart';
 import 'package:flutter/material.dart';
 import 'package:deep_manage_app/Utility/AppPageRoute.dart';
@@ -316,8 +317,8 @@ class _ViewProductScreenState extends State<ViewProductScreen> {
           CustomCircularIndicator(),
           const SizedBox(height: 16),
           Text(
-            'Searching products...',
-            style: TextStyle(color: Colors.grey[500], fontSize: 14),
+            AppLocalizations.of(context).searchingProducts,
+            style: AppTextStyles.body.copyWith(color: color.textMuted),
           ),
         ],
       ),
@@ -345,10 +346,10 @@ class _ViewProductScreenState extends State<ViewProductScreen> {
             overflow: TextOverflow.ellipsis,
           ),
           subtitle: Text(
-            'Code: ${product.code} | Price: ${product.price}',
+            '${AppLocalizations.of(context).lblCode}: ${product.code} | ${AppLocalizations.of(context).price}: ${product.price}',
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: TextStyle(color: Colors.grey[600], fontSize: 12),
+            style: TextStyle(color: color.textMuted, fontSize: 12),
           ),
           trailing: TextButton.icon(
             icon: const Icon(Icons.restore, size: 18),
@@ -362,9 +363,9 @@ class _ViewProductScreenState extends State<ViewProductScreen> {
 
     return ViewCard(
       title: product.name,
-      subtitle: "Code: ${product.code}\nPrice: ৳${product.price} | Stock: ${product.stock}",
+      subtitle: "${AppLocalizations.of(context).lblCode}: ${product.code}\n${AppLocalizations.of(context).price}: ৳${product.price} | ${AppLocalizations.of(context).lblStock}: ${product.stock}",
       icon: Icons.shopping_bag_rounded,
-      dateText: "Created: ${product.created_date}",
+      dateText: "${AppLocalizations.of(context).lblCreated}: ${product.created_date}",
       onTap: () {
         Navigator.push(
           context,
@@ -393,7 +394,7 @@ class _ViewProductScreenState extends State<ViewProductScreen> {
           Text(
             message,
             textAlign: TextAlign.center,
-            style: TextStyle(color: Colors.grey[600]),
+            style: TextStyle(color: color.textMuted),
           ),
           const SizedBox(height: 24),
           ElevatedButton(
@@ -443,7 +444,7 @@ class _ViewProductScreenState extends State<ViewProductScreen> {
                 : (_searchController.text.isNotEmpty
                     ? AppLocalizations.of(context).tryDifferentSearchTerm
                     : AppLocalizations.of(context).createYourFirstProductToGetStarted),
-            style: TextStyle(color: Colors.grey[600], fontSize: 16),
+            style: TextStyle(color: color.textMuted, fontSize: 16),
             textAlign: TextAlign.center,
           ),
           if (_searchController.text.isNotEmpty) ...[

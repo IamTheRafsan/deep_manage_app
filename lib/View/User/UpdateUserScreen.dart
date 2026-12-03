@@ -24,6 +24,8 @@ import '../../Bloc/Outlet/OutletEvent.dart';
 import '../../Bloc/Outlet/OutletState.dart';
 import '../../Styles/AppText.dart';
 import '../../Styles/Color.dart';
+import 'package:deep_manage_app/Component/Cards/FormCard.dart';
+import 'package:deep_manage_app/Styles/AppTokens.dart';
 
 class UpdateUserScreen extends StatefulWidget {
   final String userId;
@@ -223,7 +225,7 @@ class _UpdateUserScreenState extends State<UpdateUserScreen> {
                     Text(AppLocalizations.of(context).loadingUserData,
                       style: TextStyle(
                         fontSize: 16,
-                        color: Colors.grey,
+                        color: color.textMuted,
                       ),
                     ),
                   ],
@@ -232,8 +234,8 @@ class _UpdateUserScreenState extends State<UpdateUserScreen> {
             }
 
             return SingleChildScrollView(
-              padding: const EdgeInsets.all(20.0),
-              child: Column(
+              padding: const EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.lg, AppSpacing.lg, AppSpacing.section),
+              child: FormCard(child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(AppLocalizations.of(context).personalInformation,
@@ -384,7 +386,7 @@ class _UpdateUserScreenState extends State<UpdateUserScreen> {
                   ),
                   const SizedBox(height: 20),
                 ],
-              ),
+              )),
             );
           },
         ),
@@ -476,7 +478,7 @@ class _UpdateUserScreenState extends State<UpdateUserScreen> {
 
     if (_availableRoles.isEmpty) {
       return Text(AppLocalizations.of(context).noRolesAvailable,
-        style: TextStyle(color: Colors.grey),
+        style: TextStyle(color: color.textMuted),
       );
     }
 
@@ -490,7 +492,7 @@ class _UpdateUserScreenState extends State<UpdateUserScreen> {
               Text(AppLocalizations.of(context).selectedRoles,
                 style: TextStyle(
                   fontWeight: FontWeight.bold,
-                  color: Colors.grey[700],
+                  color: color.textMuted,
                 ),
               ),
               const SizedBox(height: 8),
@@ -549,7 +551,7 @@ class _UpdateUserScreenState extends State<UpdateUserScreen> {
         Text(AppLocalizations.of(context).tipSelectRolesFromDropdownToAssignToUser,
           style: TextStyle(
             fontSize: 12,
-            color: Colors.grey[600],
+            color: color.textMuted,
             fontStyle: FontStyle.italic,
           ),
         ),
@@ -564,7 +566,7 @@ class _UpdateUserScreenState extends State<UpdateUserScreen> {
 
     if (_availableWarehouses.isEmpty) {
       return Text(AppLocalizations.of(context).noWarehousesAvailable,
-        style: TextStyle(color: Colors.grey),
+        style: TextStyle(color: color.textMuted),
       );
     }
 
@@ -578,7 +580,7 @@ class _UpdateUserScreenState extends State<UpdateUserScreen> {
               Text(AppLocalizations.of(context).selectedWarehouses,
                 style: TextStyle(
                   fontWeight: FontWeight.bold,
-                  color: Colors.grey[700],
+                  color: color.textMuted,
                 ),
               ),
               const SizedBox(height: 8),
@@ -628,7 +630,7 @@ class _UpdateUserScreenState extends State<UpdateUserScreen> {
         Text(AppLocalizations.of(context).tipSelectWarehouse,
           style: TextStyle(
             fontSize: 12,
-            color: Colors.grey[600],
+            color: color.textMuted,
             fontStyle: FontStyle.italic,
           ),
         ),
@@ -643,7 +645,7 @@ class _UpdateUserScreenState extends State<UpdateUserScreen> {
 
     if (_availableOutlets.isEmpty) {
       return Text(AppLocalizations.of(context).noOutletsAvailable,
-        style: TextStyle(color: Colors.grey),
+        style: TextStyle(color: color.textMuted),
       );
     }
 
@@ -657,7 +659,7 @@ class _UpdateUserScreenState extends State<UpdateUserScreen> {
               Text(AppLocalizations.of(context).selectedOutlets,
                 style: TextStyle(
                   fontWeight: FontWeight.bold,
-                  color: Colors.grey[700],
+                  color: color.textMuted,
                 ),
               ),
               const SizedBox(height: 8),
@@ -707,7 +709,7 @@ class _UpdateUserScreenState extends State<UpdateUserScreen> {
         Text(AppLocalizations.of(context).tipSelectOutlet,
           style: TextStyle(
             fontSize: 12,
-            color: Colors.grey[600],
+            color: color.textMuted,
             fontStyle: FontStyle.italic,
           ),
         ),

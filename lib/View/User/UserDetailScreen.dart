@@ -296,13 +296,13 @@ class _UserDetailScreenState extends State<UserDetailScreen> {
                       //   Container(
                       //     padding: const EdgeInsets.all(16),
                       //     decoration: BoxDecoration(
-                      //       color: Colors.grey[100],
+                      //       color: color.divider,
                       //       borderRadius: BorderRadius.circular(8),
                       //     ),
                       //     child: Text(
                       //       "No roles assigned",
                       //       style: AppText.BodyText().copyWith(
-                      //         color: Colors.grey[600],
+                      //         color: color.textMuted,
                       //       ),
                       //     ),
                       //   ),
@@ -436,7 +436,7 @@ class _UserDetailScreenState extends State<UserDetailScreen> {
                   Text(
                     state.message,
                     textAlign: TextAlign.center,
-                    style: TextStyle(color: Colors.grey[600]),
+                    style: TextStyle(color: color.textMuted),
                   ),
                   const SizedBox(height: 24),
                   ElevatedButton(

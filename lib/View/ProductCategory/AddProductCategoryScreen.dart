@@ -12,6 +12,8 @@ import '../../Component/SnackBar/SuccessSnackBar.dart';
 import '../../Component/SnackBar/WarningSnackBar.dart';
 import '../../Styles/AppText.dart';
 import 'ViewProductCategoryScreen.dart';
+import 'package:deep_manage_app/Component/Cards/FormCard.dart';
+import 'package:deep_manage_app/Styles/AppTokens.dart';
 
 class AddProductCategoryScreen extends StatefulWidget {
   const AddProductCategoryScreen({super.key});
@@ -58,8 +60,8 @@ class _AddProductCategoryScreenState extends State<AddProductCategoryScreen> {
         },
         builder: (context, state) {
           return SingleChildScrollView(
-            padding: const EdgeInsets.all(20.0),
-            child: Column(
+            padding: const EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.lg, AppSpacing.lg, AppSpacing.section),
+            child: FormCard(child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(AppLocalizations.of(context).productCategoryInformation,
@@ -73,12 +75,8 @@ class _AddProductCategoryScreenState extends State<AddProductCategoryScreen> {
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  'A unique code will be generated automatically from the name.',
-                  style: TextStyle(
-                    fontSize: 12,
-                    color: Colors.grey[600],
-                    fontStyle: FontStyle.italic,
-                  ),
+                  AppLocalizations.of(context).autoCodeHint,
+                  style: AppTextStyles.caption,
                 ),
 
                 const SizedBox(height: 40),
@@ -95,7 +93,7 @@ class _AddProductCategoryScreenState extends State<AddProductCategoryScreen> {
                 ),
                 const SizedBox(height: 20),
               ],
-            ),
+            )),
           );
         },
       ),

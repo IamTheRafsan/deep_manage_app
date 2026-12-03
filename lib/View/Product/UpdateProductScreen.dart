@@ -19,6 +19,9 @@ import '../../Component/SnackBar/WarningSnackBar.dart';
 import '../../Styles/AppText.dart';
 import '../../Model/Brand/BrandModel.dart';
 import '../../Model/ProductCategory/ProductCategoryModel.dart';
+import 'package:deep_manage_app/Component/Cards/FormCard.dart';
+import 'package:deep_manage_app/Styles/AppTokens.dart';
+import 'package:deep_manage_app/Styles/Color.dart';
 
 class UpdateProductScreen extends StatefulWidget {
   final String productId;
@@ -199,7 +202,7 @@ class _UpdateProductScreenState extends State<UpdateProductScreen> {
                     Text(AppLocalizations.of(context).loadingProductData,
                       style: TextStyle(
                         fontSize: 16,
-                        color: Colors.grey,
+                        color: color.textMuted,
                       ),
                     ),
                   ],
@@ -208,8 +211,8 @@ class _UpdateProductScreenState extends State<UpdateProductScreen> {
             }
 
             return SingleChildScrollView(
-              padding: const EdgeInsets.all(20.0),
-              child: Column(
+              padding: const EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.lg, AppSpacing.lg, AppSpacing.section),
+              child: FormCard(child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(AppLocalizations.of(context).productInformation,
@@ -231,7 +234,7 @@ class _UpdateProductScreenState extends State<UpdateProductScreen> {
                   Text(AppLocalizations.of(context).noteProductCodeMustBeUnique,
                     style: TextStyle(
                       fontSize: 12,
-                      color: Colors.grey[600],
+                      color: color.textMuted,
                       fontStyle: FontStyle.italic,
                     ),
                   ),
@@ -319,7 +322,7 @@ class _UpdateProductScreenState extends State<UpdateProductScreen> {
                   ),
                   const SizedBox(height: 20),
                 ],
-              ),
+              )),
             );
           },
         ),
@@ -339,16 +342,16 @@ class _UpdateProductScreenState extends State<UpdateProductScreen> {
           Container(
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
-              border: Border.all(color: Colors.grey[300]!),
+              border: Border.all(color: color.inputBorder),
               borderRadius: BorderRadius.circular(8),
-              color: Colors.grey[50],
+              color: color.inputFill,
             ),
             child: Row(
               children: [
                 const CircularProgressIndicator(),
                 const SizedBox(width: 12),
                 Text(AppLocalizations.of(context).loadingBrands,
-                  style: TextStyle(color: Colors.grey[600]),
+                  style: TextStyle(color: color.textMuted),
                 ),
               ],
             ),
@@ -377,7 +380,7 @@ class _UpdateProductScreenState extends State<UpdateProductScreen> {
           items: [
             DropdownMenuItem<String>(
               value: null,
-              child: Text(AppLocalizations.of(context).noBrand, style: const TextStyle(color: Colors.grey)),
+              child: Text(AppLocalizations.of(context).noBrand, style: const TextStyle(color: color.textMuted)),
             ),
             ..._brands.map((brand) {
               return DropdownMenuItem<String>(
@@ -414,16 +417,16 @@ class _UpdateProductScreenState extends State<UpdateProductScreen> {
           Container(
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
-              border: Border.all(color: Colors.grey[300]!),
+              border: Border.all(color: color.inputBorder),
               borderRadius: BorderRadius.circular(8),
-              color: Colors.grey[50],
+              color: color.inputFill,
             ),
             child: Row(
               children: [
                 const CircularProgressIndicator(),
                 const SizedBox(width: 12),
                 Text(AppLocalizations.of(context).loadingCategories,
-                  style: TextStyle(color: Colors.grey[600]),
+                  style: TextStyle(color: color.textMuted),
                 ),
               ],
             ),
@@ -452,7 +455,7 @@ class _UpdateProductScreenState extends State<UpdateProductScreen> {
           items: [
             DropdownMenuItem<String>(
               value: null,
-              child: Text(AppLocalizations.of(context).noCategory, style: const TextStyle(color: Colors.grey)),
+              child: Text(AppLocalizations.of(context).noCategory, style: const TextStyle(color: color.textMuted)),
             ),
             ..._categories.map((category) {
               return DropdownMenuItem<String>(

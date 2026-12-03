@@ -167,7 +167,7 @@ class _PurchaseDetailScreenState extends State<PurchaseDetailScreen> {
                                     children: [
                                       Text(AppLocalizations.of(context).totalItems,
                                         style: TextStyle(
-                                          color: Colors.grey.shade600,
+                                          color: color.textMuted,
                                           fontSize: 14,
                                         ),
                                       ),
@@ -186,7 +186,7 @@ class _PurchaseDetailScreenState extends State<PurchaseDetailScreen> {
                                     children: [
                                       Text(AppLocalizations.of(context).totalQuantity,
                                         style: TextStyle(
-                                          color: Colors.grey.shade600,
+                                          color: color.textMuted,
                                           fontSize: 14,
                                         ),
                                       ),
@@ -209,7 +209,7 @@ class _PurchaseDetailScreenState extends State<PurchaseDetailScreen> {
                                     children: [
                                       Text(AppLocalizations.of(context).totalAmount,
                                         style: TextStyle(
-                                          color: Colors.grey.shade600,
+                                          color: color.textMuted,
                                           fontSize: 14,
                                         ),
                                       ),
@@ -291,12 +291,12 @@ class _PurchaseDetailScreenState extends State<PurchaseDetailScreen> {
                             Container(
                               padding: const EdgeInsets.all(20),
                               decoration: BoxDecoration(
-                                border: Border.all(color: Colors.grey.shade300),
+                                border: Border.all(color: color.inputBorder),
                                 borderRadius: BorderRadius.circular(8),
                               ),
                               child: Center(
                                 child: Text(AppLocalizations.of(context).noItemsFound,
-                                  style: TextStyle(color: Colors.grey.shade600),
+                                  style: TextStyle(color: color.textMuted),
                                 ),
                               ),
                             )
@@ -332,15 +332,15 @@ class _PurchaseDetailScreenState extends State<PurchaseDetailScreen> {
                                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                           children: [
                                             Text(
-                                              'Quantity: $quantity',
-                                              style: TextStyle(color: Colors.grey.shade600),
+                                              '${AppLocalizations.of(context).quantity}: $quantity',
+                                              style: TextStyle(color: color.textMuted),
                                             ),
                                             Text(
-                                              'Price: ৳$purchasePrice',
-                                              style: TextStyle(color: Colors.grey.shade600),
+                                              '${AppLocalizations.of(context).price}: ৳$purchasePrice',
+                                              style: TextStyle(color: color.textMuted),
                                             ),
                                             Text(
-                                              'Total: ৳$totalPrice',
+                                              '${AppLocalizations.of(context).lblTotal}: ৳$totalPrice',
                                               style: const TextStyle(
                                                 fontWeight: FontWeight.bold,
                                                 color: Colors.green,
@@ -436,7 +436,7 @@ class _PurchaseDetailScreenState extends State<PurchaseDetailScreen> {
                   Text(
                     state.message,
                     textAlign: TextAlign.center,
-                    style: TextStyle(color: Colors.grey[600]),
+                    style: TextStyle(color: color.textMuted),
                   ),
                   const SizedBox(height: 24),
                   ElevatedButton(

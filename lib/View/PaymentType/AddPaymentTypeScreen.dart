@@ -13,6 +13,8 @@ import '../../Component/SnackBar/SuccessSnackBar.dart';
 import '../../Component/SnackBar/WarningSnackBar.dart';
 import '../../Styles/AppText.dart';
 import '../PaymentType/ViewPaymentTypeScreen.dart';
+import 'package:deep_manage_app/Component/Cards/FormCard.dart';
+import 'package:deep_manage_app/Styles/AppTokens.dart';
 
 class AddPaymentTypeScreen extends StatefulWidget {
   const AddPaymentTypeScreen({super.key});
@@ -65,8 +67,8 @@ class _AddPaymentTypeScreenState extends State<AddPaymentTypeScreen> {
         },
         builder: (context, state) {
           return SingleChildScrollView(
-            padding: const EdgeInsets.all(20.0),
-            child: Column(
+            padding: const EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.lg, AppSpacing.lg, AppSpacing.section),
+            child: FormCard(child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(AppLocalizations.of(context).paymentTypeInformation,
@@ -92,7 +94,7 @@ class _AddPaymentTypeScreenState extends State<AddPaymentTypeScreen> {
                 ),
                 const SizedBox(height: 20),
               ],
-            ),
+            )),
           );
         },
       ),

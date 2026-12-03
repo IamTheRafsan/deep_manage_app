@@ -48,7 +48,7 @@ class _StockAdjustmentDetailScreenState
                 child: Text(
                   state.message,
                   textAlign: TextAlign.center,
-                  style: TextStyle(color: Colors.grey[600]),
+                  style: TextStyle(color: color.textMuted),
                 ),
               ),
             );
@@ -106,7 +106,7 @@ class _StockAdjustmentDetailScreenState
             const SizedBox(height: 12),
           ],
           const SizedBox(height: 8),
-          Text("Items (${adjustment.stockItems.length})",
+          Text("${AppLocalizations.of(context).items} (${adjustment.stockItems.length})",
               style: AppText.SubHeadingText()),
           const SizedBox(height: 12),
           ...adjustment.stockItems.map(_buildItemRow),
@@ -148,7 +148,7 @@ class _StockAdjustmentDetailScreenState
             ),
           ),
           Text(
-            "Qty: ${item['quantity'] ?? 0}",
+            "${AppLocalizations.of(context).lblQty}: ${item['quantity'] ?? 0}",
             style: const TextStyle(
               fontWeight: FontWeight.w700,
               color: color.primaryColor,

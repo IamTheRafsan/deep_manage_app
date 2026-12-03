@@ -623,7 +623,7 @@ class _CustomerReportScreenState extends State<CustomerReportScreen> {
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
                     fontSize: 12,
-                    color: Colors.grey[600],
+                    color: color.textMuted,
                     fontWeight: FontWeight.w500,
                   ),
                 ),
@@ -689,7 +689,7 @@ class _CustomerReportScreenState extends State<CustomerReportScreen> {
                     const SizedBox(height: 2),
                     Text(
                       "${l10n.customerId}: ${item.customerId}",
-                      style: TextStyle(fontSize: 12, color: Colors.grey[600]),
+                      style: TextStyle(fontSize: 12, color: color.textMuted),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
@@ -712,7 +712,7 @@ class _CustomerReportScreenState extends State<CustomerReportScreen> {
                   ),
                   Text(
                     l10n.totalAmount,
-                    style: TextStyle(fontSize: 11, color: Colors.grey[500]),
+                    style: TextStyle(fontSize: 11, color: color.textMuted),
                   ),
                 ],
               ),
@@ -732,7 +732,7 @@ class _CustomerReportScreenState extends State<CustomerReportScreen> {
               children: [
                 Text(
                   l10n.totalSales,
-                  style: TextStyle(fontSize: 12, color: Colors.grey[700]),
+                  style: TextStyle(fontSize: 12, color: color.textMuted),
                 ),
                 Text(
                   isBn ? "${item.totalSales}টি" : item.totalSales.toString(),
@@ -794,7 +794,7 @@ class _CustomerReportScreenState extends State<CustomerReportScreen> {
                     const SizedBox(height: 2),
                     Text(
                       "${l10n.customer}: ${item.customerName}",
-                      style: TextStyle(fontSize: 12, color: Colors.grey[600]),
+                      style: TextStyle(fontSize: 12, color: color.textMuted),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
@@ -817,7 +817,7 @@ class _CustomerReportScreenState extends State<CustomerReportScreen> {
                   ),
                   Text(
                     l10n.totalAmount,
-                    style: TextStyle(fontSize: 11, color: Colors.grey[500]),
+                    style: TextStyle(fontSize: 11, color: color.textMuted),
                   ),
                 ],
               ),
@@ -847,12 +847,12 @@ class _CustomerReportScreenState extends State<CustomerReportScreen> {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon, size: 14, color: Colors.grey[600]),
+          Icon(icon, size: 14, color: color.textMuted),
           const SizedBox(width: 4),
           Flexible(
             child: Text(
               label,
-              style: TextStyle(fontSize: 12, color: Colors.grey[700]),
+              style: TextStyle(fontSize: 12, color: color.textMuted),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
             ),

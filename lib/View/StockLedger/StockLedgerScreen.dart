@@ -131,7 +131,7 @@ class _StockLedgerScreenState extends State<StockLedgerScreen> {
   }
 
   Color _transactionColor(String? type) {
-    if (type == null) return Colors.grey;
+    if (type == null) return color.textMuted;
     final upper = type.toUpperCase();
     if (upper.contains("PURCHASE") ||
         upper.contains("IN") ||
@@ -362,7 +362,7 @@ class _StockLedgerScreenState extends State<StockLedgerScreen> {
           const SizedBox(height: 8),
           Text(
             title,
-            style: const TextStyle(fontSize: 11, color: Colors.grey),
+            style: const TextStyle(fontSize: 11, color: color.textMuted),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
           ),
@@ -683,7 +683,7 @@ class _StockLedgerScreenState extends State<StockLedgerScreen> {
                   "${e.transactionDate ?? ''}${e.transactionTime != null ? ' ${e.transactionTime}' : ''}",
                   style: const TextStyle(
                     fontSize: 11,
-                    color: Colors.grey,
+                    color: color.textMuted,
                   ),
                 ),
               ],
@@ -707,7 +707,7 @@ class _StockLedgerScreenState extends State<StockLedgerScreen> {
                 e.productCode!,
                 style: const TextStyle(
                   fontSize: 11,
-                  color: Colors.grey,
+                  color: color.textMuted,
                 ),
               ),
             ],
@@ -758,7 +758,7 @@ class _StockLedgerScreenState extends State<StockLedgerScreen> {
                           l10n.qtyIn,
                           style: const TextStyle(
                             fontSize: 10,
-                            color: Colors.grey,
+                            color: color.textMuted,
                           ),
                         ),
                         const SizedBox(height: 2),
@@ -794,7 +794,7 @@ class _StockLedgerScreenState extends State<StockLedgerScreen> {
                           l10n.qtyOut,
                           style: const TextStyle(
                             fontSize: 10,
-                            color: Colors.grey,
+                            color: color.textMuted,
                           ),
                         ),
                         const SizedBox(height: 2),
@@ -830,7 +830,7 @@ class _StockLedgerScreenState extends State<StockLedgerScreen> {
                           l10n.balance,
                           style: const TextStyle(
                             fontSize: 10,
-                            color: Colors.grey,
+                            color: color.textMuted,
                           ),
                         ),
                         const SizedBox(height: 2),
@@ -860,7 +860,7 @@ class _StockLedgerScreenState extends State<StockLedgerScreen> {
                 style: const TextStyle(
                   fontSize: 11,
                   fontStyle: FontStyle.italic,
-                  color: Colors.grey,
+                  color: color.textMuted,
                 ),
               ),
             ],
@@ -881,14 +881,14 @@ class _StockLedgerScreenState extends State<StockLedgerScreen> {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon, size: 12, color: Colors.grey.shade700),
+          Icon(icon, size: 12, color: color.textMuted),
           const SizedBox(width: 4),
           Flexible(
             child: Text(
               label,
               style: TextStyle(
                 fontSize: 11,
-                color: Colors.grey.shade800,
+                color: color.textDark,
                 fontWeight: FontWeight.w500,
               ),
               overflow: TextOverflow.ellipsis,

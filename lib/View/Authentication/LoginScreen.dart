@@ -396,7 +396,7 @@ Widget _buildPoweredBySection() {
     mainAxisSize: MainAxisSize.min,
     children: [
       Divider(
-        color: Colors.grey.shade300,
+        color: color.inputBorder,
         thickness: 0.8,
       ),
       const SizedBox(height: 10),
@@ -408,7 +408,7 @@ Widget _buildPoweredBySection() {
             "Powered by",
             style: TextStyle(
               fontSize: 12,
-              color: Colors.grey.shade600,
+              color: color.textMuted,
               fontWeight: FontWeight.w400,
             ),
           ),
@@ -425,7 +425,7 @@ Widget _buildPoweredBySection() {
         "© ${DateTime.now().year} All Rights Reserved",
         style: TextStyle(
           fontSize: 11,
-          color: Colors.grey.shade400,
+          color: color.textHint,
           letterSpacing: 0.2,
         ),
       ),

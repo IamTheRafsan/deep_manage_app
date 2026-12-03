@@ -40,6 +40,8 @@ import '../../Repository/ProductRepository.dart';
 import '../../Bloc/TaxRate/TaxRateBloc.dart';
 import '../../Bloc/TaxRate/TaxRateEvent.dart';
 import '../../Bloc/TaxRate/TaxRateState.dart';
+import 'package:deep_manage_app/Component/Cards/FormCard.dart';
+import 'package:deep_manage_app/Styles/AppTokens.dart';
 
 class AddSaleScreen extends StatefulWidget {
   const AddSaleScreen({super.key});
@@ -106,8 +108,8 @@ class _AddSaleScreenState extends State<AddSaleScreen> {
         },
         builder: (context, state) {
           return SingleChildScrollView(
-            padding: const EdgeInsets.all(16),
-            child: Column(
+            padding: const EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.lg, AppSpacing.lg, AppSpacing.section),
+            child: FormCard(child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 /// Outlet (Must be selected first)
@@ -428,7 +430,7 @@ class _AddSaleScreenState extends State<AddSaleScreen> {
                   onPressed: isLoading ? null : _submit,
                 ),
               ],
-            ),
+            )),
           );
         },
       ),
@@ -519,11 +521,11 @@ class _AddSaleScreenState extends State<AddSaleScreen> {
               crossAxisAlignment: WrapCrossAlignment.center,
               children: [
                 Text(
-                  'Quantity: $quantity $unit',
+                  '${AppLocalizations.of(context).quantity}: $quantity $unit',
                   style: TextStyle(color: Colors.grey.shade600),
                 ),
                 Text(
-                  'Price: ৳${price.toStringAsFixed(2)}',
+                  '${AppLocalizations.of(context).price}: ৳${price.toStringAsFixed(2)}',
                   style: TextStyle(color: Colors.grey.shade600),
                 ),
                 if (discountPercent > 0)
@@ -537,7 +539,7 @@ class _AddSaleScreenState extends State<AddSaleScreen> {
                     style: TextStyle(color: Colors.red.shade700),
                   ),
                 Text(
-                  'Total: ৳${total.toStringAsFixed(2)}',
+                  '${AppLocalizations.of(context).lblTotal}: ৳${total.toStringAsFixed(2)}',
                   style: const TextStyle(fontWeight: FontWeight.bold),
                 ),
               ],

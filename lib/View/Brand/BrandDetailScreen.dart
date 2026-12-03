@@ -119,7 +119,7 @@ class _BrandDetailScreenState extends State<BrandDetailScreen> {
                                       borderRadius: BorderRadius.circular(20),
                                     ),
                                     child: Text(
-                                      "Code: ${brand.code}",
+                                      "${AppLocalizations.of(context).lblCode}: ${brand.code}",
                                       style: AppText.BodyText().copyWith(
                                         color: Colors.blue,
                                         fontWeight: FontWeight.w500,
@@ -224,7 +224,7 @@ class _BrandDetailScreenState extends State<BrandDetailScreen> {
                   Text(
                     state.message,
                     textAlign: TextAlign.center,
-                    style: TextStyle(color: Colors.grey[600]),
+                    style: TextStyle(color: color.textMuted),
                   ),
                   const SizedBox(height: 24),
                   ElevatedButton(

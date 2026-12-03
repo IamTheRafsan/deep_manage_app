@@ -358,7 +358,7 @@ class _ProfitLossReportScreenState extends State<ProfitLossReportScreen> {
                   color: textMain,
                 )),
                 if (sub != null)
-                  Text(sub, style: TextStyle(fontSize: 11, color: Colors.grey[600])),
+                  Text(sub, style: TextStyle(fontSize: 11, color: color.textMuted)),
               ],
             ),
           ),
@@ -678,7 +678,7 @@ class _ProfitLossReportScreenState extends State<ProfitLossReportScreen> {
               ),
               Text(
                 isBn ? "${item.count}টি লেনদেন" : "${item.count} transaction${item.count != 1 ? 's' : ''}",
-                style: TextStyle(fontSize: 12, color: Colors.grey[600]),
+                style: TextStyle(fontSize: 12, color: color.textMuted),
               ),
             ],
           ),

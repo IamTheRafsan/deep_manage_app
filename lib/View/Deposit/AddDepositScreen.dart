@@ -29,6 +29,8 @@ import '../../Component/SnackBar/WarningSnackBar.dart';
 import '../../Styles/AppText.dart';
 import '../../Model/DepositCategory/DepositCategoryModel.dart';
 import 'ViewDepositScreen.dart';
+import 'package:deep_manage_app/Component/Cards/FormCard.dart';
+import 'package:deep_manage_app/Styles/AppTokens.dart';
 
 class AddDepositScreen extends StatefulWidget {
   const AddDepositScreen({super.key});
@@ -125,8 +127,8 @@ class _AddDepositScreenState extends State<AddDepositScreen> {
               }
             },
             child: SingleChildScrollView(
-              padding: const EdgeInsets.all(20.0),
-              child: Column(
+              padding: const EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.lg, AppSpacing.lg, AppSpacing.section),
+              child: FormCard(child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(AppLocalizations.of(context).depositInformation,
@@ -330,7 +332,7 @@ class _AddDepositScreenState extends State<AddDepositScreen> {
                   ),
                   const SizedBox(height: 20),
                 ],
-              ),
+              )),
             ),
           );
         },

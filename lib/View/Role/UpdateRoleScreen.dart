@@ -76,7 +76,7 @@ class _UpdateRoleScreenState extends State<UpdateRoleScreen> {
                   Text(AppLocalizations.of(context).loadingRoleData,
                     style: TextStyle(
                       fontSize: 16,
-                      color: Colors.grey,
+                      color: color.textMuted,
                     ),
                   ),
                 ],

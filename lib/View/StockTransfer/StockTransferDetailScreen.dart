@@ -5,6 +5,7 @@ import '../../Bloc/StockTransfer/StockTransferBloc.dart';
 import '../../Bloc/StockTransfer/StockTransferEvent.dart';
 import '../../Bloc/StockTransfer/StockTransferState.dart';
 import '../../Component/GlobalScaffold/GlobalScaffold.dart';
+import 'package:deep_manage_app/Styles/Color.dart';
 
 class StockTransferDetailScreen extends StatefulWidget {
   final int? stockTransferId;
@@ -83,9 +84,9 @@ class _StockTransferDetailScreenState extends State<StockTransferDetailScreen> {
                                   child: Icon(Icons.inventory_2, color: Theme.of(context).primaryColor),
                                 ),
                                 title: Text(item.productName ?? "Unknown Product"),
-                                subtitle: Text("Code: ${item.productCode ?? '-'}"),
+                                subtitle: Text("${AppLocalizations.of(context).lblCode}: ${item.productCode ?? '-'}"),
                                 trailing: Text(
-                                  "Qty: ${item.quantity.toStringAsFixed(2)}",
+                                  "${AppLocalizations.of(context).lblQty}: ${item.quantity.toStringAsFixed(2)}",
                                   style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
                                 ),
                               );
@@ -113,7 +114,7 @@ class _StockTransferDetailScreenState extends State<StockTransferDetailScreen> {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Expanded(flex: 2, child: Text(label, style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.grey))),
+          Expanded(flex: 2, child: Text(label, style: const TextStyle(fontWeight: FontWeight.bold, color: color.textMuted))),
           Expanded(flex: 3, child: Text(value, style: const TextStyle(fontWeight: FontWeight.w500))),
         ],
       ),

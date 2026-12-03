@@ -11,6 +11,9 @@ import '../../Component/Inputs/TextInputField.dart';
 import '../../Component/SnackBar/SuccessSnackBar.dart';
 import '../../Component/SnackBar/WarningSnackBar.dart';
 import '../../Styles/AppText.dart';
+import 'package:deep_manage_app/Component/Cards/FormCard.dart';
+import 'package:deep_manage_app/Styles/AppTokens.dart';
+import 'package:deep_manage_app/Styles/Color.dart';
 
 class UpdateExpenseCategoryScreen extends StatefulWidget {
   final String expenseCategoryId;
@@ -65,7 +68,7 @@ class _UpdateExpenseCategoryScreenState extends State<UpdateExpenseCategoryScree
                   Text(AppLocalizations.of(context).loadingCategoryData,
                     style: TextStyle(
                       fontSize: 16,
-                      color: Colors.grey,
+                      color: color.textMuted,
                     ),
                   ),
                 ],
@@ -74,8 +77,8 @@ class _UpdateExpenseCategoryScreenState extends State<UpdateExpenseCategoryScree
           }
 
           return SingleChildScrollView(
-            padding: const EdgeInsets.all(20.0),
-            child: Column(
+            padding: const EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.lg, AppSpacing.lg, AppSpacing.section),
+            child: FormCard(child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(AppLocalizations.of(context).expenseCategoryInformation,
@@ -100,7 +103,7 @@ class _UpdateExpenseCategoryScreenState extends State<UpdateExpenseCategoryScree
                 ),
                 const SizedBox(height: 20),
               ],
-            ),
+            )),
           );
         },
       ),

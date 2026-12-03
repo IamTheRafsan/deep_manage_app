@@ -316,7 +316,7 @@ class _ViewUserScreenState extends State<ViewUserScreen> {
           Text(
             message,
             textAlign: TextAlign.center,
-            style: TextStyle(color: Colors.grey[600]),
+            style: TextStyle(color: color.textMuted),
           ),
           const SizedBox(height: 24),
           ElevatedButton(
@@ -365,7 +365,7 @@ class _ViewUserScreenState extends State<ViewUserScreen> {
                 : _showDeleted
                     ? AppLocalizations.of(context).noDeletedUsersToShow
                     : AppLocalizations.of(context).createYourFirstUserToGetStarted,
-            style: TextStyle(color: Colors.grey[600], fontSize: 16),
+            style: TextStyle(color: color.textMuted, fontSize: 16),
             textAlign: TextAlign.center,
           ),
           if (hasSearch) ...[

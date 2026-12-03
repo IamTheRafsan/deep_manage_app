@@ -13,6 +13,7 @@ import 'DepositDetailScreen.dart';
 import 'package:deep_manage_app/Component/Buttons/ListAddButton.dart';
 import 'package:deep_manage_app/Styles/AppTokens.dart';
 import 'package:deep_manage_app/View/Deposit/AddDepositScreen.dart';
+import 'package:deep_manage_app/Styles/Color.dart';
 
 class ViewDepositScreen extends StatefulWidget {
   const ViewDepositScreen({super.key});
@@ -170,7 +171,7 @@ class _ViewDepositScreenState extends State<ViewDepositScreen> {
                   Text(
                     state.message,
                     textAlign: TextAlign.center,
-                    style: TextStyle(color: Colors.grey[600]),
+                    style: TextStyle(color: color.textMuted),
                   ),
                   const SizedBox(height: 24),
                   ElevatedButton(
@@ -212,15 +213,15 @@ class _ViewDepositScreenState extends State<ViewDepositScreen> {
                 )
               : null,
           filled: true,
-          fillColor: Colors.grey.shade100,
+          fillColor: color.divider,
           contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(12),
-            borderSide: BorderSide(color: Colors.grey.shade300),
+            borderSide: BorderSide(color: color.inputBorder),
           ),
           enabledBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(12),
-            borderSide: BorderSide(color: Colors.grey.shade300),
+            borderSide: BorderSide(color: color.inputBorder),
           ),
         ),
       ),
@@ -257,7 +258,7 @@ class _ViewDepositScreenState extends State<ViewDepositScreen> {
                 ? "There are no deleted deposits to show"
                 : "Create your first deposit to get started",
             style: TextStyle(
-              color: Colors.grey[600],
+              color: color.textMuted,
               fontSize: 16,
             ),
             textAlign: TextAlign.center,

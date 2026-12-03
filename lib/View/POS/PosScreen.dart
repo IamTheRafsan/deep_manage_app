@@ -1424,7 +1424,7 @@ class _PosScreenState extends State<PosScreen> {
                     shape: RoundedRectangleBorder(borderRadius: AppRadius.controlAll),
                   ),
                   icon: const Icon(Icons.qr_code_scanner, color: Colors.white),
-                  tooltip: 'Scan Barcode',
+                  tooltip: l.lblScanBarcode,
                   onPressed: _openBarcodeScanner,
                 ),
               ],

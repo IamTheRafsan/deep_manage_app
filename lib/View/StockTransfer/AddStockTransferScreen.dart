@@ -22,6 +22,7 @@ import '../../Model/Warehouse/WarehouseModel.dart';
 import '../../Model/Outlet/OutletModel.dart';
 import 'package:intl/intl.dart';
 import '../../Component/Inputs/ProductSearchableSelector.dart';
+import 'package:deep_manage_app/Styles/Color.dart';
 
 class AddStockTransferScreen extends StatefulWidget {
   const AddStockTransferScreen({super.key});
@@ -475,7 +476,7 @@ class _ProductTransferSelectionSheetState
               width: 40,
               height: 4,
               decoration: BoxDecoration(
-                color: Colors.grey.shade300,
+                color: color.inputBorder,
                 borderRadius: BorderRadius.circular(2),
               ),
             ),
@@ -500,7 +501,7 @@ class _ProductTransferSelectionSheetState
                     padding:
                         const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                     decoration: BoxDecoration(
-                      color: Colors.grey.shade200,
+                      color: color.divider,
                       borderRadius: BorderRadius.circular(12),
                     ),
                     child: Text(
@@ -538,11 +539,11 @@ class _ProductTransferSelectionSheetState
                       : null,
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
-                    borderSide: BorderSide(color: Colors.grey.shade300),
+                    borderSide: BorderSide(color: color.inputBorder),
                   ),
                   enabledBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
-                    borderSide: BorderSide(color: Colors.grey.shade300),
+                    borderSide: BorderSide(color: color.inputBorder),
                   ),
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
@@ -552,7 +553,7 @@ class _ProductTransferSelectionSheetState
                   contentPadding: const EdgeInsets.symmetric(
                       horizontal: 14, vertical: 10),
                   filled: true,
-                  fillColor: Colors.grey.shade50,
+                  fillColor: color.inputFill,
                 ),
                 onChanged: (_) => setState(() {}),
               ),
@@ -566,14 +567,14 @@ class _ProductTransferSelectionSheetState
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           Icon(Icons.inventory_2_outlined,
-                              size: 36, color: Colors.grey.shade400),
+                              size: 36, color: color.textHint),
                           const SizedBox(height: 6),
                           Text(
                             query.isEmpty
                                 ? 'No products available'
                                 : 'No products found matching "$query"',
                             style: TextStyle(
-                                color: Colors.grey.shade600, fontSize: 13),
+                                color: color.textMuted, fontSize: 13),
                             textAlign: TextAlign.center,
                           ),
                         ],
@@ -585,7 +586,7 @@ class _ProductTransferSelectionSheetState
                         height: 1,
                         thickness: 0.5,
                         indent: 64,
-                        color: Colors.grey.shade200,
+                        color: color.divider,
                       ),
                       itemBuilder: (ctx, idx) {
                         final p = filtered[idx];
@@ -603,11 +604,11 @@ class _ProductTransferSelectionSheetState
                           ),
                           subtitle: Text(
                             (p.code ?? '').isNotEmpty
-                                ? 'Code: ${p.code}'
+                                ? '${AppLocalizations.of(context).lblCode}: ${p.code}'
                                 : '',
                             style: TextStyle(
                                 fontSize: 12,
-                                color: Colors.grey.shade600),
+                                color: color.textMuted),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                           ),
