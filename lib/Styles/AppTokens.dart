@@ -11,6 +11,7 @@ class AppRadius {
   static const double appBar = 20;   // bottom corners of the top app bar
   static const double sheet = 24;    // bottom sheets, dialogs, bottom nav bar
   static const double small = 8;     // small chips / thumbnails
+  static const double tile = 14;     // tiles / panels nested inside a card
   static const double pill = 999;    // badges, status pills, icon circles
 
   static final BorderRadius controlAll = BorderRadius.circular(control);

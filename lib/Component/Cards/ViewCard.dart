@@ -1,7 +1,11 @@
 import 'package:deep_manage_app/Styles/AppText.dart';
+import 'package:deep_manage_app/Styles/AppTokens.dart';
 import 'package:flutter/material.dart';
 import 'package:deep_manage_app/Styles/Color.dart';
 
+/// List-item card used by the list ("view") screens.
+///
+/// Soft white card: tinted icon circle, title, subtitle, optional date row.
 class ViewCard extends StatelessWidget {
   final String title;
   final String subtitle;
@@ -17,7 +21,7 @@ class ViewCard extends StatelessWidget {
     required this.subtitle,
     required this.icon,
     this.iconColor = color.primaryColor,
-    this.backgroundColor = color.cardBackgroundColor,
+    this.backgroundColor = color.surface,
     this.dateText,
     required this.onTap,
   });
@@ -25,36 +29,31 @@ class ViewCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: const EdgeInsets.only(bottom: 20),
+      margin: const EdgeInsets.only(bottom: AppSpacing.md),
       decoration: BoxDecoration(
-        color: backgroundColor,
-        borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: color.primaryColor),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.grey.withOpacity(0.1),
-            blurRadius: 10,
-            offset: const Offset(0, 4),
-          ),
-        ],
+        borderRadius: AppRadius.cardAll,
+        boxShadow: AppShadows.card,
       ),
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(8),
-        child: Padding(
-          padding: const EdgeInsets.all(20),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              _header(context),
-              const SizedBox(height: 16),
-              const Divider(height: 1),
-              const SizedBox(height: 0),
-              if (dateText != null) ...[
-                const SizedBox(height: 12),
-                _datesRow(),
+      child: Material(
+        color: backgroundColor,
+        borderRadius: AppRadius.cardAll,
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.all(AppSpacing.lg),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                _header(context),
+                if (dateText != null) ...[
+                  const SizedBox(height: AppSpacing.md),
+                  const Divider(height: 1),
+                  const SizedBox(height: AppSpacing.md),
+                  _datesRow(),
+                ],
               ],
-            ],
+            ),
           ),
         ),
       ),
@@ -66,42 +65,35 @@ class ViewCard extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Container(
-          padding: const EdgeInsets.all(10),
-          decoration: BoxDecoration(
-            color: Theme.of(context).primaryColor.withOpacity(0.1),
-            shape: BoxShape.circle,
-          ),
-          child: Icon(
-            icon,
-            color: iconColor,
-            size: 20,
-          ),
+          width: 44,
+          height: 44,
+          alignment: Alignment.center,
+          decoration: AppDecorations.iconCircle(iconColor.withValues(alpha: 0.12)),
+          child: Icon(icon, color: iconColor, size: 22),
         ),
-        const SizedBox(width: 12),
+        const SizedBox(width: AppSpacing.md),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Expanded(
                     child: Text(
                       title,
-                      style: AppText.SubHeadingText(),
+                      style: AppTextStyles.title,
                       maxLines: 4,
                       overflow: TextOverflow.ellipsis,
                     ),
                   ),
-                  Icon(
-                    Icons.chevron_right,
-                    color: Colors.grey[400],
-                  ),
+                  const Icon(Icons.chevron_right_rounded, color: color.textHint),
                 ],
               ),
-              const SizedBox(height: 4),
+              const SizedBox(height: 2),
               Text(
                 subtitle,
-                style: AppText.BodyText(),
+                style: AppTextStyles.body.copyWith(color: color.textMuted),
                 maxLines: 3,
                 overflow: TextOverflow.ellipsis,
               ),
@@ -115,16 +107,12 @@ class ViewCard extends StatelessWidget {
   Widget _datesRow() {
     return Row(
       children: [
-        Icon(
-          Icons.calendar_today_outlined,
-          size: 16,
-          color: Colors.grey[500],
-        ),
+        const Icon(Icons.calendar_today_outlined, size: 15, color: color.textHint),
         const SizedBox(width: 6),
         Flexible(
           child: Text(
             dateText!,
-            style: const TextStyle(fontSize: 12, color: Colors.grey),
+            style: AppTextStyles.caption,
             overflow: TextOverflow.ellipsis,
           ),
         ),

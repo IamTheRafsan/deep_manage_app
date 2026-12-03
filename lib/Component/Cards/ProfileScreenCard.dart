@@ -1,8 +1,14 @@
 import 'package:deep_manage_app/Styles/AppText.dart';
+import 'package:deep_manage_app/Styles/AppTokens.dart';
 import 'package:flutter/material.dart';
 
 import '../../Styles/Color.dart';
 
+/// Tappable settings-style row (Profile / Configuration screens).
+///
+/// Icon sits in a soft tinted circle. Text is dark for the default teal rows;
+/// rows given a different [iconColor] (e.g. red for destructive actions) use
+/// that colour for the text too, as before.
 class ProfileScreenCard extends StatelessWidget {
   final IconData? icon;
   final String header;
@@ -18,46 +24,47 @@ class ProfileScreenCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final bool isDefaultTint = iconColor == color.primaryColor;
+    final Color textColor = isDefaultTint ? color.textDark : iconColor;
+
     return Container(
-      padding: const EdgeInsets.all(16),
-      margin: const EdgeInsets.symmetric(horizontal: 20, vertical: 6),
+      margin: const EdgeInsets.symmetric(horizontal: AppSpacing.lg, vertical: 5),
       decoration: BoxDecoration(
-        color: color.cardBackgroundColor,
-        borderRadius: BorderRadius.circular(8),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.grey.withOpacity(0.1),
-            blurRadius: 5,
-            offset: const Offset(0, 2),
-          ),
-        ],
+        borderRadius: AppRadius.cardAll,
+        boxShadow: AppShadows.card,
       ),
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(10),
-        child: Row(
-          children: [
-            Padding(
-              padding: const EdgeInsets.all(0.0),
-              child: Icon(icon, color: iconColor, size: 20,),
-            ),
-            const SizedBox(width: 16,),
-            Expanded(
-              child:
-                Text(
-                  header,
-                  style: TextStyle(
-                    fontSize: 14,
-                    color: iconColor,
-                    fontWeight: FontWeight.w500,
+      child: Material(
+        color: color.surface,
+        borderRadius: AppRadius.cardAll,
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(
+                horizontal: AppSpacing.lg, vertical: AppSpacing.md),
+            child: Row(
+              children: [
+                Container(
+                  width: 40,
+                  height: 40,
+                  alignment: Alignment.center,
+                  decoration: AppDecorations.iconCircle(iconColor.withValues(alpha: 0.12)),
+                  child: Icon(icon, color: iconColor, size: 20),
+                ),
+                const SizedBox(width: AppSpacing.md),
+                Expanded(
+                  child: Text(
+                    header,
+                    style: AppTextStyles.titleSmall.copyWith(color: textColor),
                   ),
                 ),
+                Icon(
+                  Icons.chevron_right_rounded,
+                  color: isDefaultTint ? color.textHint : iconColor,
+                ),
+              ],
             ),
-            Icon(
-              Icons.arrow_right_outlined,
-              color: iconColor,
-            )
-          ],
+          ),
         ),
       ),
     );

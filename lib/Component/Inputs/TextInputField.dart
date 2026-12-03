@@ -49,32 +49,13 @@ class TextInputField extends StatelessWidget {
       onChanged: onChanged,
       autofocus: autofocus,
       validator: validator,
-      style: AppText.InputText(),
+      style: AppTextStyles.bodyLarge,
+      // Borders, fill, label and focus styling come from the app theme
+      // (inputDecorationTheme): soft fill, 8px radius, teal focus.
       decoration: InputDecoration(
-        filled: true,
-        fillColor: enabled ? color.inputBackgroundColor : Colors.grey[100],
+        fillColor: enabled ? color.inputFill : color.divider,
         labelText: label,
         hintText: hintText,
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(8),
-          borderSide: BorderSide(color: color.primaryColor!),
-        ),
-        enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(8),
-          borderSide: BorderSide(color: color.primaryColor!),
-        ),
-        focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(8),
-          borderSide: BorderSide(color: color.primaryColor, width: 2),
-        ),
-        errorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(8),
-          borderSide: BorderSide(color: color.warningColor, width: 1),
-        ),
-        focusedErrorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(8),
-          borderSide: BorderSide(color: color.warningColor, width: 2),
-        ),
         prefixIcon: prefixIcon,
         suffixIcon: suffixIcon != null && onSuffixPressed != null
             ? IconButton(

@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../Bloc/Language/LanguageCubit.dart';
 import '../../Service/ConnectivityService.dart';
+import '../../Styles/AppText.dart';
+import '../../Styles/AppTokens.dart';
 import '../../Styles/Color.dart';
 import '../../l10n/app_localizations.dart';
 
@@ -19,7 +21,7 @@ class _NoInternetScreenState extends State<NoInternetScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: color.pageBackgroundTop,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
@@ -84,7 +86,7 @@ class _NoInternetWidgetState extends State<NoInternetWidget> {
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              backgroundColor: Colors.green.shade600,
+              backgroundColor: color.success,
               content: Text(AppLocalizations.of(context).connectionRestored),
               duration: const Duration(seconds: 2),
             ),
@@ -94,7 +96,7 @@ class _NoInternetWidgetState extends State<NoInternetWidget> {
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              backgroundColor: Colors.red.shade600,
+              backgroundColor: color.danger,
               content: Text(
                 AppLocalizations.of(context).pleaseCheckYourConnectionAndTryAgain,
               ),
@@ -147,11 +149,7 @@ class _NoInternetWidgetState extends State<NoInternetWidget> {
                   height: 82,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    gradient: const LinearGradient(
-                      colors: [Color(0xFF14B8A6), color.primaryColor],
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
-                    ),
+                    gradient: AppGradients.primary,
                     boxShadow: [
                       BoxShadow(
                         color: color.primaryColor.withValues(alpha: 0.35),
@@ -175,12 +173,7 @@ class _NoInternetWidgetState extends State<NoInternetWidget> {
             Text(
               l10n.noInternetConnection,
               textAlign: TextAlign.center,
-              style: const TextStyle(
-                fontSize: 20,
-                fontWeight: FontWeight.bold,
-                color: Color(0xFF0F172A),
-                letterSpacing: 0.1,
-              ),
+              style: AppTextStyles.headline,
             ),
 
             const SizedBox(height: 12),
@@ -191,12 +184,7 @@ class _NoInternetWidgetState extends State<NoInternetWidget> {
               child: Text(
                 l10n.noInternetHelpTip,
                 textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontSize: 13.5,
-                  height: 1.45,
-                  color: Colors.grey.shade600,
-                  fontWeight: FontWeight.w400,
-                ),
+                style: AppTextStyles.body.copyWith(color: color.textMuted, height: 1.5),
               ),
             ),
 
@@ -205,7 +193,7 @@ class _NoInternetWidgetState extends State<NoInternetWidget> {
             // Retry Button
             SizedBox(
               width: 220,
-              height: 48,
+              height: 50,
               child: ElevatedButton.icon(
                 onPressed: _isChecking ? null : _handleRetry,
                 icon: _isChecking
@@ -220,11 +208,7 @@ class _NoInternetWidgetState extends State<NoInternetWidget> {
                     : const Icon(Icons.refresh_rounded, size: 20),
                 label: Text(
                   _isChecking ? l10n.checkingConnection : l10n.retry,
-                  style: const TextStyle(
-                    fontSize: 14.5,
-                    fontWeight: FontWeight.bold,
-                    letterSpacing: 0.2,
-                  ),
+                  style: AppTextStyles.button,
                 ),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: color.primaryColor,
@@ -232,7 +216,7 @@ class _NoInternetWidgetState extends State<NoInternetWidget> {
                   elevation: 2,
                   shadowColor: color.primaryColor.withValues(alpha: 0.4),
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: AppRadius.controlAll,
                   ),
                 ),
               ),
@@ -257,12 +241,12 @@ class _LanguageToggleButton extends StatelessWidget {
           color: Colors.transparent,
           child: InkWell(
             onTap: () => context.read<LanguageCubit>().toggle(),
-            borderRadius: BorderRadius.circular(20),
+            borderRadius: BorderRadius.circular(AppRadius.pill),
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
               decoration: BoxDecoration(
                 color: color.primaryColor.withValues(alpha: 0.08),
-                borderRadius: BorderRadius.circular(20),
+                borderRadius: BorderRadius.circular(AppRadius.pill),
                 border: Border.all(
                   color: color.primaryColor.withValues(alpha: 0.22),
                   width: 1,

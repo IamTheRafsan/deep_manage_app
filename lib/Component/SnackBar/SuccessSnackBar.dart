@@ -1,24 +1,38 @@
 import 'package:flutter/material.dart';
+import '../../Styles/AppText.dart';
+import '../../Styles/AppTokens.dart';
 import '../../Styles/Color.dart';
 
 class SuccessSnackBar {
   static void show(
       BuildContext context, {
         required String message,
-        Color backgroundColor = color.successColor,
+        Color backgroundColor = color.success,
         Duration duration = const Duration(seconds: 3),
       }) {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text(
-          message,
-          style: const TextStyle(color: Colors.white),
+        content: Row(
+          children: [
+            const Icon(Icons.check_circle_rounded, color: Colors.white, size: 20),
+            const SizedBox(width: AppSpacing.md),
+            Expanded(
+              child: Text(
+                message,
+                style: AppTextStyles.body.copyWith(
+                    color: Colors.white, fontWeight: FontWeight.w500),
+              ),
+            ),
+          ],
         ),
         backgroundColor: backgroundColor,
         duration: duration,
         behavior: SnackBarBehavior.floating,
+        elevation: 4,
+        margin: const EdgeInsets.fromLTRB(
+            AppSpacing.lg, 0, AppSpacing.lg, AppSpacing.lg),
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(8),
+          borderRadius: BorderRadius.circular(AppRadius.tile),
         ),
       ),
     );
@@ -30,7 +44,7 @@ class SuccessSnackBar {
     required String message,
     String? subMessage,
     IconData icon = Icons.check_circle_rounded,
-    Color backgroundColor = color.successColor,
+    Color backgroundColor = color.success,
     Duration duration = const Duration(seconds: 3),
   }) {
     final overlayState = Overlay.maybeOf(context, rootOverlay: true);
@@ -148,10 +162,10 @@ class _TopToastWidgetState extends State<_TopToastWidget> with SingleTickerProvi
                     padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                     decoration: BoxDecoration(
                       color: widget.backgroundColor,
-                      borderRadius: BorderRadius.circular(16),
+                      borderRadius: BorderRadius.circular(AppRadius.tile),
                       boxShadow: [
                         BoxShadow(
-                          color: Colors.black.withValues(alpha: 0.25),
+                          color: Colors.black.withValues(alpha: 0.16),
                           blurRadius: 18,
                           offset: const Offset(0, 6),
                         ),
@@ -175,19 +189,16 @@ class _TopToastWidgetState extends State<_TopToastWidget> with SingleTickerProvi
                             children: [
                               Text(
                                 widget.message,
-                                style: const TextStyle(
+                                style: AppTextStyles.titleSmall.copyWith(
                                   color: Colors.white,
-                                  fontWeight: FontWeight.bold,
-                                  fontSize: 14,
                                 ),
                               ),
                               if (widget.subMessage != null && widget.subMessage!.isNotEmpty) ...[
                                 const SizedBox(height: 2),
                                 Text(
                                   widget.subMessage!,
-                                  style: TextStyle(
+                                  style: AppTextStyles.caption.copyWith(
                                     color: Colors.white.withValues(alpha: 0.9),
-                                    fontSize: 12,
                                   ),
                                 ),
                               ],

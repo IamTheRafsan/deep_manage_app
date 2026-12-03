@@ -1285,5 +1285,44 @@
   "sessionExpiredMessage": "Your session has expired. Please log in again.",
   "openInYouTube": "Watch in YouTube App",
   "zoomToFill": "Zoom to Fill",
-  "zoomToFit": "Fit Screen"
+  "zoomToFit": "Fit Screen",
+  "roleSystemBadge": "System",
+  "notSet": "Not set",
+  "roleUpdatedOn": "Updated {date}",
+  "@roleUpdatedOn": {
+    "placeholders": {"date": {}}
+  },
+  "paywallBadge": "Professional",
+  "paywallTitle": "Professional version required",
+  "paywallPending": "Your payment verification request is under review. Premium features will be enabled after approval.",
+  "paywallRequestRejected": "Your request has been rejected.",
+  "paywallApplyAgainAfter": "You can apply again after {days} days.",
+  "@paywallApplyAgainAfter": {
+    "placeholders": {"days": {}}
+  },
+  "paywallPreviousRejected": "Your previous request was rejected. Make a new payment and apply.",
+  "paywallExpired": "Your Professional subscription has expired.",
+  "paywallRenew": "Make a new payment to renew.",
+  "paywallDefaultMessage": "This feature is only available on the Professional plan. Get unlimited access for just ৳{price} a month.",
+  "@paywallDefaultMessage": {
+    "placeholders": {"price": {}}
+  },
+  "paywallPlanName": "Professional",
+  "paywallPricePerMonth": "৳{price}/month",
+  "@paywallPricePerMonth": {
+    "placeholders": {"price": {}}
+  },
+  "paywallApplyAfterDays": "Apply after {days} days",
+  "@paywallApplyAfterDays": {
+    "placeholders": {"days": {}}
+  },
+  "paywallUpgradeNow": "Upgrade Now",
+  "paywallNotNow": "Not now",
+  "paywallFeatureReports": "All reports (sales, purchase, profit & loss, stock)",
+  "paywallFeatureUsersRoles": "User and role management",
+  "paywallFeatureMultiOutlet": "Multi-outlet management",
+  "paywallFeatureStockTransfer": "Stock transfer (between warehouses)",
+  "paywallFeatureLowStock": "Low stock notifications",
+  "paywallFeatureAuditLog": "Audit log and activity history",
+  "paywallFeatureCoupons": "Coupon and discount management"
 }

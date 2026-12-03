@@ -7783,6 +7783,150 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Fit Screen'**
   String get zoomToFit;
+  /// No description provided for @roleSystemBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'System'**
+  String get roleSystemBadge;
+
+  /// No description provided for @notSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not set'**
+  String get notSet;
+
+  /// No description provided for @roleUpdatedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated {date}'**
+  String roleUpdatedOn(Object date);
+
+  /// No description provided for @paywallBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Professional'**
+  String get paywallBadge;
+
+  /// No description provided for @paywallTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Professional version required'**
+  String get paywallTitle;
+
+  /// No description provided for @paywallPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Your payment verification request is under review. Premium features will be enabled after approval.'**
+  String get paywallPending;
+
+  /// No description provided for @paywallRequestRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Your request has been rejected.'**
+  String get paywallRequestRejected;
+
+  /// No description provided for @paywallApplyAgainAfter.
+  ///
+  /// In en, this message translates to:
+  /// **'You can apply again after {days} days.'**
+  String paywallApplyAgainAfter(Object days);
+
+  /// No description provided for @paywallPreviousRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Your previous request was rejected. Make a new payment and apply.'**
+  String get paywallPreviousRejected;
+
+  /// No description provided for @paywallExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Professional subscription has expired.'**
+  String get paywallExpired;
+
+  /// No description provided for @paywallRenew.
+  ///
+  /// In en, this message translates to:
+  /// **'Make a new payment to renew.'**
+  String get paywallRenew;
+
+  /// No description provided for @paywallDefaultMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'This feature is only available on the Professional plan. Get unlimited access for just ৳{price} a month.'**
+  String paywallDefaultMessage(Object price);
+
+  /// No description provided for @paywallPlanName.
+  ///
+  /// In en, this message translates to:
+  /// **'Professional'**
+  String get paywallPlanName;
+
+  /// No description provided for @paywallPricePerMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'৳{price}/month'**
+  String paywallPricePerMonth(Object price);
+
+  /// No description provided for @paywallApplyAfterDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply after {days} days'**
+  String paywallApplyAfterDays(Object days);
+
+  /// No description provided for @paywallUpgradeNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Upgrade Now'**
+  String get paywallUpgradeNow;
+
+  /// No description provided for @paywallNotNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get paywallNotNow;
+
+  /// No description provided for @paywallFeatureReports.
+  ///
+  /// In en, this message translates to:
+  /// **'All reports (sales, purchase, profit & loss, stock)'**
+  String get paywallFeatureReports;
+
+  /// No description provided for @paywallFeatureUsersRoles.
+  ///
+  /// In en, this message translates to:
+  /// **'User and role management'**
+  String get paywallFeatureUsersRoles;
+
+  /// No description provided for @paywallFeatureMultiOutlet.
+  ///
+  /// In en, this message translates to:
+  /// **'Multi-outlet management'**
+  String get paywallFeatureMultiOutlet;
+
+  /// No description provided for @paywallFeatureStockTransfer.
+  ///
+  /// In en, this message translates to:
+  /// **'Stock transfer (between warehouses)'**
+  String get paywallFeatureStockTransfer;
+
+  /// No description provided for @paywallFeatureLowStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Low stock notifications'**
+  String get paywallFeatureLowStock;
+
+  /// No description provided for @paywallFeatureAuditLog.
+  ///
+  /// In en, this message translates to:
+  /// **'Audit log and activity history'**
+  String get paywallFeatureAuditLog;
+
+  /// No description provided for @paywallFeatureCoupons.
+  ///
+  /// In en, this message translates to:
+  /// **'Coupon and discount management'**
+  String get paywallFeatureCoupons;
+
 }
 
 class _AppLocalizationsDelegate

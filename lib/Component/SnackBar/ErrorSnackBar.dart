@@ -1,12 +1,14 @@
 import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
+import '../../Styles/AppText.dart';
+import '../../Styles/AppTokens.dart';
 import '../../Styles/Color.dart';
 
 class ErrorSnackBar {
   static void show(
     BuildContext context, {
     required String message,
-    Color backgroundColor = color.warningColor,
+    Color backgroundColor = color.danger,
     Duration duration = const Duration(seconds: 4),
   }) {
     String displayMessage = message;
@@ -20,12 +22,13 @@ class ErrorSnackBar {
       SnackBar(
         content: Row(
           children: [
-            const Icon(Icons.error_outline, color: Colors.white),
-            const SizedBox(width: 12),
+            const Icon(Icons.error_outline_rounded, color: Colors.white, size: 20),
+            const SizedBox(width: AppSpacing.md),
             Expanded(
               child: Text(
                 displayMessage,
-                style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w500),
+                style: AppTextStyles.body.copyWith(
+                    color: Colors.white, fontWeight: FontWeight.w500),
               ),
             ),
           ],
@@ -33,8 +36,11 @@ class ErrorSnackBar {
         backgroundColor: backgroundColor,
         duration: duration,
         behavior: SnackBarBehavior.floating,
+        elevation: 4,
+        margin: const EdgeInsets.fromLTRB(
+            AppSpacing.lg, 0, AppSpacing.lg, AppSpacing.lg),
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(8),
+          borderRadius: BorderRadius.circular(AppRadius.tile),
         ),
       ),
     );

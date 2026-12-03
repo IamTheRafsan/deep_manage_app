@@ -4044,4 +4044,86 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get zoomToFit => 'আসল আকার';
+
+  @override
+  String get roleSystemBadge => 'সিস্টেম';
+
+  @override
+  String get notSet => 'নির্ধারিত নয়';
+
+  @override
+  String roleUpdatedOn(Object date) {
+    return 'আপডেট $date';
+  }
+
+  @override
+  String get paywallBadge => 'প্রফেশনাল';
+
+  @override
+  String get paywallTitle => 'প্রফেশনাল সংস্করণ প্রয়োজন';
+
+  @override
+  String get paywallPending => 'আপনার পেমেন্ট যাচাইয়ের অনুরোধ পর্যালোচনাধীন আছে। অনুমোদনের পরে প্রিমিয়াম ফিচার চালু হবে।';
+
+  @override
+  String get paywallRequestRejected => 'আপনার অনুরোধ বাতিল করা হয়েছে।';
+
+  @override
+  String paywallApplyAgainAfter(Object days) {
+    return '$days দিন পর আবার আবেদন করতে পারবেন।';
+  }
+
+  @override
+  String get paywallPreviousRejected => 'আপনার আগের অনুরোধ বাতিল হয়েছিল। নতুন পেমেন্ট করে আবেদন করুন।';
+
+  @override
+  String get paywallExpired => 'আপনার প্রফেশনাল সাবস্ক্রিপশনের মেয়াদ শেষ হয়েছে।';
+
+  @override
+  String get paywallRenew => 'নতুন পেমেন্ট করে নবায়ন করুন।';
+
+  @override
+  String paywallDefaultMessage(Object price) {
+    return 'এই ফিচারটি শুধুমাত্র প্রফেশনাল প্ল্যানে পাওয়া যায়। মাসিক মাত্র ৳$price টাকায় সীমাহীন অ্যাক্সেস পান।';
+  }
+
+  @override
+  String get paywallPlanName => 'প্রফেশনাল / Professional';
+
+  @override
+  String paywallPricePerMonth(Object price) {
+    return '৳$price/মাস';
+  }
+
+  @override
+  String paywallApplyAfterDays(Object days) {
+    return '$days দিন পরে আবেদন করুন';
+  }
+
+  @override
+  String get paywallUpgradeNow => 'এখনই আপগ্রেড করুন';
+
+  @override
+  String get paywallNotNow => 'এখন নয়';
+
+  @override
+  String get paywallFeatureReports => 'সকল রিপোর্ট (বিক্রয়, ক্রয়, লাভ-লোকসান, স্টক)';
+
+  @override
+  String get paywallFeatureUsersRoles => 'ব্যবহারকারী ও রোল ব্যবস্থাপনা';
+
+  @override
+  String get paywallFeatureMultiOutlet => 'মাল্টি আউটলেট ব্যবস্থাপনা';
+
+  @override
+  String get paywallFeatureStockTransfer => 'স্টক ট্রান্সফার (গুদামের মধ্যে)';
+
+  @override
+  String get paywallFeatureLowStock => 'কম স্টক নোটিফিকেশন';
+
+  @override
+  String get paywallFeatureAuditLog => 'অডিট লগ ও কার্যক্রমের ইতিহাস';
+
+  @override
+  String get paywallFeatureCoupons => 'কুপন ও ছাড় ব্যবস্থাপনা';
 }

@@ -1,7 +1,12 @@
 import 'package:flutter/material.dart';
 import '../../Styles/AppText.dart';
+import '../../Styles/AppTokens.dart';
 import '../../Styles/Color.dart';
 
+/// Label/value tile used on detail screens.
+///
+/// Soft tinted panel with the icon in a tinted circle. All parameters keep
+/// their original meaning; [borderColor] is accepted for compatibility.
 class InfoCard extends StatelessWidget {
   final IconData icon;
   final String title;
@@ -13,7 +18,6 @@ class InfoCard extends StatelessWidget {
   final TextStyle? valueStyle;
   final String? subTitle;
   final Color? valueColor;
-
 
   const InfoCard({
     super.key,
@@ -31,51 +35,41 @@ class InfoCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final Color tint = iconColor ?? color.primaryColor;
+
     return Container(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(AppSpacing.md),
       decoration: BoxDecoration(
-        color: backgroundColor ?? color.cardBackgroundColor,
-        borderRadius: BorderRadius.circular(8),
-        // border: Border.all(
-        //   color: borderColor ?? color.primaryColor,
-        // ),
+        color: backgroundColor ?? color.inputFill,
+        borderRadius: BorderRadius.circular(AppRadius.tile),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(
-            icon,
-            color: iconColor ?? color.primaryColor,
-            size: 20,
+          Container(
+            width: 36,
+            height: 36,
+            alignment: Alignment.center,
+            decoration: AppDecorations.iconCircle(tint.withValues(alpha: 0.12)),
+            child: Icon(icon, color: tint, size: 18),
           ),
-          const SizedBox(width: 12),
+          const SizedBox(width: AppSpacing.md),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  title,
-                  style: titleStyle ??
-                      TextStyle(
-                        color: Colors.grey.shade600,
-                        fontSize: 13,
-                        fontWeight: FontWeight.w500,
-                      ),
-                ),
-                const SizedBox(height: 4),
+                Text(title, style: titleStyle ?? AppTextStyles.label),
+                const SizedBox(height: 2),
                 Text(
                   value,
-                  style: valueStyle ?? AppText.BodyTextBold().copyWith(color: valueColor,),
+                  style: valueStyle ??
+                      AppTextStyles.titleSmall.copyWith(
+                        color: valueColor ?? color.textDark,
+                      ),
                 ),
                 if (subTitle != null) ...[
-                  const SizedBox(height: 4),
-                  Text(
-                    subTitle!,
-                    style: TextStyle(
-                      color: Colors.grey.shade500,
-                      fontSize: 11,
-                    ),
-                  ),
+                  const SizedBox(height: 2),
+                  Text(subTitle!, style: AppTextStyles.caption),
                 ],
               ],
             ),

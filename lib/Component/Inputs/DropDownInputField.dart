@@ -1,6 +1,7 @@
 import 'package:deep_manage_app/Styles/AppText.dart';
 import 'package:flutter/material.dart';
 
+import '../../Styles/AppTokens.dart';
 import '../../Styles/Color.dart';
 
 class DropDownInputField<T> extends StatelessWidget {
@@ -30,29 +31,19 @@ class DropDownInputField<T> extends StatelessWidget {
 
     return DropdownButtonFormField<T>(
       value: effectiveValue,
-      dropdownColor: color.cardBackgroundColor,
+      dropdownColor: color.surface,
+      borderRadius: AppRadius.controlAll,
+      icon: const Icon(Icons.keyboard_arrow_down_rounded, color: color.textMuted),
       items: items,
       onChanged: enabled ? onChanged : null,
       validator: validator,
+      // Borders, fill and label styling come from the app theme.
       decoration: InputDecoration(
-        filled: true,
-        fillColor: color.inputBackgroundColor,
+        fillColor: enabled ? color.inputFill : color.divider,
         labelText: label,
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(8),
-          borderSide: BorderSide(color: color.primaryColor),
-        ),
-        enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(8),
-          borderSide: BorderSide(color: Colors.grey[300]!),
-        ),
-        focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(8),
-          borderSide: BorderSide(color: color.primaryColor, width: 1),
-        ),
-        contentPadding: EdgeInsets.symmetric(vertical: 16, horizontal: 16),
+        contentPadding: const EdgeInsets.symmetric(vertical: 16, horizontal: 16),
       ),
-      style: AppText.BodyText(),
+      style: AppTextStyles.bodyLarge,
       hint: hintText != null ? Text(hintText!) : null,
       isExpanded: true,
     );

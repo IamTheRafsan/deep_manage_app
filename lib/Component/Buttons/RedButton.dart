@@ -1,9 +1,10 @@
-import 'package:deep_manage_app/Styles/Color.dart';
 import 'package:flutter/material.dart';
-import 'package:deep_manage_app/Styles/AppText.dart';
+import 'package:deep_manage_app/Component/Buttons/AppButton.dart';
 
-class RedButton extends StatelessWidget{
-
+/// Soft red destructive action.
+///
+/// Public API unchanged; rendering is shared via [AppButton].
+class RedButton extends StatelessWidget {
   final String text;
   final VoidCallback? onPressed;
   final bool isLoading;
@@ -27,67 +28,16 @@ class RedButton extends StatelessWidget{
 
   @override
   Widget build(BuildContext context) {
-    final textStyle = textColor != null
-        ? AppText.buttonText().copyWith(color: textColor)
-        : AppText.buttonText();
-
-    return SizedBox(
-      width: width ?? double.infinity,
+    return AppButton(
+      text: text,
+      onPressed: onPressed,
+      variant: AppButtonVariant.danger,
+      isLoading: isLoading,
+      enabled: enabled,
+      width: width,
       height: height,
-      child: ElevatedButton(
-        onPressed: (enabled && !isLoading && onPressed != null)
-            ? onPressed
-            : null,
-        style: ElevatedButton.styleFrom(
-          backgroundColor: color.warningColor,
-          foregroundColor: color.buttonTextPrimaryColor,
-          disabledBackgroundColor: Colors.grey[600],
-          disabledForegroundColor: Colors.grey[600],
-          padding: const EdgeInsets.symmetric(horizontal: 10),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(8),
-          ),
-          elevation: 4,
-        ),
-        child: isLoading
-            ? const SizedBox(
-                width: 24,
-                height: 24,
-                child: CircularProgressIndicator(
-                  strokeWidth: 3,
-                  color: Colors.white,
-                ),
-              )
-            : icon != null
-                ? Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(icon, size: 18, color: textStyle.color),
-                      const SizedBox(width: 6),
-                      Flexible(
-                        child: FittedBox(
-                          fit: BoxFit.scaleDown,
-                          child: Text(
-                            text,
-                            style: textStyle,
-                            textAlign: TextAlign.center,
-                            maxLines: 1,
-                          ),
-                        ),
-                      ),
-                    ],
-                  )
-                : FittedBox(
-                    fit: BoxFit.scaleDown,
-                    child: Text(
-                      text,
-                      style: textStyle,
-                      textAlign: TextAlign.center,
-                      maxLines: 1,
-                    ),
-                  ),
-      ),
+      textColor: textColor,
+      icon: icon,
     );
   }
 }

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 
 import '../../Model/RoleModel/RoleModel.dart';
 import '../../Styles/AppText.dart';
+import '../../Styles/AppTokens.dart';
 import '../../Styles/Color.dart';
 
 class RoleCard extends StatelessWidget {
@@ -18,35 +19,31 @@ class RoleCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: const EdgeInsets.only(bottom: 20),
+      margin: const EdgeInsets.only(bottom: AppSpacing.cardGap),
       decoration: BoxDecoration(
-        color: color.cardBackgroundColor,
-        borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: color.primaryColor),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.grey.withOpacity(0.1),
-            blurRadius: 10,
-            offset: const Offset(0, 4),
-          ),
-        ],
+        borderRadius: AppRadius.cardAll,
+        boxShadow: AppShadows.card,
       ),
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(8),
-        child: Padding(
-          padding: const EdgeInsets.all(20),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              _header(context),
-              const SizedBox(height: 16),
-              const Divider(height: 1),
-              const SizedBox(height: 16),
-              _permissionPreview(context),
-              const SizedBox(height: 12),
-              _datesRow(),
-            ],
+      child: Material(
+        color: color.surface,
+        borderRadius: AppRadius.cardAll,
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.all(AppSpacing.cardPadding),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                _header(context),
+                const SizedBox(height: AppSpacing.md),
+                const Divider(height: 1),
+                const SizedBox(height: AppSpacing.md),
+                _permissionPreview(context),
+                const SizedBox(height: AppSpacing.md),
+                _datesRow(context),
+              ],
+            ),
           ),
         ),
       ),
@@ -54,57 +51,50 @@ class RoleCard extends StatelessWidget {
   }
 
   Widget _header(BuildContext context) {
+    final Color tint = role.systemRole ? color.warning : color.primaryColor;
     return Row(
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         Container(
-          padding: const EdgeInsets.all(12),
-          decoration: BoxDecoration(
-            color: role.systemRole
-                ? Colors.amber.shade100
-                : Theme.of(context).primaryColor.withOpacity(0.1),
-            shape: BoxShape.circle,
-          ),
+          width: 44,
+          height: 44,
+          alignment: Alignment.center,
+          decoration: AppDecorations.iconCircle(
+              role.systemRole ? color.warningTint : color.primaryTint),
           child: Icon(
             role.systemRole ? Icons.lock_outline_rounded : Icons.badge_outlined,
-            color: role.systemRole ? Colors.amber.shade700 : color.primaryColor,
-            size: 20,
+            color: tint,
+            size: 22,
           ),
         ),
-        const SizedBox(width: 12),
+        const SizedBox(width: AppSpacing.md),
         Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisAlignment: MainAxisAlignment.center,
+          child: Wrap(
+            crossAxisAlignment: WrapCrossAlignment.center,
+            spacing: AppSpacing.sm,
+            runSpacing: AppSpacing.xs,
             children: [
-              Row(
-                children: [
-                  Text(role.name, style: AppText.SubHeadingText()),
-                  if (role.systemRole) ...[
-                    const SizedBox(width: 8),
-                    Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
-                      decoration: BoxDecoration(
-                        color: Colors.amber.shade100,
-                        borderRadius: BorderRadius.circular(12),
-                        border: Border.all(color: Colors.amber.shade300),
-                      ),
-                      child: Text(
-                        'System',
-                        style: TextStyle(
-                          fontSize: 10,
-                          fontWeight: FontWeight.bold,
-                          color: Colors.amber.shade800,
-                        ),
-                      ),
+              Text(role.name, style: AppTextStyles.title),
+              if (role.systemRole)
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                      horizontal: AppSpacing.sm, vertical: 2),
+                  decoration: BoxDecoration(
+                    color: color.warningTint,
+                    borderRadius: BorderRadius.circular(AppRadius.pill),
+                  ),
+                  child: Text(
+                    AppLocalizations.of(context).roleSystemBadge,
+                    style: AppTextStyles.label.copyWith(
+                      color: color.warningText,
+                      fontWeight: FontWeight.w600,
                     ),
-                  ],
-                ],
-              ),
+                  ),
+                ),
             ],
           ),
         ),
-        Icon(Icons.chevron_right, color: Colors.grey[400]),
+        const Icon(Icons.chevron_right_rounded, color: color.textHint),
       ],
     );
   }
@@ -113,23 +103,20 @@ class RoleCard extends StatelessWidget {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Icon(Icons.security_outlined, size: 18, color: Colors.grey[500]),
-        const SizedBox(width: 8),
+        const Icon(Icons.security_outlined, size: 18, color: color.textMuted),
+        const SizedBox(width: AppSpacing.sm),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(AppLocalizations.of(context).permissions,
-                style: TextStyle(
-                  color: Colors.grey[600],
-                  fontSize: 13,
-                  fontWeight: FontWeight.w500,
-                ),
+              Text(
+                AppLocalizations.of(context).permissions,
+                style: AppTextStyles.label,
               ),
-              const SizedBox(height: 4),
+              const SizedBox(height: AppSpacing.xs),
               Text(
                 role.permission.join(", "),
-                style: AppText.BodyText(),
+                style: AppTextStyles.body,
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
               ),
@@ -140,19 +127,20 @@ class RoleCard extends StatelessWidget {
     );
   }
 
-  Widget _datesRow() {
+  Widget _datesRow(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return Row(
       children: [
         Expanded(
           child: Row(
             children: [
-              Icon(Icons.calendar_today_outlined,
-                  size: 16, color: Colors.grey[500]),
+              const Icon(Icons.calendar_today_outlined,
+                  size: 16, color: color.textHint),
               const SizedBox(width: 6),
               Flexible(
                 child: Text(
-                  role.created_date ?? "Not set",
-                  style: const TextStyle(fontSize: 12, color: Colors.grey),
+                  role.created_date ?? l10n.notSet,
+                  style: AppTextStyles.caption,
                   overflow: TextOverflow.ellipsis,
                 ),
               ),
@@ -164,13 +152,13 @@ class RoleCard extends StatelessWidget {
           Expanded(
             child: Row(
               children: [
-                Icon(Icons.update_outlined,
-                    size: 16, color: Colors.grey[500]),
+                const Icon(Icons.update_outlined,
+                    size: 16, color: color.textHint),
                 const SizedBox(width: 6),
                 Flexible(
                   child: Text(
-                    "Updated ${role.updated_date}",
-                    style: const TextStyle(fontSize: 12, color: Colors.grey),
+                    l10n.roleUpdatedOn(role.updated_date!),
+                    style: AppTextStyles.caption,
                     overflow: TextOverflow.ellipsis,
                   ),
                 ),

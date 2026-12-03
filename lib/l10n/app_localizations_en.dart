@@ -4042,4 +4042,86 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get zoomToFit => 'Fit Screen';
+
+  @override
+  String get roleSystemBadge => 'System';
+
+  @override
+  String get notSet => 'Not set';
+
+  @override
+  String roleUpdatedOn(Object date) {
+    return 'Updated $date';
+  }
+
+  @override
+  String get paywallBadge => 'Professional';
+
+  @override
+  String get paywallTitle => 'Professional version required';
+
+  @override
+  String get paywallPending => 'Your payment verification request is under review. Premium features will be enabled after approval.';
+
+  @override
+  String get paywallRequestRejected => 'Your request has been rejected.';
+
+  @override
+  String paywallApplyAgainAfter(Object days) {
+    return 'You can apply again after $days days.';
+  }
+
+  @override
+  String get paywallPreviousRejected => 'Your previous request was rejected. Make a new payment and apply.';
+
+  @override
+  String get paywallExpired => 'Your Professional subscription has expired.';
+
+  @override
+  String get paywallRenew => 'Make a new payment to renew.';
+
+  @override
+  String paywallDefaultMessage(Object price) {
+    return 'This feature is only available on the Professional plan. Get unlimited access for just ৳$price a month.';
+  }
+
+  @override
+  String get paywallPlanName => 'Professional';
+
+  @override
+  String paywallPricePerMonth(Object price) {
+    return '৳$price/month';
+  }
+
+  @override
+  String paywallApplyAfterDays(Object days) {
+    return 'Apply after $days days';
+  }
+
+  @override
+  String get paywallUpgradeNow => 'Upgrade Now';
+
+  @override
+  String get paywallNotNow => 'Not now';
+
+  @override
+  String get paywallFeatureReports => 'All reports (sales, purchase, profit & loss, stock)';
+
+  @override
+  String get paywallFeatureUsersRoles => 'User and role management';
+
+  @override
+  String get paywallFeatureMultiOutlet => 'Multi-outlet management';
+
+  @override
+  String get paywallFeatureStockTransfer => 'Stock transfer (between warehouses)';
+
+  @override
+  String get paywallFeatureLowStock => 'Low stock notifications';
+
+  @override
+  String get paywallFeatureAuditLog => 'Audit log and activity history';
+
+  @override
+  String get paywallFeatureCoupons => 'Coupon and discount management';
 }

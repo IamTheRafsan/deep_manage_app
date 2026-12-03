@@ -8,6 +8,6 @@ class ReportSectionTitle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Text(title, style: AppText.SubHeadingText());
+    return Text(title, style: AppTextStyles.title);
   }
 }

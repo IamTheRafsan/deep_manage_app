@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:deep_manage_app/Styles/AppTokens.dart';
 
 class CustomCircularIndicator extends StatelessWidget {
   final double size;
@@ -24,24 +25,16 @@ class CustomCircularIndicator extends StatelessWidget {
       height: size,
       child: CircularProgressIndicator(
         valueColor: AlwaysStoppedAnimation<Color>(indicatorColor),
+        backgroundColor: indicatorColor.withValues(alpha: 0.12),
         strokeWidth: strokeWidth,
+        strokeCap: StrokeCap.round,
       ),
     );
 
     if (withBackground) {
       return Container(
-        padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(12),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withOpacity(0.1),
-              blurRadius: 10,
-              spreadRadius: 1,
-            ),
-          ],
-        ),
+        padding: const EdgeInsets.all(AppSpacing.lg),
+        decoration: AppDecorations.card(),
         child: indicator,
       );
     }
