@@ -4136,7 +4136,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get menuGroupPurchase => 'Purchase';
 
   @override
-  String get menuGroupStock => 'Products & Stock';
+  String get menuGroupProduct => 'Products';
+
+  @override
+  String get menuGroupStock => 'Stock';
 
   @override
   String get menuGroupAccounts => 'Accounts';

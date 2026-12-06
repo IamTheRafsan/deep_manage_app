@@ -4138,7 +4138,10 @@ class AppLocalizationsBn extends AppLocalizations {
   String get menuGroupPurchase => 'কেনা';
 
   @override
-  String get menuGroupStock => 'পণ্য ও স্টক';
+  String get menuGroupProduct => 'পণ্য';
+
+  @override
+  String get menuGroupStock => 'স্টক';
 
   @override
   String get menuGroupAccounts => 'হিসাব';

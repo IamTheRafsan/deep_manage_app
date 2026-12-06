@@ -204,18 +204,17 @@ class GlobalScaffold extends StatelessWidget{
     final drawerItems = <Widget?>[
       AppDrawerHeader(title: l10n.menu),
 
-      // Sales
-      group(l10n.menuGroupSales, [
-        entry(icon: Icons.point_of_sale_rounded, title: l10n.sale,
-            viewPerm: 'VIEW_SALE', createPerm: 'CREATE_SALE',
-            list: () => const ViewSaleScreen(), add: () => const AddSaleScreen()),
-        entry(icon: Icons.assignment_return_rounded, title: l10n.saleReturn,
-            viewPerm: 'VIEW_SALE', createPerm: 'CREATE_SALE',
-            list: () => const ViewSaleReturnScreen(), add: () => const AddSaleReturnScreen()),
-        entry(icon: Icons.payments_rounded, title: l10n.paymentCollection,
-            list: () => const ViewPaymentCollectionScreen()),
-        entry(icon: Icons.local_offer_rounded, title: l10n.coupon,
-            list: () => const ViewCouponScreen()),
+      // Products
+      group(l10n.menuGroupProduct, [
+        entry(icon: Icons.inventory_2_rounded, title: l10n.product,
+            viewPerm: 'VIEW_PRODUCT', createPerm: 'CREATE_PRODUCT',
+            list: () => const ViewProductScreen(), add: () => const AddProductScreen()),
+        entry(icon: Icons.category_rounded, title: l10n.productCategory,
+            viewPerm: 'VIEW_CATEGORY', createPerm: 'CREATE_CATEGORY',
+            list: () => const ViewProductCategoryScreen(), add: () => const AddProductCategoryScreen()),
+        entry(icon: Icons.sell_rounded, title: l10n.brand,
+            viewPerm: 'VIEW_BRAND', createPerm: 'CREATE_BRAND',
+            list: () => const ViewBrandScreen(), add: () => const AddBrandScreen()),
       ]),
 
       // Purchase
@@ -228,17 +227,27 @@ class GlobalScaffold extends StatelessWidget{
             list: () => const ViewPurchaseReturnScreen(), add: () => const AddPurchaseReturnScreen()),
       ]),
 
-      // Products & Stock
+      // Sales
+      group(l10n.menuGroupSales, [
+        entry(icon: Icons.point_of_sale_rounded, title: l10n.sale,
+            viewPerm: 'VIEW_SALE', createPerm: 'CREATE_SALE',
+            list: () => const ViewSaleScreen(), add: () => const AddSaleScreen()),
+        entry(icon: Icons.assignment_return_rounded, title: l10n.saleReturn,
+            viewPerm: 'VIEW_SALE', createPerm: 'CREATE_SALE',
+            list: () => const ViewSaleReturnScreen(), add: () => const AddSaleReturnScreen()),
+        entry(icon: Icons.payments_rounded, title: l10n.paymentCollection,
+            list: () => const ViewPaymentCollectionScreen()),
+        entry(icon: Icons.credit_card_rounded, title: l10n.paymentType,
+            viewPerm: 'VIEW_PAYMENT_TYPE', createPerm: 'CREATE_PAYMENT_TYPE',
+            list: () => const ViewPaymentTypeScreen(), add: () => const AddPaymentTypeScreen()),
+        entry(icon: Icons.percent_rounded, title: l10n.taxRate,
+            list: () => const ViewTaxRateScreen()),
+        entry(icon: Icons.local_offer_rounded, title: l10n.coupon,
+            list: () => const ViewCouponScreen()),
+      ]),
+
+      // Stock
       group(l10n.menuGroupStock, [
-        entry(icon: Icons.inventory_2_rounded, title: l10n.product,
-            viewPerm: 'VIEW_PRODUCT', createPerm: 'CREATE_PRODUCT',
-            list: () => const ViewProductScreen(), add: () => const AddProductScreen()),
-        entry(icon: Icons.category_rounded, title: l10n.productCategory,
-            viewPerm: 'VIEW_CATEGORY', createPerm: 'CREATE_CATEGORY',
-            list: () => const ViewProductCategoryScreen(), add: () => const AddProductCategoryScreen()),
-        entry(icon: Icons.sell_rounded, title: l10n.brand,
-            viewPerm: 'VIEW_BRAND', createPerm: 'CREATE_BRAND',
-            list: () => const ViewBrandScreen(), add: () => const AddBrandScreen()),
         entry(icon: Icons.tune_rounded, title: l10n.stockAdjustment,
             viewPerm: 'VIEW_STOCK', createPerm: 'CREATE_STOCK',
             list: () => const ViewStockAdjustmentScreen(), add: () => const AddStockAdjustmentScreen()),
@@ -252,9 +261,27 @@ class GlobalScaffold extends StatelessWidget{
         entry(icon: Icons.balance_rounded, title: l10n.weightWastage,
             viewPerm: 'VIEW_WEIGHT_WASTAGE', createPerm: 'CREATE_WEIGHT_WASTAGE',
             list: () => const ViewWeightWastageScreen(), add: () => const AddWeightWastageScreen()),
+      ]),
+
+      // Setup
+      group(l10n.menuGroupSetup, [
         entry(icon: Icons.warehouse_rounded, title: l10n.warehouse,
             viewPerm: 'VIEW_WAREHOUSE', createPerm: 'CREATE_WAREHOUSE',
             list: () => const ViewWarehouseScreen(), add: () => const AddWarehouseScreen()),
+        entry(icon: Icons.storefront_rounded, title: l10n.outlet,
+            viewPerm: 'VIEW_OUTLET', createPerm: 'CREATE_OUTLET',
+            list: () => const ViewOutletScreen(), add: () => const AddOutletScreen(),
+            premiumAdd: true),
+        entry(icon: Icons.person_rounded, title: l10n.user,
+            viewPerm: 'VIEW_USER', createPerm: 'CREATE_USER',
+            list: () => const ViewUserScreen(), add: () => const AddUserScreen(),
+            premiumAdd: true),
+        entry(icon: Icons.badge_rounded, title: l10n.role,
+            viewPerm: 'VIEW_ROLE', createPerm: 'CREATE_ROLE',
+            list: () => const ViewRoleScreen(), add: () => const AddRoleScreen(),
+            premiumAdd: true),
+        entry(icon: Icons.delete_outline_rounded, title: l10n.trash,
+            list: () => const TrashScreen()),
       ]),
 
       // Accounts
@@ -271,33 +298,11 @@ class GlobalScaffold extends StatelessWidget{
         entry(icon: Icons.folder_special_rounded, title: l10n.depositCategory,
             viewPerm: 'VIEW_DEPOSIT_CATEGORY', createPerm: 'CREATE_DEPOSIT_CATEGORY',
             list: () => const ViewDepositCategoryScreen(), add: () => const AddDepositCategoryScreen()),
-        entry(icon: Icons.credit_card_rounded, title: l10n.paymentType,
-            viewPerm: 'VIEW_PAYMENT_TYPE', createPerm: 'CREATE_PAYMENT_TYPE',
-            list: () => const ViewPaymentTypeScreen(), add: () => const AddPaymentTypeScreen()),
-        entry(icon: Icons.percent_rounded, title: l10n.taxRate,
-            list: () => const ViewTaxRateScreen()),
       ]),
 
       // Reports (all premium)
       reportsGroup(),
 
-      // Setup
-      group(l10n.menuGroupSetup, [
-        entry(icon: Icons.storefront_rounded, title: l10n.outlet,
-            viewPerm: 'VIEW_OUTLET', createPerm: 'CREATE_OUTLET',
-            list: () => const ViewOutletScreen(), add: () => const AddOutletScreen(),
-            premiumAdd: true),
-        entry(icon: Icons.person_rounded, title: l10n.user,
-            viewPerm: 'VIEW_USER', createPerm: 'CREATE_USER',
-            list: () => const ViewUserScreen(), add: () => const AddUserScreen(),
-            premiumAdd: true),
-        entry(icon: Icons.badge_rounded, title: l10n.role,
-            viewPerm: 'VIEW_ROLE', createPerm: 'CREATE_ROLE',
-            list: () => const ViewRoleScreen(), add: () => const AddRoleScreen(),
-            premiumAdd: true),
-        entry(icon: Icons.delete_outline_rounded, title: l10n.trash,
-            list: () => const TrashScreen()),
-      ]),
     ].whereType<Widget>().toList();
 
     return PopScope(

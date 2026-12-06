@@ -7940,10 +7940,16 @@ abstract class AppLocalizations {
   /// **'Purchase'**
   String get menuGroupPurchase;
 
+  /// No description provided for @menuGroupProduct.
+  ///
+  /// In en, this message translates to:
+  /// **'Products'**
+  String get menuGroupProduct;
+
   /// No description provided for @menuGroupStock.
   ///
   /// In en, this message translates to:
-  /// **'Products & Stock'**
+  /// **'Stock'**
   String get menuGroupStock;
 
   /// No description provided for @menuGroupAccounts.
