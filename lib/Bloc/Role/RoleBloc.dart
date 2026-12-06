@@ -52,7 +52,7 @@ class RoleBloc extends Bloc<RoleEvent, RoleState> {
 
   String _cleanError(dynamic e) {
     if (ConnectivityService.isConnectionError(e)) {
-      ConnectivityService.setOnline(false);
+      ConnectivityService.reportRequestFailure();
     }
     return ErrorHandler.parseErrorMessage(e);
   }

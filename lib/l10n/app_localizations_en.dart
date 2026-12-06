@@ -4204,4 +4204,127 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get selectNoMatches => 'No matches found';
+
+  @override
+  String get saleSavedOffline => 'Sale saved offline';
+
+  @override
+  String get saleSavedOfflineHint =>
+      'It will sync automatically when you\'re back online.';
+
+  @override
+  String get saleOfflineSaveFailed =>
+      'The sale couldn\'t be saved on this phone. Please try again.';
+
+  @override
+  String get offlineBannerTitle => 'You\'re offline';
+
+  @override
+  String get offlineBannerHint =>
+      'Sales you make will be saved on this phone and sent when you\'re back online.';
+
+  @override
+  String offlineBannerSavedOne(Object count) {
+    return '$count sale saved on this phone. It will sync when you\'re back online.';
+  }
+
+  @override
+  String offlineBannerSaved(Object count) {
+    return '$count sales saved on this phone. They\'ll sync when you\'re back online.';
+  }
+
+  @override
+  String offlineSyncingOne(Object count) {
+    return 'Syncing $count offline sale…';
+  }
+
+  @override
+  String offlineSyncing(Object count) {
+    return 'Syncing $count offline sales…';
+  }
+
+  @override
+  String offlineNeedAttentionOne(Object count) {
+    return '$count offline sale needs your attention';
+  }
+
+  @override
+  String offlineNeedAttention(Object count) {
+    return '$count offline sales need your attention';
+  }
+
+  @override
+  String offlineWaitingOne(Object count) {
+    return '$count offline sale waiting to sync';
+  }
+
+  @override
+  String offlineWaiting(Object count) {
+    return '$count offline sales waiting to sync';
+  }
+
+  @override
+  String get offlineReview => 'Review';
+
+  @override
+  String get offlineSyncNow => 'Sync now';
+
+  @override
+  String get offlineSalesTitle => 'Offline sales';
+
+  @override
+  String get offlineSummaryTitle => 'Saved on this phone';
+
+  @override
+  String get offlineSummaryOnlineHint =>
+      'Sales sync automatically while you\'re online.';
+
+  @override
+  String get offlineStatusWaiting => 'Waiting';
+
+  @override
+  String get offlineStatusFailed => 'Failed';
+
+  @override
+  String get offlineStatusReview => 'Check needed';
+
+  @override
+  String get offlineReviewExplain =>
+      'We couldn\'t confirm whether this sale reached the server. Check your sales list: if it\'s there, delete this copy; if not, send it.';
+
+  @override
+  String get offlineFailedFallback => 'The server didn\'t accept this sale.';
+
+  @override
+  String get offlineSendAnyway => 'Send anyway';
+
+  @override
+  String get offlineDeleteTitle => 'Delete this offline sale?';
+
+  @override
+  String get offlineDeleteBody =>
+      'It hasn\'t reached the server yet. Deleting it removes it permanently from this phone.';
+
+  @override
+  String get offlineSaleDeleted => 'Offline sale deleted';
+
+  @override
+  String get offlineEmptyTitle => 'All offline sales are synced';
+
+  @override
+  String get offlineEmptyHint =>
+      'Sales made without internet appear here until they reach the server.';
+
+  @override
+  String offlineItemsOne(Object count) {
+    return '$count item';
+  }
+
+  @override
+  String offlineItems(Object count) {
+    return '$count items';
+  }
+
+  @override
+  String get offlineSalesSynced => 'Offline sales synced';
 }

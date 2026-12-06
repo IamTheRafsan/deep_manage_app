@@ -1,5 +1,9 @@
+import 'dart:async';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:deep_manage_app/Model/TaxRate/TaxRateModel.dart';
 import 'package:deep_manage_app/Repository/TaxRateRepository.dart';
+import 'package:deep_manage_app/Service/OfflineDatabaseService.dart';
 import 'TaxRateEvent.dart';
 import 'TaxRateState.dart';
 
@@ -12,8 +16,17 @@ class TaxRateBloc extends Bloc<TaxRateEvent, TaxRateState> {
       try {
         final taxRates = await taxRateRepository.getTaxRates();
         final filtered = taxRates.where((t) => !t.deleted).toList();
+        unawaited(OfflineDatabaseService.cacheList(
+            OfflineDatabaseService.taxRates, filtered.map((t) => t.toJson()).toList()));
         emit(TaxRateLoaded(filtered));
       } catch (e) {
+        if (OfflineDatabaseService.canServeFromCache(e)) {
+          final cached = await OfflineDatabaseService.getCachedList(OfflineDatabaseService.taxRates);
+          if (cached.isNotEmpty) {
+            emit(TaxRateLoaded(cached.map(TaxRateModel.fromJson).toList()));
+            return;
+          }
+        }
         emit(TaxRateError(e.toString()));
       }
     });

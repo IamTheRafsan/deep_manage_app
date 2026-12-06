@@ -4206,4 +4206,127 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get selectNoMatches => 'কোনো মিল পাওয়া যায়নি';
+
+  @override
+  String get saleSavedOffline => 'বিক্রয় অফলাইনে সংরক্ষিত হয়েছে';
+
+  @override
+  String get saleSavedOfflineHint =>
+      'ইন্টারনেট ফিরলে এটি স্বয়ংক্রিয়ভাবে সিঙ্ক হবে।';
+
+  @override
+  String get saleOfflineSaveFailed =>
+      'বিক্রয়টি ফোনে সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।';
+
+  @override
+  String get offlineBannerTitle => 'আপনি অফলাইনে আছেন';
+
+  @override
+  String get offlineBannerHint =>
+      'এখন যে বিক্রয় করবেন তা ফোনে সংরক্ষিত থাকবে এবং ইন্টারনেট ফিরলে পাঠানো হবে।';
+
+  @override
+  String offlineBannerSavedOne(Object count) {
+    return '$countটি বিক্রয় ফোনে সংরক্ষিত — ইন্টারনেট ফিরলে সিঙ্ক হবে।';
+  }
+
+  @override
+  String offlineBannerSaved(Object count) {
+    return '$countটি বিক্রয় ফোনে সংরক্ষিত — ইন্টারনেট ফিরলে সিঙ্ক হবে।';
+  }
+
+  @override
+  String offlineSyncingOne(Object count) {
+    return '$countটি অফলাইন বিক্রয় সিঙ্ক হচ্ছে…';
+  }
+
+  @override
+  String offlineSyncing(Object count) {
+    return '$countটি অফলাইন বিক্রয় সিঙ্ক হচ্ছে…';
+  }
+
+  @override
+  String offlineNeedAttentionOne(Object count) {
+    return '$countটি অফলাইন বিক্রয়ে আপনার মনোযোগ প্রয়োজন';
+  }
+
+  @override
+  String offlineNeedAttention(Object count) {
+    return '$countটি অফলাইন বিক্রয়ে আপনার মনোযোগ প্রয়োজন';
+  }
+
+  @override
+  String offlineWaitingOne(Object count) {
+    return '$countটি অফলাইন বিক্রয় সিঙ্কের অপেক্ষায়';
+  }
+
+  @override
+  String offlineWaiting(Object count) {
+    return '$countটি অফলাইন বিক্রয় সিঙ্কের অপেক্ষায়';
+  }
+
+  @override
+  String get offlineReview => 'দেখুন';
+
+  @override
+  String get offlineSyncNow => 'এখনই সিঙ্ক করুন';
+
+  @override
+  String get offlineSalesTitle => 'অফলাইন বিক্রয়';
+
+  @override
+  String get offlineSummaryTitle => 'এই ফোনে সংরক্ষিত';
+
+  @override
+  String get offlineSummaryOnlineHint =>
+      'অনলাইনে থাকলে বিক্রয় স্বয়ংক্রিয়ভাবে সিঙ্ক হয়।';
+
+  @override
+  String get offlineStatusWaiting => 'অপেক্ষমাণ';
+
+  @override
+  String get offlineStatusFailed => 'ব্যর্থ';
+
+  @override
+  String get offlineStatusReview => 'যাচাই প্রয়োজন';
+
+  @override
+  String get offlineReviewExplain =>
+      'এই বিক্রয়টি সার্ভারে পৌঁছেছে কিনা নিশ্চিত হওয়া যায়নি। বিক্রয় তালিকা দেখুন: সেখানে থাকলে এই কপিটি মুছে দিন, না থাকলে পাঠিয়ে দিন।';
+
+  @override
+  String get offlineFailedFallback => 'সার্ভার এই বিক্রয়টি গ্রহণ করেনি।';
+
+  @override
+  String get offlineSendAnyway => 'তবুও পাঠান';
+
+  @override
+  String get offlineDeleteTitle => 'এই অফলাইন বিক্রয়টি মুছবেন?';
+
+  @override
+  String get offlineDeleteBody =>
+      'এটি এখনও সার্ভারে পৌঁছায়নি। মুছে ফেললে এটি এই ফোন থেকে স্থায়ীভাবে মুছে যাবে।';
+
+  @override
+  String get offlineSaleDeleted => 'অফলাইন বিক্রয় মুছে ফেলা হয়েছে';
+
+  @override
+  String get offlineEmptyTitle => 'সব অফলাইন বিক্রয় সিঙ্ক হয়েছে';
+
+  @override
+  String get offlineEmptyHint =>
+      'ইন্টারনেট ছাড়া করা বিক্রয় সার্ভারে পৌঁছানো পর্যন্ত এখানে দেখাবে।';
+
+  @override
+  String offlineItemsOne(Object count) {
+    return '$countটি পণ্য';
+  }
+
+  @override
+  String offlineItems(Object count) {
+    return '$countটি পণ্য';
+  }
+
+  @override
+  String get offlineSalesSynced => 'অফলাইন বিক্রয় সিঙ্ক হয়েছে';
 }

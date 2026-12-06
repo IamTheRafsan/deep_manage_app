@@ -98,7 +98,7 @@ class AuthRepository {
   /// "Bad Request" and throw away the sentence that says what to change.
   String _messageFrom(DioException e, String fallback) {
     if (ConnectivityService.isConnectionError(e)) {
-      ConnectivityService.setOnline(false);
+      ConnectivityService.reportRequestFailure();
       return 'NO_INTERNET';
     }
     final data = e.response?.data;
@@ -224,7 +224,12 @@ class AuthRepository {
       if (token == null || token.isEmpty) return false;
       if (!JwtDecoder.isExpired(token)) return true;
 
-      return await SessionRefresher.refresh();
+      // Opening the app offline must not sign the user out: a refresh that
+      // cannot reach the server says nothing about the session. Keep it; the
+      // first request once online gets a 401 and renews it then (or signs out
+      // if the server really has revoked it).
+      final result = await SessionRefresher.refreshWithResult();
+      return result != RefreshResult.rejected;
     } catch (e) {
       return false;
     }

@@ -1,8 +1,12 @@
+import 'dart:async';
+
 import '../../Utility/ErrorHandler.dart';
 import 'package:deep_manage_app/Bloc/User/UserEvent.dart';
 import 'package:deep_manage_app/Bloc/User/UserState.dart';
+import 'package:deep_manage_app/Model/User/UserModel.dart';
 import 'package:deep_manage_app/Repository/UserRepository.dart';
 import 'package:deep_manage_app/Service/ConnectivityService.dart';
+import 'package:deep_manage_app/Service/OfflineDatabaseService.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class UserBloc extends Bloc<UserEvent, UserState> {
@@ -16,8 +20,25 @@ class UserBloc extends Bloc<UserEvent, UserState> {
           searchQuery: event.searchQuery,
           showDeleted: event.showDeleted,
         );
+        // Only the full active list is the offline copy (customers, staff).
+        final query = event.searchQuery?.trim() ?? '';
+        if (query.isEmpty && !event.showDeleted) {
+          unawaited(OfflineDatabaseService.cacheList(
+              OfflineDatabaseService.users, users.map((u) => u.toJson()).toList()));
+        }
         emit(UserLoaded(users));
       } catch (e) {
+        if (!event.showDeleted && OfflineDatabaseService.canServeFromCache(e)) {
+          final cached = await OfflineDatabaseService.getCachedList(OfflineDatabaseService.users);
+          if (cached.isNotEmpty) {
+            final users = cached
+                .map(UserModel.fromJson)
+                .where((u) => !u.deleted && _matches(u, event.searchQuery))
+                .toList();
+            emit(UserLoaded(users));
+            return;
+          }
+        }
         emit(UserError(_cleanError(e)));
       }
     });
@@ -99,8 +120,17 @@ class UserBloc extends Bloc<UserEvent, UserState> {
 
   String _cleanError(dynamic e) {
     if (ConnectivityService.isConnectionError(e)) {
-      ConnectivityService.setOnline(false);
+      ConnectivityService.reportRequestFailure();
     }
     return ErrorHandler.parseErrorMessage(e);
+  }
+
+  /// Local stand-in for the server search while offline.
+  static bool _matches(UserModel u, String? query) {
+    final q = query?.trim().toLowerCase() ?? '';
+    if (q.isEmpty) return true;
+    return '${u.firstName} ${u.lastName}'.toLowerCase().contains(q) ||
+        u.email.toLowerCase().contains(q) ||
+        u.mobile.toLowerCase().contains(q);
   }
 }

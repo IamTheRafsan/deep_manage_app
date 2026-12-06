@@ -8065,6 +8065,7 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Language'**
   String get languageLabel;
+
   /// No description provided for @selectSearchHint.
   ///
   /// In en, this message translates to:
@@ -8077,6 +8078,197 @@ abstract class AppLocalizations {
   /// **'No matches found'**
   String get selectNoMatches;
 
+  /// No description provided for @saleSavedOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Sale saved offline'**
+  String get saleSavedOffline;
+
+  /// No description provided for @saleSavedOfflineHint.
+  ///
+  /// In en, this message translates to:
+  /// **'It will sync automatically when you\'re back online.'**
+  String get saleSavedOfflineHint;
+
+  /// No description provided for @saleOfflineSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The sale couldn\'t be saved on this phone. Please try again.'**
+  String get saleOfflineSaveFailed;
+
+  /// No description provided for @offlineBannerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re offline'**
+  String get offlineBannerTitle;
+
+  /// No description provided for @offlineBannerHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Sales you make will be saved on this phone and sent when you\'re back online.'**
+  String get offlineBannerHint;
+
+  /// No description provided for @offlineBannerSavedOne.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} sale saved on this phone. It will sync when you\'re back online.'**
+  String offlineBannerSavedOne(Object count);
+
+  /// No description provided for @offlineBannerSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} sales saved on this phone. They\'ll sync when you\'re back online.'**
+  String offlineBannerSaved(Object count);
+
+  /// No description provided for @offlineSyncingOne.
+  ///
+  /// In en, this message translates to:
+  /// **'Syncing {count} offline sale…'**
+  String offlineSyncingOne(Object count);
+
+  /// No description provided for @offlineSyncing.
+  ///
+  /// In en, this message translates to:
+  /// **'Syncing {count} offline sales…'**
+  String offlineSyncing(Object count);
+
+  /// No description provided for @offlineNeedAttentionOne.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} offline sale needs your attention'**
+  String offlineNeedAttentionOne(Object count);
+
+  /// No description provided for @offlineNeedAttention.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} offline sales need your attention'**
+  String offlineNeedAttention(Object count);
+
+  /// No description provided for @offlineWaitingOne.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} offline sale waiting to sync'**
+  String offlineWaitingOne(Object count);
+
+  /// No description provided for @offlineWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} offline sales waiting to sync'**
+  String offlineWaiting(Object count);
+
+  /// No description provided for @offlineReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Review'**
+  String get offlineReview;
+
+  /// No description provided for @offlineSyncNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync now'**
+  String get offlineSyncNow;
+
+  /// No description provided for @offlineSalesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline sales'**
+  String get offlineSalesTitle;
+
+  /// No description provided for @offlineSummaryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved on this phone'**
+  String get offlineSummaryTitle;
+
+  /// No description provided for @offlineSummaryOnlineHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Sales sync automatically while you\'re online.'**
+  String get offlineSummaryOnlineHint;
+
+  /// No description provided for @offlineStatusWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting'**
+  String get offlineStatusWaiting;
+
+  /// No description provided for @offlineStatusFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed'**
+  String get offlineStatusFailed;
+
+  /// No description provided for @offlineStatusReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Check needed'**
+  String get offlineStatusReview;
+
+  /// No description provided for @offlineReviewExplain.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t confirm whether this sale reached the server. Check your sales list: if it\'s there, delete this copy; if not, send it.'**
+  String get offlineReviewExplain;
+
+  /// No description provided for @offlineFailedFallback.
+  ///
+  /// In en, this message translates to:
+  /// **'The server didn\'t accept this sale.'**
+  String get offlineFailedFallback;
+
+  /// No description provided for @offlineSendAnyway.
+  ///
+  /// In en, this message translates to:
+  /// **'Send anyway'**
+  String get offlineSendAnyway;
+
+  /// No description provided for @offlineDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this offline sale?'**
+  String get offlineDeleteTitle;
+
+  /// No description provided for @offlineDeleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'It hasn\'t reached the server yet. Deleting it removes it permanently from this phone.'**
+  String get offlineDeleteBody;
+
+  /// No description provided for @offlineSaleDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline sale deleted'**
+  String get offlineSaleDeleted;
+
+  /// No description provided for @offlineEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'All offline sales are synced'**
+  String get offlineEmptyTitle;
+
+  /// No description provided for @offlineEmptyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Sales made without internet appear here until they reach the server.'**
+  String get offlineEmptyHint;
+
+  /// No description provided for @offlineItemsOne.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} item'**
+  String offlineItemsOne(Object count);
+
+  /// No description provided for @offlineItems.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} items'**
+  String offlineItems(Object count);
+
+  /// No description provided for @offlineSalesSynced.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline sales synced'**
+  String get offlineSalesSynced;
 }
 
 class _AppLocalizationsDelegate

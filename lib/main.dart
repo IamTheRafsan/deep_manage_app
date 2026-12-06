@@ -183,7 +183,7 @@ class MyApp extends StatelessWidget {
     final paymentTypeApi = PaymentTypeApi(dio);
     final purchaseApi = PurchaseApi(dio);
     final saleApi = SaleApi(dio);
-    OfflineSyncService.initialize(saleApi);
+    OfflineSyncService.initialize(saleApi, dio);
     final saleReturnApi = SaleReturnApi(dio);
     final weightLessApi = WeightLessApi(dio);
     final weightWastageApi = WeightWastageApi(dio);

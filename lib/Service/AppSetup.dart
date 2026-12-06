@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:dio/dio.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter/foundation.dart' show kDebugMode;
@@ -60,7 +62,9 @@ class AppSetup{
         },
         onError: (DioException error, handler) async {
           if (ConnectivityService.isConnectionError(error)) {
-            ConnectivityService.setOnline(false);
+            // Verify before going offline: a slow or restarting server fails
+            // the same way as a dropped connection.
+            unawaited(ConnectivityService.reportRequestFailure());
           }
 
           if (kDebugMode) {

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:deep_manage_app/Model/Product/ProductModel.dart';
 import 'package:deep_manage_app/Bloc/Product/ProductEvent.dart';
 import 'package:deep_manage_app/Bloc/Product/ProductState.dart';
@@ -21,22 +23,27 @@ class ProductBloc extends Bloc<ProductEvent, ProductState> {
         final filteredProducts = event.showDeleted
             ? products
             : products.where((p) => !p.deleted).toList();
-        // Cache fetched products locally for offline availability
-        await OfflineDatabaseService.cacheProducts(
-            filteredProducts.map((p) => p.toJson()).toList());
+        // Only the full active list is the offline copy: a search result or
+        // the deleted list would replace it with a subset.
+        final query = event.searchQuery?.trim() ?? '';
+        if (query.isEmpty && !event.showDeleted) {
+          unawaited(OfflineDatabaseService.cacheProducts(
+              filteredProducts.map(_toCacheJson).toList()));
+        }
         emit(ProductLoaded(filteredProducts));
       } catch (e) {
-        // Fallback to offline cached products if network fails
-        final cached = await OfflineDatabaseService.getCachedProducts();
-        if (cached.isNotEmpty) {
-          final cachedProducts = cached.map((j) => ProductModel.fromJson(j)).toList();
-          final filtered = event.showDeleted
-              ? cachedProducts
-              : cachedProducts.where((p) => !p.deleted).toList();
-          emit(ProductLoaded(filtered));
-        } else {
-          emit(ProductError(ErrorHandler.parseErrorMessage(e)));
+        if (!event.showDeleted && OfflineDatabaseService.canServeFromCache(e)) {
+          final cached = await OfflineDatabaseService.getCachedProducts();
+          if (cached.isNotEmpty) {
+            final products = cached
+                .map(ProductModel.fromJson)
+                .where((p) => !p.deleted && _matches(p, event.searchQuery))
+                .toList();
+            emit(ProductLoaded(products));
+            return;
+          }
         }
+        emit(ProductError(ErrorHandler.parseErrorMessage(e)));
       }
     });
 
@@ -133,5 +140,22 @@ class ProductBloc extends Bloc<ProductEvent, ProductState> {
         emit(ProductError(ErrorHandler.parseErrorMessage(e)));
       }
     });
+  }
+
+  /// [ProductModel.toJson] leaves out the brand and category names, which the
+  /// product list shows; keep them so offline lists look the same.
+  static Map<String, dynamic> _toCacheJson(ProductModel p) => {
+        ...p.toJson(),
+        if (p.brandName != null) 'brand_name': p.brandName,
+        if (p.categoryName != null) 'category_name': p.categoryName,
+      };
+
+  /// Local stand-in for the server search while offline.
+  static bool _matches(ProductModel p, String? query) {
+    final q = query?.trim().toLowerCase() ?? '';
+    if (q.isEmpty) return true;
+    return p.name.toLowerCase().contains(q) ||
+        p.code.toLowerCase().contains(q) ||
+        (p.barcode?.toLowerCase().contains(q) ?? false);
   }
 }

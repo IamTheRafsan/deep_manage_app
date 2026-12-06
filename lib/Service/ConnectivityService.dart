@@ -29,7 +29,14 @@ class ConnectivityService {
     checkConnectivity();
   }
 
-  /// Explicitly update the online state (e.g., when an API request fails with a connection error)
+  /// While offline, how often to check whether the internet is back. Covers
+  /// the case where Wi-Fi stays connected while its internet drops and
+  /// returns, which raises no connectivity event of its own.
+  static const Duration _offlineRecheckInterval = Duration(seconds: 15);
+  static Timer? _recheckTimer;
+  static Future<bool>? _verifying;
+
+  /// Explicitly update the online state.
   static void setOnline(bool isOnline) {
     if (_lastKnownStatus != isOnline) {
       _lastKnownStatus = isOnline;
@@ -38,6 +45,20 @@ class ConnectivityService {
         print('[ConnectivityService] Connection changed: isOnline = $isOnline');
       }
     }
+    if (isOnline) {
+      _recheckTimer?.cancel();
+      _recheckTimer = null;
+    } else {
+      _recheckTimer ??= Timer.periodic(_offlineRecheckInterval, (_) => checkConnectivity());
+    }
+  }
+
+  /// Called when an API request fails with a connection-type error. Rather
+  /// than assuming the internet is gone (a slow or restarting server fails
+  /// the same way), checks real reachability once and goes offline only if
+  /// the internet itself is unreachable. Concurrent failures share one check.
+  static Future<bool> reportRequestFailure() {
+    return _verifying ??= checkConnectivity().whenComplete(() => _verifying = null);
   }
 
   static Future<bool> Function()? checkConnectivityOverride;

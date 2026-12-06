@@ -130,7 +130,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           final bool isConnectionErr = !ConnectivityService.isCurrentlyOnline ||
               ConnectivityService.isConnectionError(state.message);
           if (isConnectionErr) {
-            ConnectivityService.setOnline(false);
+            ConnectivityService.reportRequestFailure();
           }
 
           return GlobalScaffold(

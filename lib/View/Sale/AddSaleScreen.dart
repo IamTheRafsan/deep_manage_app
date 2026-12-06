@@ -96,14 +96,30 @@ class _AddSaleScreenState extends State<AddSaleScreen> {
   Widget build(BuildContext context) {
     return GlobalScaffold(
       title: AppLocalizations.of(context).addSale,
+      allowOffline: true,
       body: BlocConsumer<SaleBloc, SaleState>(
         listener: (context, state) {
-          if (state is SaleCreated) {
+          if (state is SaleSavedOffline) {
+            final l = AppLocalizations.of(context);
+            SuccessSnackBar.showTop(
+              context,
+              message: l.saleSavedOffline,
+              subMessage: l.saleSavedOfflineHint,
+              icon: Icons.cloud_queue_rounded,
+              duration: const Duration(seconds: 4),
+            );
+            Navigator.pop(context);
+          } else if (state is SaleCreated) {
             SuccessSnackBar.show(context, message: AppLocalizations.of(context).saleCreatedSuccessfully);
             Navigator.pop(context);
           }
           if (state is SaleError) {
-            WarningSnackBar.show(context, message: state.message);
+            WarningSnackBar.show(
+              context,
+              message: state is SaleOfflineSaveFailed
+                  ? AppLocalizations.of(context).saleOfflineSaveFailed
+                  : state.message,
+            );
             setState(() => isLoading = false);
           }
         },
@@ -643,8 +659,10 @@ class _AddSaleScreenState extends State<AddSaleScreen> {
     final sale = SaleModel(
       id: '',
       customerId: customerId,
+      customerName: customerName,
       soldById: currentUserId,
       outletId: outletId!,
+      outletName: outletName,
       reference: ref,
       saleDate: "${now.year}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}",
       paymentTypeId: paymentTypeId,

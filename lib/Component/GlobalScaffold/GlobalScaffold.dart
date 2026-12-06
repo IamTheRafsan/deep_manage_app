@@ -65,6 +65,7 @@ import '../../View/SaleReturn/ViewSaleReturnScreen.dart';
 import '../../View/User/ViewUserScreen.dart';
 import '../../View/Settings/TrashScreen.dart';
 import '../AppBar/CustomAppBar.dart';
+import '../Offline/OfflineStatusBanner.dart';
 import '../NavigationBar/AppBottomBar.dart';
 import '../NavigationBar/CustomBottomNavigationBar.dart';
 
@@ -79,6 +80,12 @@ class GlobalScaffold extends StatelessWidget{
   final VoidCallback? onRetry;
   /// Bottom-right action, e.g. a [ListAddButton] on list screens.
   final Widget? floatingActionButton;
+  /// Keeps the screen usable without internet (POS, Add sale), with an
+  /// offline strip on top. Other screens show the no-internet page instead.
+  final bool allowOffline;
+  /// Shows the offline / sync status strip above the content. Off for the
+  /// Offline sales screen, which shows the same status itself.
+  final bool showOfflineStatus;
 
   GlobalScaffold({
     super.key,
@@ -91,6 +98,8 @@ class GlobalScaffold extends StatelessWidget{
     this.showNavBar = true,
     this.onRetry,
     this.floatingActionButton,
+    this.allowOffline = false,
+    this.showOfflineStatus = true,
   });
 
   @override
@@ -346,6 +355,23 @@ class GlobalScaffold extends StatelessWidget{
             ),
           );
 
+    // The strip sits in a fixed slot above the content (empty when there is
+    // nothing to say), so it appearing or going away never rebuilds the page
+    // underneath and loses its state, e.g. the POS cart.
+    final Widget content = showOfflineStatus
+        ? Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              const OfflineStatusBanner(),
+              // Loose, like the Scaffold body slot itself, so pages size
+              // exactly as they did without the strip.
+              Flexible(child: mainContent),
+            ],
+          )
+        : mainContent;
+
+    if (allowOffline) return content;
+
     return StreamBuilder<bool>(
       stream: ConnectivityService.onConnectivityChanged,
       initialData: ConnectivityService.isCurrentlyOnline,
@@ -368,7 +394,7 @@ class GlobalScaffold extends StatelessWidget{
           );
         }
 
-        return mainContent;
+        return content;
       },
     );
   }

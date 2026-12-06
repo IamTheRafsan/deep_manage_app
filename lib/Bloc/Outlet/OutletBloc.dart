@@ -1,7 +1,11 @@
 // lib/Bloc/Outlet/OutletBloc.dart
+import 'dart:async';
+
 import 'package:deep_manage_app/Bloc/Outlet/OutletEvent.dart';
 import 'package:deep_manage_app/Bloc/Outlet/OutletState.dart';
+import 'package:deep_manage_app/Model/Outlet/OutletModel.dart';
 import 'package:deep_manage_app/Repository/OutletRepository.dart';
+import 'package:deep_manage_app/Service/OfflineDatabaseService.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class OutletBloc extends Bloc<OutletEvent, OutletState> {
@@ -12,12 +16,26 @@ class OutletBloc extends Bloc<OutletEvent, OutletState> {
       emit(OutletLoading());
       try {
         final outlets = await outletRepository.getOutlet();
+        // The full list is the offline copy; the filter is applied on read.
+        unawaited(OfflineDatabaseService.cacheList(
+            OfflineDatabaseService.outlets, outlets.map(_toCacheJson).toList()));
         // Filter deleted outlets if needed
         final filteredOutlets = event.showDeleted
             ? outlets
             : outlets.where((o) => !o.deleted).toList();
         emit(OutletLoaded(filteredOutlets));
       } catch (e) {
+        if (OfflineDatabaseService.canServeFromCache(e)) {
+          final cached = await OfflineDatabaseService.getCachedList(OfflineDatabaseService.outlets);
+          if (cached.isNotEmpty) {
+            final outlets = cached
+                .map(OutletModel.fromJson)
+                .where((o) => event.showDeleted || !o.deleted)
+                .toList();
+            emit(OutletLoaded(outlets));
+            return;
+          }
+        }
         emit(OutletError(e.toString()));
       }
     });
@@ -65,4 +83,11 @@ class OutletBloc extends Bloc<OutletEvent, OutletState> {
       }
     });
   }
+
+  /// [OutletModel.toJson] keeps only the warehouse id; keep its name too so
+  /// offline lists look the same.
+  static Map<String, dynamic> _toCacheJson(OutletModel o) => {
+        ...o.toJson(),
+        'warehouse': {'id': o.warehouseId, 'name': o.warehouseName},
+      };
 }

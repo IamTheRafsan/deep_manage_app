@@ -12,6 +12,7 @@ import '../Bloc/Subscription/SubscriptionCubit.dart';
 import '../Component/NavigationBar/CustomBottomNavigationBar.dart';
 import '../Component/SnackBar/WarningSnackBar.dart';
 import '../Service/ConnectivityService.dart';
+import '../Service/OfflineSyncService.dart';
 import '../View/Authentication/LoginScreen.dart';
 import '../View/Authentication/WelcomeScreen.dart';
 
@@ -68,6 +69,8 @@ class _AuthGateState extends State<AuthGate> {
           setState(() {
             _hasLoggedOut = true;
           });
+          // The queue stays on the phone; it just stops counting for this shop.
+          OfflineSyncService.refreshStatus();
         }
 
         if (state is AuthSuccess) {
@@ -76,6 +79,8 @@ class _AuthGateState extends State<AuthGate> {
           // previous session's screens and cached lists show through.
           Navigator.of(context).popUntil((route) => route.isFirst);
           context.read<NavigationBloc>().add(NavigationTabChanged(0));
+          // Send any sales this shop saved offline before signing in again.
+          OfflineSyncService.syncNow();
           setState(() {
             _contentKey = UniqueKey();
             _hasLoggedOut = false;

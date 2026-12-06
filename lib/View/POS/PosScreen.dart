@@ -1,5 +1,8 @@
+import 'dart:async';
 import 'dart:io';
 import 'dart:typed_data';
+import 'package:deep_manage_app/Service/OfflineDatabaseService.dart';
+import 'package:deep_manage_app/Service/OfflineSyncService.dart';
 import 'package:deep_manage_app/Service/PosFeedbackService.dart';
 import 'package:deep_manage_app/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
@@ -106,12 +109,29 @@ class _PosScreenState extends State<PosScreen> {
   final Map<String, double> _outletStockMap = {};
   bool _isLoadingStockBreakdown = false;
   bool _stockBreakdownLoaded = false; // true once we've fetched for the current outlet
+  // Whether _outletStockMap holds real figures for the outlet (live or the
+  // offline copy). Without them every product is shown rather than none.
+  bool _hasOutletStock = false;
+
+  StreamSubscription<int>? _syncedSub;
 
   @override
   void initState() {
     super.initState();
     _dio = AppSetup.createDio();
     _loadInitialData();
+    // Offline sales just reached the server: reload so stock is current.
+    _syncedSub = OfflineSyncService.onSalesSynced.listen((_) {
+      if (!mounted) return;
+      context.read<ProductBloc>().add(LoadProduct());
+      if (_selectedOutletId != null) _fetchOutletStockBreakdown(_selectedOutletId!);
+    });
+  }
+
+  @override
+  void dispose() {
+    _syncedSub?.cancel();
+    super.dispose();
   }
 
   void _loadInitialData() async {
@@ -138,28 +158,56 @@ class _PosScreenState extends State<PosScreen> {
     setState(() {
       _isLoadingStockBreakdown = true;
       _stockBreakdownLoaded = false;
-      _outletStockMap.clear();
     });
 
+    final stock = <String, double>{};
+    var hasStock = false;
     try {
       // Single API call — returns Map<productId, combinedStock> (outlet + linked warehouse)
       final res = await _dio.get('/product/pos-stock', queryParameters: {'outletId': outletId});
       if (res.data is Map) {
         (res.data as Map).forEach((key, value) {
-          final stock = (value ?? 0.0).toDouble();
-          if (stock > 0) {
-            _outletStockMap[key.toString()] = stock;
-          }
+          final qty = double.tryParse(value?.toString() ?? '') ?? 0;
+          if (qty > 0) stock[key.toString()] = qty;
         });
+        hasStock = true;
+        unawaited(OfflineDatabaseService.cacheOutletStock(outletId, stock));
       }
     } catch (_) {
-      // If the endpoint fails, fall back to showing all products (no filter)
-    } finally {
-      if (mounted) {
-        setState(() {
-          _isLoadingStockBreakdown = false;
-          _stockBreakdownLoaded = true;
-        });
+      // Offline or failed: use the last known figures for this outlet. With
+      // none, show every product rather than an empty counter.
+      final cached = await OfflineDatabaseService.getCachedOutletStock(outletId);
+      if (cached != null) {
+        stock.addAll(cached);
+        hasStock = true;
+      }
+    }
+
+    // The user may have switched outlet while this was loading.
+    if (!mounted || outletId != _selectedOutletId) return;
+    setState(() {
+      _outletStockMap
+        ..clear()
+        ..addAll(stock);
+      _hasOutletStock = hasStock;
+      _isLoadingStockBreakdown = false;
+      _stockBreakdownLoaded = true;
+    });
+  }
+
+  /// Takes a completed sale off the on-screen outlet stock, so the counter
+  /// stays right without a reload (and while offline).
+  void _deductSoldStock(SaleModel sale) {
+    if (!_hasOutletStock) return;
+    for (final item in sale.saleItems) {
+      final id = item['productId']?.toString();
+      final qty = (item['quantity'] as num?)?.toDouble() ?? 0;
+      if (id == null || qty <= 0) continue;
+      final left = (_outletStockMap[id] ?? 0) - qty;
+      if (left > 0) {
+        _outletStockMap[id] = left;
+      } else {
+        _outletStockMap.remove(id);
       }
     }
   }
@@ -579,6 +627,7 @@ class _PosScreenState extends State<PosScreen> {
       customerName: _selectedCustomerName,
       soldById: _currentUserId.isNotEmpty ? _currentUserId : null,
       outletId: _selectedOutletId!,
+      outletName: _getOutletName(),
       paymentTypeId: _selectedPaymentTypeId,
       totalAmount: _subtotal,
       paidAmount: _subtotal,
@@ -1457,7 +1506,7 @@ class _PosScreenState extends State<PosScreen> {
                           final hasSearchMatch = query.isEmpty || nameMatch || codeMatch;
                           // Only apply outlet filter once we have real breakdown data
                           final hasOutletStock = _selectedOutletId == null ||
-                              !_stockBreakdownLoaded ||
+                              !_stockBreakdownLoaded || !_hasOutletStock ||
                               (_outletStockMap[p.id] ?? 0) > 0;
                           return hasSearchMatch && hasOutletStock;
                         }).toList();
@@ -1738,18 +1787,26 @@ class _PosScreenState extends State<PosScreen> {
       listener: (context, state) {
         if (state is SaleCreated) {
           if (!mounted) return;
-          setState(() => _isSubmittingSale = false);
           final cartSnap = _pendingCartSnapshot;
           final saleSnap = _pendingSaleModel;
           _pendingCartSnapshot = null;
           _pendingSaleModel = null;
+          setState(() {
+            _isSubmittingSale = false;
+            if (saleSnap != null) _deductSoldStock(saleSnap);
+          });
           _clearCart();
+          final savedOffline = state is SaleSavedOffline;
           SuccessSnackBar.showTop(
             context,
-            message: l.saleCompletedSuccessfully,
-            subMessage: saleSnap != null && saleSnap.reference.isNotEmpty
-                ? '${l.ref} ${saleSnap.reference}'
-                : null,
+            icon: savedOffline ? Icons.cloud_queue_rounded : Icons.check_circle_rounded,
+            duration: Duration(seconds: savedOffline ? 4 : 3),
+            message: savedOffline ? l.saleSavedOffline : l.saleCompletedSuccessfully,
+            subMessage: savedOffline
+                ? l.saleSavedOfflineHint
+                : (saleSnap != null && saleSnap.reference.isNotEmpty
+                    ? '${l.ref} ${saleSnap.reference}'
+                    : null),
           );
           if (cartSnap != null && saleSnap != null) {
             _showReceiptOptionsSheet(saleSnap, cartSnap);
@@ -1759,13 +1816,17 @@ class _PosScreenState extends State<PosScreen> {
           setState(() => _isSubmittingSale = false);
           _pendingCartSnapshot = null;
           _pendingSaleModel = null;
-          WarningSnackBar.show(context, message: state.message);
+          WarningSnackBar.show(
+            context,
+            message: state is SaleOfflineSaveFailed ? l.saleOfflineSaveFailed : state.message,
+          );
         }
       },
       child: GlobalScaffold(
         title: l.quickPosCounter,
         showBackButton: false,
         showNavBar: true,
+        allowOffline: true,
         body: posContent(),
       ),
     );

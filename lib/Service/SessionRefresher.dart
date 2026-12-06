@@ -10,6 +10,19 @@ import 'AppSetup.dart';
 /// a session: the refresh token handed out at sign-in was parsed, discarded, and
 /// never spent, so everyone was logged out on the hour — mid-sale, at the
 /// counter, with a customer waiting.
+/// How a refresh attempt ended.
+enum RefreshResult {
+  /// A new access token was stored.
+  refreshed,
+
+  /// The server refused it (expired, revoked) or there is no refresh token.
+  rejected,
+
+  /// The server could not be reached (offline, timeout). Says nothing about
+  /// whether the session is still valid.
+  unreachable,
+}
+
 class SessionRefresher {
   SessionRefresher._();
 
@@ -19,7 +32,7 @@ class SessionRefresher {
   /// this they would each start their own refresh, and four of them would be
   /// spending a refresh token that a fifth had already replaced. They all wait
   /// on the same call instead, and all retry with the one token it stores.
-  static Future<bool>? _inFlight;
+  static Future<RefreshResult>? _inFlight;
 
   /// Clears any in-flight future left over from a previous app lifecycle.
   ///
@@ -34,11 +47,16 @@ class SessionRefresher {
 
   /// Whether the session was renewed. Never throws — the caller's next move is
   /// either "retry" or "sign out", and both are decisions, not errors.
-  static Future<bool> refresh() {
+  static Future<bool> refresh() async =>
+      (await refreshWithResult()) == RefreshResult.refreshed;
+
+  /// Like [refresh], but tells "refused" apart from "could not reach the
+  /// server", so an offline app start does not sign the user out.
+  static Future<RefreshResult> refreshWithResult() {
     return _inFlight ??= _performRefresh().whenComplete(() => _inFlight = null);
   }
 
-  static Future<bool> _performRefresh() async {
+  static Future<RefreshResult> _performRefresh() async {
     final prefs = await SharedPreferences.getInstance();
     final refreshToken = prefs.getString('refreshToken');
 
@@ -46,7 +64,7 @@ class SessionRefresher {
     // the old behaviour — signed out at the end of the hour — once, and a
     // stored one from their next sign-in.
     if (refreshToken == null || refreshToken.isEmpty) {
-      return false;
+      return RefreshResult.rejected;
     }
 
     try {
@@ -76,7 +94,7 @@ class SessionRefresher {
       final data = response.data;
       final accessToken = data is Map ? data['accessToken'] : null;
       if (accessToken is! String || accessToken.isEmpty) {
-        return false;
+        return RefreshResult.rejected;
       }
 
       await prefs.setString('token', accessToken);
@@ -98,14 +116,16 @@ class SessionRefresher {
         await prefs.setStringList('permissions', permissions);
       }
 
-      return true;
-    } on DioException {
-      // Expired, tampered with, or belonging to someone whose access has since
-      // been withdrawn. All of them mean the same thing to the caller.
-      return false;
+      return RefreshResult.refreshed;
+    } on DioException catch (e) {
+      // No response at all means the server was never reached (offline,
+      // timeout): that says nothing about the session. Any response means the
+      // server answered and refused it (expired, tampered with, or access
+      // withdrawn).
+      return e.response == null ? RefreshResult.unreachable : RefreshResult.rejected;
     } catch (_) {
-      // Catches TimeoutException from .timeout() if DioException wrapping fails.
-      return false;
+      // TimeoutException from .timeout() if the DioException wrapping failed.
+      return RefreshResult.unreachable;
     }
   }
 
